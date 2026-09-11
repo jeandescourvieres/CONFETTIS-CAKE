@@ -763,10 +763,10 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   credit: {
     textAlign: 'center',
-    fontFamily: 'BeVietnamPro_400Regular',
-    fontSize: Typography.xs,
-    color: Colors.outlineVariant,
-    marginTop: Spacing[1],
+    fontFamily: 'BeVietnamPro_700Bold',
+    fontSize: Typography.sm,
+    color: Colors.primary,
+    marginTop: Spacing[2],
     marginBottom: Spacing[4],
   },
 
