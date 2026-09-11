@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, ActivityIndicator, Modal, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
@@ -43,9 +43,14 @@ export default function UnbirthdayScreen() {
   const { data: contacts = [] } = useContacts();
   const [isPersonalizing, setIsPersonalizing] = useState(false);
 
-  const [step, setStep] = useState<Step>('contact');
+  // Contact deja choisi en amont (ex: depuis "Comment veux-tu ecrire a X ?") :
+  // on saute l'etape de selection au lieu de la redemander.
+  const { contactId: contactIdParam } = useLocalSearchParams<{ contactId?: string }>();
+  const cameWithContact = !!contactIdParam;
+
+  const [step, setStep] = useState<Step>(cameWithContact ? 'inspiration' : 'contact');
   const [search, setSearch] = useState('');
-  const [contactId, setContactId] = useState<string | null>(null);
+  const [contactId, setContactId] = useState<string | null>(contactIdParam ?? null);
   const [inspiration, setInspiration] = useState<UnbirthdayInspiration | null>(null);
   const [currentMessage, setCurrentMessage] = useState<UnbirthdayMessage | null>(null);
   const [listPreview, setListPreview] = useState<UnbirthdayMessage | null>(null);
@@ -178,7 +183,7 @@ export default function UnbirthdayScreen() {
     ? () => setStep('list')
     : step === 'list'
     ? () => setStep('inspiration')
-    : step === 'inspiration'
+    : step === 'inspiration' && !cameWithContact
     ? () => setStep('contact')
     : undefined;
 

@@ -1259,7 +1259,7 @@ export default function CreateScreen() {
                   ]}
                   onPress={() => {
                     if (o.value === '__non_anniversaire__') {
-                      router.push('/(app)/unbirthday' as never);
+                      router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never);
                       return;
                     }
                     setTemplateOccasion(o.value);
@@ -2968,7 +2968,7 @@ export default function CreateScreen() {
         {/* ── Non-Anniversaire ── */}
         <TouchableOpacity
           style={{ borderRadius: Radii.xl, overflow: 'hidden' }}
-          onPress={() => router.push('/(app)/unbirthday' as never)}
+          onPress={() => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never)}
           activeOpacity={0.9}
         >
           <LinearGradient
@@ -3185,7 +3185,7 @@ export default function CreateScreen() {
                     <TouchableOpacity
                       key={o.value}
                       style={[styles.occasionBtn, occasion === o.value && { backgroundColor: o.color + '20', borderColor: o.color }]}
-                      onPress={() => o.value === '__non_anniversaire__' ? router.push('/(app)/unbirthday' as never) : setOccasion(o.value)}
+                      onPress={() => o.value === '__non_anniversaire__' ? router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) : setOccasion(o.value)}
                     >
                       <Text style={styles.occasionEmoji}>{o.emoji}</Text>
                       <Text style={[styles.occasionLabel, occasion === o.value && { color: o.color, fontFamily: 'BeVietnamPro_700Bold' }]} numberOfLines={1}>
