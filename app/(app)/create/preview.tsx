@@ -3477,7 +3477,11 @@ export default function PreviewScreen() {
 
         {/* ── Envoi ────────────────────────────────────── */}
         {!isEditing && messageValidated && (
-          <View style={[styles.shareGrid, { marginTop: Spacing[6] }]}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={[styles.shareGrid, { marginTop: Spacing[6] }]}
+          >
             {SHARE_CHANNELS.map((ch) => (
               <TouchableOpacity
                 key={ch.id}
@@ -3509,7 +3513,7 @@ export default function PreviewScreen() {
               <Text style={[styles.shareLabel, { color: '#6366F1' }]}>Image</Text>
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 9, color: Colors.onSurfaceVariant, textAlign: 'center' }}>{'Insta, Snap,\ngalerie…'}</Text>
             </TouchableOpacity>
-          </View>
+          </ScrollView>
         )}
 
         {/* ── Co-signature de groupe ───────────────────── */}
@@ -4679,6 +4683,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     flexDirection: 'row',
     justifyContent: 'space-around',
     paddingHorizontal: Spacing[4],
+    gap: Spacing[5],
   },
   shareBtn: { alignItems: 'center', gap: 8 },
   shareIcon: {
