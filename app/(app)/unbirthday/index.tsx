@@ -251,7 +251,7 @@ export default function UnbirthdayScreen() {
               // Le titre ("Joyeux non-anniversaire") est identique pour tous les
               // messages d'un meme ton -- on saute plutot la salutation d'ouverture
               // (1er paragraphe) pour montrer directement la partie qui les distingue.
-              const paragraphs = filled.split('\n\n');
+              const paragraphs = filled.split('\n');
               const preview = paragraphs.length > 1 ? paragraphs.slice(1).join(' ') : filled;
               return (
                 <View key={item.id} style={styles.msgCard}>
