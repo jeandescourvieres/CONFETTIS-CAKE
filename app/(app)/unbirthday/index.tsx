@@ -30,7 +30,7 @@ import { saveMessage } from '../../../src/services/messages.service';
 // autre partie de l'architecture n'a besoin de changer.
 const LONGUEUR = 'long' as const;
 
-type Step = 'contact' | 'inspiration' | 'result';
+type Step = 'contact' | 'inspiration' | 'list' | 'result';
 
 const MODE_EMPLOI_KEYS = [0, 1, 2, 3, 4];
 
@@ -48,6 +48,7 @@ export default function UnbirthdayScreen() {
   const [contactId, setContactId] = useState<string | null>(null);
   const [inspiration, setInspiration] = useState<UnbirthdayInspiration | null>(null);
   const [currentMessage, setCurrentMessage] = useState<UnbirthdayMessage | null>(null);
+  const [listPreview, setListPreview] = useState<UnbirthdayMessage | null>(null);
   const [editedText, setEditedText] = useState<string | null>(null);
   const [channelPickerVisible, setChannelPickerVisible] = useState(false);
 
@@ -87,15 +88,10 @@ export default function UnbirthdayScreen() {
     setStep('inspiration');
   };
 
-  const handleGenerate = () => {
-    if (!inspiration) return;
-    const message = pickRandomMessage(pool);
-    if (!message) {
-      showToast(t('unbirthday.empty.noMessages'), 'error');
-      return;
-    }
+  const handleSelectMessage = (message: UnbirthdayMessage) => {
     setCurrentMessage(message);
     setEditedText(null);
+    setListPreview(null);
     setStep('result');
   };
 
@@ -179,6 +175,8 @@ export default function UnbirthdayScreen() {
 
   const headerTitle = step === 'contact' ? t('unbirthday.contactTitle') : t('unbirthday.inspirationTitle');
   const handleBack = step === 'result'
+    ? () => setStep('list')
+    : step === 'list'
     ? () => setStep('inspiration')
     : step === 'inspiration'
     ? () => setStep('contact')
@@ -218,13 +216,39 @@ export default function UnbirthdayScreen() {
             <View style={{ marginTop: Spacing[4] }}>
               <Button3D
                 label={packLoading ? '…' : t('unbirthday.generate')}
-                onPress={handleGenerate}
+                onPress={() => {
+                  if (!pool.length) { showToast(t('unbirthday.empty.noMessages'), 'error'); return; }
+                  setStep('list');
+                }}
                 disabled={!inspiration || packLoading}
                 fullWidth
               />
             </View>
             {packLoading && <ActivityIndicator style={{ marginTop: Spacing[3] }} color={Colors.primary} />}
           </>
+        )}
+
+        {step === 'list' && (
+          <View style={{ gap: Spacing[2] }}>
+            <Text style={styles.listCount}>{t('msgLib.messagesCount', { count: pool.length })}</Text>
+            {pool.map((item) => {
+              const filled = renderMessage(item, firstName);
+              return (
+                <View key={item.id} style={styles.msgCard}>
+                  <Text style={styles.msgAngle} numberOfLines={2}>{item.title}</Text>
+                  <Text style={styles.msgPreview} numberOfLines={2}>{filled}</Text>
+                  <View style={styles.msgBtnRow}>
+                    <TouchableOpacity onPress={() => setListPreview(item)} activeOpacity={0.75}>
+                      <Text style={styles.seeMoreBtn}>{t('msgLib.viewBtn')}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.useBtn} onPress={() => handleSelectMessage(item)} activeOpacity={0.85}>
+                      <Text style={styles.useBtnText}>{t('msgLib.useBtn')}</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              );
+            })}
+          </View>
         )}
 
         {step === 'result' && currentMessage && (
@@ -251,6 +275,28 @@ export default function UnbirthdayScreen() {
           </>
         )}
       </ScrollView>
+
+      <Modal visible={!!listPreview} transparent animationType="slide" onRequestClose={() => setListPreview(null)}>
+        <TouchableOpacity style={styles.previewModalOverlay} activeOpacity={1} onPress={() => setListPreview(null)}>
+          <TouchableOpacity activeOpacity={1} style={styles.previewModalCard}>
+            <Text style={styles.previewModalTitle}>{t('msgLib.modalTitle')}</Text>
+            <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
+              <Text style={styles.previewModalText}>{listPreview ? renderMessage(listPreview, firstName) : ''}</Text>
+            </ScrollView>
+            <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
+              <TouchableOpacity style={styles.previewModalBtnOutline} onPress={() => setListPreview(null)}>
+                <Text style={styles.previewModalBtnOutlineText}>{t('msgLib.close')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.previewModalBtnFilled}
+                onPress={() => { if (listPreview) handleSelectMessage(listPreview); }}
+              >
+                <Text style={styles.previewModalBtnFilledText}>{t('msgLib.useBtn')}</Text>
+              </TouchableOpacity>
+            </View>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
 
       <Modal visible={channelPickerVisible} transparent animationType="fade" onRequestClose={() => setChannelPickerVisible(false)}>
         <TouchableOpacity
@@ -291,6 +337,42 @@ const styles = StyleSheet.create({
     marginBottom: Spacing[2],
   },
   contactList: { gap: 0 },
+  listCount: {
+    fontFamily: 'BeVietnamPro_400Regular',
+    fontSize: Typography.xs,
+    color: Colors.onSurfaceVariant,
+    marginBottom: Spacing[1],
+  },
+  msgCard: {
+    backgroundColor: Colors.white,
+    borderRadius: Radii.xl,
+    padding: 14,
+    gap: 8,
+  },
+  msgAngle: {
+    fontFamily: 'BeVietnamPro_700Bold',
+    fontSize: Typography.sm,
+    lineHeight: 20,
+    color: Colors.onSurface,
+  },
+  msgPreview: {
+    fontFamily: 'BeVietnamPro_400Regular',
+    fontSize: Typography.xs,
+    lineHeight: 18,
+    color: Colors.onSurfaceVariant,
+  },
+  msgBtnRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 },
+  seeMoreBtn: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.primary },
+  useBtn: { borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 14, backgroundColor: Colors.primary },
+  useBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.white },
+  previewModalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },
+  previewModalCard: { backgroundColor: Colors.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 36 },
+  previewModalTitle: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.lg, marginBottom: 12, color: Colors.onSurface },
+  previewModalText: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, lineHeight: 22, color: Colors.onSurface },
+  previewModalBtnOutline: { flex: 1, borderRadius: Radii.full, paddingVertical: 12, alignItems: 'center', borderWidth: 1, borderColor: Colors.outline },
+  previewModalBtnOutlineText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurface },
+  previewModalBtnFilled: { flex: 1, borderRadius: Radii.full, paddingVertical: 12, alignItems: 'center', backgroundColor: Colors.primary },
+  previewModalBtnFilledText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.white },
   personalizeBtn: {
     flexDirection: 'row',
     alignItems: 'center',
