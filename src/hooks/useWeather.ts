@@ -46,12 +46,25 @@ export function useWeather() {
 
   useEffect(() => {
     let cancelled = false;
+    let deniedOnce = false;
 
     async function load() {
       setLoading(true);
       try {
-        const { status } = await Location.requestForegroundPermissionsAsync();
-        if (status !== 'granted' || cancelled) { setLoading(false); return; }
+        // Verification silencieuse d'abord : si l'utilisateur a deja refuse,
+        // on ne redemande pas (sinon la demande fait passer l'appli en
+        // arriere-plan/premier plan, ce qui redeclenche AppState 'change'
+        // et rappelle load() -> boucle infinie de popups de permission).
+        let { status } = await Location.getForegroundPermissionsAsync();
+        if (status === 'undetermined') {
+          ({ status } = await Location.requestForegroundPermissionsAsync());
+        }
+        if (status !== 'granted') {
+          deniedOnce = true;
+          if (!cancelled) setLoading(false);
+          return;
+        }
+        if (cancelled) return;
 
         const loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low });
         if (cancelled) return;
@@ -137,7 +150,7 @@ export function useWeather() {
     // retente automatiquement au retour sur l'appli (sans ça, le hook ne
     // se relance jamais puisque l'effet ne s'exécute qu'une fois au montage)
     const sub = AppState.addEventListener('change', (nextState) => {
-      if (nextState === 'active' && !weatherRef.current) {
+      if (nextState === 'active' && !weatherRef.current && !deniedOnce) {
         load();
       }
     });
