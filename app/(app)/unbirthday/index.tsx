@@ -178,7 +178,11 @@ export default function UnbirthdayScreen() {
     }
   };
 
-  const headerTitle = step === 'contact' ? t('unbirthday.contactTitle') : t('unbirthday.inspirationTitle');
+  const headerTitle = step === 'contact'
+    ? t('unbirthday.contactTitle')
+    : step === 'list'
+    ? t('unbirthday.listTitle', 'Choisis ton message')
+    : t('unbirthday.inspirationTitle');
   const handleBack = step === 'result'
     ? () => setStep('list')
     : step === 'list'
@@ -330,7 +334,7 @@ export default function UnbirthdayScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: Spacing[4], paddingBottom: Spacing[8], gap: Spacing[2] },
+  content: { padding: Spacing[4], paddingBottom: 80, gap: Spacing[2] },
   search: {
     fontFamily: 'BeVietnamPro_400Regular',
     fontSize: Typography.sm,
