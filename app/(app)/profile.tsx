@@ -481,7 +481,7 @@ export default function ProfileScreen() {
               <SettingRow
                 emoji="✍️"
                 label={t('profile.signatureLabel')}
-                sub={t('profile.signatureSub', 'Ajoute "Créé avec ConfettiCake" à la fin de tes messages envoyés — désactive pour un message 100% brut')}
+                sub={t('profile.signatureSub', 'Active pour ajouter "Créé avec ConfettiCake" à la fin de tes messages envoyés — désactive pour un message 100% brut')}
                 isToggle
                 toggled={showSignature}
                 onToggle={handleToggleSignature}
