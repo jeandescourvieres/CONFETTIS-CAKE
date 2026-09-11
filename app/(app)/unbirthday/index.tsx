@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, ActivityIndicator, Modal, Alert } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
@@ -37,6 +37,7 @@ const MODE_EMPLOI_KEYS = [0, 1, 2, 3, 4];
 export default function UnbirthdayScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const showToast = useUIStore((s) => s.showToast);
   const user = useAuthStore((s) => s.user);
   const { reset: resetCreateStore, setContact, setOccasion, setGeneratedContent, setSavedMessageId } = useCreateStore();
@@ -242,10 +243,14 @@ export default function UnbirthdayScreen() {
             <Text style={styles.listCount}>{t('msgLib.messagesCount', { count: pool.length })}</Text>
             {pool.map((item) => {
               const filled = renderMessage(item, firstName);
+              // Le titre ("Joyeux non-anniversaire") est identique pour tous les
+              // messages d'un meme ton -- on saute plutot la salutation d'ouverture
+              // (1er paragraphe) pour montrer directement la partie qui les distingue.
+              const paragraphs = filled.split('\n\n');
+              const preview = paragraphs.length > 1 ? paragraphs.slice(1).join(' ') : filled;
               return (
                 <View key={item.id} style={styles.msgCard}>
-                  <Text style={styles.msgAngle} numberOfLines={2}>{item.title}</Text>
-                  <Text style={styles.msgPreview} numberOfLines={2}>{filled}</Text>
+                  <Text style={styles.msgPreview} numberOfLines={4}>{preview}</Text>
                   <View style={styles.msgBtnRow}>
                     <TouchableOpacity onPress={() => setListPreview(item)} activeOpacity={0.75}>
                       <Text style={styles.seeMoreBtn}>{t('msgLib.viewBtn')}</Text>
@@ -287,9 +292,9 @@ export default function UnbirthdayScreen() {
 
       <Modal visible={!!listPreview} transparent animationType="slide" onRequestClose={() => setListPreview(null)}>
         <TouchableOpacity style={styles.previewModalOverlay} activeOpacity={1} onPress={() => setListPreview(null)}>
-          <TouchableOpacity activeOpacity={1} style={styles.previewModalCard}>
+          <TouchableOpacity activeOpacity={1} style={[styles.previewModalCard, { maxHeight: '80%', paddingBottom: 24 + insets.bottom }]}>
             <Text style={styles.previewModalTitle}>{t('msgLib.modalTitle')}</Text>
-            <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
+            <ScrollView style={{ flexShrink: 1 }} showsVerticalScrollIndicator={false}>
               <Text style={styles.previewModalText}>{listPreview ? renderMessage(listPreview, firstName) : ''}</Text>
             </ScrollView>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
@@ -357,12 +362,6 @@ const styles = StyleSheet.create({
     borderRadius: Radii.xl,
     padding: 14,
     gap: 8,
-  },
-  msgAngle: {
-    fontFamily: 'BeVietnamPro_700Bold',
-    fontSize: Typography.sm,
-    lineHeight: 20,
-    color: Colors.onSurface,
   },
   msgPreview: {
     fontFamily: 'BeVietnamPro_400Regular',

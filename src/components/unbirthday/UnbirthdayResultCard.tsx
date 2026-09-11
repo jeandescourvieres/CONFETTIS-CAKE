@@ -68,6 +68,9 @@ export function UnbirthdayResultCard({
 
       {!isEditing && (
         <View style={styles.actionsBlock}>
+          <Text style={styles.nextStepHint}>
+            {t('unbirthday.action.hint', 'Ce message te plaît ? Envoie-le directement avec 📤, ou touche 🖼️ juste en dessous pour le transformer en jolie carte à partager.')}
+          </Text>
           <TouchableOpacity style={styles.anotherBtn} onPress={onAnother} activeOpacity={0.85}>
             <Text style={styles.anotherBtnEmoji}>🔄</Text>
             <Text style={styles.anotherBtnText}>{t('unbirthday.action.another')}</Text>
@@ -132,6 +135,13 @@ const styles = StyleSheet.create({
     padding: Spacing[4],
     marginTop: Spacing[3],
     gap: Spacing[3],
+  },
+  nextStepHint: {
+    fontFamily: 'BeVietnamPro_400Regular',
+    fontSize: Typography.xs,
+    lineHeight: 16,
+    color: Colors.onSurfaceVariant,
+    textAlign: 'center',
   },
   anotherBtn: {
     flexDirection: 'row',
