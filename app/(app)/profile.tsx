@@ -164,7 +164,14 @@ export default function ProfileScreen() {
   const handleSignOut = () => {
     Alert.alert(t('profile.signOutTitle'), t('profile.signOutConfirm'), [
       { text: t('common.cancel'), style: 'cancel' },
-      { text: t('profile.signOutBtn'), style: 'destructive', onPress: signOut },
+      {
+        text: t('profile.signOutBtn'),
+        style: 'destructive',
+        onPress: async () => {
+          await signOut();
+          router.replace('/(auth)/login');
+        },
+      },
     ]);
   };
 
