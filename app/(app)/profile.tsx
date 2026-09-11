@@ -50,6 +50,7 @@ function StatCard({ value, label, emoji }: { value: number; label: string; emoji
 function SettingRow({
   emoji,
   label,
+  sub,
   onPress,
   value,
   isToggle,
@@ -59,6 +60,7 @@ function SettingRow({
 }: {
   emoji: string;
   label: string;
+  sub?: string;
   onPress?: () => void;
   value?: string;
   isToggle?: boolean;
@@ -75,7 +77,10 @@ function SettingRow({
       activeOpacity={isToggle ? 1 : 0.7}
     >
       <Text style={styles.settingEmoji}>{emoji}</Text>
-      <Text style={[styles.settingLabel, destructive && { color: Colors.error }]}>{label}</Text>
+      <View style={{ flex: 1 }}>
+        <Text style={[styles.settingLabel, destructive && { color: Colors.error }]}>{label}</Text>
+        {sub && <Text style={styles.settingSub}>{sub}</Text>}
+      </View>
       <View style={styles.settingRight}>
         {isToggle ? (
           <Switch
@@ -475,6 +480,7 @@ export default function ProfileScreen() {
               <SettingRow
                 emoji="✍️"
                 label={t('profile.signatureLabel')}
+                sub={t('profile.signatureSub', 'Ajoute "Créé avec ConfettiCake" à la fin de tes messages envoyés — désactive pour un message 100% brut')}
                 isToggle
                 toggled={showSignature}
                 onToggle={handleToggleSignature}
@@ -748,6 +754,12 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   settingLabel: {
     flex: 1, fontFamily: 'BeVietnamPro_600SemiBold',
     fontSize: Typography.md, color: Colors.onSurface,
+  },
+  settingSub: {
+    fontFamily: 'BeVietnamPro_400Regular',
+    fontSize: Typography.xs,
+    color: Colors.onSurfaceVariant,
+    marginTop: 2,
   },
   settingRight: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   settingValue: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: Colors.onSurfaceVariant },
