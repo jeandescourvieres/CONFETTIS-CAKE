@@ -294,6 +294,7 @@ const SHARE_CHANNELS = [
   { id: 'sms', label: 'SMS', emoji: '📱', color: Colors.primary },
   { id: 'email', label: 'Email', emoji: '📧', color: '#EA4335' },
   { id: 'copy', label: 'Copier', emoji: '📋', color: Colors.onSurfaceVariant, sub: 'Messenger, Insta,\nTikTok…', info: true },
+  { id: 'qr', label: 'QR code', emoji: '⬛', color: '#111827', sub: 'À imprimer\nou scanner', info: true },
 ];
 
 // ── Type de style de police ───────────────────────────────────────────────────
@@ -684,6 +685,7 @@ export default function PreviewScreen() {
   };
   const [writingHelpVisible, setWritingHelpVisible] = useState(false);
   const [copyHelpVisible, setCopyHelpVisible] = useState(false);
+  const [qrHelpVisible, setQrHelpVisible] = useState(false);
   const [imageHelpVisible, setImageHelpVisible] = useState(false);
   const [fontPickerVisible, setFontPickerVisible] = useState(false);
   const [messageValidated, setMessageValidated] = useState(false);
@@ -1248,6 +1250,37 @@ export default function PreviewScreen() {
     } catch {
       return false;
     }
+  };
+
+  // ── Partage via QR code : sauvegarde le message puis ouvre l'ecran QR dedie ────
+  const handleQrShare = async () => {
+    const contentToSend = isEditing ? localContent.trim() : generatedContent;
+    if (!contentToSend) return;
+    if (isEditing) {
+      setGeneratedContent(contentToSend);
+      setIsEditing(false);
+      if (savedMessageId) {
+        try { await updateMessageContent(savedMessageId, contentToSend); } catch { /* non-bloquant */ }
+      }
+    }
+
+    let effectiveMsgId = savedMessageId;
+    if (!effectiveMsgId && profile?.id && contentToSend.trim()) {
+      try {
+        const saved = await saveMessage(profile.id, {
+          contact_id:   contactId   ?? null,
+          contact_name: contactName,
+          format, tone,
+          content: contentToSend,
+          relation: relation ?? 'friend',
+        });
+        effectiveMsgId = saved.id;
+        setSavedMessageId(saved.id);
+      } catch { /* non-bloquant */ }
+    }
+    if (!effectiveMsgId) return;
+    setQrHelpVisible(false);
+    router.push(`/(app)/qr/${effectiveMsgId}` as never);
   };
 
   const handleShare = async (channelId: string) => {
@@ -3449,7 +3482,11 @@ export default function PreviewScreen() {
               <TouchableOpacity
                 key={ch.id}
                 style={[styles.shareBtn, sending && { opacity: 0.5 }]}
-                onPress={() => (ch as any).info && ch.id === 'copy' ? setCopyHelpVisible(true) : handleShare(ch.id)}
+                onPress={() => {
+                  if (ch.id === 'copy') setCopyHelpVisible(true);
+                  else if (ch.id === 'qr') setQrHelpVisible(true);
+                  else handleShare(ch.id);
+                }}
                 disabled={sending}
                 activeOpacity={0.8}
               >
@@ -3620,6 +3657,29 @@ export default function PreviewScreen() {
               onPress={() => { setCopyHelpVisible(false); handleShare('copy'); }}
             >
               <Text style={styles.editValidateBtnText}>{t('createPreview.copyNowBtn')}</Text>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* Modal — QR code */}
+      <Modal visible={qrHelpVisible} transparent animationType="fade" onRequestClose={() => setQrHelpVisible(false)}>
+        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setQrHelpVisible(false)}>
+          <View style={styles.helpModalCard}>
+            <View style={styles.helpModalHeader}>
+              <Text style={styles.helpModalTitle}>⬛ QR code</Text>
+              <TouchableOpacity onPress={() => setQrHelpVisible(false)}>
+                <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
+              </TouchableOpacity>
+            </View>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurface, lineHeight: 20, marginBottom: 20 }}>
+              {'Ton message est transformé en QR code que la personne peut scanner avec l\'appareil photo de son téléphone pour le lire instantanément.\n\n🖨️ Idéal à imprimer sur une carte, une invitation ou un cadeau\n📱 Ou à afficher à l\'écran pour un scan en direct\n\nTu arrives sur un écran dédié où tu pourras le télécharger ou le partager.'}
+            </Text>
+            <TouchableOpacity
+              style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
+              onPress={handleQrShare}
+            >
+              <Text style={styles.editValidateBtnText}>Générer le QR code</Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>
