@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
 
   bottomGroup: {
     alignItems: 'center',
-    paddingBottom: 18,
+    paddingBottom: 28,
   },
   textWrap: {
     alignItems: 'center',
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
   btn: {
     backgroundColor: '#E8357A',
     borderRadius: Radii.full,
-    paddingVertical: 8,
+    paddingVertical: 12,
     alignItems: 'center',
     shadowColor: '#E8357A',
     shadowOffset: { width: 0, height: 4 },
@@ -351,6 +351,7 @@ const styles = StyleSheet.create({
   btnText: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',
     fontSize: Typography.base,
+    lineHeight: Typography.base * 1.4,
     color: '#fff',
     letterSpacing: 0.5,
   },
