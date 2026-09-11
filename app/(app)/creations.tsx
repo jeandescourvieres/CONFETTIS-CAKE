@@ -8,7 +8,7 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTabScrollToTop } from '../../src/hooks/useTabScrollToTop';
@@ -144,6 +144,7 @@ function EmptyState({ filter, onCreate }: { filter: Filter; onCreate: () => void
 export default function CreationsScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data: messages = [], isLoading } = useMessages();
@@ -341,7 +342,7 @@ export default function CreationsScreen() {
 
       {/* Barre de suppression (mode sélection) */}
       {selectionMode && (
-        <View style={styles.selectionBar}>
+        <View style={[styles.selectionBar, { paddingBottom: 90 + insets.bottom }]}>
           <TouchableOpacity
             style={[styles.deleteSelectedBtn, selectedIds.size === 0 && { opacity: 0.4 }]}
             onPress={handleDeleteSelected}
