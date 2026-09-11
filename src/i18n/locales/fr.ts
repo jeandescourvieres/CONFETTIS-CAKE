@@ -150,7 +150,7 @@ const fr = {
     step2Btn: 'Ajouter 🎉',
     step3Badge: '👆 Étape 3',
     step3Title: 'Crée un message',
-    step3Desc: "Avec ConfettiCake, tu as plusieurs façons de créer un message. Avec ou sans IA. En mode vocal ou animé. Ou en code Morse !\nChoisis celle qui te convient !\nTu peux même envoyer un message à un animal 🐾. Ou en code Morse ! 📡 Voir ci-dessous.",
+    step3Desc: "Avec ConfettiCake, tu as plusieurs façons de créer un message. Avec ou sans IA. En mode vocal ou animé. Ou en code Morse !\nChoisis celle qui te convient !\nTu peux même envoyer un message à un animal 🐾. 📡 Voir ci-dessous.",
     step3Btn: 'Créer un message 🎉',
     andMore: "Et ce n'est pas tout… 🐾",
     animalNewBadge: '✨ Nouveauté 🐾',
