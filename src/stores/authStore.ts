@@ -78,7 +78,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   signInWithEmail: async (email: string) => {
     set({ isLoading: true });
     try {
-      const redirectTo = Linking.createURL('auth/callback');
+      const redirectTo = Linking.createURL('callback');
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: { emailRedirectTo: redirectTo },
@@ -126,7 +126,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   signInWithGoogle: async () => {
     set({ isLoading: true });
     try {
-      const redirectTo = Linking.createURL('auth/callback');
+      const redirectTo = Linking.createURL('callback');
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo, skipBrowserRedirect: true },
@@ -157,7 +157,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   signInWithApple: async () => {
     set({ isLoading: true });
     try {
-      const redirectTo = Linking.createURL('auth/callback');
+      const redirectTo = Linking.createURL('callback');
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'apple',
         options: { redirectTo },
