@@ -503,6 +503,7 @@ export default function ProfileScreen() {
         </View>
 
         <Text style={styles.version}>{t('profile.version')}</Text>
+        <Text style={styles.credit}>{t('profile.credit', 'Créé avec ❤️ par JD')}</Text>
 
         {/* ── Modal édition profil ─────────────────── */}
         <Modal
@@ -759,6 +760,14 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     fontSize: Typography.xs,
     color: Colors.outlineVariant,
     marginTop: Spacing[4],
+  },
+  credit: {
+    textAlign: 'center',
+    fontFamily: 'BeVietnamPro_400Regular',
+    fontSize: Typography.xs,
+    color: Colors.outlineVariant,
+    marginTop: Spacing[1],
+    marginBottom: Spacing[4],
   },
 
   // Theme hint banner
