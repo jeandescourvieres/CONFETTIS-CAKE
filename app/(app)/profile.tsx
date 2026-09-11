@@ -12,6 +12,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
+  Linking,
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -490,12 +491,12 @@ export default function ProfileScreen() {
           )}
           <SettingRow
             emoji="🔒" label={t('profile.account.privacy')}
-            onPress={() => {}}
+            onPress={() => Linking.openURL('https://confetticake.fr/confidentialite')}
           />
           <View style={styles.rowDivider} />
           <SettingRow
             emoji="❓" label={t('profile.account.help')}
-            onPress={() => {}}
+            onPress={() => router.push('/(app)/help' as never)}
           />
         </View>
 
