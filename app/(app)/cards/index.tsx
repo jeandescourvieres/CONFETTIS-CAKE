@@ -7,27 +7,29 @@ import { supabase } from '../../../src/services/supabase';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
+import { useTranslation } from 'react-i18next';
 
 const OCCASIONS = [
-  { key: 'birthday',      emoji: '🎂', label: 'Anniversaire',     color: '#E91E63', bg: '#FCE4EC' },
-  { key: 'nameday',       emoji: '🌸', label: 'Bonne fête',        color: '#9C27B0', bg: '#F3E5F5' },
-  { key: 'valentines',    emoji: '💕', label: 'Saint-Valentin',    color: '#E91E63', bg: '#FCE4EC' },
-  { key: 'wedding',       emoji: '💍', label: 'Mariage',           color: '#9C27B0', bg: '#EDE7F6' },
-  { key: 'birth',         emoji: '👶', label: 'Naissance',         color: '#2196F3', bg: '#E3F2FD' },
-  { key: 'graduation',    emoji: '🎓', label: 'Diplôme',           color: '#FF9800', bg: '#FFF3E0' },
-  { key: 'mothersday',    emoji: '💐', label: 'Fête des mères',    color: '#E91E63', bg: '#FCE4EC' },
-  { key: 'fathersday',    emoji: '👔', label: 'Fête des pères',    color: '#1565C0', bg: '#E3F2FD' },
-  { key: 'christmas',     emoji: '🎄', label: 'Noël',              color: '#388E3C', bg: '#E8F5E9' },
-  { key: 'newyear',       emoji: '🎆', label: 'Nouvel An',         color: '#F57F17', bg: '#FFFDE7' },
-  { key: 'support',       emoji: '🤗', label: 'Soutien',           color: '#0288D1', bg: '#E1F5FE' },
-  { key: 'thanks',        emoji: '🙏', label: 'Merci',             color: '#558B2F', bg: '#F1F8E9' },
-  { key: 'birthday_late', emoji: '⏰', label: 'Anniversaire tardif', color: '#795548', bg: '#EFEBE9' },
-  { key: 'courage',       emoji: '🍀', label: 'Bon courage',       color: '#E65100', bg: '#FBE9E7' },
-  { key: 'weekend',       emoji: '😎', label: 'Bon weekend',       color: '#F9A825', bg: '#FFFDE7' },
-  { key: 'universal',     emoji: '🌟', label: 'Universel',         color: '#6A1B9A', bg: '#F3E5F5' },
+  { key: 'birthday',      emoji: '🎂', color: '#E91E63', bg: '#FCE4EC' },
+  { key: 'nameday',       emoji: '🌸', color: '#9C27B0', bg: '#F3E5F5' },
+  { key: 'valentines',    emoji: '💕', color: '#E91E63', bg: '#FCE4EC' },
+  { key: 'wedding',       emoji: '💍', color: '#9C27B0', bg: '#EDE7F6' },
+  { key: 'birth',         emoji: '👶', color: '#2196F3', bg: '#E3F2FD' },
+  { key: 'graduation',    emoji: '🎓', color: '#FF9800', bg: '#FFF3E0' },
+  { key: 'mothersday',    emoji: '💐', color: '#E91E63', bg: '#FCE4EC' },
+  { key: 'fathersday',    emoji: '👔', color: '#1565C0', bg: '#E3F2FD' },
+  { key: 'christmas',     emoji: '🎄', color: '#388E3C', bg: '#E8F5E9' },
+  { key: 'newyear',       emoji: '🎆', color: '#F57F17', bg: '#FFFDE7' },
+  { key: 'support',       emoji: '🤗', color: '#0288D1', bg: '#E1F5FE' },
+  { key: 'thanks',        emoji: '🙏', color: '#558B2F', bg: '#F1F8E9' },
+  { key: 'birthday_late', emoji: '⏰', color: '#795548', bg: '#EFEBE9' },
+  { key: 'courage',       emoji: '🍀', color: '#E65100', bg: '#FBE9E7' },
+  { key: 'weekend',       emoji: '😎', color: '#F9A825', bg: '#FFFDE7' },
+  { key: 'universal',     emoji: '🌟', color: '#6A1B9A', bg: '#F3E5F5' },
 ];
 
 export default function CardsOccasionScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const params = useLocalSearchParams<{ occasion?: string; contactName?: string; contactId?: string }>();
@@ -72,10 +74,10 @@ export default function CardsOccasionScreen() {
           },
         } as never);
       } else {
-        Alert.alert('Oups', "Aucune carte n'est disponible pour cette occasion pour le moment.");
+        Alert.alert(t('cardsIndex.errOops'), t('cardsIndex.errNoCard'));
       }
     } catch {
-      Alert.alert('Erreur', 'Impossible de charger les cartes. Vérifie ta connexion et réessaie.');
+      Alert.alert(t('common.error'), t('cardsIndex.errLoad'));
     } finally {
       setLoading(null);
     }
@@ -83,16 +85,16 @@ export default function CardsOccasionScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title="Message festif animé 🎴" />
+      <BackHeader title={t('cardsIndex.title')} />
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/* Intro */}
         <View style={{ gap: 6 }}>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface }}>
-            🎉 Surprends tes proches avec un message qui s'anime !
+            {t('cardsIndex.introTitle')}
           </Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, fontStyle: 'italic' }}>
-            {'Imagine : tu envoies un lien à quelqu\'un. Il clique. Sur son téléphone s\'ouvre une page toute colorée, avec son prénom en grand, une animation festive, une musique, et ton message personnel.\n\nPas besoin que le destinataire ait l\'appli. Un simple lien, et c\'est la fête.\n\nC\'est ça, le Message Festif Animé — bien plus sympa qu\'un SMS ou un mail, et une attention dont on se souvient.'}
+            {t('cardsIndex.introText')}
           </Text>
         </View>
 
@@ -103,13 +105,13 @@ export default function CardsOccasionScreen() {
           style={styles.infoCard}
         >
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#fff', marginBottom: 6 }}>
-            ✨ Comment ça marche ?
+            {t('cardsIndex.howTitle')}
           </Text>
           <View style={{ gap: 10 }}>
             {[
-              { n: '1', emoji: '🎯', text: 'Choisis l\'occasion ci-dessous' },
-              { n: '2', emoji: '✍️', text: 'Personnalise ton message avec une animation et une musique' },
-              { n: '3', emoji: '📲', text: 'Envoie le lien — ton proche voit l\'animation sur son téléphone, sans avoir l\'appli' },
+              { n: '1', emoji: '🎯', text: t('cardsIndex.step1') },
+              { n: '2', emoji: '✍️', text: t('cardsIndex.step2') },
+              { n: '3', emoji: '📲', text: t('cardsIndex.step3') },
             ].map((step) => (
               <View key={step.n} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
                 <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' }}>
@@ -123,7 +125,12 @@ export default function CardsOccasionScreen() {
             ))}
           </View>
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 4 }}>
-            {[['🎉','Animation'], ['🎵','Musique'], ['💌','Message'], ['📲','Lien direct']].map(([emoji, label]) => (
+            {[
+              ['🎉', t('cardsIndex.chipAnimation')],
+              ['🎵', t('cardsIndex.chipMusic')],
+              ['💌', t('cardsIndex.chipMessage')],
+              ['📲', t('cardsIndex.chipLink')],
+            ].map(([emoji, label]) => (
               <View key={label} style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: Radii.lg, paddingVertical: 8, alignItems: 'center', gap: 3 }}>
                 <Text style={{ fontSize: 16 }}>{emoji}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 9, color: '#fff', textAlign: 'center' }}>{label}</Text>
@@ -132,7 +139,7 @@ export default function CardsOccasionScreen() {
           </View>
         </LinearGradient>
 
-        <Text style={styles.sectionTitle}>Pour quelle occasion ?</Text>
+        <Text style={styles.sectionTitle}>{t('cardsIndex.sectionOccasion')}</Text>
 
         <View style={styles.grid}>
           {OCCASIONS.map((occ) => (
@@ -148,7 +155,7 @@ export default function CardsOccasionScreen() {
               ) : (
                 <Text style={styles.tileEmoji}>{occ.emoji}</Text>
               )}
-              <Text style={[styles.tileLabel, { color: occ.color }]}>{occ.label}</Text>
+              <Text style={[styles.tileLabel, { color: occ.color }]}>{t(`cardsIndex.occasions.${occ.key}`)}</Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -161,7 +168,7 @@ export default function CardsOccasionScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     content:   { padding: Spacing[4], gap: Spacing[4], paddingBottom: 80 },
     infoCard:  { borderRadius: Radii.xl, padding: Spacing[4], gap: 12, shadowColor: '#7C3AED', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.3, shadowRadius: 14, elevation: 8 },
     infoTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base },

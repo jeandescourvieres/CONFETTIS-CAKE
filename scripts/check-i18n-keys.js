@@ -55,7 +55,22 @@ function parseObjectKeys(text, prefix, result) {
 
 function skipValue(text, i) {
   const n = text.length;
-  if (text[i] === "'" || text[i] === '"' || text[i] === '`') {
+  if (text[i] === '[') {
+    let depth = 1; i++;
+    while (i < n && depth > 0) {
+      const c = text[i];
+      if (c === '[') { depth++; i++; }
+      else if (c === ']') { depth--; i++; }
+      else if (c === '"' || c === "'" || c === '`') {
+        const q = c; i++;
+        while (i < n) {
+          if (text[i] === '\\') { i += 2; continue; }
+          if (text[i] === q) { i++; break; }
+          i++;
+        }
+      } else { i++; }
+    }
+  } else if (text[i] === "'" || text[i] === '"' || text[i] === '`') {
     const quote = text[i];
     i++;
     while (i < n) {

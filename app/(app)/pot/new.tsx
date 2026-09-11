@@ -16,10 +16,12 @@ import { useContacts } from '../../../src/hooks/useContacts';
 import { useCreatePot } from '../../../src/hooks/usePot';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { Button3D } from '../../../src/components/ui/Button3D';
 
 export default function PotNewScreen() {
+  const { t, i18n } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const { data: contacts = [] } = useContacts();
@@ -51,7 +53,7 @@ export default function PotNewScreen() {
       });
       router.replace(`/(app)/pot/${pot.id}` as never);
     } catch (err: unknown) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : 'Impossible de créer la cagnotte.');
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('potNew.errCreate'));
     }
   };
 
@@ -62,12 +64,12 @@ export default function PotNewScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>Nouvelle cagnotte</Text>
+        <Text style={styles.topbarTitle}>{t('potNew.title')}</Text>
         <View style={styles.topbarRight}>
           <HelpModal
-            title="Cagnotte collective"
+            title={t('potNew.helpTitle')}
             content={
               "🎁 À QUOI ÇA SERT ?\n" +
               "Une cagnotte te permet d'organiser un cadeau collectif pour un proche, avec tout le monde.\n\n" +
@@ -87,7 +89,7 @@ export default function PotNewScreen() {
             disabled={!isValid || isPending}
             style={[styles.saveBtn, (!isValid || isPending) && { opacity: 0.4 }]}
           >
-            <Text style={styles.saveBtnText}>Créer</Text>
+            <Text style={styles.saveBtnText}>{t('potNew.saveBtn')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -96,40 +98,38 @@ export default function PotNewScreen() {
 
         {/* ── Accroche ──────────────────────────────── */}
         <View style={styles.catchCard}>
-          <Text style={styles.catchTitle}>🎁 À quoi ça sert, une cagnotte ?{'\n'}À tout faire… mais à plusieurs ! 🎁</Text>
+          <Text style={styles.catchTitle}>{t('potNew.catchTitle')}</Text>
           <Text style={styles.catchText}>
-            🎁 Cadeau, 🤝 coup de pouce, 🚀 projet fou : ici, chaque participation compte.{'\n'}
-            <Text style={styles.catchItalic}>😄 (Et c'est bien plus sympa que de payer tout seul.)</Text>
+            {t('potNew.catchText')}{'\n'}
+            <Text style={styles.catchItalic}>{t('potNew.catchItalic')}</Text>
           </Text>
         </View>
 
         {/* ── Intro ─────────────────────────────────── */}
         <View style={styles.introCard}>
-          <Text style={styles.introTitle}>Crée ta cagnotte en 5 étapes !</Text>
-          <Text style={styles.introText}>
-            Remplis les informations ci-dessous pour lancer ta collecte et partager ton projet avec tes proches.
-          </Text>
+          <Text style={styles.introTitle}>{t('potNew.introTitle')}</Text>
+          <Text style={styles.introText}>{t('potNew.introText')}</Text>
         </View>
 
         {/* ── Titre ─────────────────────────────────── */}
-        <View style={styles.labelWrap}><Text style={styles.label}>Donne un nom à ta cagnotte *</Text></View>
+        <View style={styles.labelWrap}><Text style={styles.label}>{t('potNew.labelName')}</Text></View>
         <TextInput
           style={styles.input}
           value={title}
           onChangeText={setTitle}
-          placeholder="Ex: Voyage surprise pour Marie"
+          placeholder={t('potNew.placeholderName')}
           placeholderTextColor={Colors.outlineVariant}
           autoCapitalize="sentences"
         />
 
         {/* ── Contact ───────────────────────────────── */}
-        <View style={styles.labelWrap}><Text style={styles.label}>Qui en est le/la bénéficiaire ? *</Text></View>
+        <View style={styles.labelWrap}><Text style={styles.label}>{t('potNew.labelBeneficiary')}</Text></View>
         <TouchableOpacity
           style={[styles.input, styles.pickerBtn]}
           onPress={() => setShowContactPicker(!showContactPicker)}
         >
           <Text style={selectedContact ? styles.inputText : styles.inputPlaceholder}>
-            {selectedContact ? `${selectedContact.name}` : 'Sélectionner un contact'}
+            {selectedContact ? `${selectedContact.name}` : t('potNew.placeholderContact')}
           </Text>
           <Text style={styles.pickerArrow}>▾</Text>
         </TouchableOpacity>
@@ -151,13 +151,13 @@ export default function PotNewScreen() {
         )}
 
         {/* ── Objectif ──────────────────────────────── */}
-        <View style={styles.labelWrap}><Text style={styles.label}>Objectif à atteindre (€) *</Text></View>
+        <View style={styles.labelWrap}><Text style={styles.label}>{t('potNew.labelAmount')}</Text></View>
         <View style={styles.amountRow}>
           <TextInput
             style={[styles.input, { flex: 1 }]}
             value={targetAmount}
             onChangeText={setTargetAmount}
-            placeholder="Ex: 150"
+            placeholder={t('potNew.placeholderAmount')}
             placeholderTextColor={Colors.outlineVariant}
             keyboardType="decimal-pad"
           />
@@ -166,35 +166,33 @@ export default function PotNewScreen() {
           </View>
         </View>
         {parsedAmount > 0 && (
-          <Text style={styles.amountHint}>
-            Chaque participant peut contribuer librement.
-          </Text>
+          <Text style={styles.amountHint}>{t('potNew.amountHint')}</Text>
         )}
 
         {/* ── Description cadeau ────────────────────── */}
-        <View style={styles.labelWrap}><Text style={styles.label}>Description du cadeau (optionnel)</Text></View>
+        <View style={styles.labelWrap}><Text style={styles.label}>{t('potNew.labelGift')}</Text></View>
         <TextInput
           style={[styles.input, styles.textArea]}
           value={giftDescription}
           onChangeText={setGiftDescription}
-          placeholder="Ex: week-end à Paris, console de jeux..."
+          placeholder={t('potNew.placeholderGift')}
           placeholderTextColor={Colors.outlineVariant}
           multiline
           numberOfLines={3}
         />
 
         {/* ── Date limite ───────────────────────────── */}
-        <View style={styles.labelWrap}><Text style={styles.label}>Date limite de la collecte (optionnel)</Text></View>
+        <View style={styles.labelWrap}><Text style={styles.label}>{t('potNew.labelDeadline')}</Text></View>
         <TouchableOpacity style={styles.input} onPress={() => setShowDatePicker(true)}>
           <Text style={deadline ? styles.inputText : styles.inputPlaceholder}>
             {deadline
-              ? deadline.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-              : 'Sélectionner une date'}
+              ? deadline.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
+              : t('potNew.placeholderDate')}
           </Text>
         </TouchableOpacity>
         {deadline && (
           <TouchableOpacity onPress={() => setDeadline(null)}>
-            <Text style={styles.clearDate}>✕ Retirer la date</Text>
+            <Text style={styles.clearDate}>{t('potNew.clearDate')}</Text>
           </TouchableOpacity>
         )}
         {showDatePicker && (
@@ -213,14 +211,12 @@ export default function PotNewScreen() {
         {/* ── Info card ─────────────────────────────── */}
         <View style={styles.infoCard}>
           <Text style={styles.infoEmoji}>💡</Text>
-          <Text style={styles.infoText}>
-            Un lien de partage unique sera généré. Tes proches pourront contribuer sans avoir l'application.
-          </Text>
+          <Text style={styles.infoText}>{t('potNew.infoText')}</Text>
         </View>
 
         {/* ── CTA ───────────────────────────────────── */}
         <Button3D
-          label={isPending ? 'Création...' : 'Créer la cagnotte'}
+          label={isPending ? t('potNew.creating') : t('potNew.createBtn')}
           onPress={handleCreate}
           fullWidth
           size="lg"
@@ -235,7 +231,7 @@ export default function PotNewScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   topbar: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     paddingHorizontal: Spacing[4], paddingVertical: 12,

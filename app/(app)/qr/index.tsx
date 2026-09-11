@@ -109,7 +109,7 @@ export default function QrIndexScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container:  { flex: 1, backgroundColor: Colors.background },
+    container:  { flex: 1, backgroundColor: C.background },
     center:     { flex: 1, alignItems: 'center', justifyContent: 'center' },
 
     intro: {

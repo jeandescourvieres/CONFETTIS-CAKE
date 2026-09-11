@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { useContacts } from '../../../src/hooks/useContacts';
 import type { Contact } from '../../../src/types/models';
 import { daysUntilBirthday, daysUntilNextOccurrence } from '../../../src/utils/dateHelpers';
@@ -31,16 +32,10 @@ interface SearchResult {
   emoji: string;
   title: string;
   subtitle: string;
+  daysUntil?: number;
   contactId?: string;
   route?: string;
 }
-
-const KIND_LABEL: Record<ResultKind, string> = {
-  contact:  'Contact',
-  birthday: 'Anniversaire',
-  nameday:  'Fête du prénom',
-  explorer: 'Explorer',
-};
 
 const KIND_COLOR: Record<ResultKind, string> = {
   contact:  '#9C27B0',
@@ -56,13 +51,15 @@ function urgencyColor(days: number): string {
   return '#4CAF50';
 }
 
-function humanDays(days: number): string {
-  if (days === 0) return "Aujourd'hui !";
-  if (days === 1) return 'Demain';
-  return `Dans ${days} j`;
+type TFn = (key: string, opts?: object) => string;
+
+function humanDays(days: number, t: TFn): string {
+  if (days === 0) return t('search.today');
+  if (days === 1) return t('search.tomorrow');
+  return t('search.inDays', { count: days });
 }
 
-function buildResults(query: string, contacts: Contact[]): SearchResult[] {
+function buildResults(query: string, contacts: Contact[], t: TFn): SearchResult[] {
   const q = query.toLowerCase().trim();
   const results: SearchResult[] = [];
 
@@ -92,12 +89,14 @@ function buildResults(query: string, contacts: Contact[]): SearchResult[] {
   for (const c of contacts.filter((c) => c.birthday && c.name.toLowerCase().includes(q))) {
     const days = daysUntilBirthday(c.birthday!);
     if (days <= 60) {
+      const displayName = c.name.split(' ').slice(1).join(' ') || c.name;
       results.push({
         id: `bday_${c.id}`,
         kind: 'birthday',
         emoji: '🎂',
-        title: `Anniversaire de ${c.name.split(' ').slice(1).join(' ') || c.name}`,
-        subtitle: humanDays(days),
+        title: t('search.birthdayOf', { name: displayName }),
+        subtitle: humanDays(days, t),
+        daysUntil: days,
         contactId: c.id,
       });
     }
@@ -114,8 +113,9 @@ function buildResults(query: string, contacts: Contact[]): SearchResult[] {
           id: `nameday_${c.id}`,
           kind: 'nameday',
           emoji: '🌸',
-          title: `Fête de ${firstName}`,
-          subtitle: humanDays(days),
+          title: t('search.namedayOf', { name: firstName }),
+          subtitle: humanDays(days, t),
+          daysUntil: days,
           contactId: c.id,
         });
       }
@@ -128,21 +128,21 @@ function buildResults(query: string, contacts: Contact[]): SearchResult[] {
       id: `prenoms_${q}`,
       kind: 'explorer',
       emoji: '🔤',
-      title: `Explorer le prénom "${query}"`,
-      subtitle: 'Origine, signification, numérologie…',
+      title: t('search.exploreFirstName', { query }),
+      subtitle: t('search.exploreFirstNameSub'),
       route: '/(app)/explore/prenoms',
     });
     results.push({
       id: `noms_${q}`,
       kind: 'explorer',
       emoji: '🌍',
-      title: `Explorer le nom "${query}"`,
-      subtitle: 'Étymologie, histoire, numérologie…',
+      title: t('search.exploreLastName', { query }),
+      subtitle: t('search.exploreLastNameSub'),
       route: '/(app)/explore/noms',
     });
   }
 
-  // Dédoublonner contacts/birthday si même contact
+  // Dédoublonner
   const seen = new Set<string>();
   return results.filter((r) => {
     if (seen.has(r.id)) return false;
@@ -156,6 +156,7 @@ export default function SearchScreen() {
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t } = useTranslation();
   const { data: contacts = [] } = useContacts();
   const [query, setQuery] = useState('');
   const [helpVisible, setHelpVisible] = useState(false);
@@ -166,7 +167,14 @@ export default function SearchScreen() {
     return () => clearTimeout(timer);
   }, []);
 
-  const results = useMemo(() => buildResults(query, contacts), [query, contacts]);
+  const results = useMemo(() => buildResults(query, contacts, t), [query, contacts, t]);
+
+  const kindLabel: Record<ResultKind, string> = useMemo(() => ({
+    contact:  t('search.kindContact'),
+    birthday: t('search.kindBirthday'),
+    nameday:  t('search.kindNameday'),
+    explorer: t('search.kindExplorer'),
+  }), [t]);
 
   // Grouper par catégorie
   const grouped = useMemo(() => {
@@ -188,6 +196,13 @@ export default function SearchScreen() {
 
   const categoryOrder: ResultKind[] = ['contact', 'birthday', 'nameday', 'explorer'];
 
+  const shortcuts = useMemo(() => [
+    { emoji: '👥', label: t('search.shortcutContacts'), route: '/(app)/contacts' },
+    { emoji: '📅', label: t('search.shortcutCalendar'), route: '/(app)/calendar' },
+    { emoji: '🔤', label: t('search.shortcutFirstNames'), route: '/(app)/explore/prenoms' },
+    { emoji: '🌍', label: t('search.shortcutLastNames'), route: '/(app)/explore/noms' },
+  ], [t]);
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
 
@@ -197,7 +212,7 @@ export default function SearchScreen() {
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>🔍 Recherche</Text>
+          <Text style={styles.topbarTitle}>{t('search.title')}</Text>
           <View style={{ width: 40 }} />
         </View>
         <View style={styles.topbar}>
@@ -208,7 +223,7 @@ export default function SearchScreen() {
             style={styles.searchInput}
             value={query}
             onChangeText={setQuery}
-            placeholder="Rechercher…"
+            placeholder={t('search.placeholder')}
             placeholderTextColor={Colors.outlineVariant}
             autoCapitalize="none"
             autoCorrect={false}
@@ -235,24 +250,14 @@ export default function SearchScreen() {
         {!query && (
           <>
             <FeatureIntroCard
-              introText={"Tout ce dont tu as besoin, en un seul endroit 🔍 Retrouve en quelques secondes un contact, un anniversaire, une fête ou un événement sans naviguer d'écran en écran ✨"}
-              modeEmploiLines={[
-                "🔍 Saisis quelques lettres — résultats instantanés",
-                "👤 Contacts, 🎂 anniversaires, 🌸 fêtes de prénoms",
-                "🔤 Accès rapide à Explorer prénoms et Explorer noms",
-                "✨ Un tap sur un résultat ouvre directement la fiche",
-              ]}
+              introText={t('search.introText')}
+              modeEmploiLines={t('search.modeEmploiLines', { returnObjects: true }) as string[]}
             />
 
             {/* Raccourcis rapides */}
-            <Text style={styles.suggestLabel}>Accès rapide</Text>
+            <Text style={styles.suggestLabel}>{t('search.quickAccess')}</Text>
             <View style={styles.shortcutsRow}>
-              {[
-                { emoji: '👥', label: 'Contacts',      route: '/(app)/contacts' },
-                { emoji: '📅', label: 'Calendrier',    route: '/(app)/calendar' },
-                { emoji: '🔤', label: 'Prénoms',       route: '/(app)/explore/prenoms' },
-                { emoji: '🌍', label: 'Noms',          route: '/(app)/explore/noms' },
-              ].map((s) => (
+              {shortcuts.map((s) => (
                 <TouchableOpacity
                   key={s.label}
                   style={[styles.shortcutBtn, { borderColor: C.primaryContainer }]}
@@ -271,8 +276,8 @@ export default function SearchScreen() {
         {query.length > 0 && results.length === 0 && (
           <View style={styles.emptyCard}>
             <Text style={styles.emptyEmoji}>🔍</Text>
-            <Text style={styles.emptyTitle}>Aucun résultat</Text>
-            <Text style={styles.emptySub}>Essaie d'autres termes — prénom, relation, numéro…</Text>
+            <Text style={styles.emptyTitle}>{t('search.emptyTitle')}</Text>
+            <Text style={styles.emptySub}>{t('search.emptySub')}</Text>
           </View>
         )}
 
@@ -283,7 +288,7 @@ export default function SearchScreen() {
             <View key={kind} style={styles.group}>
               <View style={[styles.groupHeader, { borderLeftColor: KIND_COLOR[kind] }]}>
                 <Text style={[styles.groupLabel, { color: KIND_COLOR[kind] }]}>
-                  {KIND_LABEL[kind]}
+                  {kindLabel[kind]}
                 </Text>
                 <Text style={styles.groupCount}>{group.length}</Text>
               </View>
@@ -302,8 +307,9 @@ export default function SearchScreen() {
                     <Text
                       style={[
                         styles.resultSub,
-                        (result.kind === 'birthday' || result.kind === 'nameday') && result.subtitle !== 'Demain' && result.subtitle !== "Aujourd'hui !"
-                          ? { color: urgencyColor(parseInt(result.subtitle.replace('Dans ', '').replace(' j', '')) || 99) }
+                        (result.kind === 'birthday' || result.kind === 'nameday') &&
+                        result.daysUntil !== undefined && result.daysUntil > 1
+                          ? { color: urgencyColor(result.daysUntil) }
                           : {},
                       ]}
                       numberOfLines={1}
@@ -330,21 +336,15 @@ export default function SearchScreen() {
         >
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne la recherche ? 🔍</Text>
+              <Text style={styles.helpModalTitle}>{t('search.modalTitle')}</Text>
               <TouchableOpacity onPress={() => setHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('search.modalClose')}</Text>
               </TouchableOpacity>
             </View>
-            {[
-              { title: 'Une recherche pour tout trouver', body: "Parcourt instantanément toute l'appli — contacts, anniversaires, fêtes, prénoms et noms de famille." },
-              { title: 'Les résultats en temps réel', body: "Apparaissent au fur et à mesure de la saisie. Chaque résultat est classé par catégorie avec une icône distincte." },
-              { title: 'Accéder directement', body: "Un tap sur un résultat ouvre directement la fiche contact, section anniversaire ou fête correspondante." },
-              { title: 'Les catégories', body: "👤 Contacts · 🎂 Anniversaires · 🌸 Fêtes de prénoms · 🔤 Explorer prénoms & noms" },
-              { title: 'Bon à savoir 💡', body: "Tape les premières lettres du prénom, du nom, d'un numéro de téléphone ou d'un email — la recherche couvre tout !" },
-            ].map((s) => (
-              <View key={s.title} style={styles.helpModalSection}>
-                <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
-                <Text style={styles.helpModalSectionBody}>{s.body}</Text>
+            {(t('search.helpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map(({ title, body }) => (
+              <View key={title} style={styles.helpModalSection}>
+                <Text style={styles.helpModalSectionTitle}>{title}</Text>
+                <Text style={styles.helpModalSectionBody}>{body}</Text>
               </View>
             ))}
           </View>
@@ -357,7 +357,7 @@ export default function SearchScreen() {
 // ── Styles ─────────────────────────────────────────────────────
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
 
     topbarWrap: {
       borderBottomWidth: 0.5, borderBottomColor: C.primaryContainer,

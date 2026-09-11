@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   View, Text, TextInput, TouchableOpacity, ScrollView,
   StyleSheet, Dimensions, ActivityIndicator, Share, Alert, Image,
@@ -30,6 +31,7 @@ const CARD_H = CARD_W * (16 / 9);
 const PHOTO_SIZE_PX: Record<'sm' | 'md' | 'lg', number> = { sm: 66, md: 90, lg: 140 };
 
 export default function CardPreviewScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const { id, contactName: paramName, contactId, senderName: paramSender } = useLocalSearchParams<{
@@ -47,13 +49,13 @@ export default function CardPreviewScreen() {
   const [cardBg,       setCardBg]       = useState<string>('');
 
   const CARD_ANIMS = [
-    { key: 'confetti',  emoji: '🎊', label: 'Particules'       },
-    { key: 'hearts',    emoji: '❤️', label: 'Cœurs'            },
-    { key: 'stars',     emoji: '⭐', label: 'Étoiles'           },
-    { key: 'snow',      emoji: '❄️', label: 'Flocons'           },
-    { key: 'balloons',  emoji: '🎈', label: 'Ballons'           },
-    { key: 'flowers',   emoji: '🌸', label: 'Pétales'           },
-    { key: 'fireworks', emoji: '🎆', label: 'Feux d\'artifice'  },
+    { key: 'confetti',  emoji: '🎊', label: t('festif.anims.confetti')  },
+    { key: 'hearts',    emoji: '❤️', label: t('festif.anims.hearts')    },
+    { key: 'stars',     emoji: '⭐', label: t('festif.anims.stars')     },
+    { key: 'snow',      emoji: '❄️', label: t('festif.anims.snow')      },
+    { key: 'balloons',  emoji: '🎈', label: t('festif.anims.balloons')  },
+    { key: 'flowers',   emoji: '🌸', label: t('festif.anims.flowers')   },
+    { key: 'fireworks', emoji: '🎆', label: t('festif.anims.fireworks') },
   ];
   const profile = useAuthStore((s) => s.profile);
   const [cardPhotoUri,   setCardPhotoUri]   = useState<string | null>(null);
@@ -62,14 +64,14 @@ export default function CardPreviewScreen() {
   const [cardPhotoShape, setCardPhotoShape] = useState<'round'|'square'>('round');
 
   const CARD_MUSIC = [
-    { key: 'aucune',     emoji: '🔇', label: 'Aucune'     },
-    { key: 'festif',     emoji: '🎉', label: 'Festive'    },
-    { key: 'piano',      emoji: '🎹', label: 'Piano'      },
-    { key: 'guitare',    emoji: '🎸', label: 'Guitare'    },
-    { key: 'romantique', emoji: '💕', label: 'Romantique' },
-    { key: 'tendre',     emoji: '💛', label: 'Tendre'     },
-    { key: 'jazz',       emoji: '🎷', label: 'Jazz'       },
-    { key: 'classique',  emoji: '🎻', label: 'Classique'  },
+    { key: 'aucune',     emoji: '🔇', label: t('festif.music.aucune')     },
+    { key: 'festif',     emoji: '🎉', label: t('festif.music.festif')     },
+    { key: 'piano',      emoji: '🎹', label: t('festif.music.piano')      },
+    { key: 'guitare',    emoji: '🎸', label: t('festif.music.guitare')    },
+    { key: 'romantique', emoji: '💕', label: t('festif.music.romantique') },
+    { key: 'tendre',     emoji: '💛', label: t('festif.music.tendre')     },
+    { key: 'jazz',       emoji: '🎷', label: t('festif.music.jazz')       },
+    { key: 'classique',  emoji: '🎻', label: t('festif.music.classique')  },
   ];
 
   const { data: template, isLoading, isError } = useCardTemplate(id);
@@ -109,7 +111,7 @@ export default function CardPreviewScreen() {
 
   const uploadCardPhoto = async (localUri: string): Promise<string> => {
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) throw new Error('Non authentifié');
+    if (!session) throw new Error(t('festif.notAuthenticated'));
     const ext = localUri.toLowerCase().includes('.png') ? 'png' : 'jpg';
     const contentType = ext === 'png' ? 'image/png' : 'image/jpeg';
     const path = `${session.user.id}/card-${Date.now()}.${ext}`;
@@ -127,16 +129,16 @@ export default function CardPreviewScreen() {
         body: formData,
       }
     );
-    if (!response.ok) throw new Error(`Upload échoué (${response.status})`);
+    if (!response.ok) throw new Error(t('festif.uploadFailed', { status: response.status }));
     const { data: { publicUrl } } = supabase.storage.from('contact-avatars').getPublicUrl(path);
     return publicUrl;
   };
 
   const handlePickCardPhoto = useCallback(() => {
-    Alert.alert('Photo sur la carte', 'Choisir depuis…', [
-      { text: 'Annuler', style: 'cancel' },
+    Alert.alert(t('festif.photoAlertTitle'), t('festif.photoAlertMsg'), [
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: '📷 Prendre un selfie',
+        text: t('festif.photoTakeSelfie'),
         onPress: async () => {
           const { status } = await ImagePicker.requestCameraPermissionsAsync();
           if (status !== 'granted') return;
@@ -144,13 +146,13 @@ export default function CardPreviewScreen() {
           if (!result.canceled && result.assets[0]) {
             setIsUploadingPhoto(true);
             try { const url = await uploadCardPhoto(result.assets[0].uri); setCardPhotoUri(url); }
-            catch (e) { Alert.alert('Erreur upload', e instanceof Error ? e.message : String(e)); }
+            catch (e) { Alert.alert(t('festif.uploadErrorTitle'), e instanceof Error ? e.message : String(e)); }
             finally { setIsUploadingPhoto(false); }
           }
         },
       },
       {
-        text: '🖼️ Choisir dans la galerie',
+        text: t('festif.photoChooseGallery'),
         onPress: async () => {
           const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
           if (status !== 'granted') return;
@@ -158,22 +160,22 @@ export default function CardPreviewScreen() {
           if (!result.canceled && result.assets[0]) {
             setIsUploadingPhoto(true);
             try { const url = await uploadCardPhoto(result.assets[0].uri); setCardPhotoUri(url); }
-            catch (e) { Alert.alert('Erreur upload', e instanceof Error ? e.message : String(e)); }
+            catch (e) { Alert.alert(t('festif.uploadErrorTitle'), e instanceof Error ? e.message : String(e)); }
             finally { setIsUploadingPhoto(false); }
           }
         },
       },
       {
-        text: '👤 Ma photo de profil',
+        text: t('festif.photoProfilePhoto'),
         onPress: () => { if (profile?.avatar_url) setCardPhotoUri(profile.avatar_url); },
       },
       {
-        text: '📸 Photo du contact',
+        text: t('festif.photoContactPhoto'),
         onPress: () => { if (contactData?.avatar_url) setCardPhotoUri(contactData.avatar_url); },
       },
-      cardPhotoUri ? { text: '🗑 Supprimer la photo', style: 'destructive' as const, onPress: () => setCardPhotoUri(null) } : null,
+      cardPhotoUri ? { text: t('festif.photoDelete'), style: 'destructive' as const, onPress: () => setCardPhotoUri(null) } : null,
     ].filter(Boolean) as any);
-  }, [profile, contactData, cardPhotoUri]);
+  }, [profile, contactData, cardPhotoUri, t]);
 
   const buildShareText = useCallback(() => {
     const params = new URLSearchParams({ id });
@@ -194,10 +196,14 @@ export default function CardPreviewScreen() {
     if (cardTitle.trim()) params.set('title', cardTitle.trim());
     const cardLink = `https://cartes.confetticake.fr/card.html?${params.toString()}`;
     if (morseMode) {
-      return `📡 ${recipientName ? recipientName + ', tu' : 'Tu'} as reçu un message secret en code Morse !\n\nSauras-tu le décoder ? 🔐\n\n🔗 ${cardLink}\n\n— Créé avec Confettis & Cake 🎂`;
+      return recipientName
+        ? t('festif.shareMorseWithName', { name: recipientName, link: cardLink })
+        : t('festif.shareMorseNoName', { link: cardLink });
     }
-    return `🎉 Une carte animée pour toi${recipientName ? `, ${recipientName}` : ''} !\n\n🔗 ${cardLink}\n\n— Créé avec Confettis & Cake 🎂`;
-  }, [recipientName, recipientAge, id, generatedMessage, senderName, cardPhotoUri, cardPhotoSize, cardPhotoShape, cardMusic, cardAnim, morseMode, personalMessage, cardMsgBg, cardTitle, cardBg]);
+    return recipientName
+      ? t('festif.shareCardWithName', { name: recipientName, link: cardLink })
+      : t('festif.shareCardNoName', { link: cardLink });
+  }, [recipientName, recipientAge, id, generatedMessage, senderName, cardPhotoUri, cardPhotoSize, cardPhotoShape, cardMusic, cardAnim, morseMode, personalMessage, cardMsgBg, cardTitle, cardBg, t]);
 
   const handleShare = useCallback(async () => {
     try {
@@ -223,7 +229,7 @@ export default function CardPreviewScreen() {
     return (
       <SafeAreaView style={styles.centered}>
         <ActivityIndicator color={C.primary} size="large" />
-        <Text style={styles.loadingText}>Chargement de la carte…</Text>
+        <Text style={styles.loadingText}>{t('festif.loading')}</Text>
       </SafeAreaView>
     );
   }
@@ -232,9 +238,9 @@ export default function CardPreviewScreen() {
     return (
       <SafeAreaView style={styles.centered}>
         <Text style={styles.errorEmoji}>😕</Text>
-        <Text style={styles.errorTitle}>Carte introuvable</Text>
+        <Text style={styles.errorTitle}>{t('festif.notFound')}</Text>
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-          <Text style={styles.backButtonText}>Retour</Text>
+          <Text style={styles.backButtonText}>{t('festif.back')}</Text>
         </TouchableOpacity>
       </SafeAreaView>
     );
@@ -268,7 +274,7 @@ export default function CardPreviewScreen() {
           style={styles.cardPreview}
         >
           <TouchableOpacity style={styles.backLink} onPress={() => router.back()} activeOpacity={0.8}>
-            <Text style={[styles.backLinkText, { color: '#fff' }]}>‹ Retour</Text>
+            <Text style={[styles.backLinkText, { color: '#fff' }]}>{t('festif.backLink')}</Text>
           </TouchableOpacity>
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 8 }}>
             {/* Photo ou emoji */}
@@ -296,7 +302,7 @@ export default function CardPreviewScreen() {
             )}
             {/* Prénom en grand */}
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: recipientName ? 28 : 16, color: '#fff', textAlign: 'center' }}>
-              {recipientName || '✏️ Saisis le prénom ci-dessous'}
+              {recipientName || t('festif.previewNamePlaceholder')}
             </Text>
             {/* Message personnel en direct */}
             {!!personalMessage.trim() && (
@@ -313,7 +319,7 @@ export default function CardPreviewScreen() {
             )}
             {!personalMessage.trim() && (
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 10, color: 'rgba(255,255,255,0.5)', textAlign: 'center' }}>
-                L'aperçu se met à jour en temps réel ↓
+                {t('festif.previewLiveHint')}
               </Text>
             )}
           </View>
@@ -331,16 +337,16 @@ export default function CardPreviewScreen() {
           style={styles.infoCard}
         >
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#fff', marginBottom: 4 }}>
-            🎴 Message festif animé
+            {t('festif.heroTitle')}
           </Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.9)', lineHeight: 20, marginBottom: 10 }}>
-            {'Ton proche reçoit un lien. En l\'ouvrant, il découvre une animation festive personnalisée — sans avoir besoin de l\'appli. ✨'}
+            {t('festif.heroDesc')}
           </Text>
           <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
             {[
-              { e: '🎊', l: 'Animation' },
-              { e: '✍️', l: 'Titre libre' },
-              { e: '💬', l: 'Message perso' },
+              { e: '🎊', l: t('festif.featAnimation') },
+              { e: '✍️', l: t('festif.featTitle') },
+              { e: '💬', l: t('festif.featMessage') },
             ].map((f) => (
               <View key={f.l} style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: Radii.lg, padding: 8, alignItems: 'center', gap: 3 }}>
                 <Text style={{ fontSize: 18 }}>{f.e}</Text>
@@ -350,9 +356,9 @@ export default function CardPreviewScreen() {
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {[
-              { e: '📸', l: 'Photo (taille + forme)' },
-              { e: '🎨', l: 'Fond coloré' },
-              { e: '🎵', l: 'Musique / 📡 Morse' },
+              { e: '📸', l: t('festif.featPhoto') },
+              { e: '🎨', l: t('festif.featBackground') },
+              { e: '🎵', l: t('festif.featMusic') },
             ].map((f) => (
               <View key={f.l} style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: Radii.lg, padding: 8, alignItems: 'center', gap: 3 }}>
                 <Text style={{ fontSize: 18 }}>{f.e}</Text>
@@ -364,13 +370,13 @@ export default function CardPreviewScreen() {
 
         {/* Champ prénom */}
         <View style={styles.nameRow}>
-          <Text style={styles.nameLabel}>Prénom du destinataire</Text>
-          <Text style={styles.nameSub}>Affiché en grand sur la carte animée — l'aperçu s'active dès qu'il est rempli 👁</Text>
+          <Text style={styles.nameLabel}>{t('festif.recipientLabel')}</Text>
+          <Text style={styles.nameSub}>{t('festif.recipientSub')}</Text>
           <TextInput
             style={[styles.nameInput, nameEditing && styles.nameInputFocused]}
             value={recipientName}
             onChangeText={setRecipientName}
-            placeholder="Ex : Marie"
+            placeholder={t('festif.recipientPlaceholder')}
             placeholderTextColor={Colors.onSurfaceVariant}
             onFocus={() => setNameEditing(true)}
             onBlur={() => setNameEditing(false)}
@@ -382,13 +388,13 @@ export default function CardPreviewScreen() {
 
         {/* Champ "De la part de" */}
         <View style={styles.nameRow}>
-          <Text style={styles.nameLabel}>De la part de (optionnel)</Text>
-          <Text style={styles.nameSub}>Signature affichée en bas du message — peut être un surnom, un animal, un groupe…</Text>
+          <Text style={styles.nameLabel}>{t('festif.senderLabel')}</Text>
+          <Text style={styles.nameSub}>{t('festif.senderSub')}</Text>
           <TextInput
             style={styles.nameInput}
             value={senderName}
             onChangeText={setSenderName}
-            placeholder="Ex : Lucas, Nemo le poisson rouge…"
+            placeholder={t('festif.senderPlaceholder')}
             placeholderTextColor={Colors.onSurfaceVariant}
             maxLength={40}
             returnKeyType="done"
@@ -398,32 +404,32 @@ export default function CardPreviewScreen() {
 
         {/* Titre personnalisé */}
         <View style={styles.nameRow}>
-          <Text style={styles.nameLabel}>✍️ Titre de la carte (optionnel)</Text>
-          <Text style={styles.nameSub}>Remplace le texte d'en-tête par défaut (ex : "Pour toi", "Félicitations !", "Bon courage"…) — max. 30 caractères</Text>
+          <Text style={styles.nameLabel}>{t('festif.titleLabel')}</Text>
+          <Text style={styles.nameSub}>{t('festif.titleSub')}</Text>
           <TextInput
             style={styles.nameInput}
             value={cardTitle}
             onChangeText={(v) => setCardTitle(v.slice(0, 30))}
-            placeholder="Ex : Joyeux Noël, Félicitations, Bon courage…"
+            placeholder={t('festif.titlePlaceholder')}
             placeholderTextColor={Colors.onSurfaceVariant}
             maxLength={30}
             returnKeyType="done"
             autoCorrect={false}
           />
           {cardTitle.length >= 30 && (
-            <Text style={styles.titleWarning}>⚠️ Limite de 30 caractères atteinte</Text>
+            <Text style={styles.titleWarning}>{t('festif.titleWarning')}</Text>
           )}
         </View>
 
         {/* Champ âge */}
         {(template.mode === 'age' || template.mode === 'age_name') && (
           <View style={styles.nameRow}>
-            <Text style={styles.nameLabel}>Âge (chiffre affiché sur la carte)</Text>
+            <Text style={styles.nameLabel}>{t('festif.ageLabel')}</Text>
             <TextInput
               style={styles.nameInput}
               value={recipientAge !== undefined ? String(recipientAge) : ''}
               onChangeText={(v) => { const n = parseInt(v, 10); setRecipientAge(isNaN(n) ? undefined : n); }}
-              placeholder="Ex : 30"
+              placeholder={t('festif.agePlaceholder')}
               placeholderTextColor={Colors.onSurfaceVariant}
               keyboardType="number-pad"
               maxLength={3}
@@ -435,17 +441,17 @@ export default function CardPreviewScreen() {
         {/* Message personnel */}
         <View style={styles.nameRow}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <Text style={styles.nameLabel}>💬 Message personnel (optionnel)</Text>
+            <Text style={styles.nameLabel}>{t('festif.messageLabel')}</Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 10, color: Colors.onSurfaceVariant }}>
               {personalMessage.length}/500
             </Text>
           </View>
-          <Text style={styles.nameSub} numberOfLines={0}>{'Texte affiché dans un encadré en bas de la carte — max. 500 caractères (environ 5 lignes). Le fond s\'adapte automatiquement à l\'animation, ou choisis une couleur ci-dessous.'}</Text>
+          <Text style={styles.nameSub} numberOfLines={0}>{t('festif.messageSub')}</Text>
           <TextInput
             style={[styles.nameInput, { height: 100, textAlignVertical: 'top', paddingTop: 10, paddingBottom: 10 }]}
             value={personalMessage}
             onChangeText={setPersonalMessage}
-            placeholder={'Ex : Je pense fort à toi aujourd\'hui 💛\nMax. 500 caractères — environ 5 lignes.'}
+            placeholder={t('festif.messagePlaceholder')}
             placeholderTextColor={Colors.onSurfaceVariant}
             maxLength={500}
             multiline
@@ -454,20 +460,20 @@ export default function CardPreviewScreen() {
 
         {/* Couleur du fond de la carte */}
         <View style={[styles.nameRow, { gap: 8 }]}>
-          <Text style={styles.nameLabel}>🖼️ Fond de la carte</Text>
+          <Text style={styles.nameLabel}>{t('festif.cardBgLabel')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {[
-              { key: '',          label: 'Défaut',    color: '#9b59ff' },
-              { key: 'violet',    label: 'Violet',    color: '#9b59ff' },
-              { key: 'bleu',      label: 'Bleu',      color: '#1976d2' },
-              { key: 'rose',      label: 'Rose',      color: '#e91e8c' },
-              { key: 'rouge',     label: 'Rouge',     color: '#e53935' },
-              { key: 'vert',      label: 'Forêt',     color: '#388e3c' },
-              { key: 'or',        label: 'Or',        color: '#f9a825' },
-              { key: 'turquoise', label: 'Turquoise', color: '#00897b' },
-              { key: 'jaune',     label: 'Jaune',      color: '#FFEE58' },
-              { key: 'ardoise',   label: 'Ardoise',   color: '#546e7a' },
-              { key: 'noir',      label: 'Noir',      color: '#2d2d2d' },
+              { key: '',          label: t('festif.colors.defaut'),    color: '#9b59ff' },
+              { key: 'violet',    label: t('festif.colors.violet'),    color: '#9b59ff' },
+              { key: 'bleu',      label: t('festif.colors.bleu'),      color: '#1976d2' },
+              { key: 'rose',      label: t('festif.colors.rose'),      color: '#e91e8c' },
+              { key: 'rouge',     label: t('festif.colors.rouge'),     color: '#e53935' },
+              { key: 'vert',      label: t('festif.colors.vert'),      color: '#388e3c' },
+              { key: 'or',        label: t('festif.colors.or'),        color: '#f9a825' },
+              { key: 'turquoise', label: t('festif.colors.turquoise'), color: '#00897b' },
+              { key: 'jaune',     label: t('festif.colors.jaune'),     color: '#FFEE58' },
+              { key: 'ardoise',   label: t('festif.colors.ardoise'),   color: '#546e7a' },
+              { key: 'noir',      label: t('festif.colors.noir'),      color: '#2d2d2d' },
             ].map((c) => (
               <TouchableOpacity
                 key={c.key}
@@ -485,22 +491,22 @@ export default function CardPreviewScreen() {
         {/* Couleur du fond du message */}
         {!!personalMessage.trim() && (
           <View style={[styles.nameRow, { gap: 8 }]}>
-            <Text style={styles.nameLabel}>🎨 Fond du message</Text>
-            <Text style={styles.nameSub}>Choisis la couleur de l'encadré — "Auto" l'adapte au thème d'animation (rouge pour cœurs, bleu nuit pour étoiles, etc.)</Text>
+            <Text style={styles.nameLabel}>{t('festif.msgBgLabel')}</Text>
+            <Text style={styles.nameSub}>{t('festif.msgBgSub')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {([
-                { key: '',          color: '#9b59ff', label: 'Auto'      },
-                { key: 'violet',    color: '#9b59ff', label: 'Violet'    },
-                { key: 'bleu',      color: '#1976d2', label: 'Bleu'      },
-                { key: 'rose',      color: '#e91e8c', label: 'Rose'      },
-                { key: 'rouge',     color: '#e53935', label: 'Rouge'     },
-                { key: 'vert',      color: '#388e3c', label: 'Forêt'     },
-                { key: 'or',        color: '#f9a825', label: 'Or'        },
-                { key: 'turquoise', color: '#00897b', label: 'Turquoise' },
-                { key: 'jaune',     color: '#FFEE58', label: 'Jaune'      },
-                { key: 'ardoise',   color: '#546e7a', label: 'Ardoise'   },
-                { key: 'noir',      color: '#2d2d2d', label: 'Noir'      },
-              ] as const).map((c) => (
+                { key: '',          color: '#9b59ff', label: t('festif.colors.auto')      },
+                { key: 'violet',    color: '#9b59ff', label: t('festif.colors.violet')    },
+                { key: 'bleu',      color: '#1976d2', label: t('festif.colors.bleu')      },
+                { key: 'rose',      color: '#e91e8c', label: t('festif.colors.rose')      },
+                { key: 'rouge',     color: '#e53935', label: t('festif.colors.rouge')     },
+                { key: 'vert',      color: '#388e3c', label: t('festif.colors.vert')      },
+                { key: 'or',        color: '#f9a825', label: t('festif.colors.or')        },
+                { key: 'turquoise', color: '#00897b', label: t('festif.colors.turquoise') },
+                { key: 'jaune',     color: '#FFEE58', label: t('festif.colors.jaune')     },
+                { key: 'ardoise',   color: '#546e7a', label: t('festif.colors.ardoise')   },
+                { key: 'noir',      color: '#2d2d2d', label: t('festif.colors.noir')      },
+              ]).map((c) => (
                 <TouchableOpacity
                   key={c.key}
                   style={[
@@ -522,8 +528,8 @@ export default function CardPreviewScreen() {
 
         {/* Photo */}
         <View style={styles.nameRow}>
-          <Text style={styles.nameLabel}>📸 Photo (optionnel)</Text>
-          <Text style={styles.nameSub}>Apparaît en médaillon sur la carte — selfie, photo de profil ou photo du contact. Choisis ensuite sa taille et sa forme.</Text>
+          <Text style={styles.nameLabel}>{t('festif.photoLabel')}</Text>
+          <Text style={styles.nameSub}>{t('festif.photoSub')}</Text>
           <TouchableOpacity
             style={[styles.nameInput, { height: 50, justifyContent: 'center', alignItems: 'center', flexDirection: 'row', gap: 10 }]}
             onPress={handlePickCardPhoto}
@@ -535,7 +541,7 @@ export default function CardPreviewScreen() {
             ) : cardPhotoUri ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, gap: 8 }}>
                 <Image source={{ uri: cardPhotoUri }} style={{ width: 34, height: 34, borderRadius: 17 }} />
-                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary, flex: 1 }}>Photo sélectionnée ✓</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary, flex: 1 }}>{t('festif.photoSelected')}</Text>
                 <TouchableOpacity
                   onPress={() => setCardPhotoUri(null)}
                   hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -544,7 +550,7 @@ export default function CardPreviewScreen() {
                 </TouchableOpacity>
               </View>
             ) : (
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>📷 Selfie · Galerie · Mon profil · Contact</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>{t('festif.photoPlaceholder')}</Text>
             )}
           </TouchableOpacity>
         </View>
@@ -552,13 +558,13 @@ export default function CardPreviewScreen() {
         {/* Taille + forme de la photo */}
         {!!cardPhotoUri && (
           <View style={[styles.nameRow, { gap: 10 }]}>
-            <Text style={styles.nameLabel}>Taille de la photo</Text>
-            <Text style={styles.nameSub}>Petite (discrète), Moyenne (équilibrée), Grande (très visible)</Text>
+            <Text style={styles.nameLabel}>{t('festif.photoSizeLabel')}</Text>
+            <Text style={styles.nameSub}>{t('festif.photoSizeSub')}</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {([
-                { key: 'sm', emoji: '🔹', label: 'Petite' },
-                { key: 'md', emoji: '🔷', label: 'Moyenne' },
-                { key: 'lg', emoji: '🔶', label: 'Grande' },
+                { key: 'sm', emoji: '🔹', label: t('festif.sizes.sm') },
+                { key: 'md', emoji: '🔷', label: t('festif.sizes.md') },
+                { key: 'lg', emoji: '🔶', label: t('festif.sizes.lg') },
               ] as const).map((s) => (
                 <TouchableOpacity
                   key={s.key}
@@ -576,11 +582,11 @@ export default function CardPreviewScreen() {
                 </TouchableOpacity>
               ))}
             </View>
-            <Text style={[styles.nameLabel, { marginTop: 4 }]}>Forme de la photo</Text>
+            <Text style={[styles.nameLabel, { marginTop: 4 }]}>{t('festif.photoShapeLabel')}</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {([
-                { key: 'round', emoji: '⭕', label: 'Ronde' },
-                { key: 'square', emoji: '⬜', label: 'Carrée' },
+                { key: 'round', emoji: '⭕', label: t('festif.shapes.round') },
+                { key: 'square', emoji: '⬜', label: t('festif.shapes.square') },
               ] as const).map((sh) => (
                 <TouchableOpacity
                   key={sh.key}
@@ -603,8 +609,8 @@ export default function CardPreviewScreen() {
 
         {/* Sélecteur musique */}
         <View style={styles.nameRow}>
-          <Text style={styles.nameLabel}>🎵 Musique de fond (optionnel)</Text>
-          <Text style={styles.nameSub}>Joue en boucle à l'ouverture de la carte — démarre au premier tap sur mobile si bloquée par le navigateur</Text>
+          <Text style={styles.nameLabel}>{t('festif.musicLabel')}</Text>
+          <Text style={styles.nameSub}>{t('festif.musicSub')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
             {CARD_MUSIC.map((m) => (
               <TouchableOpacity
@@ -629,8 +635,8 @@ export default function CardPreviewScreen() {
 
         {/* Sélecteur animation */}
         <View style={styles.nameRow}>
-          <Text style={styles.nameLabel}>🎊 Animation</Text>
-          <Text style={styles.nameSub}>Particules animées en arrière-plan — le fond du message s'adapte automatiquement à ce choix</Text>
+          <Text style={styles.nameLabel}>{t('festif.animLabel')}</Text>
+          <Text style={styles.nameSub}>{t('festif.animSub')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
             {CARD_ANIMS.map((a) => (
               <TouchableOpacity
@@ -670,24 +676,24 @@ export default function CardPreviewScreen() {
             </View>
             <View style={styles.morseBannerTextBlock}>
               <Text style={styles.morseBannerTitle}>
-                Mode Morse {morseMode ? '— ACTIVÉ 😄' : ''}
+                {t('festif.morseTitle')} {morseMode ? t('festif.morseActiveSuffix') : ''}
               </Text>
               <Text style={styles.morseBannerSub}>
                 {morseMode
                   ? (personalMessage.trim()
-                      ? '· − · · ·  Activé ! Le destinataire voit le code, écoute les bips, et peut révéler le message caché d\'un tap 🤫'
-                      : '⚠️ Tape un message personnel ci-dessus pour activer le Morse')
-                  : 'Ton message personnel est converti en points/tirets — bips audio et bouton "Révéler le message" pour le destinataire 🔐 (indépendant du message vocal)'}
+                      ? t('festif.morseSubActive')
+                      : t('festif.morseSubNoMsg'))
+                  : t('festif.morseSubInactive')}
               </Text>
               <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
                 <View style={styles.morseBannerPill}>
                   <Text style={styles.morseBannerPillText}>
-                    {morseMode ? '✓ Activé — Appuie pour désactiver' : '👆 Appuie ici pour activer'}
+                    {morseMode ? t('festif.morsePillActive') : t('festif.morsePillInactive')}
                   </Text>
                 </View>
                 <TouchableOpacity
                   onPress={() => {
-                    const demoMsg = personalMessage.trim() || 'Salut ! Voici un message secret juste pour toi 🤫';
+                    const demoMsg = personalMessage.trim() || t('festif.morseDemoMsg');
                     const params = new URLSearchParams({ morse: '1', msg: demoMsg, anim: cardAnim && cardAnim !== 'auto' ? cardAnim : 'stars' });
                     if (recipientName.trim()) params.set('name', recipientName.trim());
                     WebBrowser.openBrowserAsync(`https://cartes.confetticake.fr/card.html?${params.toString()}`);
@@ -695,7 +701,7 @@ export default function CardPreviewScreen() {
                   activeOpacity={0.8}
                   style={styles.morseBannerPill}
                 >
-                  <Text style={styles.morseBannerPillText}>🔊 Écouter un exemple</Text>
+                  <Text style={styles.morseBannerPillText}>{t('festif.morseListenExample')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -729,14 +735,14 @@ export default function CardPreviewScreen() {
               }}
               activeOpacity={0.85}
             >
-              <Text style={[styles.whatsappBtnText, { color: C.primary }]}>👁 Voir l'aperçu</Text>
+              <Text style={[styles.whatsappBtnText, { color: C.primary }]}>{t('festif.previewBtn')}</Text>
             </TouchableOpacity>
           )}
           <TouchableOpacity style={styles.whatsappBtn} onPress={handleWhatsApp} activeOpacity={0.85}>
-            <Text style={styles.whatsappBtnText}>💬 Envoyer via WhatsApp</Text>
+            <Text style={styles.whatsappBtnText}>{t('festif.whatsappBtn')}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.shareBtn} onPress={handleShare} activeOpacity={0.85}>
-            <Text style={styles.shareBtnText}>Partager ›</Text>
+            <Text style={styles.shareBtnText}>{t('festif.shareBtn')}</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

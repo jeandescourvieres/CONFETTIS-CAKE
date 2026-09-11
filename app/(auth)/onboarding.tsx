@@ -21,6 +21,7 @@ import { useUIStore } from '../../src/stores/uiStore';
 import { applyReferralCode } from '../../src/services/referral.service';
 import { createContact } from '../../src/services/contacts.service';
 import { Colors, Typography, Spacing, Radii } from '../../src/constants/theme';
+import { useThemeStore } from '../../src/stores/themeStore';
 
 type OnboardingStep = 'auth' | 'profile' | 'notifs' | 'firstContact';
 type TFunc = (key: string, opts?: Record<string, unknown>) => string;
@@ -201,7 +202,7 @@ function AuthScreen({ onSignupSuccess, onLoginSuccess, onHelp, t }: {
             style={{ position: 'absolute', right: 14, top: 0, bottom: 0, justifyContent: 'center' }}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
-            <Text style={{ fontSize: 12, color: Colors.onSurfaceVariant, fontFamily: 'BeVietnamPro_500Medium' }}>
+            <Text style={{ fontSize: Typography.base, color: Colors.onSurfaceVariant, fontFamily: 'BeVietnamPro_500Medium' }}>
               {showPassword ? t('auth.hide') : t('auth.show')}
             </Text>
           </TouchableOpacity>
@@ -470,6 +471,7 @@ function FirstContactStep({ onNext, onSkip, onHelp, t }: {
 
 export default function OnboardingScreen() {
   const { t } = useTranslation();
+  const appTheme = useThemeStore((s) => s.theme);
   const [step, setStep] = useState<OnboardingStep>('auth');
   const [firstName, setFirstName] = useState('');
   const [helpVisible, setHelpVisible] = useState(false);
@@ -497,7 +499,7 @@ export default function OnboardingScreen() {
   const STEPS: OnboardingStep[] = ['auth', 'profile', 'notifs', 'firstContact'];
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: Colors.background }]} edges={['top']}>
+    <SafeAreaView style={[styles.container, { backgroundColor: appTheme.primaryContainer }]} edges={['top']}>
       <HelpModal
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
@@ -565,35 +567,35 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   title: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, textAlign: 'center', lineHeight: 34 },
-  subtitle: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: Colors.onSurfaceVariant, textAlign: 'center', lineHeight: 22, maxWidth: 320 },
+  subtitle: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.lg, color: Colors.onSurfaceVariant, textAlign: 'center', lineHeight: 22, maxWidth: 320 },
   authScroll: { paddingHorizontal: Spacing[6], paddingTop: 16, paddingBottom: 24 },
   socialBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
     width: '100%', paddingVertical: 13, borderRadius: Radii.full, borderWidth: 1.5,
     borderColor: Colors.primaryContainer, backgroundColor: Colors.white, marginBottom: 10,
   },
-  socialBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.onSurface },
+  socialBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface },
   divider: { flexDirection: 'row', alignItems: 'center', gap: 10, width: '100%', marginVertical: 14 },
   dividerLine: { flex: 1, height: 0.5, backgroundColor: Colors.primaryContainer },
-  dividerText: { fontSize: 12, color: Colors.outlineVariant, fontFamily: 'BeVietnamPro_600SemiBold' },
+  dividerText: { fontSize: Typography.base, color: Colors.onSurfaceVariant, fontFamily: 'BeVietnamPro_600SemiBold' },
   emailInput: {
     width: '100%', backgroundColor: Colors.surfaceContainerLow, borderWidth: 0.5,
     borderColor: Colors.primaryContainer, borderRadius: 12, padding: 12, paddingHorizontal: 14,
-    fontSize: Typography.base, color: Colors.onSurface, fontFamily: 'BeVietnamPro_400Regular', marginBottom: 10,
+    fontSize: Typography.md, color: Colors.onSurface, fontFamily: 'BeVietnamPro_400Regular', marginBottom: 10,
   },
   referralHint: {
-    width: '100%', fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs,
-    color: Colors.onSurfaceVariant, lineHeight: 17, marginTop: -4, marginBottom: 10, paddingHorizontal: 2,
+    width: '100%', fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm,
+    color: Colors.onSurfaceVariant, lineHeight: 18, marginTop: -4, marginBottom: 10, paddingHorizontal: 2,
   },
   emailBtn: { width: '100%', paddingVertical: 13, borderRadius: Radii.full, backgroundColor: Colors.primary, alignItems: 'center' },
-  emailBtnText: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: Colors.white },
-  loginLink: { fontSize: 13, color: Colors.onSurfaceVariant, fontFamily: 'BeVietnamPro_400Regular' },
+  emailBtnText: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.white },
+  loginLink: { fontSize: Typography.md, color: Colors.onSurfaceVariant, fontFamily: 'BeVietnamPro_400Regular' },
   stepScroll: { paddingHorizontal: Spacing[6], paddingTop: 8, paddingBottom: 24, flexGrow: 1 },
   stepHelpRow: { alignItems: 'flex-end', marginBottom: 8 },
   stepEmoji: { fontSize: 48, textAlign: 'center', marginBottom: 12 },
   stepTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, textAlign: 'center', lineHeight: 32, marginBottom: 10 },
-  stepSubtitle: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: Colors.onSurfaceVariant, textAlign: 'center', lineHeight: 22, marginBottom: 20 },
-  civiliteLabel: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurface, marginBottom: 8, alignSelf: 'flex-start' },
+  stepSubtitle: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.lg, color: Colors.onSurfaceVariant, textAlign: 'center', lineHeight: 22, marginBottom: 20 },
+  civiliteLabel: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base, color: Colors.onSurface, marginBottom: 8, alignSelf: 'flex-start' },
   civiliteRow: { flexDirection: 'row', gap: 12, width: '100%', marginBottom: 12 },
   civiliteBtn: { flex: 1, paddingVertical: 14, borderRadius: 14, borderWidth: 1.5, borderColor: Colors.primaryContainer, backgroundColor: Colors.white, alignItems: 'center' },
   civiliteBtnActive: { borderColor: Colors.primary, backgroundColor: Colors.primaryContainer },
@@ -605,16 +607,16 @@ const styles = StyleSheet.create({
   genderSub: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: Colors.onSurfaceVariant, marginTop: 2 },
   genderCheck: { width: 22, height: 22, borderRadius: 11, backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center' },
   notifBenefit: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: Colors.white, borderRadius: 12, padding: 14, borderWidth: 0.5, borderColor: Colors.primaryContainer },
-  notifBenefitTitle: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurface },
-  notifBenefitSub: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: Colors.onSurfaceVariant, marginTop: 2 },
+  notifBenefitTitle: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.onSurface },
+  notifBenefitSub: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 2 },
   relationChip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 7, paddingHorizontal: 12, borderRadius: Radii.full, borderWidth: 1.5, borderColor: Colors.primaryContainer, backgroundColor: Colors.white },
   relationChipSelected: { borderColor: Colors.primary, backgroundColor: Colors.primaryContainer },
-  relationChipText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: Colors.onSurfaceVariant },
+  relationChipText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurfaceVariant },
   helpBtn: { width: 32, height: 32, borderRadius: 16, backgroundColor: Colors.surfaceContainerLow, borderWidth: 1, borderColor: Colors.primaryContainer, alignItems: 'center', justifyContent: 'center' },
   helpBtnLight: { backgroundColor: 'rgba(255,255,255,0.25)', borderColor: 'rgba(255,255,255,0.4)' },
   helpBtnText: { fontSize: 14 },
   helpBtnTextLight: {},
   stepDotsRow: { flexDirection: 'row', justifyContent: 'center', gap: 5, paddingVertical: 10, paddingHorizontal: Spacing[6] },
   stepDot: { height: 5, width: 6, borderRadius: Radii.full, backgroundColor: Colors.outlineVariant },
-  skipText: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant },
+  skipText: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: Colors.onSurfaceVariant },
 });

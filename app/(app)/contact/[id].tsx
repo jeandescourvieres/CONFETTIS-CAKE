@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   View,
   Text,
@@ -51,16 +52,7 @@ import type { Relation } from '../../../src/types/models';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
 import { DOG_BREEDS, CAT_BREEDS } from '../../../src/constants/petData';
 
-const RELATION_LABELS: Record<Relation, string> = {
-  best_friend: '💜 Meilleur·e ami·e',
-  friend: '😊 Ami·e',
-  family: '👨‍👩‍👧 Famille',
-  partner: '💑 Partenaire',
-  colleague: '💼 Collègue',
-  pet: '🐾 Animal',
-  child_of: '👶 Enfant',
-  other: '👤 Connaissance',
-};
+// RELATION_LABELS moved inside component to support i18n — see below
 
 const FORMAT_ICONS: Record<string, string> = {
   song: '🎵',
@@ -73,6 +65,18 @@ export default function ContactDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const C = useColors();
+  const { t } = useTranslation();
+
+  const RELATION_LABELS: Record<Relation, string> = {
+    best_friend: `💜 ${t('contacts.relations.best_friend')}`,
+    friend: `😊 ${t('contacts.relations.friend')}`,
+    family: `👨‍👩‍👧 ${t('contacts.relations.family')}`,
+    partner: `💑 ${t('contacts.relations.partner')}`,
+    colleague: `💼 ${t('contacts.relations.colleague')}`,
+    pet: `🐾 ${t('contacts.relations.pet')}`,
+    child_of: `👶 ${t('contacts.detail.childOfNeutral')}`,
+    other: `👤 ${t('contacts.relations.other')}`,
+  };
   const { data: contact, isLoading } = useContact(id);
   const { mutateAsync: deleteContact, isPending: isDeleting } = useDeleteContact();
   const { mutateAsync: updateContact } = useUpdateContact();
@@ -208,17 +212,17 @@ export default function ContactDetailScreen() {
 
   const handleDelete = () => {
     Alert.alert(
-      'Supprimer ce contact ?',
-      `${contact?.name} sera supprimé définitivement.`,
+      t('contacts.detail.deleteTitle'),
+      t('contacts.detail.deleteConfirm', { name: contact?.name }),
       [
-        { text: 'Annuler', style: 'cancel' },
+        { text: t('common.cancel'), style: 'cancel' },
         {
-          text: 'Supprimer',
+          text: t('common.delete'),
           style: 'destructive',
           onPress: async () => {
             await deleteContact(id);
             if (router.canGoBack()) router.back();
-            else router.replace('/(app)/contacts/index' as never);
+            else router.replace('/(app)/contacts/list' as never);
           },
         },
       ],
@@ -428,7 +432,7 @@ export default function ContactDetailScreen() {
       }
       setAddChildModalVisible(false);
     } catch (err) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : "Impossible d'enregistrer l'enfant.");
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('contacts.detail.childSaveError'));
     } finally {
       setIsSavingChild(false);
     }
@@ -484,7 +488,7 @@ export default function ContactDetailScreen() {
       }
       setAddPetModalVisible(false);
     } catch (err) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : "Impossible d'enregistrer l'animal.");
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('contacts.detail.petSaveError'));
     } finally {
       setIsSavingPet(false);
     }
@@ -552,13 +556,13 @@ export default function ContactDetailScreen() {
     setIsFirstNameMeaningLoading(true);
     try {
       const { data } = await supabase.functions.invoke('name-meaning', { body: { name: firstName, type: 'prénom' } });
-      const meaning = data?.meaning ?? 'Signification introuvable pour ce prénom.';
+      const meaning = data?.meaning ?? t('contacts.detail.firstNameMeaningNotFound');
       setFirstNameMeaning(meaning);
       if (data?.meaning) {
         await (supabase as any).from('name_meanings_cache').upsert({ name: firstName, type: 'prénom', meaning }).throwOnError();
       }
     } catch {
-      setFirstNameMeaning('Impossible de charger la signification pour le moment.');
+      setFirstNameMeaning(t('contacts.detail.meaningLoadError'));
     } finally {
       setIsFirstNameMeaningLoading(false);
     }
@@ -580,13 +584,13 @@ export default function ContactDetailScreen() {
     setIsLastNameMeaningLoading(true);
     try {
       const { data } = await supabase.functions.invoke('name-meaning', { body: { name: lastName, type: 'nom' } });
-      const meaning = data?.meaning ?? 'Signification introuvable pour ce nom de famille.';
+      const meaning = data?.meaning ?? t('contacts.detail.lastNameMeaningNotFound');
       setLastNameMeaning(meaning);
       if (data?.meaning) {
         await (supabase as any).from('name_meanings_cache').upsert({ name: lastName, type: 'nom', meaning }).throwOnError();
       }
     } catch {
-      setLastNameMeaning('Impossible de charger la signification pour le moment.');
+      setLastNameMeaning(t('contacts.detail.meaningLoadError'));
     } finally {
       setIsLastNameMeaningLoading(false);
     }
@@ -640,7 +644,7 @@ export default function ContactDetailScreen() {
       if (!data?.content) throw new Error('empty');
       setYearFacts(data.content);
     } catch (e) {
-      setYearFacts(`⚠️ Impossible de charger. Réessaie dans quelques instants.`);
+      setYearFacts(t('contacts.detail.loadRetryError'));
       console.error('birth-insights year_facts:', e);
     } finally {
       setIsLoadingYearFacts(false);
@@ -666,7 +670,7 @@ export default function ContactDetailScreen() {
       if (!data?.content) throw new Error('empty');
       setCelebrities(data.content);
     } catch (e) {
-      setCelebrities('⚠️ Impossible de charger. Réessaie dans quelques instants.');
+      setCelebrities(t('contacts.detail.loadRetryError'));
       console.error('birth-insights celebrities:', e);
     } finally {
       setIsLoadingCelebs(false);
@@ -693,7 +697,7 @@ export default function ContactDetailScreen() {
       if (!data?.content) throw new Error('empty');
       setDayFacts(data.content);
     } catch (e) {
-      setDayFacts('⚠️ Impossible de charger. Réessaie dans quelques instants.');
+      setDayFacts(t('contacts.detail.loadRetryError'));
       console.error('birth-insights day_facts:', e);
     } finally {
       setIsLoadingDayFacts(false);
@@ -724,7 +728,7 @@ export default function ContactDetailScreen() {
         name: data.life_path_name ?? '',
       });
     } catch (e) {
-      setLifePathAi({ content: '⚠️ Impossible de charger. Réessaie dans quelques instants.', number: 0, name: '' });
+      setLifePathAi({ content: t('contacts.detail.loadRetryError'), number: 0, name: '' });
       console.error('birth-insights life_path:', e);
     } finally {
       setIsLoadingLifePath(false);
@@ -737,7 +741,7 @@ export default function ContactDetailScreen() {
       const url = await uploadContactAvatar(uri);
       await updateContact({ id, updates: { avatar_url: url } });
     } catch {
-      Alert.alert('Erreur', 'Impossible de mettre à jour la photo.');
+      Alert.alert(t('common.error'), t('contacts.detail.avatarUpdateError'));
     } finally {
       setIsUploadingAvatar(false);
     }
@@ -748,7 +752,7 @@ export default function ContactDetailScreen() {
   const handleAvatarCamera = async () => {
     setShowContactAvatarPicker(false);
     const { status } = await ImagePicker.requestCameraPermissionsAsync();
-    if (status !== 'granted') { Alert.alert('Permission refusée', "Autorisez l'accès à la caméra dans les réglages."); return; }
+    if (status !== 'granted') { Alert.alert(t('contacts.detail.permissionDenied'), t('contacts.detail.cameraPermissionMsg')); return; }
     const result = await ImagePicker.launchCameraAsync({ quality: 0.8 });
     if (!result.canceled) await doAvatarUpload(result.assets[0].uri);
   };
@@ -756,7 +760,7 @@ export default function ContactDetailScreen() {
   const handleAvatarGallery = async () => {
     setShowContactAvatarPicker(false);
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== 'granted') { Alert.alert('Permission refusée', "Autorisez l'accès aux photos dans les réglages."); return; }
+    if (status !== 'granted') { Alert.alert(t('contacts.detail.permissionDenied'), t('contacts.detail.galleryPermissionMsg')); return; }
     const result = await ImagePicker.launchImageLibraryAsync({ quality: 0.8, mediaTypes: ImagePicker.MediaTypeOptions.Images });
     if (!result.canceled) await doAvatarUpload(result.assets[0].uri);
   };
@@ -853,7 +857,7 @@ export default function ContactDetailScreen() {
       <View style={{ marginTop: 10, gap: 4 }}>
         {peak && (
           <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: C.primary }}>
-            🏆 Record : <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{peak.year}</Text> ({peak.count.toLocaleString('fr-FR')} naissances)
+            {t('contacts.detail.inseeRecord', { year: peak.year, count: peak.count.toLocaleString('fr-FR') })}
           </Text>
         )}
         <View style={{ position: 'relative' }}>
@@ -900,19 +904,19 @@ export default function ContactDetailScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/index' as never)}
+          onPress={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/list' as never)}
           style={styles.backLink}
         >
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('contacts.detail.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>Fiche contact</Text>
+        <Text style={styles.topbarTitle}>{t('contacts.detail.title')}</Text>
         <TouchableOpacity
           style={styles.editBtn}
           onPress={() =>
             router.push({ pathname: '/(app)/contacts/new', params: { editId: id } } as never)
           }
         >
-          <Text style={styles.editBtnText}>✏️ Modifier</Text>
+          <Text style={styles.editBtnText}>{t('contacts.detail.editBtn')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -922,7 +926,7 @@ export default function ContactDetailScreen() {
           <View style={styles.heroPattern} />
           <View style={styles.heroContent}>
             <TouchableOpacity onPress={() => { setAiAvatarError(null); setAiAvatarVisible(true); }} activeOpacity={0.8} style={{ backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: Radii.full, paddingVertical: 4, paddingHorizontal: 12, marginBottom: 8 }}>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: '#fff' }}>🎨 Générer un portrait IA unique</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: '#fff' }}>{t('contacts.detail.generateAiPortrait')}</Text>
             </TouchableOpacity>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
               <View style={{ alignItems: 'center', gap: 4 }}>
@@ -935,7 +939,7 @@ export default function ContactDetailScreen() {
                     <Text style={{ fontSize: 16 }}>📤</Text>
                   </View>
                 )}
-                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 11, color: '#fff' }}>Partager</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 11, color: '#fff' }}>{t('common.share')}</Text>
               </View>
               <View style={{ alignItems: 'center', gap: 4 }}>
                 <View style={styles.avatarWrap}>
@@ -946,7 +950,7 @@ export default function ContactDetailScreen() {
                 <TouchableOpacity style={styles.editAvatarBtn} onPress={handleChangeAvatar} disabled={isUploadingAvatar}>
                   <Text style={{ fontSize: 16 }}>{isUploadingAvatar ? '⏳' : '📷'}</Text>
                 </TouchableOpacity>
-                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 11, color: '#fff' }}>Ma photo</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 11, color: '#fff' }}>{t('contacts.detail.myPhoto')}</Text>
               </View>
             </View>
             <Text style={styles.heroName}>
@@ -958,17 +962,17 @@ export default function ContactDetailScreen() {
             <Text style={[styles.heroBirthday, !contact.birthday && styles.heroBirthdayEmpty]}>
               {contact.birthday
                 ? contact.birthday.startsWith('0000-')
-                  ? `Né·e le ${formatDate(contact.birthday.replace('0000-', '2000-'), 'd MMMM')}`
-                  : `Né·e le ${formatDate(contact.birthday, 'd MMMM yyyy')}`
-                : 'Date de naissance non renseignée'}
+                  ? `${t('contacts.detail.bornOn')} ${formatDate(contact.birthday.replace('0000-', '2000-'), 'd MMMM')}`
+                  : `${t('contacts.detail.bornOn')} ${formatDate(contact.birthday, 'd MMMM yyyy')}`
+                : t('contacts.detail.noBirthdaySet')}
             </Text>
             {nameDayMmdd && (
               <Text style={styles.heroNameDay}>
-                🌸 Fête le {formatShortDate(nameDayMmdd)}
+                🌸 {t('contacts.detail.nameDayOn')} {formatShortDate(nameDayMmdd)}
                 {nameDayDays !== null
-                  ? nameDayDays === 0 ? ' · aujourd\'hui !'
-                  : nameDayDays === 1 ? ' · demain'
-                  : ` · dans ${nameDayDays}j`
+                  ? nameDayDays === 0 ? ` · ${t('contacts.detail.urgentToday')}`
+                  : nameDayDays === 1 ? ` · ${t('contacts.detail.urgentTomorrow')}`
+                  : ` · ${t('contacts.detail.urgentInDays', { count: nameDayDays })}`
                   : ''}
               </Text>
             )}
@@ -989,7 +993,7 @@ export default function ContactDetailScreen() {
               >
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: Colors.white, textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 }}>
                   {'💑 '}
-                  {(contact as any).civilite === 'Mme' ? 'Liée' : (contact as any).civilite === 'M.' ? 'Lié' : 'Lié·e'}
+                  {(contact as any).civilite === 'Mme' ? t('contacts.detail.linkedFemale') : (contact as any).civilite === 'M.' ? t('contacts.detail.linkedMale') : t('contacts.detail.linkedNeutral')}
                   {` à ${extractFirstName(partnerContact.name)} ${extractLastName(partnerContact.name)}`.trimEnd()}
                 </Text>
               </TouchableOpacity>
@@ -1006,8 +1010,8 @@ export default function ContactDetailScreen() {
                 <Text style={styles.alertIcon}>{nextEvent.days === 0 ? '🎉' : '🔥'}</Text>
                 <View style={styles.alertInfo}>
                   <Text style={styles.alertTitle}>
-                    {nextEvent.type === 'birthday' ? 'Anniversaire' : 'Fête'}{' '}
-                    {nextEvent.days === 0 ? "aujourd'hui !" : nextEvent.days === 1 ? 'demain !' : `dans ${nextEvent.days} jours !`}
+                    {nextEvent.type === 'birthday' ? t('contacts.detail.birthday') : t('contacts.detail.nameDay')}{' '}
+                    {nextEvent.days === 0 ? t('contacts.detail.urgentToday') : nextEvent.days === 1 ? t('contacts.detail.urgentTomorrow') : t('contacts.detail.urgentInDays', { count: nextEvent.days })}
                   </Text>
                   {contact.birthday && (
                     <Text style={styles.alertSub}>
@@ -1016,7 +1020,7 @@ export default function ContactDetailScreen() {
                   )}
                 </View>
                 <TouchableOpacity style={styles.alertBtn} onPress={handleCreateMessage}>
-                  <Text style={styles.alertBtnText}>✦ Créer</Text>
+                  <Text style={styles.alertBtnText}>{t('contacts.detail.createBtn')}</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -1029,7 +1033,7 @@ export default function ContactDetailScreen() {
                     const first = parts.filter(p => !(p === p.toUpperCase() && /[A-Z]/.test(p))).join(' ');
                     const last  = parts.filter(p =>   p === p.toUpperCase() && /[A-Z]/.test(p) ).join(' ');
                     const full  = [first, last].filter(Boolean).join(' ') || contact.pet_owner_name;
-                    return `Aussi chez ${full} :`;
+                    return t('contacts.detail.alsoAt', { name: full });
                   })()}
                 </Text>
                 {siblingPets.map((pet) => {
@@ -1057,7 +1061,7 @@ export default function ContactDetailScreen() {
               return (
                 <View style={styles.heroPetsRow}>
                   <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: 'rgba(255,255,255,0.85)', textAlign: 'center', width: '100%' }}>
-                    {(contact as any).child_gender === 'female' ? 'Fille de :' : (contact as any).child_gender === 'male' ? 'Fils de :' : 'Enfant de :'}
+                    {(contact as any).child_gender === 'female' ? t('contacts.detail.childOfFemale') : (contact as any).child_gender === 'male' ? t('contacts.detail.childOfMale') : t('contacts.detail.childOfNeutral')}
                   </Text>
                   {parents.length > 0 ? parents.map((p) => (
                     <TouchableOpacity
@@ -1081,7 +1085,7 @@ export default function ContactDetailScreen() {
             {contact.relation !== 'pet' && contact.relation !== 'child_of' && children.length > 0 && (
               <View style={styles.heroPetsRow}>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: 'rgba(255,255,255,0.85)', textAlign: 'center', width: '100%' }}>
-                  {children.length > 1 ? 'Ses enfants :' : 'Son enfant :'}
+                  {children.length > 1 ? t('contacts.detail.hisChildren') : t('contacts.detail.hisChild')}
                 </Text>
                 {children.map((child) => {
                   const emoji = (child as any).child_gender === 'female' ? '👧' : (child as any).child_gender === 'male' ? '👦' : '👶';
@@ -1104,7 +1108,7 @@ export default function ContactDetailScreen() {
             {contact.relation !== 'pet' && contact.relation !== 'child_of' && pets.length > 0 && (
               <View style={styles.heroPetsRow}>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: 'rgba(255,255,255,0.85)', textAlign: 'center', width: '100%' }}>
-                  {pets.length > 1 ? 'Ses animaux :' : 'Son animal :'}
+                  {pets.length > 1 ? t('contacts.detail.hisPets') : t('contacts.detail.hisPet')}
                 </Text>
                 {pets.map((pet) => {
                   const petEmoji = ({ chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', cochon_d_inde: '🐾', souris: '🐭', poisson: '🐠', tortue: '🐢' } as Record<string, string>)[pet.pet_type ?? ''] ?? '🐾';
@@ -1132,7 +1136,7 @@ export default function ContactDetailScreen() {
                 <Text style={{ fontSize: 14 }}>📅</Text>
               </View>
               <View>
-                <Text style={styles.dateCardLabel}>Anniversaire</Text>
+                <Text style={styles.dateCardLabel}>{t('contacts.detail.birthday')}</Text>
                 <Text style={styles.dateCardValue}>
                   {formatDate(
                     new Date(2000, parseInt(contact.birthday.split('-')[1]) - 1, parseInt(contact.birthday.split('-')[2])),
@@ -1152,7 +1156,7 @@ export default function ContactDetailScreen() {
                 <Text style={{ fontSize: 14 }}>🌸</Text>
               </View>
               <View>
-                <Text style={styles.dateCardLabel}>Fête</Text>
+                <Text style={styles.dateCardLabel}>{t('contacts.detail.nameDay')}</Text>
                 <Text style={styles.dateCardValue}>{formatShortDate(nameDayMmdd)}</Text>
                 <Text style={styles.dateCardSub}>{nameDayNames.slice(0, 2).join(', ')}</Text>
               </View>
@@ -1163,7 +1167,7 @@ export default function ContactDetailScreen() {
         {/* Son humain — affiché uniquement pour les animaux, au-dessus du bouton */}
         {contact.relation === 'pet' && contact.pet_owner_name && (
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>🧑 Son humain</Text>
+            <Text style={styles.sectionLabel}>{t('contacts.detail.sectionHisHuman')}</Text>
             <TouchableOpacity
               style={styles.coordsCard}
               activeOpacity={contact.pet_owner_contact_id ? 0.75 : 1}
@@ -1204,7 +1208,7 @@ export default function ContactDetailScreen() {
               <View style={{ gap: 10 }}>
                 {/* Intro Message à l'animal */}
                 <View style={{ borderLeftWidth: 4, borderLeftColor: '#0284C7', backgroundColor: '#EFF6FF', borderRadius: Radii.lg, padding: 14, gap: 4 }}>
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: '#0284C7' }}>📬 Écrire à {contactFirstName}</Text>
+                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: '#0284C7' }}>{t('contacts.detail.writeToAnimalIntroTitle', { name: contactFirstName })}</Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#0369A1', lineHeight: 20 }}>
                     {`Tu veux marquer un moment avec ${contactFirstName} ? Génère un message tendre ou drôle — une belle façon de célébrer votre complicité 🐾`}
                   </Text>
@@ -1215,11 +1219,11 @@ export default function ContactDetailScreen() {
                   onPress={() => router.push({ pathname: '/(app)/animal-message', params: { ...navBase, direction: 'to' } } as never)}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.sendMessageBtnText}>📬 Message à {contactFirstName}</Text>
+                  <Text style={styles.sendMessageBtnText}>{t('contacts.detail.messageToAnimalBtn', { name: contactFirstName })}</Text>
                 </TouchableOpacity>
                 {/* Intro + bouton "De la part de" */}
                 <View style={{ borderLeftWidth: 4, borderLeftColor: C.primary, backgroundColor: C.primaryContainer + '55', borderRadius: Radii.lg, padding: 14, gap: 6 }}>
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: C.primary }}>🐾 Messages de {contact.name}</Text>
+                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: C.primary }}>{t('contacts.detail.messagesFromIntroTitle', { name: contact.name })}</Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurfaceVariant, lineHeight: 20 }}>
                     {'Et si c\'était '}
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: C.onSurface }}>{contact.name}</Text>
@@ -1236,13 +1240,13 @@ export default function ContactDetailScreen() {
                   activeOpacity={0.85}
                 >
                   <Text style={styles.sendMessageBtnText}>
-                    🐾 {ownerFirst ? `Message de la part de ${contactFirstName} à ${ownerFirst}` : `Message de la part de ${contactFirstName}`}
+                    {ownerFirst ? t('contacts.detail.writeFromAnimalBtn', { petName: contactFirstName, ownerName: ownerFirst }) : t('contacts.detail.writeFromAnimalBtnShort', { petName: contactFirstName })}
                   </Text>
                 </TouchableOpacity>
 
                 {/* Intro + bouton "écrit à quelqu'un" */}
                 <View style={{ borderLeftWidth: 4, borderLeftColor: '#D97706', backgroundColor: '#FFF7ED', borderRadius: Radii.lg, padding: 14, gap: 4 }}>
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: '#92400E' }}>✍️ {contactFirstName} écrit à quelqu'un</Text>
+                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: '#92400E' }}>{t('contacts.detail.writeAnimalToThirdIntroTitle', { name: contactFirstName })}</Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#92400E', lineHeight: 20, opacity: 0.8 }}>
                     {`${contactFirstName} peut aussi écrire à un autre contact — un ami de la famille, un proche. L'IA rédige le message à sa façon 🐾`}
                   </Text>
@@ -1252,7 +1256,7 @@ export default function ContactDetailScreen() {
                   onPress={() => router.push({ pathname: '/(app)/animal-message', params: { ...navBase, direction: 'from_to_third' } } as never)}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.sendMessageBtnText}>✍️ {contactFirstName} écrit à quelqu'un</Text>
+                  <Text style={styles.sendMessageBtnText}>{t('contacts.detail.writeAnimalToThirdBtn', { name: contactFirstName })}</Text>
                 </TouchableOpacity>
               </View>
             );
@@ -1261,7 +1265,7 @@ export default function ContactDetailScreen() {
           <View style={{ gap: 8 }}>
             {/* Carte intro photo/avatar */}
             <View style={{ marginHorizontal: Spacing[4], backgroundColor: '#F0F9FF', borderRadius: Radii.lg, borderWidth: 1.5, borderColor: '#BAE6FD', padding: 12, gap: 8 }}>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#0369A1' }}>🖼️ Personnalise la fiche de {contactFirstName}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#0369A1' }}>{t('contacts.detail.customizeCardTitle', { name: contactFirstName })}</Text>
               <View style={{ gap: 6 }}>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: '#0284C7', lineHeight: 18 }}>
                   {'• Charge une vraie photo depuis ton téléphone en appuyant sur le bouton '}
@@ -1285,14 +1289,14 @@ export default function ContactDetailScreen() {
               onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: id } } as never)}
               activeOpacity={0.85}
             >
-              <Text style={styles.sendMessageBtnText}>✨ J'écris un message à {contactFirstName}</Text>
+              <Text style={styles.sendMessageBtnText}>{t('contacts.detail.writeMessage', { name: contactFirstName })}</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.sendMessageBtn, { backgroundColor: '#16A34A', marginBottom: 0 }]}
               onPress={() => router.push({ pathname: '/(app)/auto-sends/new', params: { contactId: id } } as never)}
               activeOpacity={0.85}
             >
-              <Text style={styles.sendMessageBtnText}>🤖 Activer l'envoi automatique pour {contactFirstName}</Text>
+              <Text style={styles.sendMessageBtnText}>{t('contacts.detail.autoSend', { name: contactFirstName })}</Text>
             </TouchableOpacity>
             {pets.length > 0 && (
               <>
@@ -1309,7 +1313,7 @@ export default function ContactDetailScreen() {
                   activeOpacity={0.85}
                 >
                   <Text style={styles.sendMessageBtnText}>
-                    🐾 {pets.length === 1 ? `J'écris à l'animal de ${contactFirstName}` : `J'écris à un des animaux de ${contactFirstName}`}
+                    {pets.length === 1 ? t('contacts.detail.writeToContactPet', { name: contactFirstName }) : t('contacts.detail.writeToContactPets', { name: contactFirstName })}
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -1325,7 +1329,7 @@ export default function ContactDetailScreen() {
                   activeOpacity={0.85}
                 >
                   <Text style={styles.sendMessageBtnText}>
-                    🐾 {pets.length === 1 ? `L'animal de ${contactFirstName} écrit` : `Un des animaux de ${contactFirstName} écrit`}
+                    {pets.length === 1 ? t('contacts.detail.contactPetWrites', { name: contactFirstName }) : t('contacts.detail.contactPetsWrite', { name: contactFirstName })}
                   </Text>
                 </TouchableOpacity>
               </>
@@ -1342,7 +1346,7 @@ export default function ContactDetailScreen() {
               activeOpacity={0.85}
             >
               <Text style={styles.sendMessageBtnText}>
-                🐾 {myPets.length === 1 ? `${myPets[0].name} écrit à ${contactFirstName}` : `Un de mes animaux écrit à ${contactFirstName}`}
+                {myPets.length === 1 ? t('contacts.detail.myPetWritesTo', { petName: myPets[0].name, name: contactFirstName }) : t('contacts.detail.myPetWritesToMany', { name: contactFirstName })}
               </Text>
             </TouchableOpacity>
           </View>
@@ -1350,13 +1354,13 @@ export default function ContactDetailScreen() {
 
         {/* Animaux de compagnie — juste sous l'accroche */}
         {contact.relation !== 'pet' && contact.relation !== 'child_of' && <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Animaux de compagnie 🐾</Text>
+          <Text style={styles.sectionLabel}>{t('contacts.detail.sectionPets')}</Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 18, marginBottom: 4 }}>
-            Clique sur un animal pour lui écrire ou le laisser prendre la plume 🐾
+            {t('contacts.detail.petsClickHint')}
           </Text>
           {pets.length === 0 ? (
             <TouchableOpacity style={styles.addPetBtn} onPress={openAddPet} activeOpacity={0.85}>
-              <Text style={styles.addPetBtnText}>🐾 Ajouter son animal de compagnie</Text>
+              <Text style={styles.addPetBtnText}>{t('contacts.detail.addPetBtn')}</Text>
             </TouchableOpacity>
           ) : (
             <>
@@ -1376,7 +1380,7 @@ export default function ContactDetailScreen() {
                       <Text style={styles.ownerPetName}>{pet.name}</Text>
                       {pet.birthday && (
                         <Text style={styles.ownerPetSub}>
-                          Né{pet.pet_gender === 'female' ? 'e' : ''} le {pet.birthday.replace(/^0000-/, '').split('-').reverse().join('/')}
+                          {pet.pet_gender === 'female' ? t('contacts.detail.petBornOnFemale') : t('contacts.detail.petBornOnMale')} {pet.birthday.replace(/^0000-/, '').split('-').reverse().join('/')}
                         </Text>
                       )}
                     </View>
@@ -1392,7 +1396,7 @@ export default function ContactDetailScreen() {
                 );
               })}
               <TouchableOpacity style={styles.addPetBtnSmall} onPress={openAddPet} activeOpacity={0.85}>
-                <Text style={styles.addPetBtnSmallText}>＋ Ajouter un autre animal</Text>
+                <Text style={styles.addPetBtnSmallText}>{t('contacts.detail.addAnotherPetBtn')}</Text>
               </TouchableOpacity>
             </>
           )}
@@ -1400,13 +1404,13 @@ export default function ContactDetailScreen() {
 
         {/* Enfants du contact */}
         {contact.relation !== 'pet' && contact.relation !== 'child_of' && <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Enfants 👶</Text>
+          <Text style={styles.sectionLabel}>{t('contacts.detail.sectionChildren')}</Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 18, marginBottom: 8 }}>
-            {`🎂 Fête son anniversaire ou sa fête — 💌 laisse-le écrire lui-même à ${contactFirstName} — 🎴 ajoute une carte animée. Tout ça en quelques secondes.`}
+            {t('contacts.detail.childrenDesc', { name: contactFirstName })}
           </Text>
           {children.length === 0 ? (
             <TouchableOpacity style={styles.addPetBtn} onPress={openAddChild} activeOpacity={0.85}>
-              <Text style={styles.addPetBtnText}>👶 Ajouter un enfant</Text>
+              <Text style={styles.addPetBtnText}>{t('contacts.detail.addChildBtn')}</Text>
             </TouchableOpacity>
           ) : (
             <>
@@ -1421,7 +1425,7 @@ export default function ContactDetailScreen() {
                     </View>
                     <View style={{ flex: 1, gap: 2 }}>
                       <Text style={styles.ownerPetName}>{`${extractFirstName(child.name)} ${extractLastName(child.name)}`.trim() || child.name}</Text>
-                      {bday && <Text style={styles.ownerPetSub}>Né{(child as any).child_gender === 'female' ? 'e' : ''} le {bday}</Text>}
+                      {bday && <Text style={styles.ownerPetSub}>{(child as any).child_gender === 'female' ? t('contacts.detail.childBornOnFemale') : t('contacts.detail.childBornOnMale')} {bday}</Text>}
                     </View>
                     <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
                       {child.birthday && (() => {
@@ -1480,7 +1484,7 @@ export default function ContactDetailScreen() {
                             <Text style={{ fontSize: 18 }}>💌</Text>
                             <View style={{ flex: 1 }}>
                               <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 12, color: '#7C3AED' }}>
-                                De la part de {child.name} → {contactFirstName}{contact.civilite === 'Mme' ? ', sa mère' : contact.civilite === 'M.' ? ', son père' : ''}
+                                {t('contacts.detail.childFromTitle', { child: child.name, parent: contactFirstName })}{contact.civilite === 'Mme' ? t('contacts.detail.childMother') : contact.civilite === 'M.' ? t('contacts.detail.childFather') : ''}
                               </Text>
                               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#7C3AED', opacity: 0.8 }}>
                                 Pour son anniversaire ou sa fête
@@ -1498,10 +1502,10 @@ export default function ContactDetailScreen() {
                               <Text style={{ fontSize: 18 }}>💌</Text>
                               <View style={{ flex: 1 }}>
                                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 12, color: '#92400E' }}>
-                                  {(() => { const pFirst = partnerContact.name.split(' ').slice(1).join(' ') || partnerContact.name.split(' ')[0]; const pRole = partnerContact.civilite === 'Mme' ? ', sa mère' : partnerContact.civilite === 'M.' ? ', son père' : ''; return `De la part de ${child.name} → ${pFirst}${pRole}`; })()}
+                                  {(() => { const pFirst = partnerContact.name.split(' ').slice(1).join(' ') || partnerContact.name.split(' ')[0]; const pRole = partnerContact.civilite === 'Mme' ? t('contacts.detail.childMother') : partnerContact.civilite === 'M.' ? t('contacts.detail.childFather') : ''; return `${t('contacts.detail.childFromTitle', { child: child.name, parent: pFirst })}${pRole}`; })()}
                                 </Text>
                                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#92400E', opacity: 0.8 }}>
-                                  Pour son anniversaire ou sa fête
+                                  {t('contacts.detail.childBirthdayOrNameday')}
                                 </Text>
                               </View>
                               <Text style={{ color: '#D97706', fontSize: 14 }}>›</Text>
@@ -1514,7 +1518,7 @@ export default function ContactDetailScreen() {
                 );
               })}
               <TouchableOpacity style={styles.addPetBtnSmall} onPress={openAddChild} activeOpacity={0.85}>
-                <Text style={styles.addPetBtnSmallText}>＋ Ajouter un autre enfant</Text>
+                <Text style={styles.addPetBtnSmallText}>{t('contacts.detail.addAnotherChildBtn')}</Text>
               </TouchableOpacity>
             </>
           )}
@@ -1522,7 +1526,7 @@ export default function ContactDetailScreen() {
 
         {/* Partenaire / conjoint(e) */}
         {contact.relation !== 'pet' && contact.relation !== 'child_of' && <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Partenaire / conjoint(e) 💑</Text>
+          <Text style={styles.sectionLabel}>{t('contacts.detail.sectionPartner')}</Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 18, marginBottom: 8 }}>
             {partnerContact ? (() => {
               const partnerFirst = partnerContact.name.split(' ').slice(1).join(' ') || partnerContact.name.split(' ')[0];
@@ -1543,7 +1547,7 @@ export default function ContactDetailScreen() {
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={styles.ownerPetName}>{`${extractFirstName(partnerContact.name)} ${extractLastName(partnerContact.name)}`.trim() || partnerContact.name}</Text>
-                  <Text style={styles.ownerPetSub}>Voir sa fiche →</Text>
+                  <Text style={styles.ownerPetSub}>{t('contacts.detail.seeCard')}</Text>
                 </View>
                 <TouchableOpacity
                   style={styles.petEditBtn}
@@ -1561,7 +1565,7 @@ export default function ContactDetailScreen() {
             </View>
           ) : (
             <TouchableOpacity style={styles.addPetBtn} onPress={() => { setPartnerSearch(''); setPartnerPickerVisible(true); }} activeOpacity={0.85}>
-              <Text style={styles.addPetBtnText}>💑 Lier son partenaire</Text>
+              <Text style={styles.addPetBtnText}>{t('contacts.detail.linkPartner')}</Text>
             </TouchableOpacity>
           )}
         </View>}
@@ -1569,7 +1573,7 @@ export default function ContactDetailScreen() {
         {/* Bandeau transition — En savoir plus sur [contact] */}
         {contact.relation !== 'pet' && contact.relation !== 'child_of' && (
           <View style={styles.transitionBanner}>
-            <Text style={styles.transitionBannerText}>En savoir plus sur {contactFirstName}</Text>
+            <Text style={styles.transitionBannerText}>{t('contacts.detail.learnMoreAbout', { name: contactFirstName })}</Text>
           </View>
         )}
 
@@ -1578,7 +1582,7 @@ export default function ContactDetailScreen() {
           <>
           <View style={styles.section}>
             <TouchableOpacity onPress={() => toggleSection('astro')} activeOpacity={0.7} style={[styles.sectionHeaderRow, { marginBottom: 0 }]}>
-              <Text style={[styles.sectionLabel, { flex: 1 }]}>Nom, Prénom & Astrologie</Text>
+              <Text style={[styles.sectionLabel, { flex: 1 }]}>{t('contacts.detail.sectionAstro')}</Text>
               <Text style={styles.accordionArrow}>{openSections.astro ? '▲' : '▼'}</Text>
             </TouchableOpacity>
             {openSections.astro && (
@@ -1594,12 +1598,12 @@ export default function ContactDetailScreen() {
                 <Text style={styles.coordIcon}>🏷️</Text>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.coordValue, { fontFamily: 'BeVietnamPro_600SemiBold', marginBottom: lastNameMeaning ? 6 : 0 }]}>
-                    Origine du nom {contact.name.split(' ')[0]}
+                    {t('contacts.detail.lastNameOrigin', { name: contact.name.split(' ')[0] })}
                   </Text>
                   {isLastNameMeaningLoading && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 }}>
                       <ActivityIndicator size="small" color={C.primary} />
-                      <Text style={styles.coordEmpty}>Chargement…</Text>
+                      <Text style={styles.coordEmpty}>{t('common.loading')}</Text>
                     </View>
                   )}
                   {lastNameMeaning ? (
@@ -1607,10 +1611,10 @@ export default function ContactDetailScreen() {
                       <Text style={[styles.coordEmpty, { color: Colors.onSurface, fontStyle: 'normal', fontSize: Typography.sm, lineHeight: 20 }]}>
                         {lastNameMeaning}
                       </Text>
-                      <Text style={styles.aiDisclaimer}>Texte généré par IA à titre indicatif 🤖✨</Text>
+                      <Text style={styles.aiDisclaimer}>{t('contacts.detail.aiDisclaimer')}</Text>
                     </>
                   ) : !isLastNameMeaningLoading ? (
-                    <Text style={[styles.coordEmpty, { color: C.primary }]}>Appuyer pour découvrir ›</Text>
+                    <Text style={[styles.coordEmpty, { color: C.primary }]}>{t('contacts.detail.tapToDiscover')}</Text>
                   ) : null}
                 </View>
               </TouchableOpacity>
@@ -1632,7 +1636,7 @@ export default function ContactDetailScreen() {
                   {isFirstNameMeaningLoading && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 }}>
                       <ActivityIndicator size="small" color={C.primary} />
-                      <Text style={styles.coordEmpty}>Chargement…</Text>
+                      <Text style={styles.coordEmpty}>{t('common.loading')}</Text>
                     </View>
                   )}
                   {firstNameMeaning ? (
@@ -1640,19 +1644,19 @@ export default function ContactDetailScreen() {
                       <Text style={[styles.coordEmpty, { color: Colors.onSurface, fontStyle: 'normal', fontSize: Typography.sm, lineHeight: 20 }]}>
                         {firstNameMeaning}
                       </Text>
-                      <Text style={styles.aiDisclaimer}>Texte généré par IA à titre indicatif 🤖✨</Text>
+                      <Text style={styles.aiDisclaimer}>{t('contacts.detail.aiDisclaimer')}</Text>
                       {/* Courbe INSEE prénom */}
                       {!inseeFirst && !inseeFirstLoading && !inseeFirstNotFound && (
                         <TouchableOpacity onPress={() => loadInsee(contact.name.split(' ').slice(1).join(' '))} activeOpacity={0.75} style={{ marginTop: 8 }}>
-                          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: C.primary }}>📊 Voir la courbe de popularité INSEE ›</Text>
+                          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: C.primary }}>{t('contacts.detail.inseeBtn')}</Text>
                         </TouchableOpacity>
                       )}
-                      {inseeFirstLoading && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 }}><ActivityIndicator size="small" color={C.primary} /><Text style={[styles.coordEmpty]}>Chargement INSEE…</Text></View>}
-                      {inseeFirstNotFound && <Text style={[styles.coordEmpty, { marginTop: 6 }]}>Prénom introuvable dans les données INSEE.</Text>}
+                      {inseeFirstLoading && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 }}><ActivityIndicator size="small" color={C.primary} /><Text style={[styles.coordEmpty]}>{t('contacts.detail.inseeLoading')}</Text></View>}
+                      {inseeFirstNotFound && <Text style={[styles.coordEmpty, { marginTop: 6 }]}>{t('contacts.detail.inseeNotFound')}</Text>}
                       {inseeFirst && inseeFirst.length > 0 && renderInseeChart(inseeFirst, inseeFirstPeak, inseeFirstSel, setInseeFirstSel)}
                     </>
                   ) : !isFirstNameMeaningLoading ? (
-                    <Text style={[styles.coordEmpty, { color: C.primary }]}>Appuyer pour découvrir ›</Text>
+                    <Text style={[styles.coordEmpty, { color: C.primary }]}>{t('contacts.detail.tapToDiscover')}</Text>
                   ) : null}
                 </View>
               </TouchableOpacity>
@@ -1702,7 +1706,7 @@ export default function ContactDetailScreen() {
                     {/* Titre compatibilité */}
                     <View style={styles.compatSectionHeader}>
                       <Text style={styles.compatSectionTitle}>
-                        🔮 Ta compatibilité avec {contact.name.split(' ').slice(1).join(' ') || contact.name.split(' ')[0]}
+                        {t('contacts.detail.compatWith', { name: contact.name.split(' ').slice(1).join(' ') || contact.name.split(' ')[0] })}
                       </Text>
                     </View>
 
@@ -1714,7 +1718,7 @@ export default function ContactDetailScreen() {
                         activeOpacity={0.8}
                       >
                         <Text style={styles.compatTeaserEmoji}>🔮</Text>
-                        <Text style={styles.compatTeaserText}>Voir notre compatibilité ?</Text>
+                        <Text style={styles.compatTeaserText}>{t('contacts.detail.compatTeaser')}</Text>
                         <Text style={styles.compatTeaserArrow}>›</Text>
                       </TouchableOpacity>
                     ) : compatibility ? (
@@ -1738,7 +1742,7 @@ export default function ContactDetailScreen() {
                     ) : (
                       <View style={styles.compatMissing}>
                         <Text style={styles.compatMissingText}>
-                          🔮 Ajoute ta date de naissance dans ton profil pour voir ta compatibilité avec {contact.name} !
+                          {t('contacts.detail.compatMissing', { name: contact.name })}
                         </Text>
                       </View>
                     )}
@@ -1758,8 +1762,8 @@ export default function ContactDetailScreen() {
           >
             <Text style={styles.compatFullBtnEmoji}>💫</Text>
             <View style={{ flex: 1 }}>
-              <Text style={[styles.compatFullBtnTitle, { color: C.primary }]}>Voir la compatibilité complète</Text>
-              <Text style={styles.compatFullBtnSub}>Numérologie · Astrologie · Zodiaque chinois</Text>
+              <Text style={[styles.compatFullBtnTitle, { color: C.primary }]}>{t('contacts.detail.compatFullBtn')}</Text>
+              <Text style={styles.compatFullBtnSub}>{t('contacts.detail.compatFullBtnSub')}</Text>
             </View>
             <Text style={[styles.compatFullBtnArrow, { color: C.primary }]}>›</Text>
           </TouchableOpacity>
@@ -1782,9 +1786,9 @@ export default function ContactDetailScreen() {
                 <Text style={styles.compatFreeBtnEmoji}>💞</Text>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.compatFreeBtnTitle, { color: C.primary }]}>
-                    Ta compatibilité avec un autre prénom
+                    {t('contacts.detail.compatFreeBtn')}
                   </Text>
-                  <Text style={styles.compatFreeBtnSub}>Ton prénom déjà pré-rempli</Text>
+                  <Text style={styles.compatFreeBtnSub}>{t('contacts.detail.compatFreeBtnSub')}</Text>
                 </View>
                 <Text style={[styles.compatFullBtnArrow, { color: C.primary }]}>›</Text>
               </TouchableOpacity>
@@ -1796,7 +1800,7 @@ export default function ContactDetailScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeaderRow}>
                 <TouchableOpacity onPress={() => toggleSection('chineseZodiac')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-                  <Text style={styles.sectionLabel}>Signe du zodiaque chinois</Text>
+                  <Text style={styles.sectionLabel}>{t('contacts.detail.sectionChineseZodiac')}</Text>
                   <Text style={styles.accordionArrow}>{openSections.chineseZodiac ? '▲' : '▼'}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => setChineseZodiacHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -1852,7 +1856,7 @@ export default function ContactDetailScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
               <TouchableOpacity onPress={() => toggleSection('numerology')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-                <Text style={styles.sectionLabel}>Numérologie</Text>
+                <Text style={styles.sectionLabel}>{t('contacts.detail.sectionNumerology')}</Text>
                 <Text style={styles.accordionArrow}>{openSections.numerology ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setNumerologyHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -1878,7 +1882,7 @@ export default function ContactDetailScreen() {
 
             {/* Chiffre du prénom */}
             <NumerologyCard
-              label={`Chiffre du prénom ${contactFirstName}`}
+              label={t('contacts.detail.numFirstName', { name: contactFirstName })}
               profile={numéroPrenom}
               C={C}
               styles={styles}
@@ -1887,7 +1891,7 @@ export default function ContactDetailScreen() {
             {/* Chiffre du nom de famille */}
             {numéroNom && (
               <NumerologyCard
-                label={`Chiffre du nom ${contactLastName}`}
+                label={t('contacts.detail.numLastName', { name: contactLastName })}
                 profile={numéroNom}
                 C={C}
                 styles={styles}
@@ -1897,7 +1901,7 @@ export default function ContactDetailScreen() {
             {/* Chiffre d'expression */}
             {numéroExpression && (
               <NumerologyCard
-                label="Chiffre d'expression (prénom + nom)"
+                label={t('contacts.detail.numExpression')}
                 profile={numéroExpression}
                 C={C}
                 styles={styles}
@@ -1908,7 +1912,7 @@ export default function ContactDetailScreen() {
             {cheminProfile && (
               <>
                 <View style={styles.cheminVieHeaderRow}>
-                  <Text style={styles.cheminVieHeaderLabel}>🌟 Chemin de vie</Text>
+                  <Text style={styles.cheminVieHeaderLabel}>{t('contacts.detail.lifePathLabel')}</Text>
                   <TouchableOpacity onPress={() => setLifePathHelpVisible(true)} style={styles.helpInfoBtn}>
                     <Text style={styles.helpInfoBtnText}>ℹ️</Text>
                   </TouchableOpacity>
@@ -1930,7 +1934,7 @@ export default function ContactDetailScreen() {
                 <View style={styles.numCardHeader}>
                   <View style={[styles.numColorDot, { backgroundColor: cheminProfile.color }]} />
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.numCardLabel}>🌟 Chemin de vie</Text>
+                    <Text style={styles.numCardLabel}>{t('contacts.detail.lifePathLabel')}</Text>
                     <View style={styles.numCardTitleRow}>
                       <Text style={[styles.numCardNumber, { color: cheminProfile.color }]}>{cheminProfile.number}</Text>
                       <Text style={styles.numCardName}>{cheminProfile.name}</Text>
@@ -1946,7 +1950,7 @@ export default function ContactDetailScreen() {
                   ))}
                 </View>
                 <Text style={styles.numDescription}>{cheminProfile.description}</Text>
-                <Text style={styles.numNote}>🌟 Le chiffre numérologique le plus important — révèle la mission de vie</Text>
+                <Text style={styles.numNote}>{t('contacts.detail.lifePathNote')}</Text>
               </View>
               </>
             )}
@@ -1960,7 +1964,7 @@ export default function ContactDetailScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
               <TouchableOpacity onPress={() => toggleSection('ageFun')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-                <Text style={styles.sectionLabel}>Âge en chiffres fun 🤯</Text>
+                <Text style={styles.sectionLabel}>{t('contacts.detail.sectionAgeFun')}</Text>
                 <Text style={styles.accordionArrow}>{openSections.ageFun ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setAgeFunHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -1984,14 +1988,14 @@ export default function ContactDetailScreen() {
             {/* Grille de stats */}
             <View style={styles.ageFunGrid}>
               {[
-                { emoji: '📅', value: ageFun.jours.toLocaleString('fr-FR'),    label: 'jours vécus' },
-                { emoji: '🗓',  value: ageFun.semaines.toLocaleString('fr-FR'), label: 'semaines' },
-                { emoji: '🌙',  value: ageFun.mois.toLocaleString('fr-FR'),     label: 'mois' },
-                { emoji: '⏰',  value: ageFun.heures.toLocaleString('fr-FR'),   label: 'heures' },
-                { emoji: '❤️', value: ageFun.battements.toLocaleString('fr-FR'), label: 'battements de cœur' },
-                { emoji: '🍽',  value: ageFun.repas.toLocaleString('fr-FR'),    label: 'repas pris' },
-                { emoji: '😴',  value: ageFun.nuits.toLocaleString('fr-FR'),    label: 'nuits dormies' },
-                { emoji: '⏱',   value: ageFun.minutes.toLocaleString('fr-FR'), label: 'minutes vécues' },
+                { emoji: '📅', value: ageFun.jours.toLocaleString('fr-FR'),    label: t('contacts.detail.ageDays') },
+                { emoji: '🗓',  value: ageFun.semaines.toLocaleString('fr-FR'), label: t('contacts.detail.ageWeeks') },
+                { emoji: '🌙',  value: ageFun.mois.toLocaleString('fr-FR'),     label: t('contacts.detail.ageMonths') },
+                { emoji: '⏰',  value: ageFun.heures.toLocaleString('fr-FR'),   label: t('contacts.detail.ageHours') },
+                { emoji: '❤️', value: ageFun.battements.toLocaleString('fr-FR'), label: t('contacts.detail.ageHeartbeats') },
+                { emoji: '🍽',  value: ageFun.repas.toLocaleString('fr-FR'),    label: t('contacts.detail.ageMeals') },
+                { emoji: '😴',  value: ageFun.nuits.toLocaleString('fr-FR'),    label: t('contacts.detail.ageNights') },
+                { emoji: '⏱',   value: ageFun.minutes.toLocaleString('fr-FR'), label: t('contacts.detail.ageMinutes') },
               ].map((stat) => (
                 <View key={stat.label} style={styles.ageFunCard}>
                   <Text style={styles.ageFunEmoji}>{stat.emoji}</Text>
@@ -2001,7 +2005,7 @@ export default function ContactDetailScreen() {
               ))}
             </View>
             <Text style={styles.ageFunNote}>
-              💡 Calculs sur la base de moyennes statistiques : 70 battements/min, 3 repas/jour, 8h sommeil/nuit
+              {t('contacts.detail.ageFunNote')}
             </Text>
             <TouchableOpacity
               style={[styles.shareAgeFunBtn, { borderColor: C.primary }]}
@@ -2021,7 +2025,7 @@ export default function ContactDetailScreen() {
                 Share.share({ message: msg });
               }}
             >
-              <Text style={[styles.shareAgeFunBtnText, { color: C.primary }]}>📲 Partager ces chiffres</Text>
+              <Text style={[styles.shareAgeFunBtnText, { color: C.primary }]}>{t('contacts.detail.ageFunShare')}</Text>
             </TouchableOpacity>
             </>
             )}
@@ -2033,7 +2037,7 @@ export default function ContactDetailScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
               <TouchableOpacity onPress={() => toggleSection('yearFacts')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-                <Text style={styles.sectionLabel}>📖 L'année de sa naissance</Text>
+                <Text style={styles.sectionLabel}>{t('contacts.detail.sectionYearFacts')}</Text>
                 <Text style={styles.accordionArrow}>{openSections.yearFacts ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setYearFactsHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -2065,7 +2069,7 @@ export default function ContactDetailScreen() {
               >
                 {isLoadingYearFacts
                   ? <ActivityIndicator size="small" color={C.primary} />
-                  : <Text style={[styles.loadInsightBtnText, { color: C.primary }]}>🌍 Découvrir l'année {contact.birthday?.split('-')[0]}</Text>}
+                  : <Text style={[styles.loadInsightBtnText, { color: C.primary }]}>{t('contacts.detail.discoverYear', { year: contact.birthday?.split('-')[0] })}</Text>}
               </TouchableOpacity>
             ) : (
               <View style={styles.insightCard}>
@@ -2098,7 +2102,7 @@ export default function ContactDetailScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
               <TouchableOpacity onPress={() => toggleSection('celebs')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-                <Text style={styles.sectionLabel}>🌟 Personnalités nées ce jour-là</Text>
+                <Text style={styles.sectionLabel}>{t('contacts.detail.sectionCelebs')}</Text>
                 <Text style={styles.accordionArrow}>{openSections.celebs ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setCelebsHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -2129,7 +2133,7 @@ export default function ContactDetailScreen() {
               >
                 {isLoadingCelebs
                   ? <ActivityIndicator size="small" color={C.primary} />
-                  : <Text style={[styles.loadInsightBtnText, { color: C.primary }]}>⭐ Découvrir les personnalités</Text>}
+                  : <Text style={[styles.loadInsightBtnText, { color: C.primary }]}>{t('contacts.detail.discoverCelebs')}</Text>}
               </TouchableOpacity>
             ) : (
               <View style={styles.celebsCard}>
@@ -2164,7 +2168,7 @@ export default function ContactDetailScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
               <TouchableOpacity onPress={() => toggleSection('dayFacts')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-                <Text style={styles.sectionLabel}>🌍 Le jour de sa naissance</Text>
+                <Text style={styles.sectionLabel}>{t('contacts.detail.sectionDayFacts')}</Text>
                 <Text style={styles.accordionArrow}>{openSections.dayFacts ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setDayFactsHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -2197,7 +2201,7 @@ export default function ContactDetailScreen() {
                 {isLoadingDayFacts
                   ? <ActivityIndicator size="small" color={C.primary} />
                   : <Text style={[styles.loadInsightBtnText, { color: C.primary }]}>
-                      {`🗓 Découvrir le ${(() => { const p = contact.birthday!.split('-'); return `${parseInt(p[2],10)}/${parseInt(p[1],10)}/${p[0]}`; })()}`}
+                      {t('contacts.detail.discoverDay', { date: (() => { const p = contact.birthday!.split('-'); return `${parseInt(p[2],10)}/${parseInt(p[1],10)}/${p[0]}`; })() })}
                     </Text>}
               </TouchableOpacity>
             ) : (
@@ -2228,7 +2232,7 @@ export default function ContactDetailScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
               <TouchableOpacity onPress={() => toggleSection('lifePath')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-                <Text style={styles.sectionLabel}>🌟 Chemin de vie</Text>
+                <Text style={styles.sectionLabel}>{t('contacts.detail.sectionLifePath')}</Text>
                 <Text style={styles.accordionArrow}>{openSections.lifePath ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setLifePathHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -2262,7 +2266,7 @@ export default function ContactDetailScreen() {
               >
                 {isLoadingLifePath
                   ? <ActivityIndicator size="small" color={cheminProfile.color} />
-                  : <Text style={[styles.loadInsightBtnText, { color: cheminProfile.color }]}>🌟 Approfondir avec l'IA</Text>}
+                  : <Text style={[styles.loadInsightBtnText, { color: cheminProfile.color }]}>{t('contacts.detail.deepenWithAi')}</Text>}
               </TouchableOpacity>
             ) : (
               <View style={[styles.insightCard, { borderLeftColor: cheminProfile.color }]}>
@@ -2290,7 +2294,7 @@ export default function ContactDetailScreen() {
         {/* Liste de souhaits — masquée pour les animaux */}
         {contact.relation !== 'pet' && contact.relation !== 'child_of' && <View style={styles.section}>
           <View style={styles.sectionHeaderRow}>
-            <Text style={styles.sectionLabel}>🎁 Liste de souhaits</Text>
+            <Text style={styles.sectionLabel}>{t('contacts.detail.sectionWishlist')}</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <TouchableOpacity onPress={() => setWishHelpVisible(true)} style={styles.helpInfoBtn}>
                 <Text style={styles.helpInfoBtnText}>ℹ️</Text>
@@ -2322,7 +2326,7 @@ export default function ContactDetailScreen() {
               onPress={() => { setNewWishDesc(''); setNewWishCategory(null); setNewWishBudget(''); setWishModalVisible(true); }}
               activeOpacity={0.75}
             >
-              <Text style={styles.wishEmptyText}>＋ Ajouter un premier souhait</Text>
+              <Text style={styles.wishEmptyText}>{t('contacts.detail.wishAddFirst')}</Text>
             </TouchableOpacity>
           ) : (
             <View style={styles.wishList}>
@@ -2332,9 +2336,9 @@ export default function ContactDetailScreen() {
                   style={[styles.wishCard, item.is_done && styles.wishCardDone]}
                   onPress={() => toggleWish({ id: item.id, is_done: !item.is_done, contact_id: id })}
                   onLongPress={() =>
-                    Alert.alert('Supprimer ?', `"${item.description}" sera supprimé.`, [
-                      { text: 'Annuler', style: 'cancel' },
-                      { text: 'Supprimer', style: 'destructive', onPress: () => deleteWish({ id: item.id, contact_id: id }) },
+                    Alert.alert(t('contacts.detail.wishDeleteTitle'), t('contacts.detail.wishDeleteMsg', { desc: item.description }), [
+                      { text: t('common.cancel'), style: 'cancel' },
+                      { text: t('common.delete'), style: 'destructive', onPress: () => deleteWish({ id: item.id, contact_id: id }) },
                     ])
                   }
                   activeOpacity={0.75}
@@ -2366,7 +2370,7 @@ export default function ContactDetailScreen() {
                 onPress={() => { setNewWishDesc(''); setNewWishCategory(null); setNewWishBudget(''); setWishModalVisible(true); }}
                 activeOpacity={0.75}
               >
-                <Text style={styles.wishAddMoreText}>＋ Ajouter un souhait</Text>
+                <Text style={styles.wishAddMoreText}>{t('contacts.detail.wishAddMore')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -2375,10 +2379,10 @@ export default function ContactDetailScreen() {
         {/* Notes */}
         {(contact.notes || true) && (
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>Notes personnelles</Text>
+            <Text style={styles.sectionLabel}>{t('contacts.detail.sectionNotes')}</Text>
             <TouchableOpacity style={styles.notesCard}>
               <Text style={styles.notesText}>
-                {contact.notes || 'Appuyez pour ajouter des notes...'}
+                {contact.notes || t('contacts.detail.notesPlaceholder')}
               </Text>
               <Text style={{ color: Colors.primary, fontSize: 14 }}>✏️</Text>
             </TouchableOpacity>
@@ -2388,7 +2392,7 @@ export default function ContactDetailScreen() {
 
         {/* Coordonnées — masquées pour les animaux */}
         {contact.relation !== 'pet' && contact.relation !== 'child_of' && <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Coordonnées</Text>
+          <Text style={styles.sectionLabel}>{t('contacts.detail.sectionCoordinates')}</Text>
           <View style={styles.coordsCard}>
             {contact.phone ? (
               <TouchableOpacity onPress={handleCall} style={styles.coordRow}>
@@ -2398,7 +2402,7 @@ export default function ContactDetailScreen() {
             ) : (
               <View style={styles.coordRow}>
                 <Text style={styles.coordIcon}>📱</Text>
-                <Text style={styles.coordEmpty}>Téléphone non renseigné</Text>
+                <Text style={styles.coordEmpty}>{t('contacts.detail.phoneEmpty')}</Text>
               </View>
             )}
             <View style={styles.coordDivider} />
@@ -2413,7 +2417,7 @@ export default function ContactDetailScreen() {
             ) : (
               <View style={styles.coordRow}>
                 <Text style={styles.coordIcon}>📧</Text>
-                <Text style={styles.coordEmpty}>Email non renseigné</Text>
+                <Text style={styles.coordEmpty}>{t('contacts.detail.emailEmpty')}</Text>
               </View>
             )}
           </View>
@@ -2423,7 +2427,7 @@ export default function ContactDetailScreen() {
         {contact.relation !== 'pet' && contact.relation !== 'child_of' && <View style={styles.section}>
           <View style={styles.sectionHeaderRow}>
             <TouchableOpacity onPress={() => toggleSection('interests')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-              <Text style={styles.sectionLabel}>Centres d'intérêt</Text>
+              <Text style={styles.sectionLabel}>{t('contacts.detail.sectionInterests')}</Text>
               <Text style={styles.accordionArrow}>{openSections.interests ? '▲' : '▼'}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setInterestsHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -2456,7 +2460,7 @@ export default function ContactDetailScreen() {
             </View>
           ) : (
             <View style={styles.emptyField}>
-              <Text style={styles.emptyFieldText}>— Aucune caractéristique renseignée</Text>
+              <Text style={styles.emptyFieldText}>{t('contacts.detail.interestsEmpty')}</Text>
             </View>
           )}
           </>
@@ -2468,7 +2472,7 @@ export default function ContactDetailScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
               <TouchableOpacity onPress={() => toggleSection('color')} activeOpacity={0.7} style={styles.accordionHeaderRow}>
-                <Text style={styles.sectionLabel}>🎨 Couleur préférée</Text>
+                <Text style={styles.sectionLabel}>{t('contacts.detail.sectionFavColor')}</Text>
                 <Text style={styles.accordionArrow}>{openSections.color ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setColorHelpVisible(true)} style={styles.helpInfoBtn}>
@@ -2494,7 +2498,7 @@ export default function ContactDetailScreen() {
                   style={styles.colorInput}
                   value={colorInput}
                   onChangeText={setColorInput}
-                  placeholder="Ex : bleu marine, rouge, vert forêt..."
+                  placeholder={t('contacts.detail.colorPlaceholder')}
                   placeholderTextColor={Colors.outlineVariant}
                   autoFocus
                   returnKeyType="done"
@@ -2521,7 +2525,7 @@ export default function ContactDetailScreen() {
               >
                 <Text style={styles.colorDisplayEmoji}>🎨</Text>
                 <Text style={[styles.colorDisplayText, !contact.favourite_color && { color: Colors.outlineVariant, fontStyle: 'italic' }]}>
-                  {contact.favourite_color || 'Appuyer pour renseigner...'}
+                  {contact.favourite_color || t('contacts.detail.colorEmpty')}
                 </Text>
                 <Text style={[styles.colorEditIcon, { color: C.primary }]}>✏️</Text>
               </TouchableOpacity>
@@ -2531,7 +2535,7 @@ export default function ContactDetailScreen() {
               <View style={styles.colorNumerRow}>
                 <View style={[styles.colorNumerDot, { backgroundColor: numéroPrenom.color }]} />
                 <Text style={styles.colorNumerText}>
-                  Couleur numérologique : <Text style={{ color: numéroPrenom.color, fontFamily: 'BeVietnamPro_700Bold' }}>{numéroPrenom.colorName}</Text>
+                  {t('contacts.detail.numerologyColor')} <Text style={{ color: numéroPrenom.color, fontFamily: 'BeVietnamPro_700Bold' }}>{numéroPrenom.colorName}</Text>
                 </Text>
               </View>
             )}
@@ -2542,19 +2546,19 @@ export default function ContactDetailScreen() {
 
         {/* Préférences de communication — masquées pour les animaux */}
         {contact.relation !== 'pet' && contact.relation !== 'child_of' && <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Préférences d'envoi</Text>
+          <Text style={styles.sectionLabel}>{t('contacts.detail.sectionSendPrefs')}</Text>
           <View style={styles.coordsCard}>
             {contact.preferred_channel ? (
               <View style={styles.coordRow}>
                 <Text style={styles.coordIcon}>{contact.preferred_channel === 'sms' ? '📱' : '📧'}</Text>
                 <Text style={styles.coordValue}>
-                  Préfère recevoir par {contact.preferred_channel === 'sms' ? 'SMS' : 'Email'}
+                  {t('contacts.detail.prefersChannel', { channel: contact.preferred_channel === 'sms' ? 'SMS' : 'Email' })}
                 </Text>
               </View>
             ) : (
               <View style={styles.coordRow}>
                 <Text style={styles.coordIcon}>📡</Text>
-                <Text style={styles.coordEmpty}>Canal non renseigné</Text>
+                <Text style={styles.coordEmpty}>{t('contacts.detail.channelEmpty')}</Text>
               </View>
             )}
             <View style={styles.coordDivider} />

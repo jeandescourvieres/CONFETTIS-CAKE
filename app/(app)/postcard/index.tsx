@@ -19,18 +19,14 @@ import { supabase } from '../../../src/services/supabase';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
+import { useTranslation } from 'react-i18next';
 
 // ── Étapes ───────────────────────────────────────────────────
 type Step = 1 | 2 | 3;
 
-const STEP_LABELS: Record<Step, string> = {
-  1: 'Message',
-  2: 'Adresse',
-  3: 'Aperçu',
-};
-
 // ── Composant principal ───────────────────────────────────────
 export default function PostcardScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -95,7 +91,7 @@ export default function PostcardScreen() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       const token = session?.access_token;
-      if (!token) throw new Error('Non authentifié');
+      if (!token) throw new Error(t('postcard.errNotAuth'));
 
       const res = await fetch(
         `${process.env.EXPO_PUBLIC_SUPABASE_URL}/functions/v1/send-postcard`,
@@ -120,11 +116,11 @@ export default function PostcardScreen() {
       );
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Erreur lors de la commande');
+      if (!res.ok) throw new Error(data.error ?? t('common.error'));
 
       setOrderDone(true);
     } catch (err: unknown) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : 'Impossible d\'envoyer la carte postale.');
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('postcard.errOrder'));
     } finally {
       setIsSending(false);
     }
@@ -136,23 +132,17 @@ export default function PostcardScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.successWrap}>
           <Text style={styles.successEmoji}>💌</Text>
-          <Text style={styles.successTitle}>Carte postale commandée !</Text>
-          <Text style={styles.successSub}>
-            Ton message est en route vers {recipientName}.{'\n'}
-            Délai de livraison estimé : 5 à 7 jours ouvrés.
-          </Text>
+          <Text style={styles.successTitle}>{t('postcard.successTitle')}</Text>
+          <Text style={styles.successSub}>{t('postcard.successSub', { name: recipientName })}</Text>
           <View style={styles.successInfoCard}>
-            <Text style={styles.successInfoText}>
-              📬 Une confirmation t'a été envoyée par email.{'\n'}
-              💳 Montant débité : <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold' }}>3,49 €</Text> TTC.
-            </Text>
+            <Text style={styles.successInfoText}>{t('postcard.successInfo')}</Text>
           </View>
           <TouchableOpacity
             style={styles.successBtn}
             onPress={() => router.replace('/(app)' as never)}
             activeOpacity={0.85}
           >
-            <Text style={styles.successBtnText}>Retour à l'accueil</Text>
+            <Text style={styles.successBtnText}>{t('postcard.successBtn')}</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -166,24 +156,12 @@ export default function PostcardScreen() {
         {/* ── Topbar ─────────────────────────────────── */}
         <View style={styles.topbar}>
           <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+            <Text style={[styles.backLinkText, { color: C.primary }]}>{t('postcard.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Carte postale</Text>
+          <Text style={styles.topbarTitle}>{t('postcard.title')}</Text>
           <HelpModal
-            title="Carte postale physique"
-            content={
-              "💌 COMMENT ÇA MARCHE ?\n" +
-              "Tu rédiges un message personnalisé, tu renseignes l'adresse du destinataire, et on imprime + expédie une vraie carte postale en papier premium.\n\n" +
-              "✍️ LE MESSAGE\n" +
-              "Ton message s'imprimera au verso de la carte, avec ton prénom en bas. Au recto, un beau visuel Confettis & Cake.\n\n" +
-              "📦 DÉLAI & PRIX\n" +
-              "• Prix : 3,49 € TTC (port inclus)\n" +
-              "• Délai : 5 à 7 jours ouvrés\n" +
-              "• Disponible pour la France et l'international\n\n" +
-              "🌍 INTERNATIONAL\n" +
-              "Pour une adresse hors France, change le code pays dans le champ correspondant (FR, BE, CH, DE...)\n\n" +
-              "🔒 Paiement 100% sécurisé via Stripe."
-            }
+            title={t('postcard.helpTitle')}
+            content={t('postcard.helpContent')}
           />
         </View>
 
@@ -202,7 +180,7 @@ export default function PostcardScreen() {
             </React.Fragment>
           ))}
         </View>
-        <Text style={styles.stepLabel}>{STEP_LABELS[step]}</Text>
+        <Text style={styles.stepLabel}>{step === 1 ? t('postcard.stepLabel1') : step === 2 ? t('postcard.stepLabel2') : t('postcard.stepLabel3')}</Text>
 
         <ScrollView
           contentContainerStyle={styles.content}
@@ -214,38 +192,36 @@ export default function PostcardScreen() {
           {step === 1 && (
             <>
               <View style={styles.introCard}>
-                <Text style={styles.introTitle}>✍️ Ton message</Text>
-                <Text style={styles.introText}>
-                  Écris ce qui sera imprimé au verso de la carte. Sois toi-même — c'est ce qui touchera vraiment.
-                </Text>
+                <Text style={styles.introTitle}>{t('postcard.step1Title')}</Text>
+                <Text style={styles.introText}>{t('postcard.step1Intro')}</Text>
               </View>
 
               {/* Message */}
               <View style={styles.labelWrap}>
-                <Text style={styles.label}>Message *</Text>
+                <Text style={styles.label}>{t('postcard.labelMessage')}</Text>
               </View>
               <TextInput
                 style={[styles.input, styles.textArea]}
                 value={message}
                 onChangeText={setMessage}
-                placeholder="Cher(e) [Prénom],&#10;&#10;Je voulais juste te dire..."
+                placeholder={t('postcard.placeholderMessage')}
                 placeholderTextColor={Colors.outlineVariant}
                 multiline
                 numberOfLines={6}
                 textAlignVertical="top"
                 autoCapitalize="sentences"
               />
-              <Text style={styles.charCount}>{message.length} caractères (max recommandé : 300)</Text>
+              <Text style={styles.charCount}>{t('postcard.charCount', { count: message.length })}</Text>
 
               {/* Signature */}
               <View style={styles.labelWrap}>
-                <Text style={styles.label}>Signature (ton prénom)</Text>
+                <Text style={styles.label}>{t('postcard.labelSender')}</Text>
               </View>
               <TextInput
                 style={styles.input}
                 value={senderName}
                 onChangeText={setSenderName}
-                placeholder="Ex: Marie"
+                placeholder={t('postcard.placeholderSender')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="words"
               />
@@ -254,18 +230,18 @@ export default function PostcardScreen() {
               <View style={styles.postcardPreview}>
                 <View style={styles.postcardFront}>
                   <Text style={styles.postcardFrontEmoji}>🎉</Text>
-                  <Text style={styles.postcardFrontBrand}>Confettis & Cake</Text>
+                  <Text style={styles.postcardFrontBrand}>{t('postcard.cardBrand')}</Text>
                 </View>
                 <View style={styles.postcardBack}>
                   <Text style={styles.postcardBackMessage} numberOfLines={6}>
-                    {message || 'Ton message apparaîtra ici...'}
+                    {message || t('postcard.cardPlaceholder')}
                   </Text>
                   {senderName ? (
                     <Text style={styles.postcardBackSender}>— {senderName}</Text>
                   ) : null}
                   <View style={styles.postcardBackDivider} />
                   <View style={styles.postcardBackAddress}>
-                    <Text style={styles.postcardAddressPlaceholder}>Adresse du destinataire</Text>
+                    <Text style={styles.postcardAddressPlaceholder}>{t('postcard.cardAddrPlaceholder')}</Text>
                   </View>
                 </View>
               </View>
@@ -276,22 +252,20 @@ export default function PostcardScreen() {
           {step === 2 && (
             <>
               <View style={styles.introCard}>
-                <Text style={styles.introTitle}>📬 Adresse du destinataire</Text>
-                <Text style={styles.introText}>
-                  Renseigne l'adresse postale complète où la carte doit être livrée.
-                </Text>
+                <Text style={styles.introTitle}>{t('postcard.step2Title')}</Text>
+                <Text style={styles.introText}>{t('postcard.step2Intro')}</Text>
               </View>
 
               {/* Contact (optionnel) */}
               <View style={styles.labelWrap}>
-                <Text style={styles.label}>Contact associé (optionnel)</Text>
+                <Text style={styles.label}>{t('postcard.labelContact')}</Text>
               </View>
               <TouchableOpacity
                 style={[styles.input, styles.pickerBtn]}
                 onPress={() => setShowContactPicker(!showContactPicker)}
               >
                 <Text style={selectedContact ? styles.inputText : styles.inputPlaceholder}>
-                  {selectedContact ? selectedContact.name : 'Associer un contact'}
+                  {selectedContact ? selectedContact.name : t('postcard.contactAssociate')}
                 </Text>
                 <Text style={styles.pickerArrow}>▾</Text>
               </TouchableOpacity>
@@ -302,7 +276,7 @@ export default function PostcardScreen() {
                       style={styles.dropdownRow}
                       onPress={() => { setSelectedContactId(null); setShowContactPicker(false); }}
                     >
-                      <Text style={styles.dropdownName}>— Aucun contact —</Text>
+                      <Text style={styles.dropdownName}>{t('postcard.contactNone')}</Text>
                     </TouchableOpacity>
                     {contacts.map((c) => (
                       <TouchableOpacity
@@ -320,46 +294,46 @@ export default function PostcardScreen() {
 
               {/* Nom destinataire */}
               <View style={styles.labelWrap}>
-                <Text style={styles.label}>Nom complet du destinataire *</Text>
+                <Text style={styles.label}>{t('postcard.labelName')}</Text>
               </View>
               <TextInput
                 style={styles.input}
                 value={recipientName}
                 onChangeText={setRecipientName}
-                placeholder="Ex: Jean Dupont"
+                placeholder={t('postcard.placeholderName')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="words"
               />
 
               {/* Adresse ligne 1 */}
               <View style={styles.labelWrap}>
-                <Text style={styles.label}>Adresse (ligne 1) *</Text>
+                <Text style={styles.label}>{t('postcard.labelLine1')}</Text>
               </View>
               <TextInput
                 style={styles.input}
                 value={recipientLine1}
                 onChangeText={setRecipientLine1}
-                placeholder="Ex: 12 rue des Lilas"
+                placeholder={t('postcard.placeholderLine1')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="sentences"
               />
 
               {/* Adresse ligne 2 */}
               <View style={styles.labelWrap}>
-                <Text style={styles.label}>Complément d'adresse</Text>
+                <Text style={styles.label}>{t('postcard.labelLine2')}</Text>
               </View>
               <TextInput
                 style={styles.input}
                 value={recipientLine2}
                 onChangeText={setRecipientLine2}
-                placeholder="Ex: Bât. B, Apt 42"
+                placeholder={t('postcard.placeholderLine2')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="sentences"
               />
 
               {/* CP + Ville */}
               <View style={styles.labelWrap}>
-                <Text style={styles.label}>Code postal & Ville *</Text>
+                <Text style={styles.label}>{t('postcard.labelZipCity')}</Text>
               </View>
               <View style={styles.zipCityRow}>
                 <TextInput
@@ -383,7 +357,7 @@ export default function PostcardScreen() {
 
               {/* Pays */}
               <View style={styles.labelWrap}>
-                <Text style={styles.label}>Pays (code ISO)</Text>
+                <Text style={styles.label}>{t('postcard.labelCountry')}</Text>
               </View>
               <TextInput
                 style={styles.input}
@@ -394,7 +368,7 @@ export default function PostcardScreen() {
                 autoCapitalize="characters"
                 maxLength={2}
               />
-              <Text style={styles.fieldHint}>FR = France, BE = Belgique, CH = Suisse, DE = Allemagne…</Text>
+              <Text style={styles.fieldHint}>{t('postcard.countryHint')}</Text>
             </>
           )}
 
@@ -402,15 +376,13 @@ export default function PostcardScreen() {
           {step === 3 && (
             <>
               <View style={styles.introCard}>
-                <Text style={styles.introTitle}>👁 Aperçu final</Text>
-                <Text style={styles.introText}>
-                  Vérifie bien les informations avant de confirmer ta commande.
-                </Text>
+                <Text style={styles.introTitle}>{t('postcard.step3Title')}</Text>
+                <Text style={styles.introText}>{t('postcard.step3Intro')}</Text>
               </View>
 
               {/* Recap message */}
               <View style={styles.recapCard}>
-                <Text style={styles.recapSection}>✍️ MESSAGE</Text>
+                <Text style={styles.recapSection}>{t('postcard.recapMessage')}</Text>
                 <Text style={styles.recapContent}>{message}</Text>
                 {senderName ? (
                   <Text style={[styles.recapContent, { marginTop: 6, color: C.primary }]}>
@@ -421,7 +393,7 @@ export default function PostcardScreen() {
 
               {/* Recap adresse */}
               <View style={styles.recapCard}>
-                <Text style={styles.recapSection}>📬 DESTINATAIRE</Text>
+                <Text style={styles.recapSection}>{t('postcard.recapAddress')}</Text>
                 <Text style={styles.recapContent}>{recipientName}</Text>
                 <Text style={styles.recapContent}>{recipientLine1}</Text>
                 {recipientLine2 ? <Text style={styles.recapContent}>{recipientLine2}</Text> : null}
@@ -433,17 +405,14 @@ export default function PostcardScreen() {
               <View style={styles.priceCard}>
                 <Text style={styles.priceEmoji}>💳</Text>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.priceTitle}>Total à régler</Text>
-                  <Text style={styles.priceSub}>Impression + expédition incluses</Text>
+                  <Text style={styles.priceTitle}>{t('postcard.priceTitle')}</Text>
+                  <Text style={styles.priceSub}>{t('postcard.priceSub')}</Text>
                 </View>
                 <Text style={styles.priceAmount}>3,49 €</Text>
               </View>
 
               <View style={styles.infoCard}>
-                <Text style={styles.infoText}>
-                  📦 Délai estimé : 5 à 7 jours ouvrés{'\n'}
-                  🔒 Paiement sécurisé via Stripe
-                </Text>
+                <Text style={styles.infoText}>{t('postcard.deliveryInfo')}</Text>
               </View>
 
               {/* CTA Commande */}
@@ -456,13 +425,11 @@ export default function PostcardScreen() {
                 {isSending ? (
                   <ActivityIndicator color="#fff" />
                 ) : (
-                  <Text style={styles.orderBtnText}>💌 Commander — 3,49 €</Text>
+                  <Text style={styles.orderBtnText}>{t('postcard.orderBtn')}</Text>
                 )}
               </TouchableOpacity>
 
-              <Text style={styles.legalNote}>
-                En commandant, tu acceptes que l'adresse fournie soit transmise à notre partenaire d'impression.
-              </Text>
+              <Text style={styles.legalNote}>{t('postcard.legalNote')}</Text>
             </>
           )}
 
@@ -482,7 +449,7 @@ export default function PostcardScreen() {
               activeOpacity={0.85}
             >
               <Text style={styles.nextBtnText}>
-                {step === 1 ? 'Suivant — Adresse' : 'Suivant — Aperçu'}
+                {step === 1 ? t('postcard.nextToAddress') : t('postcard.nextToPreview')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -496,7 +463,7 @@ export default function PostcardScreen() {
 // ── Styles ────────────────────────────────────────────────────
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
 
     topbar: {
       flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',

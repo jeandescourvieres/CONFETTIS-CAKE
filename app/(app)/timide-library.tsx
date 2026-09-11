@@ -8,11 +8,13 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { TIMIDE_GROUPS, type TimideOccasion } from '../../src/constants/timideMessages';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 
 const ACCENT = '#6B7280';
 const ACCENT_LIGHT = '#F3F4F6';
 
 export default function TimideLibraryScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const { contactId, contactName, occasion } = useLocalSearchParams<{
@@ -47,9 +49,9 @@ export default function TimideLibraryScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>🫣 Le timide qui ose</Text>
+        <Text style={styles.topbarTitle}>{t('timideLib.topbarTitle')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -62,9 +64,9 @@ export default function TimideLibraryScreen() {
           <View style={[styles.heroBanner, { backgroundColor: ACCENT_LIGHT, borderWidth: 1.5, borderColor: ACCENT + '40' }]}>
             <Text style={{ fontSize: 28 }}>🫣</Text>
             <View style={{ flex: 1 }}>
-              <Text style={[styles.heroTitle, { color: ACCENT }]}>Je dis enfin des trucs</Text>
+              <Text style={[styles.heroTitle, { color: ACCENT }]}>{t('timideLib.heroTitle')}</Text>
               <Text style={[styles.heroSub, { color: C.onSurfaceVariant }]}>
-                {group.label} · {group.messages.length} messages · pour {firstName}
+                {group.label} · {t('msgLib.messagesCount', { count: group.messages.length })} {t('msgLib.for', { role: firstName })}
               </Text>
             </View>
           </View>
@@ -80,10 +82,10 @@ export default function TimideLibraryScreen() {
               </Text>
               <View style={styles.msgBtnRow}>
                 <TouchableOpacity onPress={() => setPreviewText(item.text)} activeOpacity={0.75}>
-                  <Text style={[styles.seeMoreBtn, { color: ACCENT }]}>👁️ Voir en entier</Text>
+                  <Text style={[styles.seeMoreBtn, { color: ACCENT }]}>{t('msgLib.viewBtn')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={[styles.useBtn, { backgroundColor: ACCENT }]} onPress={() => useMessage(item.text)} activeOpacity={0.85}>
-                  <Text style={styles.useBtnText}>✉️ Utiliser ›</Text>
+                  <Text style={styles.useBtnText}>{t('msgLib.useBtn')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -94,19 +96,19 @@ export default function TimideLibraryScreen() {
       <Modal visible={!!previewText} transparent animationType="slide" onRequestClose={() => setPreviewText(null)}>
         <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setPreviewText(null)}>
           <TouchableOpacity activeOpacity={1} style={[styles.modalCard, { backgroundColor: C.surface }]}>
-            <Text style={[styles.modalTitle, { color: C.onSurface }]}>📄 Message complet</Text>
+            <Text style={[styles.modalTitle, { color: C.onSurface }]}>{t('msgLib.modalTitle')}</Text>
             <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
               <Text style={[styles.modalText, { color: C.onSurface }]}>{previewText ? fillMessage(previewText) : ''}</Text>
             </ScrollView>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
               <TouchableOpacity style={[styles.modalBtn, { borderColor: C.outline, flex: 1 }]} onPress={() => setPreviewText(null)}>
-                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>Fermer</Text>
+                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>{t('msgLib.close')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.modalBtn, { backgroundColor: ACCENT, flex: 1 }]}
-                onPress={() => { const t = previewText; setPreviewText(null); if (t) useMessage(t); }}
+                onPress={() => { const msgText = previewText; setPreviewText(null); if (msgText) useMessage(msgText); }}
               >
-                <Text style={[styles.modalBtnText, { color: '#fff' }]}>✉️ Utiliser ›</Text>
+                <Text style={[styles.modalBtnText, { color: '#fff' }]}>{t('msgLib.useBtn')}</Text>
               </TouchableOpacity>
             </View>
           </TouchableOpacity>

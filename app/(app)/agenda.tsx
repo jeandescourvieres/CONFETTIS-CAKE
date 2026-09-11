@@ -41,7 +41,7 @@ const FILTER_EMOJI: Record<FilterType, string> = {
 };
 
 export default function AgendaScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -122,7 +122,7 @@ export default function AgendaScreen() {
   };
 
   const formatDate = (d: Date) =>
-    d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    d.toLocaleDateString(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -236,7 +236,7 @@ export default function AgendaScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     header: {
       flexDirection: 'row',
       alignItems: 'center',

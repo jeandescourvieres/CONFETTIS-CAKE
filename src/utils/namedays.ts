@@ -186,6 +186,7 @@ export const FRENCH_NAMEDAYS: Record<string, string[]> = {
   "07-13": ["Henri"],
   "07-14": ["Camille"],
   "07-15": ["Bonaventure"],
+  "07-16": ["Nadège"],
   "07-17": ["Charlotte"],
   "07-18": ["Frédéric"],
   "07-19": ["Macrine"],

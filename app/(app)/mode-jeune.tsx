@@ -10,6 +10,7 @@ import { useContacts } from '../../src/hooks/useContacts';
 import { getAge } from '../../src/utils/dateHelpers';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 import type { Contact } from '../../src/types/models';
 
 // ── Catégories disponibles ────────────────────────────────────────────────────
@@ -17,107 +18,98 @@ import type { Contact } from '../../src/types/models';
 type CategoryConfig = {
   id: string;
   emoji: string;
-  title: string;
-  sub: string;
   count: number;
   color: string;
   bgColor: string;
-  section: string;
+  sectionId: string;
   route: string;
   getParams: (c: Contact) => Record<string, string>;
 };
 
+// Les libellés (titres, sous-titres, sections, labels) sont traduits au rendu
+// via t('modeJeune.categories.<id>.*'), t('modeJeune.sections.<id>') et
+// t('modeJeune.occasionLabels.<key>').
 const CATEGORIES: CategoryConfig[] = [
   // Anniversaire
   {
-    id: 'b_ado', emoji: '🎂', title: 'Anniversaire 13-17 ans',
-    sub: '6 ambiances · fête entre amis ados', count: 120,
-    color: '#7C3AED', bgColor: '#F3EFFF', section: '🎂 Son anniv — les textes qui font vraiment la différence',
+    id: 'b_ado', emoji: '🎂', count: 120,
+    color: '#7C3AED', bgColor: '#F3EFFF', sectionId: 'anniv',
     route: '/(app)/youth-message-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c), occasion: 'birthday', contactAge: '15' }),
   },
   {
-    id: 'b_young', emoji: '🎂', title: 'Anniversaire 18-25 ans',
-    sub: '6 ambiances · jeunes adultes', count: 120,
-    color: '#6D28D9', bgColor: '#EDE9FE', section: '🎂 Son anniv — les textes qui font vraiment la différence',
+    id: 'b_young', emoji: '🎂', count: 120,
+    color: '#6D28D9', bgColor: '#EDE9FE', sectionId: 'anniv',
     route: '/(app)/youth-message-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c), occasion: 'birthday', contactAge: '20' }),
   },
   // Fête du prénom
   {
-    id: 'n_ado', emoji: '🌸', title: 'Bonne fête 13-17 ans',
-    sub: '6 ambiances · fête du prénom ado', count: 120,
-    color: '#DB2777', bgColor: '#FDF2F8', section: '🌸 Bonne fête — deux mots qui changent une journée',
+    id: 'n_ado', emoji: '🌸', count: 120,
+    color: '#DB2777', bgColor: '#FDF2F8', sectionId: 'fete',
     route: '/(app)/youth-message-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c), occasion: 'nameday', contactAge: '15' }),
   },
   {
-    id: 'n_young', emoji: '🌸', title: 'Bonne fête 18-25 ans',
-    sub: '6 ambiances · jeunes adultes', count: 120,
-    color: '#BE185D', bgColor: '#FCE7F3', section: '🌸 Bonne fête — deux mots qui changent une journée',
+    id: 'n_young', emoji: '🌸', count: 120,
+    color: '#BE185D', bgColor: '#FCE7F3', sectionId: 'fete',
     route: '/(app)/youth-message-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c), occasion: 'nameday', contactAge: '20' }),
   },
   // Occasions
   {
-    id: 'grad', emoji: '🎓', title: 'Diplôme · Bac · Brevet',
-    sub: '5 angles · ados 13-17 ans', count: 100,
-    color: '#059669', bgColor: '#ECFDF5', section: '🎓 Les grandes étapes de la vie',
+    id: 'grad', emoji: '🎓', count: 100,
+    color: '#059669', bgColor: '#ECFDF5', sectionId: 'etapes',
     route: '/(app)/youth-message-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c), occasion: 'graduation', contactAge: '15' }),
   },
   {
-    id: 'job', emoji: '💼', title: 'Premier job · Stage',
-    sub: '5 angles · 18-25 ans', count: 100,
-    color: '#0284C7', bgColor: '#EFF6FF', section: '🎓 Les grandes étapes de la vie',
+    id: 'job', emoji: '💼', count: 100,
+    color: '#0284C7', bgColor: '#EFF6FF', sectionId: 'etapes',
     route: '/(app)/youth-message-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c), occasion: 'first_job', contactAge: '22' }),
   },
   {
-    id: 'parent', emoji: '🫂', title: 'Ado → Parent · Anniversaire',
-    sub: '5 ambiances · un ado écrit à son parent', count: 100,
-    color: '#D97706', bgColor: '#FFFBEB', section: '🎓 Les grandes étapes de la vie',
+    id: 'parent', emoji: '🫂', count: 100,
+    color: '#D97706', bgColor: '#FFFBEB', sectionId: 'etapes',
     route: '/(app)/ado-parent-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c), contactCivilite: c.civilite ?? '' }),
   },
   // Nouvelles occasions
   {
-    id: 'cremaillere', emoji: '🏠', title: 'Crémaillère · Premier appart',
-    sub: '5 ambiances · bienvenue chez toi', count: 100,
-    color: '#7C3AED', bgColor: '#EDE9FE', section: '🏠 Les tournants qu\'on n\'oublie pas',
+    id: 'cremaillere', emoji: '🏠', count: 100,
+    color: '#7C3AED', bgColor: '#EDE9FE', sectionId: 'tournants',
     route: '/(app)/cremaillere-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c) }),
   },
   {
-    id: 'depart', emoji: '✈️', title: 'Départ à l\'étranger · Erasmus',
-    sub: '5 ambiances · l\'ami qui part', count: 100,
-    color: '#0EA5E9', bgColor: '#E0F2FE', section: '🏠 Les tournants qu\'on n\'oublie pas',
+    id: 'depart', emoji: '✈️', count: 100,
+    color: '#0EA5E9', bgColor: '#E0F2FE', sectionId: 'tournants',
     route: '/(app)/depart-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c) }),
   },
   {
-    id: '18ans', emoji: '🔞', title: '18 ans · La majorité',
-    sub: '5 ambiances · occasion à part entière', count: 100,
-    color: '#F59E0B', bgColor: '#FFFBEB', section: '🏠 Les tournants qu\'on n\'oublie pas',
+    id: '18ans', emoji: '🔞', count: 100,
+    color: '#F59E0B', bgColor: '#FFFBEB', sectionId: 'tournants',
     route: '/(app)/dix-huit-ans-library',
     getParams: (c) => ({ contactId: c.id, contactName: firstName(c) }),
   },
 ];
 
 const DETESTE_ITEMS = [
-  { id: 'dt_b', emoji: '🎂', label: 'Anniversaire', occasion: 'birthday' },
-  { id: 'dt_n', emoji: '🌸', label: 'Fête du prénom', occasion: 'nameday' },
-  { id: 'dt_g', emoji: '🎓', label: 'Diplôme', occasion: 'graduation' },
-  { id: 'dt_j', emoji: '💼', label: 'Premier job', occasion: 'first_job' },
-  { id: 'dt_p', emoji: '🫂', label: 'Ado → Parent', occasion: 'ado_parent' },
+  { id: 'dt_b', emoji: '🎂', labelKey: 'birthday', occasion: 'birthday' },
+  { id: 'dt_n', emoji: '🌸', labelKey: 'nameday', occasion: 'nameday' },
+  { id: 'dt_g', emoji: '🎓', labelKey: 'graduation', occasion: 'graduation' },
+  { id: 'dt_j', emoji: '💼', labelKey: 'firstJob', occasion: 'first_job' },
+  { id: 'dt_p', emoji: '🫂', labelKey: 'adoParent', occasion: 'ado_parent' },
 ];
 
 const TIMIDE_ITEMS = [
-  { id: 'tm_b', emoji: '🎂', label: 'Anniversaire', occasion: 'birthday' },
-  { id: 'tm_n', emoji: '🌸', label: 'Fête du prénom', occasion: 'nameday' },
-  { id: 'tm_g', emoji: '🎓', label: 'Diplôme', occasion: 'graduation' },
-  { id: 'tm_d', emoji: '✈️', label: 'Départ', occasion: 'departure' },
-  { id: 'tm_c', emoji: '🏠', label: 'Crémaillère', occasion: 'cremaillere' },
+  { id: 'tm_b', emoji: '🎂', labelKey: 'birthday', occasion: 'birthday' },
+  { id: 'tm_n', emoji: '🌸', labelKey: 'nameday', occasion: 'nameday' },
+  { id: 'tm_g', emoji: '🎓', labelKey: 'graduation', occasion: 'graduation' },
+  { id: 'tm_d', emoji: '✈️', labelKey: 'departure', occasion: 'departure' },
+  { id: 'tm_c', emoji: '🏠', labelKey: 'cremaillere', occasion: 'cremaillere' },
 ];
 
 function firstName(c: Contact) {
@@ -135,6 +127,7 @@ function ContactPicker({
   onSelect: (c: Contact) => void;
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   const C = useColors();
   const { data: contacts = [] } = useContacts();
   const [search, setSearch] = useState('');
@@ -148,12 +141,12 @@ function ContactPicker({
       <TouchableOpacity style={pickerStyles.overlay} activeOpacity={1} onPress={onClose}>
         <TouchableOpacity activeOpacity={1} style={[pickerStyles.sheet, { backgroundColor: C.background }]}>
           <View style={pickerStyles.handle} />
-          <Text style={[pickerStyles.title, { color: C.onSurface }]}>Pour qui est ce message ?</Text>
+          <Text style={[pickerStyles.title, { color: C.onSurface }]}>{t('modeJeune.pickerTitle')}</Text>
           <TextInput
             style={[pickerStyles.input, { backgroundColor: C.surface, color: C.onSurface }]}
             value={search}
             onChangeText={setSearch}
-            placeholder="Rechercher un contact..."
+            placeholder={t('modeJeune.pickerPlaceholder')}
             placeholderTextColor={Colors.outlineVariant}
             autoFocus
           />
@@ -177,7 +170,7 @@ function ContactPicker({
                   <Text style={[pickerStyles.rowName, { color: C.onSurface }]}>{firstName(c)}</Text>
                   {c.birthday && (
                     <Text style={[pickerStyles.rowSub, { color: C.onSurfaceVariant }]}>
-                      {(() => { const a = getAge(c.birthday!, false); return a !== null ? `${a} ans` : ''; })()}
+                      {(() => { const a = getAge(c.birthday!, false); return a !== null ? t('modeJeune.years', { count: a }) : ''; })()}
                     </Text>
                   )}
                 </View>
@@ -194,6 +187,7 @@ function ContactPicker({
 // ── Main Screen ───────────────────────────────────────────────────────────────
 
 export default function ModeJeuneScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const { preselectedContactId } = useLocalSearchParams<{ preselectedContactId?: string }>();
@@ -261,8 +255,8 @@ export default function ModeJeuneScreen() {
   const sections = useMemo(() => {
     const map = new Map<string, CategoryConfig[]>();
     for (const cat of CATEGORIES) {
-      if (!map.has(cat.section)) map.set(cat.section, []);
-      map.get(cat.section)!.push(cat);
+      if (!map.has(cat.sectionId)) map.set(cat.sectionId, []);
+      map.get(cat.sectionId)!.push(cat);
     }
     return Array.from(map.entries());
   }, []);
@@ -274,9 +268,9 @@ export default function ModeJeuneScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{'‹ '}{t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>😎 Mode Jeune</Text>
+        <Text style={styles.topbarTitle}>{t('modeJeune.title')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -288,16 +282,16 @@ export default function ModeJeuneScreen() {
           style={styles.hero}
         >
           <Text style={styles.heroEmoji}>😎</Text>
-          <Text style={styles.heroTitle}>Mode Jeune</Text>
+          <Text style={styles.heroTitle}>{t('modeJeune.title')}</Text>
           <Text style={styles.heroSub}>
-            {totalMessages} messages dans le vrai style ado et jeune adulte
+            {t('modeJeune.heroSub', { count: totalMessages })}
           </Text>
         </LinearGradient>
 
         {/* Sections catégories */}
-        {sections.map(([sectionTitle, cats]) => (
-          <View key={sectionTitle} style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: C.onSurface }]}>{sectionTitle}</Text>
+        {sections.map(([sectionId, cats]) => (
+          <View key={sectionId} style={styles.section}>
+            <Text style={[styles.sectionTitle, { color: C.onSurface }]}>{t(`modeJeune.sections.${sectionId}`)}</Text>
             {cats.map((cat) => (
               <TouchableOpacity
                 key={cat.id}
@@ -307,8 +301,8 @@ export default function ModeJeuneScreen() {
               >
                 <Text style={styles.catEmoji}>{cat.emoji}</Text>
                 <View style={{ flex: 1 }}>
-                  <Text style={[styles.catTitle, { color: cat.color }]}>{cat.title}</Text>
-                  <Text style={[styles.catSub, { color: C.onSurfaceVariant }]}>{cat.sub}</Text>
+                  <Text style={[styles.catTitle, { color: cat.color }]}>{t(`modeJeune.categories.${cat.id}.title`)}</Text>
+                  <Text style={[styles.catSub, { color: C.onSurfaceVariant }]}>{t(`modeJeune.categories.${cat.id}.sub`)}</Text>
                 </View>
                 <View style={[styles.catBadge, { backgroundColor: cat.color }]}>
                   <Text style={styles.catBadgeText}>{cat.count}</Text>
@@ -321,10 +315,10 @@ export default function ModeJeuneScreen() {
 
         {/* Section Je déteste les messages */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: C.onSurface }]}>🙄 Je déteste les messages</Text>
+          <Text style={[styles.sectionTitle, { color: C.onSurface }]}>{t('modeJeune.sectionDeteste')}</Text>
           <View style={[styles.destesteHero, { backgroundColor: '#F9FAFB', borderColor: '#D1D5DB', borderWidth: 1.5 }]}>
             <Text style={[styles.destesteDesc, { color: C.onSurfaceVariant }]}>
-              {"Pour ceux qui écrivent rarement — mais quand ils écrivent, ça compte. 20 messages par occasion, sincères et sans fioriture."}
+              {t('modeJeune.destesteDesc')}
             </Text>
           </View>
           <View style={styles.destesteGrid}>
@@ -336,7 +330,7 @@ export default function ModeJeuneScreen() {
                 activeOpacity={0.82}
               >
                 <Text style={styles.destesteEmoji}>{item.emoji}</Text>
-                <Text style={[styles.destesteLabel, { color: C.onSurface }]} numberOfLines={2}>{item.label}</Text>
+                <Text style={[styles.destesteLabel, { color: C.onSurface }]} numberOfLines={2}>{t(`modeJeune.occasionLabels.${item.labelKey}`)}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -344,10 +338,10 @@ export default function ModeJeuneScreen() {
 
         {/* Section Timide qui ose */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: C.onSurface }]}>🫣 Le timide qui ose</Text>
+          <Text style={[styles.sectionTitle, { color: C.onSurface }]}>{t('modeJeune.sectionTimide')}</Text>
           <View style={[styles.destesteHero, { backgroundColor: '#F9FAFB', borderColor: '#D1D5DB', borderWidth: 1.5 }]}>
             <Text style={[styles.destesteDesc, { color: C.onSurfaceVariant }]}>
-              {"Je dis pas souvent des trucs — mais là je le fais. 20 messages par occasion, sincères et un peu maladroits, comme la vraie vie."}
+              {t('modeJeune.timideDesc')}
             </Text>
           </View>
           <View style={styles.destesteGrid}>
@@ -359,7 +353,7 @@ export default function ModeJeuneScreen() {
                 activeOpacity={0.82}
               >
                 <Text style={styles.destesteEmoji}>{item.emoji}</Text>
-                <Text style={[styles.destesteLabel, { color: C.onSurface }]} numberOfLines={2}>{item.label}</Text>
+                <Text style={[styles.destesteLabel, { color: C.onSurface }]} numberOfLines={2}>{t(`modeJeune.occasionLabels.${item.labelKey}`)}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -368,7 +362,7 @@ export default function ModeJeuneScreen() {
         {/* Footer */}
         <View style={styles.footer}>
           <Text style={[styles.footerText, { color: C.onSurfaceVariant }]}>
-            {totalMessages} messages · mis à jour régulièrement
+            {t('modeJeune.footer', { count: totalMessages })}
           </Text>
         </View>
       </ScrollView>

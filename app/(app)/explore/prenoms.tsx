@@ -27,6 +27,7 @@ import { useColors } from '../../../src/hooks/useColors';
 import { NAME_MEANINGS } from '../../../src/utils/nameMeanings';
 import { calcNumerology, getNumerologyProfile } from '../../../src/utils/numerology';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
+import { useTranslation } from 'react-i18next';
 
 const SCREEN_W = Dimensions.get('window').width;
 
@@ -45,6 +46,7 @@ export default function ExplorePrenoms() {
   const router = useRouter();
   const { initialPrenom } = useLocalSearchParams<{ initialPrenom?: string }>();
   const C = useColors();
+  const { t, i18n } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
 
   const [query, setQuery] = useState('');
@@ -112,12 +114,12 @@ export default function ExplorePrenoms() {
 
     try {
       const { data } = await withTimeout(supabase.functions.invoke('name-meaning', { body: { name: trimmed, type: 'prénom' } }));
-      setMeaning(data?.meaning ?? 'Signification introuvable pour ce prénom.');
+      setMeaning(data?.meaning ?? t('explorePrenoms.meaningNotFound'));
     } catch (e: any) {
       if (e?.message === 'timeout') {
-        setError('Service temporairement indisponible — réessaie dans quelques secondes 🔄');
+        setError(t('explorePrenoms.errorTimeout'));
       } else {
-        setError('Impossible de charger la signification pour le moment.');
+        setError(t('explorePrenoms.errorGeneric'));
       }
     } finally {
       setIsLoading(false);
@@ -132,7 +134,7 @@ export default function ExplorePrenoms() {
   const handleShare = async () => {
     if (!currentName || !meaning) return;
     const numProfile = getNumerologyProfile(calcNumerology(currentName));
-    const text = `✨ Le prénom ${currentName}\n\n${meaning}\n\n🔢 Numérologie : ${numProfile.number} — ${numProfile.name}\n${numProfile.keywords.join(' · ')}\n\nVia ConfettiCake 🎂`;
+    const text = t('explorePrenoms.shareMsg', { name: currentName, meaning, number: numProfile.number, numName: numProfile.name, keywords: numProfile.keywords.join(' · ') });
     await Share.share({ message: text });
   };
 
@@ -145,9 +147,9 @@ export default function ExplorePrenoms() {
         {/* Topbar */}
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+            <Text style={[styles.backLinkText, { color: C.primary }]}>{t('explorePrenoms.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Explorer les prénoms</Text>
+          <Text style={styles.topbarTitle}>{t('explorePrenoms.title')}</Text>
           <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
             <Text style={styles.helpBtnText}>ℹ️</Text>
           </TouchableOpacity>
@@ -157,15 +159,8 @@ export default function ExplorePrenoms() {
 
           {/* Intro */}
           <FeatureIntroCard
-            introText={"Derrière chaque prénom se cache un monde 🌟 Origine, histoire, signification, traits de caractère, personnalités célèbres... mais aussi une vibration numérologique unique qui révèle une facette cachée de la personnalité 🔢 Tape n'importe quel prénom et laisse-toi surprendre par la richesse de ce qui se cache derrière un prénom qui accompagne une personne toute sa vie ✨"}
-            modeEmploiLines={[
-              "🔍 Saisis n'importe quel prénom et appuie sur Découvrir",
-              "📖 Consulte la fiche complète : origine, langue, genre, date de fête, signification, traits, célébrités",
-              "📊 Fais défiler pour voir la courbe de popularité depuis 1900 (données INSEE)",
-              "🔢 Découvre la signification numérologique du prénom",
-              "💫 Partage la fiche via le bouton Partager",
-              "🌸 Suggestions : Emma, Lucas, Jade, Léo, Anaïs, Théo",
-            ]}
+            introText={t('explorePrenoms.introText')}
+            modeEmploiLines={t('explorePrenoms.modeEmploiLines', { returnObjects: true }) as string[]}
           />
 
           {/* Barre de recherche */}
@@ -174,7 +169,7 @@ export default function ExplorePrenoms() {
               style={styles.searchInput}
               value={query}
               onChangeText={setQuery}
-              placeholder="Saisir un prénom..."
+              placeholder={t('explorePrenoms.placeholder')}
               placeholderTextColor={Colors.outlineVariant}
               autoCapitalize="words"
               returnKeyType="search"
@@ -188,14 +183,14 @@ export default function ExplorePrenoms() {
             >
               {isLoading
                 ? <ActivityIndicator size="small" color={Colors.white} />
-                : <Text style={styles.searchBtnText}>Découvrir</Text>}
+                : <Text style={styles.searchBtnText}>{t('explorePrenoms.searchBtn')}</Text>}
             </TouchableOpacity>
           </View>
 
           {/* Suggestions */}
           {!currentName && (
             <>
-              <Text style={styles.suggestionsLabel}>Suggestions</Text>
+              <Text style={styles.suggestionsLabel}>{t('explorePrenoms.suggestionsLabel')}</Text>
               <View style={styles.suggestionsRow}>
                 {SUGGESTIONS.map((s) => (
                   <TouchableOpacity
@@ -225,26 +220,21 @@ export default function ExplorePrenoms() {
               <View style={[styles.nameHeader, { backgroundColor: C.primaryContainer }]}>
                 <Text style={[styles.nameHeaderText, { color: C.primary }]}>{currentName}</Text>
                 <TouchableOpacity onPress={handleShare} style={[styles.shareBtn, { borderColor: C.primary }]}>
-                  <Text style={[styles.shareBtnText, { color: C.primary }]}>Partager 💫</Text>
+                  <Text style={[styles.shareBtnText, { color: C.primary }]}>{t('explorePrenoms.shareBtn')}</Text>
                 </TouchableOpacity>
               </View>
 
               {/* Signification */}
               <View style={styles.meaningCard}>
-                <Text style={styles.meaningTitle}>📖 Origine & Signification</Text>
+                <Text style={styles.meaningTitle}>{t('explorePrenoms.meaningTitle')}</Text>
                 <Text style={styles.meaningText}>{meaning}</Text>
               </View>
 
               {/* Numérologie — intro */}
               {numProfile && (
                 <FeatureIntroCard
-                  introText={"Et si les lettres de ce prénom en disaient plus long que tu ne le crois ? 🤔 La numérologie attribue une valeur numérique à chaque lettre et révèle à travers un chiffre unique la personnalité profonde et l'énergie vibratoire de celui qui porte ce prénom 🔢✨"}
-                  modeEmploiLines={[
-                    "🔢 Le chiffre vibratoire est calculé automatiquement",
-                    "✨ Le chiffre s'affiche avec son nom et sa couleur associée (ex : 5 — Le Libre)",
-                    "💫 Consulte les traits de caractère et la description détaillée de la personnalité",
-                    "🎯 Ajoute le nom de famille pour découvrir aussi le chiffre d'expression 🌟",
-                  ]}
+                  introText={t('explorePrenoms.numIntroText')}
+                  modeEmploiLines={t('explorePrenoms.numModeEmploiLines', { returnObjects: true }) as string[]}
                   accentColor={numProfile.color}
                 />
               )}
@@ -253,7 +243,7 @@ export default function ExplorePrenoms() {
               {numProfile && (
                 <View style={[styles.numCard, { borderLeftColor: numProfile.color }]}>
                   <View style={styles.numTitleRow}>
-                    <Text style={styles.numTitle}>🔢 Numérologie du prénom</Text>
+                    <Text style={styles.numTitle}>{t('explorePrenoms.numCardTitle')}</Text>
                     <TouchableOpacity onPress={() => setNumHelpVisible(true)} style={styles.inseeHelpBtn}>
                       <Text style={styles.inseeHelpBtnText}>ℹ️</Text>
                     </TouchableOpacity>
@@ -277,43 +267,34 @@ export default function ExplorePrenoms() {
                     ))}
                   </View>
                   <Text style={styles.numDesc}>{numProfile.description}</Text>
-                  <Text style={styles.numNote}>
-                    💡 {`J=${1}, E=${5}, A=${1}, N=${5} → 1+5+1+5 = 12 → 1+2 = 3 pour l'exemple JEAN`}
-                  </Text>
+                  <Text style={styles.numNote}>{t('explorePrenoms.numNote')}</Text>
                 </View>
               )}
 
               {/* ── Courbe de popularité INSEE ────────────────── */}
               <View style={styles.inseeSection}>
                 <View style={styles.inseeSectionHeader}>
-                  <Text style={styles.inseeSectionTitle}>📊 Popularité depuis 1900</Text>
+                  <Text style={styles.inseeSectionTitle}>{t('explorePrenoms.inseeTitle')}</Text>
                   <TouchableOpacity onPress={() => setInseeHelpVisible(true)} style={styles.inseeHelpBtn}>
                     <Text style={styles.inseeHelpBtnText}>ℹ️</Text>
                   </TouchableOpacity>
                 </View>
 
                 <FeatureIntroCard
-                  introText={"Chaque prénom a son moment de gloire 🌟 Certains ont traversé les siècles, d'autres ont explosé en quelques années avant de disparaître... Découvre l'histoire de popularité de ce prénom en France depuis 1900 grâce aux données officielles de l'INSEE 📊"}
-                  modeEmploiLines={[
-                    "📊 La courbe s'affiche automatiquement après la fiche du prénom",
-                    "📈 Chaque point représente le nombre de naissances par année depuis 1900",
-                    "👆 Appuie sur un point pour voir le nombre exact de naissances",
-                    "🌟 L'année la plus populaire est automatiquement mise en évidence",
-                  ]}
+                  introText={t('explorePrenoms.inseeIntroText')}
+                  modeEmploiLines={t('explorePrenoms.inseeModeEmploiLines', { returnObjects: true }) as string[]}
                 />
 
                 {isLoadingInsee && (
                   <View style={styles.inseeLoading}>
                     <ActivityIndicator size="small" color={C.primary} />
-                    <Text style={[styles.inseeLoadingText, { color: C.primary }]}>Chargement des données INSEE...</Text>
+                    <Text style={[styles.inseeLoadingText, { color: C.primary }]}>{t('explorePrenoms.inseeLoading')}</Text>
                   </View>
                 )}
 
                 {inseeNotFound && !isLoadingInsee && (
                   <View style={styles.inseeEmpty}>
-                    <Text style={styles.inseeEmptyText}>
-                      {"Ce prénom n'apparaît pas dans les données INSEE. Il peut être très rare, récent, ou avoir une orthographe non répertoriée."}
-                    </Text>
+                    <Text style={styles.inseeEmptyText}>{t('explorePrenoms.inseeNotFound')}</Text>
                   </View>
                 )}
 
@@ -348,8 +329,7 @@ export default function ExplorePrenoms() {
                       {inseePeakYear && (
                         <View style={styles.inseePeakBadge}>
                           <Text style={[styles.inseePeakText, { color: C.primary }]}>
-                            🏆 Année record : <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{inseePeakYear}</Text>
-                            {' '}({inseePeakCount?.toLocaleString('fr-FR')} naissances)
+                            {t('explorePrenoms.inseePeak', { year: inseePeakYear, count: inseePeakCount?.toLocaleString(i18n.language) })}
                           </Text>
                         </View>
                       )}
@@ -446,7 +426,7 @@ export default function ExplorePrenoms() {
                       {selectedPoint && (
                         <View style={[styles.inseeTooltip, { borderColor: C.primary }]}>
                           <Text style={[styles.inseeTooltipText, { color: C.primary }]}>
-                            {selectedPoint.year} — <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{selectedPoint.count.toLocaleString('fr-FR')}</Text> naissances
+                            {t('explorePrenoms.inseeTooltip', { year: selectedPoint.year, count: selectedPoint.count.toLocaleString(i18n.language) })}
                           </Text>
                         </View>
                       )}
@@ -457,12 +437,8 @@ export default function ExplorePrenoms() {
 
               {/* ── Partage de carte — intro ──────────────────── */}
               <FeatureIntroCard
-                introText={"Tu viens de découvrir quelque chose de beau sur ce prénom ? Ne le garde pas pour toi ! 😊 Transforme la signification d'un prénom en une attention unique et surprends ceux qui le portent 💛✨"}
-                modeEmploiLines={[
-                  "💫 Appuie sur le bouton Partager ci-dessous",
-                  "🎴 Le prénom, sa signification et sa numérologie sont inclus",
-                  "📲 Choisis ton appli et envoie !",
-                ]}
+                introText={t('explorePrenoms.shareIntroText')}
+                modeEmploiLines={t('explorePrenoms.shareModeEmploiLines', { returnObjects: true }) as string[]}
               />
 
               {/* Nouveau prénom */}
@@ -470,7 +446,7 @@ export default function ExplorePrenoms() {
                 style={[styles.newSearchBtn, { borderColor: C.primary }]}
                 onPress={() => { setCurrentName(null); setMeaning(null); setQuery(''); setError(null); setInseeData(null); setInseeNotFound(false); setSelectedPoint(null); }}
               >
-                <Text style={[styles.newSearchText, { color: C.primary }]}>🔍 Rechercher un autre prénom</Text>
+                <Text style={[styles.newSearchText, { color: C.primary }]}>{t('explorePrenoms.newSearchBtn')}</Text>
               </TouchableOpacity>
             </>
           )}
@@ -478,7 +454,7 @@ export default function ExplorePrenoms() {
           {isLoading && (
             <View style={styles.loadingCard}>
               <ActivityIndicator color={C.primary} size="large" />
-              <Text style={styles.loadingText}>Exploration en cours...</Text>
+              <Text style={styles.loadingText}>{t('explorePrenoms.loadingText')}</Text>
             </View>
           )}
 
@@ -488,7 +464,7 @@ export default function ExplorePrenoms() {
             activeOpacity={0.8}
             onPress={() => router.push('/(app)/explore/noms' as never)}
           >
-            <Text style={[styles.seeAlsoText, { color: C.primary }]}>🌍 Voir aussi : Explorer les noms de famille →</Text>
+            <Text style={[styles.seeAlsoText, { color: C.primary }]}>{t('explorePrenoms.seeAlsoBtn')}</Text>
           </TouchableOpacity>
 
           <View style={{ height: 40 }} />
@@ -500,16 +476,10 @@ export default function ExplorePrenoms() {
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setNumHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne la numérologie d'un prénom ? 🔢</Text>
-              <TouchableOpacity onPress={() => setNumHelpVisible(false)}><Text style={styles.helpModalClose}>Fermer ✕</Text></TouchableOpacity>
+              <Text style={styles.helpModalTitle}>{t('explorePrenoms.numHelpTitle')}</Text>
+              <TouchableOpacity onPress={() => setNumHelpVisible(false)}><Text style={styles.helpModalClose}>{t('explorePrenoms.helpClose')}</Text></TouchableOpacity>
             </View>
-            {[
-              { title: 'Le calcul', body: "Chaque lettre est convertie en chiffre. Les chiffres sont additionnés jusqu'à obtenir 1-9, sauf 11 et 22 (nombres maîtres)." },
-              { title: 'Exemple JEAN', body: "J=1, E=5, A=1, N=5 → 1+5+1+5 = 12 → 1+2 = 3 — Le Créatif" },
-              { title: 'Le chiffre vibratoire', body: "Révèle la personnalité profonde. Chaque chiffre a un nom et une couleur associés." },
-              { title: 'Le chiffre d\'expression', body: "Ajoute le nom de famille pour calculer le chiffre d'expression — révèle la mission de vie et le potentiel global." },
-              { title: 'Bon à savoir 💡', body: "Les accents sont ignorés (José = JOSE). Les prénoms composés sont calculés comme un seul prénom en ignorant le trait d'union !" },
-            ].map((s) => (
+            {(t('explorePrenoms.numHelpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -524,16 +494,10 @@ export default function ExplorePrenoms() {
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setInseeHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne la courbe de popularité ? 📊</Text>
-              <TouchableOpacity onPress={() => setInseeHelpVisible(false)}><Text style={styles.helpModalClose}>Fermer ✕</Text></TouchableOpacity>
+              <Text style={styles.helpModalTitle}>{t('explorePrenoms.inseeHelpTitle')}</Text>
+              <TouchableOpacity onPress={() => setInseeHelpVisible(false)}><Text style={styles.helpModalClose}>{t('explorePrenoms.helpClose')}</Text></TouchableOpacity>
             </View>
-            {[
-              { title: 'Les données INSEE', body: "La courbe est générée à partir des données officielles de l'INSEE qui recensent tous les prénoms donnés en France depuis 1900. C'est la source la plus fiable et la plus complète disponible !" },
-              { title: 'Lire la courbe', body: "Chaque point représente le nombre de naissances pour ce prénom cette année-là en France. Plus la courbe est haute, plus le prénom était populaire." },
-              { title: 'Explorer les données', body: "Appuie sur n'importe quel point de la courbe pour voir le nombre exact de naissances cette année-là." },
-              { title: 'L\'année pic', body: "L'année où le prénom a été le plus donné est automatiquement mise en évidence sur la courbe 🌟" },
-              { title: 'Bon à savoir 💡', body: "Si le prénom n'apparaît pas dans les données INSEE, un message t'en informe. Cela peut arriver pour les prénoms très rares ou très récents !" },
-            ].map((s) => (
+            {(t('explorePrenoms.inseeHelpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -552,19 +516,12 @@ export default function ExplorePrenoms() {
         >
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne Explorer les prénoms ? 🌟</Text>
+              <Text style={styles.helpModalTitle}>{t('explorePrenoms.helpTitle')}</Text>
               <TouchableOpacity onPress={() => setHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('explorePrenoms.helpClose')}</Text>
               </TouchableOpacity>
             </View>
-            {[
-              { title: 'Rechercher un prénom', body: "Saisis n'importe quel prénom dans le champ de recherche et appuie sur Découvrir. Tu peux aussi appuyer sur l'une des suggestions pour démarrer rapidement." },
-              { title: 'La fiche complète', body: "Pour chaque prénom tu découvres son origine, sa langue, son genre, sa date de fête, sa signification poétique, ses traits de caractère, ses personnalités célèbres et une anecdote." },
-              { title: 'La courbe de popularité', body: "Fais défiler vers le bas pour voir comment le prénom a évolué en France depuis 1900 grâce aux données officielles de l'INSEE 📊" },
-              { title: 'La numérologie', body: "Découvre la vibration numérologique du prénom — son chiffre, sa couleur et ce qu'il révèle de la personnalité 🔢" },
-              { title: 'Partager', body: "Appuie sur le bouton Partager pour générer une jolie carte avec le prénom et sa signification et l'envoyer à tes proches 💛" },
-              { title: 'Bon à savoir 💡', body: "Tu peux rechercher n'importe quel prénom — français, étranger, composé... Confetticake gère tous les prénoms en alphabet latin !" },
-            ].map((s) => (
+            {(t('explorePrenoms.helpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -579,7 +536,7 @@ export default function ExplorePrenoms() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
 
   topbar: {
     flexDirection: 'row',

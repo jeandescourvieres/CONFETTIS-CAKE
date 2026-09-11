@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
@@ -54,6 +55,7 @@ interface CompatResult {
 export default function CompatIndexScreen() {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t } = useTranslation();
 
   // Pré-remplissage depuis les paramètres URL (ex: depuis la fiche contact)
   const { preA = '', nomA = '' } = useLocalSearchParams<{ preA?: string; nomA?: string }>();
@@ -102,29 +104,25 @@ export default function CompatIndexScreen() {
           keyboardDismissMode="interactive"
         >
           {/* ── Header ──────────────────────────────────── */}
-          <Text style={styles.title}>💑 Compatibilité</Text>
-          <Text style={styles.subtitle}>
-            Saisis deux prénoms (et noms facultatifs) pour découvrir votre compatibilité numérologique ✨
-          </Text>
+          <Text style={styles.title}>{t('compat.title')}</Text>
+          <Text style={styles.subtitle}>{t('compat.subtitle')}</Text>
 
           {/* ── Intro ───────────────────────────────────── */}
           <View style={styles.introCard}>
-            <Text style={styles.introTitle}>💡 Comment ça marche ?</Text>
-            <Text style={styles.introText}>
-              {'La compatibilité est calculée par numérologie : chaque lettre de vos prénoms (et noms) est converti en chiffre selon la méthode de Pythagore. La somme des valeurs donne un score unique entre 0 et 100.\n\nPlus le score est élevé, plus l\'harmonie vibratoire entre les deux personnes est forte — que ce soit en amour, en amitié ou en travail.'}
-            </Text>
+            <Text style={styles.introTitle}>{t('compat.introTitle')}</Text>
+            <Text style={styles.introText}>{t('compat.introText')}</Text>
           </View>
 
           {/* ── Formulaire ──────────────────────────────── */}
           <View style={styles.form}>
             {/* Personne A */}
             <View style={[styles.personCard, { borderColor: C.primary }]}>
-              <Text style={[styles.personLabel, { color: C.primary }]}>✦ Personne 1</Text>
+              <Text style={[styles.personLabel, { color: C.primary }]}>{t('compat.person1')}</Text>
               <TextInput
                 style={styles.input}
                 value={firstNameA}
                 onChangeText={setFirstNameA}
-                placeholder="Prénom *"
+                placeholder={t('compat.placeholderFirstName')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="words"
                 autoCorrect={false}
@@ -133,7 +131,7 @@ export default function CompatIndexScreen() {
                 style={[styles.input, { marginTop: 8 }]}
                 value={lastNameA}
                 onChangeText={setLastNameA}
-                placeholder="Nom (facultatif)"
+                placeholder={t('compat.placeholderLastName')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="words"
                 autoCorrect={false}
@@ -144,12 +142,12 @@ export default function CompatIndexScreen() {
 
             {/* Personne B */}
             <View style={[styles.personCard, { borderColor: C.primary }]}>
-              <Text style={[styles.personLabel, { color: C.primary }]}>✦ Personne 2</Text>
+              <Text style={[styles.personLabel, { color: C.primary }]}>{t('compat.person2')}</Text>
               <TextInput
                 style={styles.input}
                 value={firstNameB}
                 onChangeText={setFirstNameB}
-                placeholder="Prénom *"
+                placeholder={t('compat.placeholderFirstName')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="words"
                 autoCorrect={false}
@@ -158,7 +156,7 @@ export default function CompatIndexScreen() {
                 style={[styles.input, { marginTop: 8 }]}
                 value={lastNameB}
                 onChangeText={setLastNameB}
-                placeholder="Nom (facultatif)"
+                placeholder={t('compat.placeholderLastName')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="words"
                 autoCorrect={false}
@@ -222,7 +220,7 @@ export default function CompatIndexScreen() {
               {/* Score expression (si noms renseignés) */}
               {(lastNameA.trim() || lastNameB.trim()) && result.exprA !== result.numA || result.exprB !== result.numB ? (
                 <View style={styles.exprCard}>
-                  <Text style={styles.exprTitle}>🔡 Compatibilité d'expression (prénom + nom)</Text>
+                  <Text style={styles.exprTitle}>{t('compat.exprTitle')}</Text>
                   <View style={styles.exprRow}>
                     <View style={styles.exprChip}>
                       <Text style={styles.exprChipName}>
@@ -246,7 +244,7 @@ export default function CompatIndexScreen() {
 
               {/* Profils détaillés */}
               <View style={styles.profilesSection}>
-                <Text style={styles.profilesTitle}>Profils numériques</Text>
+                <Text style={styles.profilesTitle}>{t('compat.profilesTitle')}</Text>
                 {[
                   { name: firstNameA.trim(), profile: result.profileA },
                   { name: firstNameB.trim(), profile: result.profileB },
@@ -273,9 +271,7 @@ export default function CompatIndexScreen() {
           {!canCompute && (
             <View style={styles.placeholder}>
               <Text style={styles.placeholderEmoji}>💑</Text>
-              <Text style={styles.placeholderText}>
-                Saisis au moins deux prénoms pour découvrir votre compatibilité
-              </Text>
+              <Text style={styles.placeholderText}>{t('compat.placeholderHint')}</Text>
             </View>
           )}
 
@@ -289,7 +285,7 @@ export default function CompatIndexScreen() {
 // ── Styles ────────────────────────────────────────────────────────────────────
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     scroll: { paddingHorizontal: Spacing[4], paddingTop: Spacing[4], gap: 20 },
 
     title: {

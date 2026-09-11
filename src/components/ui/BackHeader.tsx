@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing } from '@constants/theme';
 import { useColors } from '../../hooks/useColors';
 
@@ -14,6 +15,7 @@ interface Props {
 export function BackHeader({ title, onBack, rightElement, fallback = '/(app)/' }: Props) {
   const router = useRouter();
   const C = useColors();
+  const { t } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { backTo } = useLocalSearchParams<{ backTo?: string }>();
 
@@ -29,7 +31,7 @@ export function BackHeader({ title, onBack, rightElement, fallback = '/(app)/' }
   return (
     <View style={styles.topbar}>
       <TouchableOpacity onPress={handleBack} style={styles.backBtn}>
-        <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+        <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
       </TouchableOpacity>
       <Text style={styles.title}>{title}</Text>
       {rightElement ?? <View style={styles.placeholder} />}
@@ -41,6 +43,7 @@ export function BackHeader({ title, onBack, rightElement, fallback = '/(app)/' }
 export function BackButton({ onPress, fallback = '/(app)/' }: { onPress?: () => void; fallback?: string }) {
   const router = useRouter();
   const C = useColors();
+  const { t } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
 
   const handleBack = onPress ?? (() => {
@@ -53,7 +56,7 @@ export function BackButton({ onPress, fallback = '/(app)/' }: { onPress?: () => 
 
   return (
     <TouchableOpacity onPress={handleBack} style={styles.backBtn}>
-      <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+      <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
     </TouchableOpacity>
   );
 }

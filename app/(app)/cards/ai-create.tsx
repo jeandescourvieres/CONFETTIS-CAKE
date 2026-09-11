@@ -15,34 +15,35 @@ import { Avatar } from '../../../src/components/ui/Avatar';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 import type { Contact } from '../../../src/types/models';
 import type { Occasion } from '../../../src/stores/createStore';
 
 // ── Occasions ─────────────────────────────────────────────────────────────────
 type CardOccasion = Occasion | 'birthday_late' | 'weekend' | 'courage';
 
-const CARD_OCCASIONS: { value: CardOccasion; label: string; emoji: string }[] = [
-  { value: 'birthday',      label: 'Anniversaire',        emoji: '🎂' },
-  { value: 'birthday_late', label: 'Anniv en retard 😅',  emoji: '⏰' },
-  { value: 'nameday',       label: 'Fête de prénom',      emoji: '🌸' },
-  { value: 'birth',         label: 'Naissance',           emoji: '👶' },
-  { value: 'baptism',       label: 'Baptême',             emoji: '🕊️' },
-  { value: 'communion',     label: 'Communion',           emoji: '🙏' },
-  { value: 'engagement',    label: 'Fiançailles',         emoji: '💍' },
-  { value: 'wedding',       label: 'Mariage',             emoji: '💒' },
-  { value: 'graduation',    label: 'Diplôme',             emoji: '🎓' },
-  { value: 'promotion',     label: 'Promotion',           emoji: '🎉' },
-  { value: 'retirement',    label: 'Retraite',            emoji: '🌅' },
-  { value: 'newyear',       label: 'Nouvel An',           emoji: '🎆' },
-  { value: 'christmas',     label: 'Noël',                emoji: '🎄' },
-  { value: 'easter',        label: 'Pâques',              emoji: '🐣' },
-  { value: 'valentines',    label: 'Saint-Valentin',      emoji: '💝' },
-  { value: 'mothersday',    label: 'Fête des mères',      emoji: '👩' },
-  { value: 'fathersday',    label: 'Fête des pères',      emoji: '👨' },
-  { value: 'halloween',     label: 'Halloween',           emoji: '🎃' },
-  { value: 'support',       label: 'Soutien',             emoji: '🤍' },
-  { value: 'weekend',       label: 'Bon weekend',         emoji: '🌞' },
-  { value: 'courage',       label: 'Bon courage',         emoji: '💪' },
+const CARD_OCCASIONS: { value: CardOccasion; emoji: string }[] = [
+  { value: 'birthday',      emoji: '🎂' },
+  { value: 'birthday_late', emoji: '⏰' },
+  { value: 'nameday',       emoji: '🌸' },
+  { value: 'birth',         emoji: '👶' },
+  { value: 'baptism',       emoji: '🕊️' },
+  { value: 'communion',     emoji: '🙏' },
+  { value: 'engagement',    emoji: '💍' },
+  { value: 'wedding',       emoji: '💒' },
+  { value: 'graduation',    emoji: '🎓' },
+  { value: 'promotion',     emoji: '🎉' },
+  { value: 'retirement',    emoji: '🌅' },
+  { value: 'newyear',       emoji: '🎆' },
+  { value: 'christmas',     emoji: '🎄' },
+  { value: 'easter',        emoji: '🐣' },
+  { value: 'valentines',    emoji: '💝' },
+  { value: 'mothersday',    emoji: '👩' },
+  { value: 'fathersday',    emoji: '👨' },
+  { value: 'halloween',     emoji: '🎃' },
+  { value: 'support',       emoji: '🤍' },
+  { value: 'weekend',       emoji: '🌞' },
+  { value: 'courage',       emoji: '💪' },
 ];
 
 // ── Styles visuels par occasion (avec mood pour filtrer les templates) ─────────
@@ -234,6 +235,7 @@ const DEFAULT_STYLES: CardStyle[] = [
 type BirthdayDisplayOption = 'name' | 'age' | 'both' | 'none';
 
 export default function AICardCreateScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -297,7 +299,7 @@ export default function AICardCreateScreen() {
       });
       setMessage(content);
     } catch {
-      Alert.alert('Erreur', 'La génération du message a échoué. Réessaie.');
+      Alert.alert(t('common.error'), t('aiCards.errGenerating'));
     } finally {
       setIsGenerating(false);
     }
@@ -358,7 +360,7 @@ export default function AICardCreateScreen() {
         },
       } as never);
     } catch {
-      Alert.alert('Erreur', 'Impossible de trouver une carte pour cette occasion. Réessaie.');
+      Alert.alert(t('common.error'), t('aiCards.errCard'));
       setIsGeneratingCard(false);
     }
   }, [selectedContact, selectedOccasion, birthdayDisplay, firstName, message, language, router]);
@@ -377,14 +379,14 @@ export default function AICardCreateScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={goBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('common.back')}</Text>
         </TouchableOpacity>
         <View style={styles.headerCenter}>
-          <Text style={styles.title}>Carte IA personnalisée</Text>
-          <Text style={styles.stepIndicator}>Étape {step} / 5</Text>
+          <Text style={styles.title}>{t('aiCards.title')}</Text>
+          <Text style={styles.stepIndicator}>{t('aiCards.step', { step })}</Text>
         </View>
         <HelpModal
-          title="Comment créer ta carte IA ?"
+          title={t('aiCards.helpTitle')}
           content={"🎨 Clique sur Créer une carte IA depuis l'écran de composition du message\n\n👤 Étape 1 — Choisis le contact à qui tu veux envoyer la carte\n\n🎉 Étape 2 — Sélectionne l'occasion parmi la liste complète — chaque occasion propose ses propres styles visuels\n\n🖼️ Étape 3 — Parcours les vignettes d'aperçu et choisis le style qui te plaît\n\n✍️ Étape 4 — Claude AI génère automatiquement le message adapté à l'occasion et au contact — modifie-le si tu veux\n\n📲 Étape 5 — Choisis comment envoyer ta carte — WhatsApp, SMS, email ou autre — et c'est parti !\n\n🔄 Le résultat ne te convient pas ? Clique sur Regénérer pour une nouvelle carte unique 💛✨"}
         />
       </View>
@@ -410,7 +412,7 @@ export default function AICardCreateScreen() {
         {step === 1 && (
           <View style={[styles.introCard, { borderLeftColor: C.primary, backgroundColor: C.primaryContainer + '50' }]}>
             <Text style={[styles.introText, { color: Colors.onSurface }]}>
-              {"Fini les cartes génériques qu'on a déjà toutes reçues ! 🎨 Chaque personne mérite une carte qui lui ressemble vraiment — laisse l'IA créer pour toi une carte unique et personnalisée selon l'occasion, le style visuel et les couleurs de ton proche. Tu choisis, l'IA fait la magie — pour une attention visuelle inoubliable qui touchera le cœur de ton proche 💛✨"}
+              {t('aiCards.step1Intro')}
             </Text>
           </View>
         )}
@@ -418,10 +420,10 @@ export default function AICardCreateScreen() {
         {/* ── Étape 1 — Contact ────────────────────────── */}
         {step === 1 && (
           <>
-            <Text style={styles.stepTitle}>👤 À qui veux-tu envoyer cette carte ?</Text>
+            <Text style={styles.stepTitle}>{t('aiCards.step1Title')}</Text>
             <TextInput
               style={[styles.searchInput, { borderColor: C.primaryContainer }]}
-              placeholder="Rechercher un contact…"
+              placeholder={t('aiCards.searchPlaceholder')}
               placeholderTextColor={Colors.onSurfaceVariant}
               value={contactSearch}
               onChangeText={setContactSearch}
@@ -453,7 +455,7 @@ export default function AICardCreateScreen() {
         {/* ── Étape 2 — Occasion ───────────────────────── */}
         {step === 2 && (
           <>
-            <Text style={styles.stepTitle}>🎉 Pour quelle occasion ?</Text>
+            <Text style={styles.stepTitle}>{t('aiCards.step2Title')}</Text>
             <View style={styles.occasionGrid}>
               {CARD_OCCASIONS.map((o) => {
                 const active = selectedOccasion === o.value;
@@ -465,7 +467,7 @@ export default function AICardCreateScreen() {
                     activeOpacity={0.8}
                   >
                     <Text style={styles.occasionEmoji}>{o.emoji}</Text>
-                    <Text style={[styles.occasionLabel, active && { color: C.primary }]}>{o.label}</Text>
+                    <Text style={[styles.occasionLabel, active && { color: C.primary }]}>{t(`aiCards.occasions.${o.value}`)}</Text>
                   </TouchableOpacity>
                 );
               })}
@@ -474,8 +476,13 @@ export default function AICardCreateScreen() {
             {/* Option spéciale Anniversaire */}
             {selectedOccasion === 'birthday' && (
               <View style={[styles.birthdayBox, { borderColor: C.primaryContainer, backgroundColor: C.primaryContainer + '40' }]}>
-                <Text style={styles.birthdayBoxTitle}>🎂 Tu veux faire apparaître sur la carte ?</Text>
-                {([ ['name', 'Le prénom uniquement'], ['age', "L'âge uniquement"], ['both', 'Le prénom ET l\'âge'], ['none', 'Rien du tout'] ] as [BirthdayDisplayOption, string][]).map(([val, lbl]) => (
+                <Text style={styles.birthdayBoxTitle}>{t('aiCards.bdBoxTitle')}</Text>
+                {([
+                  ['name', t('aiCards.bdNameOnly')],
+                  ['age',  t('aiCards.bdAgeOnly')],
+                  ['both', t('aiCards.bdBoth')],
+                  ['none', t('aiCards.bdNone')],
+                ] as [BirthdayDisplayOption, string][]).map(([val, lbl]) => (
                   <TouchableOpacity
                     key={val}
                     style={[styles.birthdayOption, birthdayDisplay === val && { borderColor: C.primary, backgroundColor: C.primaryContainer }]}
@@ -494,10 +501,10 @@ export default function AICardCreateScreen() {
         {/* ── Étape 3 — Style visuel ───────────────────── */}
         {step === 3 && (
           <>
-            <Text style={styles.stepTitle}>🎨 Quel style visuel tu veux ?</Text>
+            <Text style={styles.stepTitle}>{t('aiCards.step3Title')}</Text>
             {selectedOccasionInfo && (
               <Text style={styles.stepSub}>
-                Styles disponibles pour {selectedOccasionInfo.emoji} {selectedOccasionInfo.label} :
+                {t('aiCards.stylesFor', { emoji: selectedOccasionInfo.emoji, label: t(`aiCards.occasions.${selectedOccasion}`) })}
               </Text>
             )}
             <View style={styles.styleGrid}>
@@ -523,16 +530,16 @@ export default function AICardCreateScreen() {
         {/* ── Étape 4 — Message IA ─────────────────────── */}
         {step === 4 && (
           <>
-            <Text style={styles.stepTitle}>✍️ Le message de ta carte</Text>
+            <Text style={styles.stepTitle}>{t('aiCards.step4Title')}</Text>
             <Text style={styles.stepSub}>
-              Claude AI a généré un message adapté à l'occasion et à ton proche. Modifie-le librement avant de l'intégrer dans la carte.
+              {t('aiCards.step4Sub')}
             </Text>
 
             {/* Langue du message */}
             <View style={[styles.langSection, { borderColor: C.primaryContainer, backgroundColor: C.primaryContainer + '30' }]}>
               {/* Titre + ℹ️ */}
               <View style={styles.langHeader}>
-                <Text style={styles.langTitle}>🌍 Langue du message</Text>
+                <Text style={styles.langTitle}>{t('aiCards.langTitle')}</Text>
                 <TouchableOpacity onPress={() => setLangHelpVisible(true)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
                   <Text style={styles.langInfoBtn}>ℹ️</Text>
                 </TouchableOpacity>
@@ -540,24 +547,18 @@ export default function AICardCreateScreen() {
 
               {/* Intro */}
               <Text style={styles.langIntro}>
-                {"Et si ton message parlait la langue de ton proche ? 🌍 Parce que la langue c'est le chemin le plus court vers le cœur de quelqu'un — choisis parmi 6 langues et laisse Claude AI rédiger ton texte dans ta carte directement dans la langue de ton proche. Une petite attention qui traverse toutes les frontières et fait toute la différence 💛✨"}
+                {t('aiCards.langIntro')}
               </Text>
 
               {/* Mode d'emploi dépliable */}
               <TouchableOpacity onPress={() => setLangModeEmploiOpen((v) => !v)} activeOpacity={0.7} style={styles.langModeBtn}>
                 <Text style={[styles.langModeBtnText, { color: C.primary }]}>
-                  {langModeEmploiOpen ? '▾ Fermer le mode d\'emploi' : '📖 Mode d\'emploi'}
+                  {langModeEmploiOpen ? t('aiCards.langModeBtnClose') : t('aiCards.langModeBtn')}
                 </Text>
               </TouchableOpacity>
               {langModeEmploiOpen && (
                 <View style={[styles.langModeContent, { borderColor: C.primaryContainer }]}>
-                  {[
-                    "🌍 Clique sur l'option Langue du message dans l'écran de création",
-                    "✨ Choisis parmi 6 langues disponibles : 🇫🇷 Français • 🇬🇧 Anglais • 🇪🇸 Espagnol • 🇮🇹 Italien • 🇩🇪 Allemand • 🇵🇹 Portugais",
-                    "💡 Le français est sélectionné par défaut — change de langue en un clic",
-                    "💫 Claude AI génère automatiquement le texte dans la langue choisie",
-                    "📲 Ton proche reçoit un message dans sa langue — une attention unique qui traverse toutes les frontières 💛✨",
-                  ].map((line, i) => (
+                  {(t('aiCards.langModeLines', { returnObjects: true }) as string[]).map((line, i) => (
                     <Text key={i} style={styles.langModeLine}>• {line}</Text>
                   ))}
                 </View>
@@ -566,12 +567,12 @@ export default function AICardCreateScreen() {
               {/* Sélecteur de langue */}
               <View style={styles.langGrid}>
                 {([
-                  { code: 'fr', flag: '🇫🇷', label: 'Français' },
-                  { code: 'en', flag: '🇬🇧', label: 'Anglais' },
-                  { code: 'es', flag: '🇪🇸', label: 'Espagnol' },
-                  { code: 'it', flag: '🇮🇹', label: 'Italien' },
-                  { code: 'de', flag: '🇩🇪', label: 'Allemand' },
-                  { code: 'pt', flag: '🇵🇹', label: 'Portugais' },
+                  { code: 'fr', flag: '🇫🇷' },
+                  { code: 'en', flag: '🇬🇧' },
+                  { code: 'es', flag: '🇪🇸' },
+                  { code: 'it', flag: '🇮🇹' },
+                  { code: 'de', flag: '🇩🇪' },
+                  { code: 'pt', flag: '🇵🇹' },
                 ] as const).map((l) => (
                   <TouchableOpacity
                     key={l.code}
@@ -580,7 +581,7 @@ export default function AICardCreateScreen() {
                     activeOpacity={0.8}
                   >
                     <Text style={styles.langFlag}>{l.flag}</Text>
-                    <Text style={[styles.langLabel, language === l.code && { color: C.primary }]}>{l.label}</Text>
+                    <Text style={[styles.langLabel, language === l.code && { color: C.primary }]}>{t(`aiCards.langLabels.${l.code}`)}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -594,12 +595,10 @@ export default function AICardCreateScreen() {
                 onPress={() => setLangHelpVisible(false)}
               >
                 <View style={styles.helpPopup}>
-                  <Text style={styles.helpPopupTitle}>Comment fonctionne la langue du message ? 🌍</Text>
-                  <Text style={styles.helpPopupBody}>
-                    {"Par défaut, le message est généré en français. Pour choisir une autre langue, sélectionne la langue de ton proche parmi les 6 disponibles.\n\nConfetticake s'occupe de tout une fois la langue choisie et génère automatiquement le message dans cette langue — tu n'as rien d'autre à faire !\n\n💡 Bon à savoir : Le ton et le style s'adaptent automatiquement — un message en anglais ne sera pas une simple traduction mais un vrai message naturel dans cette langue !"}
-                  </Text>
+                  <Text style={styles.helpPopupTitle}>{t('aiCards.langHelpTitle')}</Text>
+                  <Text style={styles.helpPopupBody}>{t('aiCards.langHelpBody')}</Text>
                   <TouchableOpacity onPress={() => setLangHelpVisible(false)} style={[styles.helpPopupClose, { backgroundColor: C.primary }]}>
-                    <Text style={styles.helpPopupCloseText}>Fermer ✕</Text>
+                    <Text style={styles.helpPopupCloseText}>{t('aiCards.langClose')}</Text>
                   </TouchableOpacity>
                 </View>
               </TouchableOpacity>
@@ -608,7 +607,7 @@ export default function AICardCreateScreen() {
             {isGenerating ? (
               <View style={styles.generatingBox}>
                 <ActivityIndicator color={C.primary} />
-                <Text style={[styles.generatingText, { color: C.primary }]}>Génération du message en cours…</Text>
+                <Text style={[styles.generatingText, { color: C.primary }]}>{t('aiCards.generating')}</Text>
               </View>
             ) : message ? (
               <View style={[styles.messageBox, { borderColor: C.primaryContainer }]}>
@@ -630,7 +629,7 @@ export default function AICardCreateScreen() {
                     activeOpacity={0.8}
                   >
                     <Text style={[styles.msgActionBtnText, { color: C.primary }]}>
-                      {isEditing ? '✓ Valider' : '✏️ Modifier'}
+                      {isEditing ? t('aiCards.validateBtn') : t('aiCards.editBtn')}
                     </Text>
                   </TouchableOpacity>
                   <TouchableOpacity
@@ -638,7 +637,7 @@ export default function AICardCreateScreen() {
                     onPress={handleGenerateMessage}
                     activeOpacity={0.8}
                   >
-                    <Text style={[styles.msgActionBtnText, { color: Colors.onSurfaceVariant }]}>↺ Régénérer</Text>
+                    <Text style={[styles.msgActionBtnText, { color: Colors.onSurfaceVariant }]}>{t('aiCards.regenBtn')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -648,7 +647,7 @@ export default function AICardCreateScreen() {
                 onPress={handleGenerateMessage}
                 activeOpacity={0.85}
               >
-                <Text style={styles.generateMsgBtnText}>✨ Générer le message avec l'IA</Text>
+                <Text style={styles.generateMsgBtnText}>{t('aiCards.generateMsgBtn')}</Text>
               </TouchableOpacity>
             )}
           </>
@@ -657,14 +656,14 @@ export default function AICardCreateScreen() {
         {/* ── Étape 5 — Récapitulatif & envoi ─────────────── */}
         {step === 5 && (
           <>
-            <Text style={styles.stepTitle}>🚀 Tout est prêt !</Text>
-            <Text style={styles.stepSub}>Vérifie le récapitulatif de ta carte avant de la générer.</Text>
+            <Text style={styles.stepTitle}>{t('aiCards.step5Title')}</Text>
+            <Text style={styles.stepSub}>{t('aiCards.step5Sub')}</Text>
 
             <View style={[styles.recapCard, { borderColor: C.primaryContainer, backgroundColor: C.primaryContainer + '30' }]}>
               <View style={styles.recapRow}>
                 <Text style={styles.recapIcon}>👤</Text>
                 <View style={styles.recapInfo}>
-                  <Text style={styles.recapLabel}>Destinataire</Text>
+                  <Text style={styles.recapLabel}>{t('aiCards.recapRecipient')}</Text>
                   <Text style={styles.recapValue}>{selectedContact?.name ?? '—'}</Text>
                 </View>
               </View>
@@ -672,15 +671,15 @@ export default function AICardCreateScreen() {
               <View style={styles.recapRow}>
                 <Text style={styles.recapIcon}>{selectedOccasionInfo?.emoji ?? '🎉'}</Text>
                 <View style={styles.recapInfo}>
-                  <Text style={styles.recapLabel}>Occasion</Text>
-                  <Text style={styles.recapValue}>{selectedOccasionInfo?.label ?? '—'}</Text>
+                  <Text style={styles.recapLabel}>{t('aiCards.recapOccasion')}</Text>
+                  <Text style={styles.recapValue}>{selectedOccasion ? t(`aiCards.occasions.${selectedOccasion}`) : '—'}</Text>
                 </View>
               </View>
               <View style={styles.recapDivider} />
               <View style={styles.recapRow}>
                 <Text style={styles.recapIcon}>{selectedStyle?.emoji ?? '🎨'}</Text>
                 <View style={styles.recapInfo}>
-                  <Text style={styles.recapLabel}>Style visuel</Text>
+                  <Text style={styles.recapLabel}>{t('aiCards.recapStyle')}</Text>
                   <Text style={styles.recapValue}>{selectedStyle?.label ?? '—'}</Text>
                 </View>
               </View>
@@ -688,14 +687,14 @@ export default function AICardCreateScreen() {
               <View style={styles.recapRow}>
                 <Text style={styles.recapIcon}>✍️</Text>
                 <View style={styles.recapInfo}>
-                  <Text style={styles.recapLabel}>Message</Text>
+                  <Text style={styles.recapLabel}>{t('aiCards.recapMessage')}</Text>
                   <Text style={styles.recapValue} numberOfLines={3}>{message.trim() || '—'}</Text>
                 </View>
               </View>
             </View>
 
             <Text style={[styles.stepSub, { marginTop: 8, textAlign: 'center' }]}>
-              La carte sera générée avec le style visuel choisi. Tu pourras l'envoyer par WhatsApp, SMS, email ou lien partageable.
+              {t('aiCards.step5Note')}
             </Text>
           </>
         )}
@@ -712,7 +711,7 @@ export default function AICardCreateScreen() {
             disabled={!selectedContact}
           >
             <Text style={[styles.nextBtnText, !selectedContact && { color: Colors.onSurfaceVariant }]}>
-              Suivant — Choisir l'occasion →
+              {t('aiCards.nextOccasion')}
             </Text>
           </TouchableOpacity>
         )}
@@ -724,7 +723,7 @@ export default function AICardCreateScreen() {
             disabled={!selectedOccasion}
           >
             <Text style={[styles.nextBtnText, !selectedOccasion && { color: Colors.onSurfaceVariant }]}>
-              Suivant — Choisir le style →
+              {t('aiCards.nextStyle')}
             </Text>
           </TouchableOpacity>
         )}
@@ -736,7 +735,7 @@ export default function AICardCreateScreen() {
             disabled={!selectedStyle}
           >
             <Text style={[styles.nextBtnText, !selectedStyle && { color: Colors.onSurfaceVariant }]}>
-              Suivant — Générer le message →
+              {t('aiCards.nextMessage')}
             </Text>
           </TouchableOpacity>
         )}
@@ -748,7 +747,7 @@ export default function AICardCreateScreen() {
             disabled={!message.trim()}
           >
             <Text style={[styles.nextBtnText, !message.trim() && { color: Colors.onSurfaceVariant }]}>
-              Suivant — Récapitulatif →
+              {t('aiCards.nextRecap')}
             </Text>
           </TouchableOpacity>
         )}
@@ -761,7 +760,7 @@ export default function AICardCreateScreen() {
           >
             {isGeneratingCard
               ? <ActivityIndicator color={Colors.white} />
-              : <Text style={styles.nextBtnText}>✨ Générer et voir ma carte →</Text>
+              : <Text style={styles.nextBtnText}>{t('aiCards.generateCardBtn')}</Text>
             }
           </TouchableOpacity>
         )}
@@ -772,7 +771,7 @@ export default function AICardCreateScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
 
   header: {
     flexDirection: 'row',

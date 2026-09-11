@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import { useRouter, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
 import { useContacts, useContact, useMyPets } from '../../../src/hooks/useContacts';
 import { useCreateStore } from '../../../src/stores/createStore';
@@ -206,6 +207,7 @@ function SectionLabel({ text, large }: { text: string; large?: boolean }) {
 function ExtraFields({ color }: { color: string }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t } = useTranslation();
   const { occasion, extras, setExtras, contactName } = useCreateStore();
   const bg = color + '18'; // fond très léger de la couleur de l'occasion
 
@@ -223,7 +225,7 @@ function ExtraFields({ color }: { color: string }) {
             style={[styles.input, { flex: 1, backgroundColor: 'rgba(255,255,255,0.7)' }]}
             value={extras.partner1Name ?? ''}
             onChangeText={(v) => setExtras({ partner1Name: v })}
-            placeholder="Prénom marié·e 1"
+            placeholder={t('create.partner1NamePh')}
             placeholderTextColor={Colors.outlineVariant}
             autoCapitalize="words"
           />
@@ -232,7 +234,7 @@ function ExtraFields({ color }: { color: string }) {
             style={[styles.input, { flex: 1, backgroundColor: 'rgba(255,255,255,0.7)' }]}
             value={extras.partner2Name ?? ''}
             onChangeText={(v) => setExtras({ partner2Name: v })}
-            placeholder="Prénom marié·e 2"
+            placeholder={t('create.partner2NamePh')}
             placeholderTextColor={Colors.outlineVariant}
             autoCapitalize="words"
           />
@@ -246,7 +248,7 @@ function ExtraFields({ color }: { color: string }) {
             style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)', marginBottom: 8 }]}
             value={extras.babyName ?? ''}
             onChangeText={(v) => setExtras({ babyName: v })}
-            placeholder="👶 Prénom du bébé (optionnel)"
+            placeholder={t('create.babyNamePh')}
             placeholderTextColor={Colors.outlineVariant}
             autoCapitalize="words"
           />
@@ -257,7 +259,7 @@ function ExtraFields({ color }: { color: string }) {
               const p2 = extras.parent2Name?.trim() ?? '';
               setExtras({ parent1Name: v, parentNames: [v.trim(), p2].filter(Boolean).join(' et ') });
             }}
-            placeholder="👩 Prénom du parent 1 (optionnel)"
+            placeholder={t('create.parent1NamePh')}
             placeholderTextColor={Colors.outlineVariant}
             autoCapitalize="words"
           />
@@ -268,7 +270,7 @@ function ExtraFields({ color }: { color: string }) {
               const p1 = extras.parent1Name?.trim() ?? '';
               setExtras({ parent2Name: v, parentNames: [p1, v.trim()].filter(Boolean).join(' et ') });
             }}
-            placeholder="👨 Prénom du parent 2 (optionnel)"
+            placeholder={t('create.parent2NamePh')}
             placeholderTextColor={Colors.outlineVariant}
             autoCapitalize="words"
           />
@@ -281,7 +283,7 @@ function ExtraFields({ color }: { color: string }) {
           style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
           value={extras.diplomaLabel ?? ''}
           onChangeText={(v) => setExtras({ diplomaLabel: v })}
-          placeholder="🎓 Diplôme / réussite (ex: Master 2, bac...)"
+          placeholder={t('create.diplomaLabelPh')}
           placeholderTextColor={Colors.outlineVariant}
         />
       );
@@ -292,7 +294,7 @@ function ExtraFields({ color }: { color: string }) {
           style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
           value={extras.newJobTitle ?? ''}
           onChangeText={(v) => setExtras({ newJobTitle: v })}
-          placeholder="📈 Nouveau poste / entreprise (optionnel)"
+          placeholder={t('create.newJobTitlePh')}
           placeholderTextColor={Colors.outlineVariant}
         />
       );
@@ -303,7 +305,7 @@ function ExtraFields({ color }: { color: string }) {
           style={[styles.input, styles.textArea, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
           value={extras.thankReason ?? ''}
           onChangeText={(v) => setExtras({ thankReason: v })}
-          placeholder="🙏 Motif du remerciement (optionnel)"
+          placeholder={t('create.thankReasonPh')}
           placeholderTextColor={Colors.outlineVariant}
           multiline
           numberOfLines={3}
@@ -314,7 +316,7 @@ function ExtraFields({ color }: { color: string }) {
       return wrap(
         <>
           <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: '#5C8FA8', marginBottom: 8 }}>
-            De quoi s'agit-il ?
+            {t('create.supportWhatIsIt')}
           </Text>
           <View style={styles.chipRow}>
             {SUPPORT_SUBTYPES.map((s) => (
@@ -325,7 +327,7 @@ function ExtraFields({ color }: { color: string }) {
               >
                 <Text style={styles.chipEmoji}>{s.emoji}</Text>
                 <Text style={[styles.chipLabel, extras.supportType === s.value && { color: '#5C8FA8', fontFamily: 'BeVietnamPro_700Bold' }]}>
-                  {s.label}
+                  {t(`create.supportSubtypes.${s.value}`, s.label)}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -339,7 +341,7 @@ function ExtraFields({ color }: { color: string }) {
           style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
           value={extras.customOccasionLabel ?? ''}
           onChangeText={(v) => setExtras({ customOccasionLabel: v })}
-          placeholder="🎯 Décris l'occasion..."
+          placeholder={t('create.customOccasionPh')}
           placeholderTextColor={Colors.outlineVariant}
           autoCapitalize="sentences"
         />
@@ -354,6 +356,7 @@ function ExtraFields({ color }: { color: string }) {
 function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: () => void }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t } = useTranslation();
   const { isTablet } = useTablet();
   const router = useRouter();
   return (
@@ -362,24 +365,24 @@ function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: 
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>Créer un message ✨</Text>
+        <Text style={styles.topbarTitle}>{t('create.createMessageTitle')}</Text>
         <View style={{ width: 36 }} />
       </View>
       <View style={[styles.chooserContent, isTablet && styles.chooserContentTablet]}>
         {/* Hero */}
         <LinearGradient colors={['#9b6bb5', '#7C3AED', '#4A148C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.chooserHero}>
           <Text style={styles.chooserHeroEmoji}>✨</Text>
-          <Text style={styles.chooserHeroTagline}>Dis-lui ce que tu ressens — on s'occupe du reste 💛</Text>
+          <Text style={styles.chooserHeroTagline}>{t('create.chooserTagline')}</Text>
         </LinearGradient>
 
-        <Text style={styles.chooserTitle}>Pour qui est ce message ?</Text>
-        <Text style={styles.chooserSub}>Choisis un contact existant ou crée-en un nouveau</Text>
+        <Text style={styles.chooserTitle}>{t('create.whoIsMessage')}</Text>
+        <Text style={styles.chooserSub}>{t('create.chooserContactSub')}</Text>
 
         <TouchableOpacity style={styles.chooserBtn} onPress={onExisting} activeOpacity={0.85}>
           <Text style={styles.chooserBtnEmoji}>👥</Text>
           <View style={styles.chooserBtnText}>
-            <Text style={styles.chooserBtnTitle}>Un contact existant</Text>
-            <Text style={styles.chooserBtnSub}>Choisir parmi mes contacts</Text>
+            <Text style={styles.chooserBtnTitle}>{t('create.existingContact')}</Text>
+            <Text style={styles.chooserBtnSub}>{t('create.existingContactSub')}</Text>
           </View>
           <Text style={styles.chooserArrow}>›</Text>
         </TouchableOpacity>
@@ -387,8 +390,8 @@ function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: 
         <TouchableOpacity style={[styles.chooserBtn, styles.chooserBtnSecondary]} onPress={onNew} activeOpacity={0.85}>
           <Text style={styles.chooserBtnEmoji}>✚</Text>
           <View style={styles.chooserBtnText}>
-            <Text style={[styles.chooserBtnTitle, { color: Colors.primary }]}>Un nouveau contact</Text>
-            <Text style={[styles.chooserBtnSub, { color: Colors.onSurfaceVariant }]}>Créer le contact puis le message</Text>
+            <Text style={[styles.chooserBtnTitle, { color: Colors.primary }]}>{t('create.newContact')}</Text>
+            <Text style={[styles.chooserBtnSub, { color: Colors.onSurfaceVariant }]}>{t('create.newContactSub')}</Text>
           </View>
           <Text style={styles.chooserArrow}>›</Text>
         </TouchableOpacity>
@@ -401,6 +404,7 @@ function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: 
 function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: string, rel: Relation) => void; onBack: () => void }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t } = useTranslation();
   const { isTablet } = useTablet();
   const { data: contacts = [] } = useContacts();
   const [search, setSearch] = useState('');
@@ -412,7 +416,7 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
         <TouchableOpacity onPress={onBack} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>Choisir un contact</Text>
+        <Text style={styles.topbarTitle}>{t('create.chooseContact')}</Text>
         <View style={{ width: 32 }} />
       </View>
       <View style={[{ padding: Spacing[4] }, isTablet && styles.chooserContentTablet]}>
@@ -420,7 +424,7 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
           style={styles.input}
           value={search}
           onChangeText={setSearch}
-          placeholder="Rechercher..."
+          placeholder={t('create.search')}
           placeholderTextColor={Colors.outlineVariant}
           autoFocus
         />
@@ -452,6 +456,7 @@ function CardPickerForChild({ occasion, contactId, contactName, senderName }: {
   occasion: string; contactId: string | null; contactName: string; senderName: string;
 }) {
   const router = useRouter();
+  const { t } = useTranslation();
   const { data: cards = [], isLoading } = useCardTemplates(occasion);
   const profile = useAuthStore((s) => s.profile);
   const isPremium = profile?.plan !== 'free';
@@ -460,10 +465,10 @@ function CardPickerForChild({ occasion, contactId, contactName, senderName }: {
   return (
     <View style={{ marginTop: 20, gap: 10 }}>
       <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: 15, color: Colors.onSurface }}>
-        🎴 Accompagne avec une carte
+        {t('create.cardPickerTitle')}
       </Text>
       <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 18 }}>
-        {`"De la part de ${senderName}" sera automatiquement inscrit sur la carte.`}
+        {t('create.cardPickerDesc', { name: senderName })}
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingRight: 16 }}>
         {cards.slice(0, 8).map((card) => (
@@ -496,6 +501,7 @@ export default function CreateScreen() {
   const router = useRouter();
   const { isTablet } = useTablet();
   const C = useColors();
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const myProfile = useAuthStore((s) => s.profile);
   const { data: contacts = [] } = useContacts();
@@ -691,7 +697,7 @@ export default function CreateScreen() {
   const handleTemplateSelect = async (content: string) => {
     if (!user) return;
     if (!contactId) {
-      Alert.alert('Contact requis', 'Sélectionnez d\'abord un contact via l\'icône 👥.');
+      Alert.alert(t('create.alertContactRequired'), t('create.alertSelectContact'));
       return;
     }
     const firstName = firstNameInput.trim() || 'toi';
@@ -706,6 +712,7 @@ export default function CreateScreen() {
       .trim();
     try {
       setCreatingTemplateContent(content);
+      setOccasion(templateOccasion);
       const saved = await saveMessage(user.id, {
         contact_id: contactId,
         contact_name: combinedName(firstNameInput, lastNameInput),
@@ -719,7 +726,7 @@ export default function CreateScreen() {
       bumpSessionKey();
       router.push({ pathname: '/(app)/create/preview', params: { fromTemplate: '1' } } as never);
     } catch (err) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : 'Impossible d\'utiliser ce modèle.');
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('create.alertTemplateError'));
     } finally {
       setCreatingTemplateContent(null);
     }
@@ -831,8 +838,8 @@ export default function CreateScreen() {
     if (!firstNameInput.trim() || !user) return;
     if (!contactId) {
       Alert.alert(
-        'Contact requis',
-        'Pour écrire un message, sélectionnez un contact existant via l\'icône 👥.',
+        t('create.alertContactRequired'),
+        t('create.alertSelectContactWrite'),
       );
       return;
     }
@@ -853,7 +860,7 @@ export default function CreateScreen() {
       bumpSessionKey();
       router.push({ pathname: '/(app)/create/preview', params: { manualMode: '1' } } as never);
     } catch (err) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : 'Impossible de créer le message.');
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('create.alertCreateError'));
     } finally {
       setIsCreatingManual(false);
     }
@@ -885,7 +892,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{ttsMode ? '🎙️ Message vocal' : '✨ Avec l\'IA'}</Text>
+          <Text style={styles.topbarTitle}>{ttsMode ? t('create.vocalModeTitle') : t('create.aiGuideTitle')}</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }} keyboardShouldPersistTaps="handled">
@@ -895,9 +902,9 @@ export default function CreateScreen() {
             <View style={{ backgroundColor: '#FFF1F7', borderRadius: 14, borderWidth: 1.5, borderColor: '#FBCFE8', padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <Text style={{ fontSize: 28 }}>🎙️</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: '#BE185D' }}>Mode vocal activé</Text>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: '#BE185D' }}>{t('create.vocalModeActive')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#9D174D', lineHeight: 18, marginTop: 2 }}>
-                  L'IA va rédiger ton message. Dans l'aperçu, tu pourras l'écouter lu par une voix IA 🎧
+                  {t('create.vocalModeDesc')}
                 </Text>
               </View>
             </View>
@@ -911,10 +918,10 @@ export default function CreateScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, lineHeight: 24 }}>
-                  L'IA écrit pour toi
+                  {t('create.aiIntroTitle')}
                 </Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 2 }}>
-                  Un message unique, rien que pour ce moment
+                  {t('create.aiIntroSub')}
                 </Text>
               </View>
             </View>
@@ -922,21 +929,21 @@ export default function CreateScreen() {
             <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
 
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
-              {'Trouver les bons mots, ce n\'est pas toujours facile. L\'IA analyse l\'occasion, la relation et le ton que tu choisis — et rédige un message personnalisé, sincère et prêt à envoyer. Toi, tu valides, tu retouches si tu veux, et tu envoies. 🚀'}
+              {t('create.aiIntroText')}
             </Text>
 
             <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
 
             <View style={{ gap: 8 }}>
               {[
-                { emoji: '🎯', text: 'Choisis l\'occasion et le ton ci-dessous' },
-                { emoji: '💭', text: 'Ajoute un souvenir ou une anecdote pour un résultat encore plus personnel' },
-                { emoji: '↺',  text: 'Régénère autant de fois que tu veux — c\'est gratuit !' },
+                { emoji: '🎯', tKey: 'create.aiStep1' },
+                { emoji: '💭', tKey: 'create.aiStep2' },
+                { emoji: '↺',  tKey: 'create.aiStep3' },
               ].map((item) => (
                 <View key={item.emoji} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
                   <Text style={{ fontSize: 16, marginTop: 1 }}>{item.emoji}</Text>
                   <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 20 }}>
-                    {item.text}
+                    {t(item.tKey)}
                   </Text>
                 </View>
               ))}
@@ -948,7 +955,7 @@ export default function CreateScreen() {
             <View style={{ backgroundColor: '#F3EFFF', borderRadius: Radii.xl, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <Text style={{ fontSize: 24 }}>🎯</Text>
               <View>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>Message pour</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>{t('create.messageFor')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.lg, color: '#7C3AED' }}>{firstNameInput}</Text>
               </View>
             </View>
@@ -956,7 +963,7 @@ export default function CreateScreen() {
 
           {/* Occasion */}
           <View>
-            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 10 }}>Pour quelle occasion ?</Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 10 }}>{t('create.forWhatOccasion')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {OCCASIONS.slice(0, 8).map((o) => (
                 <TouchableOpacity
@@ -967,7 +974,7 @@ export default function CreateScreen() {
                 >
                   <Text style={styles.occasionEmoji}>{o.emoji}</Text>
                   <Text style={[styles.occasionLabel, occasion === o.value && { color: o.color, fontFamily: 'BeVietnamPro_700Bold' }]} numberOfLines={1}>
-                    {o.label}
+                    {t(`create.occasions.${o.value}`, o.label)}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -976,16 +983,16 @@ export default function CreateScreen() {
 
           {/* Ton */}
           <View>
-            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 10 }}>Quel ton ?</Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 10 }}>{t('create.whatTone')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {TONES.map((t) => (
+              {TONES.map((ton) => (
                 <TouchableOpacity
-                  key={t.value}
-                  style={[styles.toneBtn, tone === t.value && styles.toneBtnActive]}
-                  onPress={() => setTone(t.value)}
+                  key={ton.value}
+                  style={[styles.toneBtn, tone === ton.value && styles.toneBtnActive]}
+                  onPress={() => setTone(ton.value)}
                   activeOpacity={0.7}
                 >
-                  <Text style={{ fontFamily: tone === t.value ? 'BeVietnamPro_700Bold' : 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: tone === t.value ? C.primary : Colors.onSurface }}>{t.label}</Text>
+                  <Text style={{ fontFamily: tone === ton.value ? 'BeVietnamPro_700Bold' : 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: tone === ton.value ? C.primary : Colors.onSurface }}>{t(`create.tones.${ton.value}`, ton.label)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -994,13 +1001,13 @@ export default function CreateScreen() {
           {/* Souvenirs / contexte */}
           <View>
             <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 6 }}>
-              Un souvenir ou une anecdote ? <Text style={{ fontFamily: 'BeVietnamPro_400Regular', color: Colors.onSurfaceVariant }}>(facultatif)</Text>
+              {t('create.memoriesQuestion')} <Text style={{ fontFamily: 'BeVietnamPro_400Regular', color: Colors.onSurfaceVariant }}>{t('create.optionalLabel')}</Text>
             </Text>
             <TextInput
               style={[styles.input, { minHeight: 80, textAlignVertical: 'top' }]}
               value={memories}
               onChangeText={setMemories}
-              placeholder="Ex: On a voyagé ensemble au Japon l'an dernier…"
+              placeholder={t('create.memoriesAiPlaceholder')}
               placeholderTextColor={Colors.outlineVariant}
               multiline
             />
@@ -1011,8 +1018,8 @@ export default function CreateScreen() {
             <View style={{ gap: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#FFF7ED', borderRadius: Radii.xl, padding: 14, borderWidth: 1, borderColor: '#FED7AA', gap: 12 }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#92400E' }}>😅 Tu as oublié ou laissé passer la date ?</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: '#B45309', marginTop: 2 }}>🙈 Active ça et l'IA glissera une excuse légère dans ton message !</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#92400E' }}>{t('create.forgotTitle')}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: '#B45309', marginTop: 2 }}>{t('create.forgotActivate')}</Text>
                 </View>
                 <Switch
                   value={lateMode}
@@ -1024,7 +1031,7 @@ export default function CreateScreen() {
               {lateMode && (
                 <View style={{ backgroundColor: '#FFFBEB', borderRadius: Radii.lg, padding: 14, borderWidth: 1, borderColor: '#FDE68A', gap: 6 }}>
                   <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#92400E' }}>
-                    💬 Exemple de ce que l'IA pourrait glisser :
+                    {t('create.forgotExampleLabel')}
                   </Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#78350F', lineHeight: 20, fontStyle: 'italic' }}>
                     {[
@@ -1049,7 +1056,7 @@ export default function CreateScreen() {
           >
             {isPending
               ? <ActivityIndicator color="#fff" />
-              : <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: '#fff' }}>✨ Générer le message</Text>}
+              : <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: '#fff' }}>{t('create.generateMessage')}</Text>}
           </TouchableOpacity>
 
           {/* Résultat */}
@@ -1066,7 +1073,7 @@ export default function CreateScreen() {
               <View style={{ backgroundColor: '#F5F3FF', borderRadius: Radii.lg, padding: 10, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <Text style={{ fontSize: 20 }}>🎙️</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.xs, color: '#7C3AED', flex: 1, lineHeight: 18 }}>
-                  {'Dans l\'aperçu, tu pourras le faire lire par un Robot, un Pirate, le Père Noël… !'}
+                  {t('create.voicePreviewHint')}
                 </Text>
               </View>
               <TouchableOpacity
@@ -1074,10 +1081,10 @@ export default function CreateScreen() {
                 onPress={() => { bumpSessionKey(); router.push('/(app)/create/preview' as never); }}
                 activeOpacity={0.85}
               >
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: '#fff' }}>Utiliser ce message →</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: '#fff' }}>{t('create.useThisMessage')}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={handleGenerate} activeOpacity={0.75} style={{ alignItems: 'center' }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#7C3AED' }}>↺ Régénérer</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#7C3AED' }}>{t('create.regenerate')}</Text>
               </TouchableOpacity>
             </View>
           ) : null}
@@ -1098,17 +1105,17 @@ export default function CreateScreen() {
             <Text style={styles.backBtnText}>‹</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle} numberOfLines={1}>
-            💌 De la part de {childFromName}
+            {t('create.fromChildTitle', { name: childFromName })}
           </Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 12 }}>
           <View style={{ backgroundColor: '#FDF4FF', borderRadius: 14, borderWidth: 1.5, borderColor: '#9333EA30', padding: 14, gap: 6, marginBottom: 4 }}>
             <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: 15, color: '#7C3AED' }}>
-              💌 {childFromName} prend la plume
+              {t('create.childTakesThePen', { name: childFromName })}
             </Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#6D28D9', lineHeight: 20 }}>
-              {`Ces messages sont écrits à la 1ère personne, comme si c'était ${childFromName} qui les avait rédigés — avec la tendresse, la maladresse et l'humour d'un enfant qui parle à ${occasion === 'nameday' ? 'son' : 'son'} parent 💛\n\nChoisis un modèle, personnalise-le si tu veux, et ajoute une carte animée pour une attention inoubliable 🎴`}
+              {t('create.fromChildDesc', { name: childFromName })}
             </Text>
           </View>
           {msgs.map((msg) => {
@@ -1134,7 +1141,7 @@ export default function CreateScreen() {
                     onPress={() => setTemplatePreview({ display: filled, raw: msg.text })}
                     activeOpacity={0.75}
                   >
-                    <Text style={[styles.templateCardSeeMore, { color: '#7C3AED' }]}>👁️ Voir en entier</Text>
+                    <Text style={[styles.templateCardSeeMore, { color: '#7C3AED' }]}>👁️ {t('create.seeFullMessage')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() => {
@@ -1154,7 +1161,7 @@ export default function CreateScreen() {
                     activeOpacity={0.8}
                   >
                     <Text style={styles.templateCardCta}>
-                      {creatingTemplateContent === msg.text ? 'Chargement...': '✉️ Utiliser ce message'}
+                      {creatingTemplateContent === msg.text ? t('create.loading') : t('create.useThisMessage')}
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -1187,7 +1194,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Pour quelle occasion ?</Text>
+          <Text style={styles.topbarTitle}>{t('create.templateOccasionTitle')}</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }}>
@@ -1200,10 +1207,10 @@ export default function CreateScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, lineHeight: 24 }}>
-                  Des milliers de modèles prêts à envoyer
+                  {t('create.thousandsOfTemplates')}
                 </Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 2 }}>
-                  Écrits avec soin, pour chaque occasion
+                  {t('create.writtenWithCare')}
                 </Text>
               </View>
             </View>
@@ -1211,21 +1218,21 @@ export default function CreateScreen() {
             <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
 
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
-              {'Un mariage, une naissance, une promotion, une bonne fête… chaque moment compte. On a constitué une bibliothèque pour chacun, parce qu\'un message juste au bon moment, ça fait toute la différence. 💛'}
+              {t('create.templateIntroBody')}
             </Text>
 
             <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
 
             <View style={{ gap: 8 }}>
               {[
-                { emoji: '🎯', text: 'Choisis une occasion ci-dessous' },
-                { emoji: '💜', text: 'Explore les styles : classique, BFF, mode jeune, sans filtre, humour…' },
-                { emoji: '✏️', text: 'Personnalise le message à ta façon avant d\'envoyer' },
+                { emoji: '🎯', tKey: 'create.chooseOccasionBelow' },
+                { emoji: '💜', tKey: 'create.exploreStyles' },
+                { emoji: '✏️', tKey: 'create.personalizeMessage' },
               ].map((item) => (
                 <View key={item.emoji} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
                   <Text style={{ fontSize: 16, marginTop: 1 }}>{item.emoji}</Text>
                   <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 20 }}>
-                    {item.text}
+                    {t(item.tKey)}
                   </Text>
                 </View>
               ))}
@@ -1234,53 +1241,62 @@ export default function CreateScreen() {
 
           <View style={{ borderLeftWidth: 4, borderLeftColor: C.primary, paddingLeft: 10 }}>
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface }}>
-              Pour quelle occasion ? 👇
+              {t('create.forWhatOccasionBelow')}
             </Text>
           </View>
 
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {templateOccasions.map((o) => (
-              <TouchableOpacity
-                key={o.value}
-                style={[
-                  styles.occasionBtn,
-                  templateOccasion === o.value && { backgroundColor: o.color + '20', borderColor: o.color },
-                ]}
-                onPress={() => {
-                  setTemplateOccasion(o.value);
-                  setTemplateSupportType(null);
-                  if (o.value === 'birthday') {
-                    setBirthdayCategory(null);
-                    setBirthdaySubGroupId(null);
-                    setStep('template-birthday-category');
-                  } else if (o.value === 'nameday') {
-                    setFeteSubGroupId(null);
-                    setStep('template-fete-subgroup');
-                  } else if (o.value === 'support') {
+            {(() => {
+              const NON_ANNIVERSAIRE_TILE = { value: '__non_anniversaire__' as const, label: 'Non-Anniversaire', emoji: '🎉', color: '#DB2777' };
+              const tiles: (typeof templateOccasions[number] | typeof NON_ANNIVERSAIRE_TILE)[] = [...templateOccasions];
+              tiles.splice(1, 0, NON_ANNIVERSAIRE_TILE);
+              return tiles.map((o) => (
+                <TouchableOpacity
+                  key={o.value}
+                  style={[
+                    styles.occasionBtn,
+                    templateOccasion === o.value && { backgroundColor: o.color + '20', borderColor: o.color },
+                  ]}
+                  onPress={() => {
+                    if (o.value === '__non_anniversaire__') {
+                      router.push('/(app)/unbirthday' as never);
+                      return;
+                    }
+                    setTemplateOccasion(o.value);
                     setTemplateSupportType(null);
-                    setStep('template-support-subtype');
-                  } else {
-                    setStep('template-list');
-                  }
-                }}
-                activeOpacity={0.7}
-              >
-                <Text style={styles.occasionEmoji}>{o.emoji}</Text>
-                <Text
-                  style={[styles.occasionLabel, templateOccasion === o.value && { color: o.color }]}
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.6}
+                    if (o.value === 'birthday') {
+                      setBirthdayCategory(null);
+                      setBirthdaySubGroupId(null);
+                      setStep('template-birthday-category');
+                    } else if (o.value === 'nameday') {
+                      setFeteSubGroupId(null);
+                      setStep('template-fete-subgroup');
+                    } else if (o.value === 'support') {
+                      setTemplateSupportType(null);
+                      setStep('template-support-subtype');
+                    } else {
+                      setStep('template-list');
+                    }
+                  }}
+                  activeOpacity={0.7}
                 >
-                  {o.label}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <Text style={styles.occasionEmoji}>{o.emoji}</Text>
+                  <Text
+                    style={[styles.occasionLabel, templateOccasion === o.value && { color: o.color }]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.6}
+                  >
+                    {o.value === '__non_anniversaire__' ? o.label : t(`create.occasions.${o.value}`, o.label)}
+                  </Text>
+                </TouchableOpacity>
+              ));
+            })()}
           </View>
 
           <View style={{ borderLeftWidth: 4, borderLeftColor: '#7C3AED', paddingLeft: 10 }}>
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface }}>
-              Et en nouveauté 👇
+              {t('create.andInNewSection')}
             </Text>
           </View>
 
@@ -1306,13 +1322,13 @@ export default function CreateScreen() {
 
   // ── Étape : choix de la catégorie anniversaire ───────────────────────────────
   if (step === 'template-birthday-category') {
-    const BIRTHDAY_CATS: { cat: BirthdayCategory | 'classique'; label: string; emoji: string; sub: string; color: string }[] = [
-      { cat: 'classique',   label: 'Classique',         emoji: '🎁', sub: 'Messages tendres & sincères',     color: '#9b6bb5' },
-      { cat: 'bff',         label: 'BFF',              emoji: '💜', sub: 'Best Friend Forever — meilleur·e ami·e pour la vie',   color: '#7C3AED' },
-      { cat: 'sans_filtre', label: 'Sans filtre',      emoji: '🔥', sub: 'Messages décalés & cash',         color: '#EA580C' },
-      { cat: 'ex',          label: 'À mon/ma "ex"',    emoji: '💔', sub: 'Pour un·e ex',                   color: '#E11D48' },
-      { cat: 'enfant',      label: 'Pour les enfants', emoji: '🧸', sub: 'Messages magiques & tendres',     color: C.primary },
-      { cat: 'ado_parent',  label: 'Ado → Parent',     emoji: '🫂', sub: 'Un ado écrit à son parent',       color: '#D97706' },
+    const BIRTHDAY_CATS: { cat: BirthdayCategory | 'classique'; labelKey: string; emoji: string; subKey: string; color: string }[] = [
+      { cat: 'classique',   labelKey: 'create.bdCatClassique',   emoji: '🎁', subKey: 'create.bdCatClassiqueSub',   color: '#9b6bb5' },
+      { cat: 'bff',         labelKey: 'create.bdCatBff',         emoji: '💜', subKey: 'create.bdCatBffSub',         color: '#7C3AED' },
+      { cat: 'sans_filtre', labelKey: 'create.bdCatSansFiltre',  emoji: '🔥', subKey: 'create.bdCatSansFiltreSub',  color: '#EA580C' },
+      { cat: 'ex',          labelKey: 'create.bdCatEx',          emoji: '💔', subKey: 'create.bdCatExSub',          color: '#E11D48' },
+      { cat: 'enfant',      labelKey: 'create.bdCatEnfant',      emoji: '🧸', subKey: 'create.bdCatEnfantSub',      color: C.primary },
+      { cat: 'ado_parent',  labelKey: 'create.bdCatAdoParent',   emoji: '🫂', subKey: 'create.bdCatAdoParentSub',   color: '#D97706' },
     ];
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
@@ -1325,13 +1341,13 @@ export default function CreateScreen() {
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[3], paddingBottom: 120, gap: 10 }}>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
-            {"L'anniversaire — le seul jour de l'année où tout le monde a une bonne raison de penser à toi"}
+            {t('create.bdIntroTitle')}
           </Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
-            {'Un anniversaire, c\'est bien plus qu\'un chiffre qui change. C\'est le moment idéal pour dire à quelqu\'un ce qu\'on ne lui dit pas assez — qu\'il compte, qu\'on pense à lui, qu\'on est heureux qu\'il soit là. ConfettiCake t\'aide à trouver les bons mots, dans le bon ton, pour la bonne personne.'}
+            {t('create.bdIntroBody')}
           </Text>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, textAlign: 'center', marginBottom: 4 }}>
-            Quel type de message ?
+            {t('create.whatMessageType')}
           </Text>
 
           {/* Suggestion automatique enfant < 12 ans */}
@@ -1344,7 +1360,7 @@ export default function CreateScreen() {
               <Text style={{ fontSize: 22 }}>🧸</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: C.primary }}>
-                  ✨ {firstNameInput.trim() ? `${firstNameInput.trim()} a ${age} ans` : `${age} ans détectés`} — messages enfants recommandés
+                  ✨ {firstNameInput.trim() ? t('create.bdChildRecommendedNamed', { name: firstNameInput.trim(), age }) : t('create.bdChildRecommendedAge', { age })} — {t('create.bdChildRecommendedLabel')}
                 </Text>
               </View>
               <Text style={{ fontSize: 16, color: C.primary }}>›</Text>
@@ -1361,12 +1377,12 @@ export default function CreateScreen() {
               <Text style={{ fontSize: 28 }}>😎</Text>
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#fff' }}>Mode Jeune</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#fff' }}>{t('create.youthMode')}</Text>
                   <View style={{ backgroundColor: '#ffffff30', borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 }}>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>Pour toi 😎</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>{t('create.youthModeForYou')}</Text>
                   </View>
                 </View>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#ffffff99' }}>Messages dans ton style</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#ffffff99' }}>{t('create.youthModeStyle')}</Text>
               </View>
               <Text style={{ fontSize: 18, color: '#fff' }}>›</Text>
             </TouchableOpacity>
@@ -1382,15 +1398,15 @@ export default function CreateScreen() {
               <Text style={{ fontSize: 22 }}>😎</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#7C3AED' }}>
-                  ✨ {firstNameInput.trim() ? `${firstNameInput.trim()} a ${age} ans` : `${age} ans détectés`} — Mode Jeune recommandé
+                  ✨ {firstNameInput.trim() ? t('create.bdYouthRecommendedNamed', { name: firstNameInput.trim(), age }) : t('create.bdYouthRecommendedAge', { age })} — {t('create.bdYouthRecommendedLabel')}
                 </Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#6D28D9', marginTop: 1 }}>Messages ados & jeunes adultes</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#6D28D9', marginTop: 1 }}>{t('create.youthModeTeenAdult')}</Text>
               </View>
               <Text style={{ fontSize: 16, color: '#7C3AED' }}>›</Text>
             </TouchableOpacity>
           )}
 
-          {BIRTHDAY_CATS.map(({ cat, label, emoji, sub, color }) => (
+          {BIRTHDAY_CATS.map(({ cat, labelKey, emoji, subKey, color }) => (
             <TouchableOpacity
               key={cat}
               activeOpacity={0.82}
@@ -1417,8 +1433,8 @@ export default function CreateScreen() {
             >
               <Text style={{ fontSize: 28 }}>{emoji}</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color }}>{label}</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>{sub}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color }}>{t(labelKey)}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>{t(subKey)}</Text>
               </View>
               <Text style={{ fontSize: 18, color }}>›</Text>
             </TouchableOpacity>
@@ -1433,8 +1449,8 @@ export default function CreateScreen() {
             >
               <Text style={{ fontSize: 28 }}>😎</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#7C3AED' }}>Mode Jeune</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>Messages ados & jeunes adultes</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#7C3AED' }}>{t('create.youthMode')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>{t('create.youthModeTeenAdult')}</Text>
               </View>
               <Text style={{ fontSize: 18, color: '#7C3AED' }}>›</Text>
             </TouchableOpacity>
@@ -1451,8 +1467,8 @@ export default function CreateScreen() {
           >
             <Text style={{ fontSize: 28 }}>🙄</Text>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#374151' }}>Je déteste les messages</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>Pour ceux qui écrivent rarement</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#374151' }}>{t('create.hateMessages')}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>{t('create.hateMessagesSub')}</Text>
             </View>
             <Text style={{ fontSize: 18, color: '#374151' }}>›</Text>
           </TouchableOpacity>
@@ -1476,26 +1492,26 @@ export default function CreateScreen() {
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 10 }}>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, textAlign: 'center', marginBottom: 6 }}>
-            Choisis un thème
+            {t('create.chooseTheme')}
           </Text>
           {birthdayCategory === 'bff' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: '#7C3AED', textAlign: 'center', marginBottom: 10, lineHeight: 20 }}>
-              {"BFF : Best Friends Forever — ton/ta meilleur·e ami·e pour la vie. Parce que 'Joyeux anniversaire' tout seul, c'est bon pour les inconnus. Ton BFF mérite mieux — et toi aussi tu mérites d'être le/la meilleur·e ami·e de l'année. 👑💜"}
+              {t('create.bdBffIntro')}
             </Text>
           )}
           {birthdayCategory === 'sans_filtre' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: '#EA580C', textAlign: 'center', marginBottom: 10, lineHeight: 20 }}>
-              {"Ici, pas de 'plein de bonheur et de santé'. On dit ce qu'on pense, on assume, et on envoie. Ta réputation de franchise est entre de bonnes mains. 🔥"}
+              {t('create.bdSansFiltreIntro')}
             </Text>
           )}
           {birthdayCategory === 'ex' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: '#E11D48', textAlign: 'center', marginBottom: 10, lineHeight: 20 }}>
-              {"On ne juge pas. On ne pose pas de questions. On t'aide juste à trouver le bon ton — entre le message qui dit tout et celui qui ne dit rien. Tu verras bien. 💔"}
+              {t('create.bdExIntro')}
             </Text>
           )}
           {birthdayCategory === 'enfant' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: C.primary, textAlign: 'center', marginBottom: 10, lineHeight: 20 }}>
-              {"Des messages qui font briller les yeux, même si le destinataire préfère encore le gâteau au message. C'est normal. Continue quand même. 🧸✨"}
+              {t('create.bdEnfantIntro')}
             </Text>
           )}
           {groups.map((group) => (
@@ -1520,7 +1536,7 @@ export default function CreateScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 15, color: meta.color }}>{group.title}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 2 }}>
-                  {group.messages.length} messages
+                  {t('create.messageCount', { count: group.messages.length })}
                 </Text>
               </View>
               <Text style={{ fontSize: 18, color: meta.color }}>›</Text>
@@ -1539,8 +1555,8 @@ export default function CreateScreen() {
             >
               <Text style={{ fontSize: 26 }}>🙄</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#374151' }}>Je déteste les messages</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>Pour ceux qui écrivent rarement</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#374151' }}>{t('create.hateMessagesTitle')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>{t('create.hateMessagesSub')}</Text>
               </View>
               <Text style={{ fontSize: 18, color: '#374151' }}>›</Text>
             </TouchableOpacity>
@@ -1569,27 +1585,27 @@ export default function CreateScreen() {
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 60, gap: 12 }}>
           {birthdaySubGroupId === 'children_g1' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: '#7C3AED', textAlign: 'center', marginBottom: 4, lineHeight: 20 }}>
-              {"Licornes, fées, étoiles filantes... On n'a pas lésé sur la poudre magique. Ton enfant va y croire dur comme fer — et honnêtement, toi aussi un peu. ✨🦄"}
+              {t('create.bdChildG1Intro')}
             </Text>
           )}
           {birthdaySubGroupId === 'children_g2' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: C.primary, textAlign: 'center', marginBottom: 4, lineHeight: 20 }}>
-              {"Cape, super-pouvoirs et missions impossibles inclus. Attention : après ce message, l'enfant risque de vouloir sauter du canapé. On décline toute responsabilité. 🦸‍♂️💥"}
+              {t('create.bdChildG2Intro')}
             </Text>
           )}
           {birthdaySubGroupId === 'children_g3' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: '#EC4899', textAlign: 'center', marginBottom: 4, lineHeight: 20 }}>
-              {"Des messages tellement tendres qu'ils pourraient faire fondre un bonhomme de neige en plein hiver. Prévoir des mouchoirs — pour toi, pas pour l'enfant. 🤗💛"}
+              {t('create.bdChildG3Intro')}
             </Text>
           )}
           {birthdaySubGroupId === 'children_g4' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: '#F59E0B', textAlign: 'center', marginBottom: 4, lineHeight: 20 }}>
-              {"De l'humour calibré pour les petits — ni trop piquant, ni trop fade. Juste ce qu'il faut pour décrocher un grand sourire et peut-être un fou rire. 😄🎈"}
+              {t('create.bdChildG4Intro')}
             </Text>
           )}
           {birthdaySubGroupId === 'children_g5' && (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13.5, color: '#10B981', textAlign: 'center', marginBottom: 4, lineHeight: 20 }}>
-              {"Pour les tout-petits qui ne savent pas encore lire — mais leurs parents, si. Des mots simples, doux, et remplis d'amour pour les toutes premières bougies. 🍼🌸"}
+              {t('create.bdChildG5Intro')}
             </Text>
           )}
           {group.messages.map((msg) => {
@@ -1612,7 +1628,7 @@ export default function CreateScreen() {
                     onPress={() => setTemplatePreview({ display: filled, raw: msg.text })}
                     activeOpacity={0.75}
                   >
-                    <Text style={[styles.templateCardSeeMore, { color: meta.color }]}>👁️ Voir en entier</Text>
+                    <Text style={[styles.templateCardSeeMore, { color: meta.color }]}>👁️ {t('create.seeFullMessage')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() => handleTemplateSelect(applyGender(msg.text))}
@@ -1620,7 +1636,7 @@ export default function CreateScreen() {
                     activeOpacity={0.8}
                   >
                     <Text style={styles.templateCardCta}>
-                      {creatingTemplateContent === msg.text ? 'Chargement...': '✉️ Utiliser ce message'}
+                      {creatingTemplateContent === msg.text ? t('create.loading') : t('create.useThisMessage')}
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -1637,13 +1653,13 @@ export default function CreateScreen() {
         >
           <TouchableOpacity style={styles.templateModalOverlay} activeOpacity={1} onPress={() => setTemplatePreview(null)}>
             <TouchableOpacity activeOpacity={1} style={styles.templateModalCard}>
-              <Text style={styles.templateModalTitle}>📄 Aperçu du message</Text>
+              <Text style={styles.templateModalTitle}>{t('create.messagePreviewTitle')}</Text>
               <ScrollView style={styles.templateModalScroll} showsVerticalScrollIndicator={false}>
                 <Text style={styles.templateModalText}>{templatePreview?.display ?? ''}</Text>
               </ScrollView>
               <View style={styles.templateModalActions}>
                 <TouchableOpacity style={styles.templateModalCancelBtn} onPress={() => setTemplatePreview(null)}>
-                  <Text style={styles.templateModalCancelText}>Fermer</Text>
+                  <Text style={styles.templateModalCancelText}>{t('create.closeModal')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.templateModalUseBtn, { backgroundColor: meta.color }]}
@@ -1651,7 +1667,7 @@ export default function CreateScreen() {
                   disabled={creatingTemplateContent !== null}
                 >
                   <Text style={styles.templateModalUseBtnText}>
-                    {creatingTemplateContent === templatePreview?.raw ? 'Chargement...': '✉️ Utiliser ce message'}
+                    {creatingTemplateContent === templatePreview?.raw ? t('create.loading') : t('create.useThisMessage')}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -1675,19 +1691,19 @@ export default function CreateScreen() {
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 12 }}>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
-            {"La fête — parce qu'un prénom mérite d'être célébré"}
+            {t('create.feteIntroTitle')}
           </Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-            {'La fête du prénom, c\'est souvent l\'occasion la plus oubliée — et pourtant l\'une des plus touchantes quand on y pense. Recevoir un message ce jour-là, c\'est la surprise que personne n\'attend et que tout le monde adore. Un petit mot qui dit : "J\'ai pensé à toi aujourd\'hui." Ça suffit à illuminer une journée.'}
+            {t('create.feteIntroBody1')}
           </Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-            {'Le ton — "Tu" pour tes proches, "Vous" pour les relations plus formelles ou les collègues.'}
+            {t('create.feteIntroTuVous')}
           </Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
-            {'La taille — Court pour un petit mot qui fait plaisir, Moyen pour une pensée bien tournée, Long pour lui dire combien il ou elle compte dans ta vie.'}
+            {t('create.feteIntroSize')}
           </Text>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 16, color: Colors.onSurface, textAlign: 'center' }}>
-            Quel ton veux-tu pour ton message ?
+            {t('create.whatToneForMessage')}
           </Text>
 
           {/* Mode Jeune EN PREMIER si l'utilisateur lui-même est ado/jeune adulte */}
@@ -1700,12 +1716,12 @@ export default function CreateScreen() {
               <Text style={{ fontSize: 28 }}>😎</Text>
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#fff' }}>Mode Jeune</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#fff' }}>{t('create.youthMode')}</Text>
                   <View style={{ backgroundColor: '#ffffff30', borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 }}>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>Pour toi 😎</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>{t('create.youthModeForYou')}</Text>
                   </View>
                 </View>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#ffffff99' }}>Messages dans ton style</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#ffffff99' }}>{t('create.youthModeStyle')}</Text>
               </View>
               <Text style={{ fontSize: 18, color: '#fff' }}>›</Text>
             </TouchableOpacity>
@@ -1721,9 +1737,9 @@ export default function CreateScreen() {
               <Text style={{ fontSize: 22 }}>😎</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#7C3AED' }}>
-                  ✨ Mode Jeune — recommandé pour {firstNameInput.trim() || contactName} ({age} ans)
+                  {t('create.bdYouthRecommendedFor', { name: firstNameInput.trim() || contactName, age })}
                 </Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#6D28D9', marginTop: 1 }}>Messages ados & jeunes adultes</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#6D28D9', marginTop: 1 }}>{t('create.youthModeTeenAdult')}</Text>
               </View>
               <Text style={{ fontSize: 16, color: '#7C3AED' }}>›</Text>
             </TouchableOpacity>
@@ -1731,12 +1747,12 @@ export default function CreateScreen() {
 
           {FETE_GROUPS.map((group) => {
             const FETE_GROUP_INTROS: Record<string, string> = {
-              fete_g1: 'Des mots chaleureux et sincères — pour quelqu\'un qui compte vraiment dans ta vie.',
-              fete_g2: 'Sobre et raffiné, qui touche sans en faire trop — pour les personnes qui apprécient les belles choses.',
-              fete_g3: 'Léger, pétillant, sans prétention — pour célébrer avec le sourire.',
-              fete_g4: 'Des images, de la douceur, un texte qui reste — pour les âmes un peu sensibles.',
-              fete_g5: 'L\'amour familial dit clairement et du fond du cœur — pour ceux qu\'on aime depuis toujours.',
-              fete_g6: 'Sincère sans être intime — parfait pour un collègue, une connaissance ou une relation formelle.',
+              fete_g1: t('create.feteG1Intro'),
+              fete_g2: t('create.feteG2Intro'),
+              fete_g3: t('create.feteG3Intro'),
+              fete_g4: t('create.feteG4Intro'),
+              fete_g5: t('create.feteG5Intro'),
+              fete_g6: t('create.feteG6Intro'),
             };
             return (
               <TouchableOpacity
@@ -1754,7 +1770,7 @@ export default function CreateScreen() {
                     {FETE_GROUP_INTROS[group.id]}
                   </Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: Colors.onSurfaceVariant, opacity: 0.6, marginTop: 4 }}>
-                    {group.messages.length} messages
+                    {t('create.messageCount', { count: group.messages.length })}
                   </Text>
                 </View>
                 <Text style={{ color: '#e88fa3', fontSize: 18 }}>›</Text>
@@ -1771,8 +1787,8 @@ export default function CreateScreen() {
             >
               <Text style={{ fontSize: 28 }}>😎</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#7C3AED' }}>Mode Jeune</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>Messages ados & jeunes adultes</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#7C3AED' }}>{t('create.youthMode')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>{t('create.youthModeTeenAdult')}</Text>
               </View>
               <Text style={{ fontSize: 18, color: '#7C3AED' }}>›</Text>
             </TouchableOpacity>
@@ -1786,8 +1802,8 @@ export default function CreateScreen() {
           >
             <Text style={{ fontSize: 28 }}>🙄</Text>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#374151' }}>Je déteste les messages</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>Pour ceux qui écrivent rarement</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#374151' }}>{t('create.hateMessages')}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 1 }}>{t('create.hateMessagesSub')}</Text>
             </View>
             <Text style={{ fontSize: 18, color: '#374151' }}>›</Text>
           </TouchableOpacity>
@@ -1812,15 +1828,15 @@ export default function CreateScreen() {
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 100, gap: 12 }}>
           <View style={{ flexDirection: 'row', gap: 8, marginBottom: 4 }}>
-            {(['tu', 'vous'] as const).map((t) => (
+            {(['tu', 'vous'] as const).map((ton) => (
               <TouchableOpacity
-                key={t}
-                onPress={() => setTemplateTon(t)}
+                key={ton}
+                onPress={() => setTemplateTon(ton)}
                 activeOpacity={0.75}
-                style={[styles.filterBtn, templateTon === t && styles.filterBtnActive, { flex: 1 }]}
+                style={[styles.filterBtn, templateTon === ton && styles.filterBtnActive, { flex: 1 }]}
               >
-                <Text style={[styles.filterBtnText, templateTon === t && styles.filterBtnTextActive]}>
-                  {t === 'tu' ? '✦ Tu' : '✦ Vous'}
+                <Text style={[styles.filterBtnText, templateTon === ton && styles.filterBtnTextActive]}>
+                  {ton === 'tu' ? `✦ ${t('create.filterTu')}` : `✦ ${t('create.filterVous')}`}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -1834,7 +1850,7 @@ export default function CreateScreen() {
                 style={[styles.filterBtn, templateFeteLongueur === l && styles.filterBtnActive, { flex: 1 }]}
               >
                 <Text style={[styles.filterBtnText, templateFeteLongueur === l && styles.filterBtnTextActive]}>
-                  {l === 'moyen' ? '✦ Moyen' : '✦ Long'}
+                  {l === 'moyen' ? `✦ ${t('create.filterMedium')}` : `✦ ${t('create.filterLong')}`}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -1846,10 +1862,10 @@ export default function CreateScreen() {
                 <Text style={styles.templateCardPreview} numberOfLines={6}>{filled}</Text>
                 <View style={styles.templateCardFooter}>
                   <TouchableOpacity onPress={() => setTemplatePreview({ display: filled, raw: msg.text })} activeOpacity={0.75}>
-                    <Text style={[styles.templateCardSeeMore, { color: '#e88fa3' }]}>👁️ Voir en entier</Text>
+                    <Text style={[styles.templateCardSeeMore, { color: '#e88fa3' }]}>👁️ {t('create.seeFullMessage')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => handleTemplateSelect(msg.text)} disabled={creatingTemplateContent !== null} activeOpacity={0.8}>
-                    <Text style={styles.templateCardCta}>{creatingTemplateContent === msg.text ? 'Chargement...': '✉️ Utiliser ce message'}</Text>
+                    <Text style={styles.templateCardCta}>{creatingTemplateContent === msg.text ? t('create.loading') : t('create.useThisMessage')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -1859,20 +1875,20 @@ export default function CreateScreen() {
         <Modal visible={!!templatePreview} transparent animationType="slide" onRequestClose={() => setTemplatePreview(null)}>
           <TouchableOpacity style={styles.templateModalOverlay} activeOpacity={1} onPress={() => setTemplatePreview(null)}>
             <TouchableOpacity activeOpacity={1} style={styles.templateModalCard}>
-              <Text style={styles.templateModalTitle}>📄 Aperçu du message</Text>
+              <Text style={styles.templateModalTitle}>{t('create.messagePreviewTitle')}</Text>
               <ScrollView style={styles.templateModalScroll} showsVerticalScrollIndicator={false}>
                 <Text style={styles.templateModalText}>{templatePreview?.display ?? ''}</Text>
               </ScrollView>
               <View style={styles.templateModalActions}>
                 <TouchableOpacity style={styles.templateModalCancelBtn} onPress={() => setTemplatePreview(null)}>
-                  <Text style={styles.templateModalCancelText}>Fermer</Text>
+                  <Text style={styles.templateModalCancelText}>{t('create.closeModal')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.templateModalUseBtn, { backgroundColor: '#e88fa3' }]}
                   onPress={() => { if (!templatePreview) return; setTemplatePreview(null); handleTemplateSelect(templatePreview.raw); }}
                   disabled={creatingTemplateContent !== null}
                 >
-                  <Text style={styles.templateModalUseBtnText}>{creatingTemplateContent === templatePreview?.raw ? 'Chargement...': '✉️ Utiliser ce message'}</Text>
+                  <Text style={styles.templateModalUseBtnText}>{creatingTemplateContent === templatePreview?.raw ? t('create.loading') : t('create.useThisMessage')}</Text>
                 </TouchableOpacity>
               </View>
             </TouchableOpacity>
@@ -1883,31 +1899,11 @@ export default function CreateScreen() {
   }
 
   if (step === 'template-support-subtype') {
-    const SUPPORT_PAGES: { value: string; emoji: string; label: string; desc: string }[] = [
-      {
-        value: 'bereavement',
-        emoji: '🕊️',
-        label: 'Deuil & condoléances',
-        desc: 'Le deuil laisse souvent sans voix. Ces messages disent "je suis là" avec délicatesse, sans prétendre combler ce vide.',
-      },
-      {
-        value: 'illness',
-        emoji: '🌿',
-        label: 'Maladie',
-        desc: 'Chaleureux et sincères, sans alourdir. Ces messages trouvent l\'équilibre juste pour accompagner quelqu\'un qui traverse une maladie.',
-      },
-      {
-        value: 'hardtime',
-        emoji: '🧠',
-        label: 'Période difficile',
-        desc: 'Perte d\'emploi, épuisement, moment difficile à traverser… Parfois savoir que quelqu\'un pense à soi change quelque chose.',
-      },
-      {
-        value: 'encouragement',
-        emoji: '💪',
-        label: 'Encouragement',
-        desc: 'Un projet qui démarre, un défi qui effraie, une période qui met à l\'épreuve — ces messages encouragent avec une chaleur sincère.',
-      },
+    const SUPPORT_PAGES: { value: string; emoji: string; labelKey: string; descKey: string }[] = [
+      { value: 'bereavement',  emoji: '🕊️', labelKey: 'create.supportBereavement',    descKey: 'create.supportBereavementDesc' },
+      { value: 'illness',      emoji: '🌿', labelKey: 'create.supportIllness',         descKey: 'create.supportIllnessDesc' },
+      { value: 'hardtime',     emoji: '🧠', labelKey: 'create.supportHardtime',        descKey: 'create.supportHardtimeDesc' },
+      { value: 'encouragement',emoji: '💪', labelKey: 'create.supportEncouragement',   descKey: 'create.supportEncouragementDesc' },
     ];
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
@@ -1920,10 +1916,10 @@ export default function CreateScreen() {
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 10 }} showsVerticalScrollIndicator={false}>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, marginBottom: 4 }}>
-            {'Parce que les mots comptent double dans les moments difficiles'}
+            {t('create.supportPageTitle')}
           </Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 8 }}>
-            {'Trouver les bons mots quand quelqu\'un traverse une épreuve est souvent plus dur que d\'habitude. Choisis la situation.'}
+            {t('create.supportPageBody')}
           </Text>
           {SUPPORT_PAGES.map((sp) => (
             <TouchableOpacity
@@ -1934,8 +1930,8 @@ export default function CreateScreen() {
             >
               <Text style={{ fontSize: 28 }}>{sp.emoji}</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 16, color: '#5C8FA8' }}>{sp.label}</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 3, lineHeight: 17 }}>{sp.desc}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 16, color: '#5C8FA8' }}>{t(sp.labelKey)}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 3, lineHeight: 17 }}>{t(sp.descKey)}</Text>
               </View>
               <Text style={{ color: '#5C8FA8', fontSize: 18 }}>›</Text>
             </TouchableOpacity>
@@ -1954,7 +1950,7 @@ export default function CreateScreen() {
             <Text style={styles.backBtnText}>‹</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>
-            {selectedOccasionData?.emoji} {selectedOccasionData?.label}
+            {selectedOccasionData?.emoji} {selectedOccasionData ? t(`create.occasions.${selectedOccasionData.value}`, selectedOccasionData.label) : ''}
           </Text>
           <View style={{ width: 36 }} />
         </View>
@@ -1965,28 +1961,28 @@ export default function CreateScreen() {
         {templateOccasion === 'support' && !!templateSupportType && (() => {
           const SUPPORT_INTROS: Record<string, { title: string; body: string; tone: string; size: string }> = {
             bereavement: {
-              title: 'Trouver les mots quand il n\'y en a pas',
-              body: 'Le deuil laisse souvent sans voix. On ne sait pas quoi dire, on a peur de blesser, d\'en faire trop ou pas assez. Ces messages sont écrits avec délicatesse — pour dire "je suis là" sans prétendre que les mots peuvent combler ce vide.',
-              tone: '"Tu" pour quelqu\'un de proche, "Vous" pour une relation plus formelle ou une situation très solennelle.',
-              size: 'Court pour un mot simple et sincère qui dit "je pense à toi", Long pour un message plus enveloppant qui prend le temps d\'être là.',
+              title: t('create.supportIntro_bereavement_title'),
+              body:  t('create.supportIntro_bereavement_body'),
+              tone:  t('create.supportIntro_bereavement_tone'),
+              size:  t('create.supportIntro_bereavement_size'),
             },
             illness: {
-              title: 'Un message qui dit "je pense à toi"',
-              body: 'Quand quelqu\'un est malade, on veut lui montrer qu\'on est là sans alourdir. Ces messages trouvent l\'équilibre — chaleureux, sincères, sans excès de dramatisme ni de légèreté déplacée.',
-              tone: '"Tu" pour quelqu\'un de proche, "Vous" pour un message plus formel ou vers une personne âgée.',
-              size: 'Court pour un signe de vie discret, Long pour accompagner vraiment et prendre le temps d\'être là.',
+              title: t('create.supportIntro_illness_title'),
+              body:  t('create.supportIntro_illness_body'),
+              tone:  t('create.supportIntro_illness_tone'),
+              size:  t('create.supportIntro_illness_size'),
             },
             hardtime: {
-              title: 'Pour ceux qui traversent un moment difficile',
-              body: 'Perte d\'emploi, épuisement, une période où tout semble lourd — parfois, juste savoir que quelqu\'un pense à soi change quelque chose. Ces messages sont là pour ça : présents, sincères, sans minimiser.',
-              tone: '"Tu" pour quelqu\'un de proche, "Vous" pour une relation professionnelle ou moins intime.',
-              size: 'Court pour un signe chaleureux et discret, Long pour un message qui accompagne vraiment.',
+              title: t('create.supportIntro_hardtime_title'),
+              body:  t('create.supportIntro_hardtime_body'),
+              tone:  t('create.supportIntro_hardtime_tone'),
+              size:  t('create.supportIntro_hardtime_size'),
             },
             encouragement: {
-              title: 'Parce que les bons mots donnent de l\'élan',
-              body: 'Un projet qui démarre, un défi qui effraie, une épreuve qui met à l\'épreuve — un mot bien placé peut faire une vraie différence. Ces messages encouragent sans être creux, avec une chaleur sincère.',
-              tone: '"Tu" pour quelqu\'un de proche, "Vous" pour un contexte professionnel ou une relation formelle.',
-              size: 'Court pour un boost rapide et direct, Long pour exprimer toute ta confiance en cette personne.',
+              title: t('create.supportIntro_encouragement_title'),
+              body:  t('create.supportIntro_encouragement_body'),
+              tone:  t('create.supportIntro_encouragement_tone'),
+              size:  t('create.supportIntro_encouragement_size'),
             },
           };
           const intro = SUPPORT_INTROS[templateSupportType];
@@ -1995,8 +1991,8 @@ export default function CreateScreen() {
             <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>{intro.title}</Text>
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{intro.body}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{'Le ton — '}{intro.tone}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{'La taille — '}{intro.size}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{t('create.theTone')} {intro.tone}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{t('create.theSize')} {intro.size}</Text>
             </View>
           );
         })()}
@@ -2005,32 +2001,32 @@ export default function CreateScreen() {
         {templateOccasion === 'thanks' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
-              {'Parce qu\'un merci bien dit, ça change tout'}
+              {t('create.intro_thanks_title')}
             </Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Un remerciement sincère, c\'est l\'un des gestes les plus forts qu\'on puisse faire. Ça dit à l\'autre que ce qu\'il a fait comptait vraiment — et que toi, tu l\'as vu.'}
+              {t('create.intro_thanks_body')}
             </Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Le ton — "Tu" pour quelqu\'un de proche, "Vous" pour une relation plus formelle ou professionnelle.'}
+              {t('create.intro_thanks_tone')}
             </Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'La taille — Court pour un merci direct et chaleureux, Moyen pour quelque chose de plus expressif, Long pour un remerciement qui dit vraiment tout ce que tu ressens.'}
+              {t('create.intro_thanks_size')}
             </Text>
           </View>
         )}
         {templateOccasion === 'promotion' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
-              {'La reconnaissance d\'un talent qui méritait de monter'}
+              {t('create.intro_promotion_title')}
             </Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Une promotion, c\'est la preuve que le travail paie et que les efforts sont vus. Ton message vient souligner ce moment de fierté légitime.'}
+              {t('create.intro_promotion_body')}
             </Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Le ton — "Tu" pour un collègue ou ami proche, "Vous" pour une relation professionnelle plus formelle.'}
+              {t('create.intro_promotion_tone')}
             </Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'La taille — Court pour des félicitations directes et enthousiastes, Moyen pour quelque chose de plus personnel, Long pour exprimer toute l\'estime que tu as pour cette personne.'}
+              {t('create.intro_promotion_size')}
             </Text>
             {/* Mode Jeune pour premier job 18-25 */}
             {(age === null || (age >= 18 && age <= 25)) && (
@@ -2055,7 +2051,7 @@ export default function CreateScreen() {
             >
               <Text style={{ fontSize: 22 }}>🙄</Text>
               <View style={{ flex: 1, gap: 4 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#374151' }}>Et en bonus — spécialement pensé pour toi si tu détestes écrire des messages :</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#374151' }}>{t('create.bonusHateWriting')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: Colors.onSurfaceVariant, lineHeight: 16 }}>
                   {'20 modèles adaptés, si tu ne sais pas trop quoi mettre, si tu bloques devant ton écran, ou si tu le fais parce qu\'il le faut.'}
                 </Text>
@@ -2104,7 +2100,7 @@ export default function CreateScreen() {
             >
               <Text style={{ fontSize: 22 }}>🙄</Text>
               <View style={{ flex: 1, gap: 4 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#374151' }}>Et en bonus — spécialement pensé pour toi si tu détestes écrire des messages :</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#374151' }}>{t('create.bonusHateWriting')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: Colors.onSurfaceVariant, lineHeight: 16 }}>
                   {'20 modèles adaptés, si tu ne sais pas trop quoi mettre, si tu bloques devant ton écran, ou si tu le fais parce qu\'il le faut.'}
                 </Text>
@@ -2356,7 +2352,7 @@ export default function CreateScreen() {
         {/* ── Sélecteur style anniversaire ── */}
         {templateOccasion === 'birthday' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, paddingBottom: 4, gap: 8 }}>
-            <Text style={styles.filterLabel}>Ambiance</Text>
+            <Text style={styles.filterLabel}>{t('create.filterAmbiance')}</Text>
             <View style={{ gap: 8 }}>
               {[
                 [
@@ -2380,7 +2376,7 @@ export default function CreateScreen() {
                     >
                       <Text style={styles.styleAmbEmoji}>{label}</Text>
                       <Text style={[styles.styleAmbText, templateBirthdayStyle === key && styles.filterBtnTextActive]} numberOfLines={1}>
-                        {sub}
+                        {t(`create.ambianceStyles.${key}`, sub)}
                       </Text>
                     </TouchableOpacity>
                   ))}
@@ -2389,14 +2385,14 @@ export default function CreateScreen() {
             </View>
             <View style={{ backgroundColor: Colors.surfaceContainerLow, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14, borderLeftWidth: 3, borderLeftColor: C.primary }}>
               <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: Colors.onSurface, lineHeight: 20 }}>
-                {({
+                {t(`create.ambianceDesc.${templateBirthdayStyle}`, ({
                   chaleureux: 'Des mots sincères et pleins d\'élan — pour quelqu\'un qui compte vraiment.',
                   elegant:    'Sobre, raffiné, et qui touche sans en faire trop — pour les personnes qui apprécient les belles choses.',
                   drole:      'Un peu de légèreté, une bonne dose d\'humour — pour célébrer sans se prendre au sérieux.',
                   poetique:   'Des images, de la douceur, un texte qui reste — pour les âmes un peu sensibles.',
                   famille:    'L\'amour qu\'on ne dit pas assez — enfin dit, clairement et du fond du cœur.',
                   collegue:   'Sincère sans être trop intime — parfait pour un collègue ou une connaissance.',
-                } as Record<string, string>)[templateBirthdayStyle]}
+                } as Record<string, string>)[templateBirthdayStyle])}
               </Text>
             </View>
           </View>
@@ -2406,23 +2402,23 @@ export default function CreateScreen() {
         {(templateOccasion !== 'support' || !!templateSupportType) && (
         <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, paddingBottom: 4, gap: 8 }}>
           {/* Tu / Vous */}
-          <Text style={styles.filterLabel}>Ton du message</Text>
+          <Text style={styles.filterLabel}>{t('create.filterTone')}</Text>
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            {(['tu', 'vous'] as const).map((t) => (
+            {(['tu', 'vous'] as const).map((pronoun) => (
               <TouchableOpacity
-                key={t}
-                style={[styles.filterBtn, templateTon === t && styles.filterBtnActive]}
-                onPress={() => setTemplateTon(t)}
+                key={pronoun}
+                style={[styles.filterBtn, templateTon === pronoun && styles.filterBtnActive]}
+                onPress={() => setTemplateTon(pronoun)}
                 activeOpacity={0.75}
               >
-                <Text style={[styles.filterBtnText, templateTon === t && styles.filterBtnTextActive]}>
-                  {t === 'tu' ? 'Tutoiement' : 'Vouvoiement'}
+                <Text style={[styles.filterBtnText, templateTon === pronoun && styles.filterBtnTextActive]}>
+                  {pronoun === 'tu' ? t('create.tuForm') : t('create.vousForm')}
                 </Text>
               </TouchableOpacity>
             ))}
           </View>
           {/* Moyen / Long (Court supprimé pour anniversaire) */}
-          <Text style={styles.filterLabel}>Taille du message</Text>
+          <Text style={styles.filterLabel}>{t('create.filterSize')}</Text>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {([
               { key: 'court', label: 'Court' },
@@ -2436,7 +2432,7 @@ export default function CreateScreen() {
                 activeOpacity={0.75}
               >
                 <Text style={[styles.filterBtnText, templateLongueur === key && styles.filterBtnTextActive]}>
-                  {label}
+                  {t(`create.sizeOptions.${key}`, label)}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -2465,7 +2461,7 @@ export default function CreateScreen() {
                       onPress={() => setTemplatePreview({ display: filled, raw: tpl.content })}
                       activeOpacity={0.75}
                     >
-                      <Text style={[styles.templateCardSeeMore, { color: C.primary }]}>👁️ Voir en entier</Text>
+                      <Text style={[styles.templateCardSeeMore, { color: C.primary }]}>👁️ {t('create.seeFullMessage')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       onPress={() => handleTemplateSelect(tpl.content)}
@@ -2473,7 +2469,7 @@ export default function CreateScreen() {
                       activeOpacity={0.8}
                     >
                       <Text style={styles.templateCardCta}>
-                        {creatingTemplateContent === tpl.content ? 'Chargement...': '✉️ Utiliser ce modèle'}
+                        {creatingTemplateContent === tpl.content ? t('create.loading') : t('create.useThisTemplate')}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -2499,7 +2495,7 @@ export default function CreateScreen() {
             onPress={() => setTemplatePreview(null)}
           >
             <TouchableOpacity activeOpacity={1} style={styles.templateModalCard}>
-              <Text style={styles.templateModalTitle}>📄 Aperçu du modèle</Text>
+              <Text style={styles.templateModalTitle}>{t('create.templatePreviewTitle')}</Text>
               <ScrollView style={styles.templateModalScroll} showsVerticalScrollIndicator={false}>
                 <Text style={styles.templateModalText}>{templatePreview?.display ?? ''}</Text>
               </ScrollView>
@@ -2508,7 +2504,7 @@ export default function CreateScreen() {
                   style={styles.templateModalCancelBtn}
                   onPress={() => setTemplatePreview(null)}
                 >
-                  <Text style={styles.templateModalCancelText}>Fermer</Text>
+                  <Text style={styles.templateModalCancelText}>{t('create.closeModal')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.templateModalUseBtn, { backgroundColor: C.primary }]}
@@ -2520,7 +2516,7 @@ export default function CreateScreen() {
                   disabled={creatingTemplateContent !== null}
                 >
                   <Text style={styles.templateModalUseBtnText}>
-                    {creatingTemplateContent === templatePreview?.raw ? 'Chargement...': '✉️ Utiliser ce modèle'}
+                    {creatingTemplateContent === templatePreview?.raw ? t('create.loading') : t('create.useThisTemplate')}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -2538,10 +2534,10 @@ export default function CreateScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>Générateur Magique ✨</Text>
+        <Text style={styles.topbarTitle}>{t('create.topbarTitle')}</Text>
         <HelpModal
-          title="Créer un message"
-          content={"Suis les étapes : choisis le contact, l'occasion, le format et la tonalité.\n\n↺ Régénérer est toujours GRATUIT.\n✏️ Tu peux aussi modifier le texte manuellement.\n🌍 Si ton contact est étranger, sélectionne sa langue avant de générer."}
+          title={t('create.helpModalTitle')}
+          content={t('create.helpModalContent')}
         />
       </View>
 
@@ -2557,10 +2553,10 @@ export default function CreateScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, lineHeight: 26 }}>
-                  Le Générateur Magique
+                  {t('create.introTitle')}
                 </Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 2 }}>
-                  Des mots justes pour chaque moment
+                  {t('create.introSubtitle')}
                 </Text>
               </View>
             </View>
@@ -2569,27 +2565,27 @@ export default function CreateScreen() {
 
             {/* Pitch */}
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
-              {'Trouver les bons mots pour un anniversaire, une fête, un mariage… c\'est parfois plus difficile qu\'il n\'y paraît. Le Générateur est là pour ça — rapide, personnalisé, et toujours touchant. 💛'}
+              {t('create.introPitch')}
             </Text>
 
             <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '50' }} />
 
             {/* 3 modes */}
             <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurface, marginBottom: 2 }}>
-              3 façons de créer ton message :
+              {t('create.introThreeWays')}
             </Text>
             {[
-              { emoji: '✨', label: 'Avec l\'IA', sub: 'Un message unique et personnalisé en quelques secondes' },
-              { emoji: '📚', label: 'Depuis un modèle', sub: 'Des centaines de textes prêts à retoucher selon l\'occasion' },
-              { emoji: '✏️', label: 'À ta façon', sub: 'Tu écris librement, l\'assistant t\'aide si tu en as besoin' },
+              { emoji: '✨', key: 'ai', label: 'Avec l\'IA', sub: 'Un message unique et personnalisé en quelques secondes' },
+              { emoji: '📚', key: 'template', label: 'Depuis un modèle', sub: 'Des centaines de textes prêts à retoucher selon l\'occasion' },
+              { emoji: '✏️', key: 'manual', label: 'À ta façon', sub: 'Tu écris librement, l\'assistant t\'aide si tu en as besoin' },
             ].map((item) => (
               <View key={item.emoji} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
                 <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: C.primaryContainer, alignItems: 'center', justifyContent: 'center' }}>
                   <Text style={{ fontSize: 16 }}>{item.emoji}</Text>
                 </View>
                 <View style={{ flex: 1, paddingTop: 2 }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurface }}>{item.label}</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: Colors.onSurfaceVariant, lineHeight: 18, marginTop: 1 }}>{item.sub}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurface }}>{t(`create.introModes.${item.key}.label`, item.label)}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: Colors.onSurfaceVariant, lineHeight: 18, marginTop: 1 }}>{t(`create.introModes.${item.key}.sub`, item.sub)}</Text>
                 </View>
               </View>
             ))}
@@ -2600,7 +2596,7 @@ export default function CreateScreen() {
             <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10, backgroundColor: C.primaryContainer, borderRadius: 12, padding: 12 }}>
               <Text style={{ fontSize: 18, marginTop: 1 }}>💡</Text>
               <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurface, lineHeight: 20 }}>
-                {'Plus tu renseignes de détails sur ton contact (âge, relation, couleur préférée, anecdote…), plus le message sera personnalisé et touchant.'}
+                {t('create.introTip')}
               </Text>
             </View>
           </View>
@@ -2737,10 +2733,10 @@ export default function CreateScreen() {
 
 
         {/* ── Destinataire — masqué si contact déjà sélectionné ── */}
-        {!contactId && <SectionLabel text="À qui souhaites-tu envoyer ce message ?" large />}
+        {!contactId && <SectionLabel text={t('create.sectionRecipient')} large />}
         {!contactId && relation !== 'pet' && (
           <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
-            <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.sm, color: Colors.onSurfaceVariant, alignSelf: 'center', marginRight: 4 }}>Civilité :</Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.sm, color: Colors.onSurfaceVariant, alignSelf: 'center', marginRight: 4 }}>{t('create.civiliteLabel')}</Text>
             {(['M.', 'Mme'] as const).map((civ) => (
               <TouchableOpacity
                 key={civ}
@@ -2752,13 +2748,13 @@ export default function CreateScreen() {
               </TouchableOpacity>
             ))}
             {!manualCivilite && (
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: '#F59E0B', alignSelf: 'center' }}>⚠️ Sans civilité, les accords seront neutres</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: '#F59E0B', alignSelf: 'center' }}>{t('create.civiliteWarning')}</Text>
             )}
           </View>
         )}
         <View style={contactId ? { display: 'none' } : styles.nameRow}>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={styles.nameFieldLabel}>Prénom</Text>
+            <Text style={styles.nameFieldLabel}>{t('create.firstNameLabel')}</Text>
             <TextInput
               style={styles.input}
               value={firstNameInput}
@@ -2769,12 +2765,12 @@ export default function CreateScreen() {
             />
           </View>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={styles.nameFieldLabel}>Nom</Text>
+            <Text style={styles.nameFieldLabel}>{t('create.lastNameLabel')}</Text>
             <TextInput
               style={styles.input}
               value={lastNameInput}
               onChangeText={(v) => handleLastNameChange(v.toUpperCase())}
-              placeholder="DUPONT"
+              placeholder={t('create.lastNamePlaceholder')}
               placeholderTextColor={Colors.outlineVariant}
               autoCapitalize="characters"
             />
@@ -2830,16 +2826,16 @@ export default function CreateScreen() {
             >
               <View style={styles.guideModeHeader}>
                 <Text style={styles.guideModeEmoji}>😎</Text>
-                <Text style={[styles.guideModeLabel, { color: '#a78bfa' }]}>Tu peux écrire en mode jeune :</Text>
+                <Text style={[styles.guideModeLabel, { color: '#a78bfa' }]}>{t('create.guideYouthMode')}</Text>
               </View>
               <Text style={[styles.guideModeSub, { color: 'rgba(255,255,255,0.75)' }]}>
-                {firstNameInput ? `${firstNameInput} a ${ageInput} ans` : `Contact de ${ageInput} ans`} — envoie un message dans un style cash, direct et fun, sans les formules classiques.
+                {(firstNameInput ? t('create.guideYouthAgeNamed', { name: firstNameInput, age: ageInput }) : t('create.guideYouthAgeGeneric', { age: ageInput }))} — {t('create.guideYouthSub')}
               </Text>
               <View style={[styles.guideModeBtn, { backgroundColor: '#7C3AED' }]}>
-                <Text style={styles.guideModeBtnText}>Mode Jeune →</Text>
+                <Text style={styles.guideModeBtnText}>{t('create.guideYouthModeBtn')}</Text>
               </View>
             </TouchableOpacity>
-            <Text style={styles.orSeparator}>ou</Text>
+            <Text style={styles.orSeparator}>{t('create.orSeparator')}</Text>
           </>
         )}
 
@@ -2852,15 +2848,15 @@ export default function CreateScreen() {
         >
           <View style={styles.guideModeHeader}>
             <Text style={styles.guideModeEmoji}>✏️</Text>
-            <Text style={[styles.guideModeLabel, { color: '#D97706' }]}>Tu peux écrire à ta façon :</Text>
+            <Text style={[styles.guideModeLabel, { color: '#D97706' }]}>{t('create.guideManualMode')}</Text>
           </View>
-          <Text style={styles.guideModeSub}>Écris ton message librement. L'IA peut t'aider à peaufiner le texte si tu veux un coup de pouce.</Text>
+          <Text style={styles.guideModeSub}>{t('create.guideManualSub')}</Text>
           <View style={[styles.guideModeBtn, { backgroundColor: '#D97706' }]}>
-            <Text style={styles.guideModeBtnText}>{isCreatingManual ? 'Ouverture...' : 'Écrire moi-même →'}</Text>
+            <Text style={styles.guideModeBtnText}>{isCreatingManual ? t('create.opening') : t('create.guideManualBtn')}</Text>
           </View>
         </TouchableOpacity>
 
-        <Text style={styles.orSeparator}>ou</Text>
+        <Text style={styles.orSeparator}>{t('create.orSeparator')}</Text>
 
         {/* Modèle */}
         <TouchableOpacity
@@ -2870,15 +2866,15 @@ export default function CreateScreen() {
         >
           <View style={styles.guideModeHeader}>
             <Text style={styles.guideModeEmoji}>📋</Text>
-            <Text style={[styles.guideModeLabel, { color: C.primary }]}>Tu peux choisir un modèle :</Text>
+            <Text style={[styles.guideModeLabel, { color: C.primary }]}>{t('create.guideTemplateMode')}</Text>
           </View>
-          <Text style={styles.guideModeSub}>Parcours des milliers de messages prêts à l'emploi, écrits par l'IA. Choisis-en un et personnalise-le.</Text>
+          <Text style={styles.guideModeSub}>{t('create.guideTemplateSub')}</Text>
           <View style={[styles.guideModeBtn, { backgroundColor: C.primary }]}>
-            <Text style={styles.guideModeBtnText}>Parcourir les modèles →</Text>
+            <Text style={styles.guideModeBtnText}>{t('create.guideTemplateModeBtn')}</Text>
           </View>
         </TouchableOpacity>
 
-        <Text style={styles.orSeparator}>ou</Text>
+        <Text style={styles.orSeparator}>{t('create.orSeparator')}</Text>
 
         {/* IA */}
         <TouchableOpacity
@@ -2888,27 +2884,27 @@ export default function CreateScreen() {
         >
           <View style={styles.guideModeHeader}>
             <Text style={styles.guideModeEmoji}>✨</Text>
-            <Text style={[styles.guideModeLabel, { color: '#7C3AED' }]}>Tu peux écrire avec l'IA :</Text>
+            <Text style={[styles.guideModeLabel, { color: '#7C3AED' }]}>{t('create.guideAiMode')}</Text>
           </View>
-          <Text style={styles.guideModeSub}>L'IA génère un message unique et personnalisé en quelques secondes, selon l'occasion et le contact.</Text>
+          <Text style={styles.guideModeSub}>{t('create.guideAiSub')}</Text>
           <View style={[styles.guideModeBtn, { backgroundColor: '#7C3AED' }]}>
-            <Text style={styles.guideModeBtnText}>Lancer la magie →</Text>
+            <Text style={styles.guideModeBtnText}>{t('create.guideAiModeBtn')}</Text>
           </View>
         </TouchableOpacity>
 
         {/* ── Message vocal ── */}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 4 }}>
           <View style={{ flex: 1, height: 1, backgroundColor: Colors.surfaceContainerHighest }} />
-          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: Colors.onSurfaceVariant, letterSpacing: 1 }}>ET AUSSI</Text>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: Colors.onSurfaceVariant, letterSpacing: 1 }}>{t('create.andAlso')}</Text>
           <View style={{ flex: 1, height: 1, backgroundColor: Colors.surfaceContainerHighest }} />
         </View>
 
         <View style={{ borderRadius: Radii.xl, backgroundColor: '#FB8C00', padding: 16, gap: 10 }}>
           <View style={styles.guideModeHeader}>
             <Text style={styles.guideModeEmoji}>🎙️</Text>
-            <Text style={[styles.guideModeLabel, { color: '#FFFFFF' }]}>Tu peux envoyer un message vocal :</Text>
+            <Text style={[styles.guideModeLabel, { color: '#FFFFFF' }]}>{t('create.guideVoiceMode')}</Text>
           </View>
-          <Text style={[styles.guideModeSub, { color: 'rgba(255,255,255,0.92)' }]}>Écris ton message via l'un des modes ci-dessus, puis dans l'aperçu tu pourras le transformer en message audio lu par une voix IA — avec une musique de fond et un lien à partager. Une attention qui sort vraiment du lot 🎧</Text>
+          <Text style={[styles.guideModeSub, { color: 'rgba(255,255,255,0.92)' }]}>{t('create.guideVoiceSub')}</Text>
         </View>
 
         <View style={styles.softDivider} />
@@ -2926,13 +2922,13 @@ export default function CreateScreen() {
           >
             <View style={styles.guideModeHeader}>
               <Text style={styles.guideModeEmoji}>🎊</Text>
-              <Text style={[styles.guideModeLabel, { color: '#fff' }]}>{'Tu peux envoyer un message\nfestif animé :'}</Text>
+              <Text style={[styles.guideModeLabel, { color: '#fff' }]}>{t('create.guideFestiveMode')}</Text>
             </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 19 }}>
-              {'Envoie une animation festive avec le prénom de ton proche, un message et une musique. Il ouvre un lien — et c\'est la fête sur son écran !\n\nBien plus sympa qu\'un SMS ou un mail. 💛'}
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>
+              {t('create.guideFestiveSub')}
             </Text>
             <View style={{ alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)' }}>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>Créer une animation →</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>{t('create.guideFestiveBtn')}</Text>
             </View>
           </LinearGradient>
         </TouchableOpacity>
@@ -2948,10 +2944,10 @@ export default function CreateScreen() {
           >
             <View style={styles.guideModeHeader}>
               <Text style={styles.guideModeEmoji}>📡</Text>
-              <Text style={[styles.guideModeLabel, { color: '#fff' }]}>Tu peux aussi activer le Mode Morse :</Text>
+              <Text style={[styles.guideModeLabel, { color: '#fff' }]}>{t('create.guideMorseMode')}</Text>
             </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 19 }}>
-              {'Écris ton message via l\'un des modes ci-dessus, puis dans l\'aperçu tu pourras le convertir en code Morse 😄 — un lien animé avec bips audio et bouton "Révéler le message". Indépendant du message vocal !'}
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>
+              {t('create.guideMorseSub')}
             </Text>
             <TouchableOpacity
               onPress={() => {
@@ -2967,12 +2963,38 @@ export default function CreateScreen() {
           </LinearGradient>
         </View>
 
+        <View style={styles.softDivider} />
+
+        {/* ── Non-Anniversaire ── */}
+        <TouchableOpacity
+          style={{ borderRadius: Radii.xl, overflow: 'hidden' }}
+          onPress={() => router.push('/(app)/unbirthday' as never)}
+          activeOpacity={0.9}
+        >
+          <LinearGradient
+            colors={['#831843', '#DB2777', '#F472B6']}
+            start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+            style={{ borderRadius: Radii.xl, padding: 16, gap: 10 }}
+          >
+            <View style={styles.guideModeHeader}>
+              <Text style={styles.guideModeEmoji}>🎉</Text>
+              <Text style={[styles.guideModeLabel, { color: '#fff' }]}>{t('create.unbirthdayGuideTitle')}</Text>
+            </View>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>
+              {t('create.unbirthdayGuideBody')}
+            </Text>
+            <View style={{ alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)' }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>{t('create.unbirthdayGuideBtn')}</Text>
+            </View>
+          </LinearGradient>
+        </TouchableOpacity>
+
         {/* ── Option animaux — après les modes, séparée clairement ── */}
         {myPets.length > 0 && contactId && relation !== 'pet' && (
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 8 }}>
               <View style={{ flex: 1, height: 1, backgroundColor: Colors.surfaceContainerHighest }} />
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: Colors.onSurfaceVariant }}>OU</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: Colors.onSurfaceVariant }}>{t('create.orSeparatorCaps')}</Text>
               <View style={{ flex: 1, height: 1, backgroundColor: Colors.surfaceContainerHighest }} />
             </View>
             <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginBottom: Spacing[3], backgroundColor: '#064E3B' }}>
@@ -2981,7 +3003,7 @@ export default function CreateScreen() {
                 <Text style={{ fontSize: 52 }}>
                   {myPets.length === 1 ? (({ chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', cochon_d_inde: '🐾', souris: '🐭', poisson: '🐠', tortue: '🐢', autre: '🐾' } as Record<string,string>)[myPets[0].pet_type ?? ''] ?? '🐾') : '🐾'}
                 </Text>
-                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 22, color: '#fff', textAlign: 'center' as const, lineHeight: 28 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', textAlign: 'center' as const, lineHeight: 24 }}>
                   {myPets.length === 1
                     ? `Et si ${myPets[0].name} prenait le clavier ?`
                     : `Et si l'un de tes animaux prenait le clavier ?`}
@@ -3008,7 +3030,7 @@ export default function CreateScreen() {
                   }}
                 >
                   <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#064E3B' }}>
-                    {`Il écrit à ${firstNameInput || 'ce contact'} →`}
+                    {t('create.petWritesTo', { name: firstNameInput || t('create.thisContact') })}
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -3025,7 +3047,7 @@ export default function CreateScreen() {
                   }}
                 >
                   <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' }}>
-                    Il écrit à quelqu'un d'autre →
+                    {t('create.petWritesToSomeoneElse')}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -3041,13 +3063,13 @@ export default function CreateScreen() {
               <Text style={{ fontSize: 52 }}>
                 {contactPets.length === 1 ? (({ chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', cochon_d_inde: '🐾', souris: '🐭', poisson: '🐠', tortue: '🐢', autre: '🐾' } as Record<string,string>)[(contactPets[0] as any).pet_type ?? ''] ?? '🐾') : '🐾'}
               </Text>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 22, color: '#fff', textAlign: 'center' as const, lineHeight: 28 }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', textAlign: 'center' as const, lineHeight: 24 }}>
                 {contactPets.length === 1
                   ? `Et si ${contactPets[0].name}, ${({ chien: 'le chien', chat: 'le chat', lapin: 'le lapin', oiseau: "l'oiseau", cheval: 'le cheval', hamster: 'le hamster', perroquet: 'le perroquet', cochon_d_inde: 'le cochon d\'Inde', souris: 'la souris', poisson: 'le poisson', tortue: 'la tortue', autre: "l'animal" } as Record<string,string>)[(contactPets[0] as any).pet_type ?? ''] ?? "l'animal"} de ${firstNameInput || 'ce contact'}, prenait le clavier ?`
                   : `Et si un des animaux de ${firstNameInput || 'ce contact'} prenait le clavier ?`}
               </Text>
               <View style={{ width: 40, height: 2, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 20 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 22 }}>
                 {contactPets.length === 1
                   ? `${contactPets[0].name} peut écrire à ${firstNameInput || 'son humain'} — ou à quelqu'un d'autre de ton choix. L'IA s'exprime à sa place ! 🐾`
                   : `Les animaux de ${firstNameInput || 'ce contact'} prennent la plume ! L'IA s'exprime à leur place — hilarant et attendrissant 🐾`}
@@ -3069,7 +3091,7 @@ export default function CreateScreen() {
                 }}
               >
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#3B0764' }}>
-                  {`Il écrit à ${firstNameInput || 'ce contact'} →`}
+                  {t('create.petWritesTo', { name: firstNameInput || t('create.thisContact') })}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -3085,7 +3107,7 @@ export default function CreateScreen() {
                 }}
               >
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' }}>
-                  Il écrit à quelqu'un d'autre →
+                  {t('create.petWritesToSomeoneElse')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -3121,7 +3143,7 @@ export default function CreateScreen() {
                   activeOpacity={0.8}
                 >
                   <Text style={{ fontSize: 16 }}>{o.emoji}</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: occasion === o.value ? '#fff' : '#7C3AED' }}>{o.label}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: occasion === o.value ? '#fff' : '#7C3AED' }}>{t(`create.occasions.${o.value}`, o.label)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -3145,12 +3167,15 @@ export default function CreateScreen() {
         )}
 
         {/* ── Occasion ─────────────────────────────────── */}
-        {!childName && !childFromName && <SectionLabel text="Pour quelle occasion ?" large />}
+        {!childName && !childFromName && <SectionLabel text={t('create.sectionOccasion')} large />}
         {/* Grille 2 colonnes — ExtraFields s'insère inline après la rangée sélectionnée */}
         {!childName && !childFromName && (() => {
           const OCCASIONS_WITH_EXTRAS = new Set(['wedding','birth','graduation','promotion','thanks','support','custom']);
-          const rows: typeof OCCASIONS[] = [];
-          for (let i = 0; i < OCCASIONS.length; i += 2) rows.push(OCCASIONS.slice(i, i + 2));
+          const NON_ANNIVERSAIRE_TILE = { value: '__non_anniversaire__' as const, label: 'Non-Anniversaire', emoji: '🎉', color: '#DB2777' };
+          const tiles: (typeof OCCASIONS[number] | typeof NON_ANNIVERSAIRE_TILE)[] = [...OCCASIONS];
+          tiles.splice(1, 0, NON_ANNIVERSAIRE_TILE);
+          const rows: (typeof tiles)[] = [];
+          for (let i = 0; i < tiles.length; i += 2) rows.push(tiles.slice(i, i + 2));
           return rows.map((row, rowIdx) => {
             const rowSelected = row.some((o) => o.value === occasion);
             return (
@@ -3160,11 +3185,11 @@ export default function CreateScreen() {
                     <TouchableOpacity
                       key={o.value}
                       style={[styles.occasionBtn, occasion === o.value && { backgroundColor: o.color + '20', borderColor: o.color }]}
-                      onPress={() => setOccasion(o.value)}
+                      onPress={() => o.value === '__non_anniversaire__' ? router.push('/(app)/unbirthday' as never) : setOccasion(o.value)}
                     >
                       <Text style={styles.occasionEmoji}>{o.emoji}</Text>
                       <Text style={[styles.occasionLabel, occasion === o.value && { color: o.color, fontFamily: 'BeVietnamPro_700Bold' }]} numberOfLines={1}>
-                        {o.label}
+                        {t(`create.occasions.${o.value}`, o.label)}
                       </Text>
                     </TouchableOpacity>
                   ))}
@@ -3173,7 +3198,7 @@ export default function CreateScreen() {
                 {rowSelected && isSupportOccasion(occasion) && (
                   <View style={styles.supportBanner}>
                     <Text style={styles.supportBannerText}>
-                      🤍 Ces messages sont écrits avec douceur et sincérité, loin des formules toutes faites.
+                      {t('create.supportBannerText')}
                     </Text>
                   </View>
                 )}
@@ -3186,7 +3211,7 @@ export default function CreateScreen() {
         })()}
 
         {/* ── Relation ─────────────────────────────────── */}
-        <SectionLabel text="Quelle est la nature de ta relation avec ton contact ?" large />
+        <SectionLabel text={t('create.sectionRelation')} large />
         <View style={styles.chipRow}>
           {RELATIONS.map((r) => (
             <TouchableOpacity
@@ -3195,7 +3220,7 @@ export default function CreateScreen() {
               onPress={() => setContact(contactId, combinedName(firstNameInput, lastNameInput), r.value)}
             >
               <Text style={styles.chipEmoji}>{r.emoji}</Text>
-              <Text style={[styles.chipLabel, relation === r.value && styles.chipLabelActive]}>{r.label}</Text>
+              <Text style={[styles.chipLabel, relation === r.value && styles.chipLabelActive]}>{t(`create.relations.${r.value}`, r.label)}</Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -3203,7 +3228,7 @@ export default function CreateScreen() {
         {/* ── Sous-relation famille ─────────────────────── */}
         {relation === 'family' && (
           <View style={styles.familySubBox}>
-            <Text style={styles.familySubTitle}>Précisez le lien 👨‍👩‍👧</Text>
+            <Text style={styles.familySubTitle}>{t('create.familySubTitle')}</Text>
             <View style={styles.chipRow}>
               {['Frère', 'Sœur', 'Père', 'Mère', 'Grand-père', 'Grand-mère', 'Oncle', 'Tante', 'Cousin', 'Cousine', 'Fils', 'Fille', 'Belle-fille', 'Gendre'].map((sub) => (
                 <TouchableOpacity
@@ -3219,7 +3244,7 @@ export default function CreateScreen() {
               style={[styles.input, { marginTop: 8 }]}
               value={familySubRelation}
               onChangeText={setFamilySubRelation}
-              placeholder="Ou saisissez le lien (ex: beau-frère, marraine...)"
+              placeholder={t('create.familySubPlaceholder')}
               placeholderTextColor={Colors.outlineVariant}
               autoCapitalize="none"
             />
@@ -3228,13 +3253,13 @@ export default function CreateScreen() {
 
         {/* ── Animal domestique ────────────────────────── */}
         <View style={styles.familySubBox}>
-          <Text style={styles.familySubTitle}>🐾 A-t-il·elle un animal domestique ?</Text>
+          <Text style={styles.familySubTitle}>{t('create.hasPetTitle')}</Text>
           <View style={styles.chipRow}>
             <TouchableOpacity
               style={[styles.chip, hasPet && styles.chipActive]}
               onPress={() => { setHasPet(!hasPet); if (hasPet) setPetSubRelation(''); }}
             >
-              <Text style={[styles.chipLabel, hasPet && styles.chipLabelActive]}>Oui 🐾</Text>
+              <Text style={[styles.chipLabel, hasPet && styles.chipLabelActive]}>{t('create.hasPetYes')}</Text>
             </TouchableOpacity>
           </View>
           {hasPet && (
@@ -3245,7 +3270,7 @@ export default function CreateScreen() {
                   style={[styles.chip, petSubRelation === sub.value && styles.chipActive]}
                   onPress={() => setPetSubRelation(petSubRelation === sub.value ? '' : sub.value)}
                 >
-                  <Text style={[styles.chipLabel, petSubRelation === sub.value && styles.chipLabelActive]}>{sub.label}</Text>
+                  <Text style={[styles.chipLabel, petSubRelation === sub.value && styles.chipLabelActive]}>{t(`create.petSubTypes.${sub.value}`, sub.label)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -3255,12 +3280,12 @@ export default function CreateScreen() {
         {/* ── Âge (si pertinent) ───────────────────────── */}
         {hasAge(occasion) && (
           <>
-            <SectionLabel text="Âge" />
+            <SectionLabel text={t('create.sectionAge')} />
             <TextInput
               style={styles.input}
               value={ageInput}
               onChangeText={handleAgeChange}
-              placeholder="Ex: 30"
+              placeholder={t('create.agePlaceholder')}
               placeholderTextColor={Colors.outlineVariant}
               keyboardType="number-pad"
             />
@@ -3270,15 +3295,15 @@ export default function CreateScreen() {
         {/* ── Personnalité (si pertinent) ───────────────── */}
         {hasPersonality(occasion) && relation !== 'pet' && (
           <>
-            <SectionLabel text="Quels sont les traits de personnalité de ton contact ?" large />
+            <SectionLabel text={t('create.sectionPersonality')} large />
             <View style={styles.chipRow}>
-              {PERSONALITY_TAGS.map((t) => (
+              {PERSONALITY_TAGS.map((tag) => (
                 <TouchableOpacity
-                  key={t.value}
-                  style={[styles.chip, personalityTags.includes(t.value) && styles.chipActive]}
-                  onPress={() => togglePersonalityTag(t.value)}
+                  key={tag.value}
+                  style={[styles.chip, personalityTags.includes(tag.value) && styles.chipActive]}
+                  onPress={() => togglePersonalityTag(tag.value)}
                 >
-                  <Text style={[styles.chipLabel, personalityTags.includes(t.value) && styles.chipLabelActive]}>{t.label}</Text>
+                  <Text style={[styles.chipLabel, personalityTags.includes(tag.value) && styles.chipLabelActive]}>{t(`create.personality_tags.${tag.value}`, tag.label)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -3288,16 +3313,16 @@ export default function CreateScreen() {
         {/* ── Personnalité animal ───────────────────────── */}
         {hasPersonality(occasion) && relation === 'pet' && petSubRelation === 'chien' && (
           <>
-            <SectionLabel text="C'est quel genre de chien ? 🐶" large />
+            <SectionLabel text={t('create.dogTypeTitle')} large />
             <View style={styles.chipRow}>
-              {DOG_TAGS.map((t) => (
+              {DOG_TAGS.map((tag) => (
                 <TouchableOpacity
-                  key={t.value}
-                  style={[styles.chip, petPersonalityTags.includes(t.value) && styles.chipActive]}
-                  onPress={() => togglePetPersonalityTag(t.value)}
+                  key={tag.value}
+                  style={[styles.chip, petPersonalityTags.includes(tag.value) && styles.chipActive]}
+                  onPress={() => togglePetPersonalityTag(tag.value)}
                 >
-                  <Text style={styles.chipEmoji}>{t.emoji}</Text>
-                  <Text style={[styles.chipLabel, petPersonalityTags.includes(t.value) && styles.chipLabelActive]}>{t.label}</Text>
+                  <Text style={styles.chipEmoji}>{tag.emoji}</Text>
+                  <Text style={[styles.chipLabel, petPersonalityTags.includes(tag.value) && styles.chipLabelActive]}>{t(`create.dog_tags.${tag.value}`, tag.label)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -3306,16 +3331,16 @@ export default function CreateScreen() {
 
         {hasPersonality(occasion) && relation === 'pet' && petSubRelation === 'chat' && (
           <>
-            <SectionLabel text="C'est quel genre de chat ? 🐱" large />
+            <SectionLabel text={t('create.catTypeTitle')} large />
             <View style={styles.chipRow}>
-              {CAT_TAGS.map((t) => (
+              {CAT_TAGS.map((tag) => (
                 <TouchableOpacity
-                  key={t.value}
-                  style={[styles.chip, petPersonalityTags.includes(t.value) && styles.chipActive]}
-                  onPress={() => togglePetPersonalityTag(t.value)}
+                  key={tag.value}
+                  style={[styles.chip, petPersonalityTags.includes(tag.value) && styles.chipActive]}
+                  onPress={() => togglePetPersonalityTag(tag.value)}
                 >
-                  <Text style={styles.chipEmoji}>{t.emoji}</Text>
-                  <Text style={[styles.chipLabel, petPersonalityTags.includes(t.value) && styles.chipLabelActive]}>{t.label}</Text>
+                  <Text style={styles.chipEmoji}>{tag.emoji}</Text>
+                  <Text style={[styles.chipLabel, petPersonalityTags.includes(tag.value) && styles.chipLabelActive]}>{t(`create.cat_tags.${tag.value}`, tag.label)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -3323,34 +3348,34 @@ export default function CreateScreen() {
         )}
 
         {/* ── Souvenirs / contexte ──────────────────────── */}
-        <SectionLabel text="Intègre un souvenir, une anecdote... (optionnel)" large />
+        <SectionLabel text={t('create.sectionMemory')} large />
         <TextInput
           style={[styles.input, styles.textArea]}
           value={memories}
           onChangeText={setMemories}
-          placeholder="Un souvenir partagé, un détail personnel..."
+          placeholder={t('create.memoryPlaceholder')}
           placeholderTextColor={Colors.outlineVariant}
           multiline
           numberOfLines={3}
         />
 
         {/* ── Tonalité ─────────────────────────────────── */}
-        <SectionLabel text="Quelle tonalité veux-tu donner à ton message ?" large />
+        <SectionLabel text={t('create.sectionTone')} large />
         <View style={styles.toneGrid}>
-          {availableTones.map((t) => (
+          {availableTones.map((ton) => (
             <TouchableOpacity
-              key={t.value}
-              style={[styles.toneBtn, tone === t.value && styles.toneBtnActive]}
-              onPress={() => setTone(t.value)}
+              key={ton.value}
+              style={[styles.toneBtn, tone === ton.value && styles.toneBtnActive]}
+              onPress={() => setTone(ton.value)}
             >
-              <Text style={styles.toneEmoji}>{t.emoji}</Text>
-              <Text style={[styles.toneLabel, tone === t.value && styles.toneLabelActive]}>{t.label}</Text>
+              <Text style={styles.toneEmoji}>{ton.emoji}</Text>
+              <Text style={[styles.toneLabel, tone === ton.value && styles.toneLabelActive]}>{t(`create.tones.${ton.value}`, ton.label)}</Text>
             </TouchableOpacity>
           ))}
         </View>
 
         {/* ── Format ───────────────────────────────────── */}
-        <SectionLabel text="Quel type de message veux-tu envoyer ?" large />
+        <SectionLabel text={t('create.sectionFormat')} large />
         <View style={styles.toneGrid}>
           {availableFormats.map((f) => (
             <TouchableOpacity
@@ -3359,7 +3384,7 @@ export default function CreateScreen() {
               onPress={() => setFormat(f.value)}
             >
               <Text style={styles.toneEmoji}>{f.emoji}</Text>
-              <Text style={[styles.toneLabel, format === f.value && styles.toneLabelActive]}>{f.label}</Text>
+              <Text style={[styles.toneLabel, format === f.value && styles.toneLabelActive]}>{t(`create.formats.${f.value}`, f.label)}</Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -3367,12 +3392,12 @@ export default function CreateScreen() {
         {/* ── Voix (chanson uniquement) ────────────────── */}
         {format === 'song' && (
           <>
-            <SectionLabel text="Quelle voix pour ta chanson ?" large />
+            <SectionLabel text={t('create.sectionSongVoice')} large />
             <View style={styles.toneGrid}>
               {([
-                { value: 'female', label: 'Voix féminine', emoji: '👩' },
-                { value: 'male',   label: 'Voix masculine', emoji: '👨' },
-                { value: 'mixed',  label: 'Mixte', emoji: '🎤' },
+                { value: 'female', tKey: 'create.voiceFemale', emoji: '👩' },
+                { value: 'male',   tKey: 'create.voiceMale', emoji: '👨' },
+                { value: 'mixed',  tKey: 'create.voiceMixed', emoji: '🎤' },
               ] as const).map((v) => (
                 <TouchableOpacity
                   key={v.value}
@@ -3380,7 +3405,7 @@ export default function CreateScreen() {
                   onPress={() => setMusicVoice(v.value)}
                 >
                   <Text style={styles.toneEmoji}>{v.emoji}</Text>
-                  <Text style={[styles.toneLabel, musicVoice === v.value && styles.toneLabelActive]}>{v.label}</Text>
+                  <Text style={[styles.toneLabel, musicVoice === v.value && styles.toneLabelActive]}>{t(v.tKey)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -3392,8 +3417,8 @@ export default function CreateScreen() {
           <View style={{ gap: 10 }}>
             <View style={styles.lateRow}>
               <View>
-                <Text style={styles.lateTitle}>😅 Tu as oublié ou laissé passer la date ?</Text>
-                <Text style={styles.lateSub}>🙈 Active ça et l'IA glissera une excuse légère dans ton message !</Text>
+                <Text style={styles.lateTitle}>{t('create.lateTitle')}</Text>
+                <Text style={styles.lateSub}>{t('create.lateSub')}</Text>
               </View>
               <Switch
                 value={lateMode}
@@ -3405,12 +3430,10 @@ export default function CreateScreen() {
             {lateMode && (
               <View style={{ backgroundColor: '#FFFBEB', borderRadius: Radii.lg, padding: 14, borderWidth: 1, borderColor: '#FDE68A', gap: 6 }}>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#92400E' }}>
-                  💬 Exemple de ce que l'IA pourrait glisser :
+                  {t('create.lateExampleLabel')}
                 </Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#78350F', lineHeight: 20, fontStyle: 'italic' }}>
-                  {occasion === 'birthday'
-                    ? '"Je sais, je sais... je suis un peu en retard — mais tu comptes tellement pour moi que je ne pouvais vraiment pas laisser passer ça sans te le dire ! 😅"'
-                    : '"Un tout petit peu en retard, mais le cœur y est — et ça, ça ne change pas ! 🙈"'}
+                  {occasion === 'birthday' ? t('create.lateExampleBirthday') : t('create.lateExampleOther')}
                 </Text>
               </View>
             )}
@@ -3418,7 +3441,7 @@ export default function CreateScreen() {
         )}
 
         {/* ── Langue du message ────────────────────────── */}
-        <SectionLabel text="Langue du message" />
+        <SectionLabel text={t('create.sectionLanguage')} />
 
         {/* Bulle explicative */}
         <View style={styles.langBubble}>
@@ -3460,7 +3483,7 @@ export default function CreateScreen() {
             >
               <Text style={styles.langBtnFlag}>{l.flag}</Text>
               <Text style={[styles.langBtnLabel, messageLanguage === l.code && styles.langBtnLabelActive]}>
-                {l.label}
+                {t(`create.messageLanguages.${l.code}`, l.label)}
               </Text>
             </TouchableOpacity>
           ))}
@@ -3489,7 +3512,7 @@ export default function CreateScreen() {
           activeOpacity={0.85}
         >
           <Text style={styles.ctaBtnText}>
-            {isPending ? `⏳ Génération...` : `${selectedOccasion.emoji} Lancer la Magie de l'IA`}
+            {isPending ? t('create.generating') : `${selectedOccasion.emoji} ${t('create.launchAiMagic')}`}
           </Text>
         </TouchableOpacity>
 
@@ -3513,7 +3536,7 @@ export default function CreateScreen() {
           <TouchableOpacity activeOpacity={1} style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 36, gap: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.onSurface }}>
-                {petPickerDirection === 'to' ? '🐾 Quel animal fêter ?' : petPickerDirection === 'from_to_third' ? '🐾 Quel animal prend la plume ?' : '🐾 De la part de quel animal ?'}
+                {petPickerDirection === 'to' ? t('create.petPickerTo') : petPickerDirection === 'from_to_third' ? t('create.petPickerFromThird') : t('create.petPickerFrom')}
               </Text>
               <TouchableOpacity onPress={() => setPetPickerDirection(null)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                 <Text style={{ fontSize: 22, color: C.onSurfaceVariant }}>✕</Text>

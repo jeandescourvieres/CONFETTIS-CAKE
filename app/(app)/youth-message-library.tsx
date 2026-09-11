@@ -22,6 +22,7 @@ import {
 } from '../../src/constants/youthMessages';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 
 type ViewMode = 'age_groups' | 'subcategories' | 'messages';
 
@@ -29,6 +30,7 @@ const ACCENT = '#7C3AED';
 const ACCENT_LIGHT = '#F3EFFF';
 
 export default function YouthMessageLibraryScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
 
@@ -104,14 +106,14 @@ export default function YouthMessageLibraryScreen() {
     return selectedSubCat?.label ?? '😎 Mode Jeune';
   })();
 
-  const occasionLabel = occasion === 'nameday' ? 'Bonne fête' : 'Anniversaire';
+  const occasionLabel = occasion === 'nameday' ? t('youthMsgLib.occasionBonneFete') : t('youthMsgLib.occasionAnniversaire');
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>😎 {headerTitle}</Text>
         <View style={{ minWidth: 70 }} />
@@ -123,9 +125,9 @@ export default function YouthMessageLibraryScreen() {
           <View style={styles.heroBanner}>
             <Text style={styles.heroEmoji}>😎</Text>
             <View style={{ flex: 1 }}>
-              <Text style={[styles.heroTitle, { color: ACCENT }]}>Mode Jeune — {occasionLabel}</Text>
+              <Text style={[styles.heroTitle, { color: ACCENT }]}>{t('youthMsgLib.heroTitle', { occasion: occasionLabel })}</Text>
               <Text style={[styles.heroSub, { color: C.onSurfaceVariant }]}>
-                {`Messages écrits par un ado/jeune à un(e) ami(e) — 120 messages par groupe d'âge`}
+                {t('youthMsgLib.heroSub')}
               </Text>
             </View>
           </View>
@@ -145,12 +147,12 @@ export default function YouthMessageLibraryScreen() {
                     </Text>
                     {isRecommended && (
                       <View style={styles.badge}>
-                        <Text style={styles.badgeText}>✨ Recommandé pour {contactName}</Text>
+                        <Text style={styles.badgeText}>{t('youthMsgLib.recommended', { name: contactName })}</Text>
                       </View>
                     )}
                   </View>
                   <Text style={[styles.groupSub, { color: C.onSurfaceVariant }]}>
-                    120 messages · 6 ambiances
+                    {t('youthMsgLib.groupSub')}
                   </Text>
                 </View>
                 <Text style={[styles.arrow, { color: isRecommended ? ACCENT : C.outlineVariant }]}>›</Text>
@@ -170,7 +172,7 @@ export default function YouthMessageLibraryScreen() {
                 {occasionLabel} · {selectedGroup.label}
               </Text>
               <Text style={[styles.heroSub, { color: ACCENT + 'AA' }]}>
-                Choisis l'ambiance du message
+                {t('youthMsgLib.chooseVibe')}
               </Text>
             </View>
           </View>
@@ -185,7 +187,7 @@ export default function YouthMessageLibraryScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={[styles.subcatLabel, { color: C.onSurface }]}>{sc.label}</Text>
                 <Text style={[styles.subcatCount, { color: C.onSurfaceVariant }]}>
-                  {sc.messages.length} messages
+                  {t('msgLib.messagesCount', { count: sc.messages.length })}
                 </Text>
               </View>
               <Text style={[styles.arrow, { color: C.outlineVariant }]}>›</Text>
@@ -207,7 +209,7 @@ export default function YouthMessageLibraryScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={[styles.heroTitle, { color: ACCENT }]}>{selectedSubCat.label}</Text>
                 <Text style={[styles.heroSub, { color: ACCENT + 'AA' }]}>
-                  {selectedSubCat.messages.length} messages
+                  {t('msgLib.messagesCount', { count: selectedSubCat.messages.length })}
                 </Text>
               </View>
             </View>
@@ -222,14 +224,14 @@ export default function YouthMessageLibraryScreen() {
               </Text>
               <View style={styles.msgBtnRow}>
                 <TouchableOpacity onPress={() => setPreviewMsg(item)} activeOpacity={0.75}>
-                  <Text style={[styles.seeMoreBtn, { color: ACCENT }]}>👁️ Voir en entier</Text>
+                  <Text style={[styles.seeMoreBtn, { color: ACCENT }]}>{t('msgLib.viewBtn')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.useBtn, { backgroundColor: ACCENT }]}
                   onPress={() => useMessage(item)}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.useBtnText}>✉️ Utiliser ›</Text>
+                  <Text style={styles.useBtnText}>{t('msgLib.useBtn')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -250,7 +252,7 @@ export default function YouthMessageLibraryScreen() {
           onPress={() => setPreviewMsg(null)}
         >
           <TouchableOpacity activeOpacity={1} style={[styles.modalCard, { backgroundColor: C.surface }]}>
-            <Text style={[styles.modalTitle, { color: C.onSurface }]}>📄 Message complet</Text>
+            <Text style={[styles.modalTitle, { color: C.onSurface }]}>{t('msgLib.modalTitle')}</Text>
             <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
               <Text style={[styles.modalText, { color: C.onSurface }]}>
                 {previewMsg ? fillMessage(previewMsg.body) : ''}
@@ -261,13 +263,13 @@ export default function YouthMessageLibraryScreen() {
                 style={[styles.modalBtn, { borderColor: C.outline, flex: 1 }]}
                 onPress={() => setPreviewMsg(null)}
               >
-                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>Fermer</Text>
+                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>{t('msgLib.close')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.modalBtn, { backgroundColor: ACCENT, flex: 1 }]}
                 onPress={() => { const m = previewMsg; setPreviewMsg(null); if (m) useMessage(m); }}
               >
-                <Text style={[styles.modalBtnText, { color: '#fff' }]}>✉️ Utiliser ›</Text>
+                <Text style={[styles.modalBtnText, { color: '#fff' }]}>{t('msgLib.useBtn')}</Text>
               </TouchableOpacity>
             </View>
           </TouchableOpacity>

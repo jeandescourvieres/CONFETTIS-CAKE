@@ -46,7 +46,7 @@ export default function ExploreIndex() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing[5], paddingTop: Spacing[4] },
+    container: { flex: 1, backgroundColor: C.background, paddingHorizontal: Spacing[5], paddingTop: Spacing[4] },
     title: {
       fontFamily: 'PlusJakartaSans_800ExtraBold',
       fontSize: Typography['2xl'],

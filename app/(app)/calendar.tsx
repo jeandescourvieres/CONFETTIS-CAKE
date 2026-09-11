@@ -12,7 +12,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { format, addMonths, subMonths, getDaysInMonth, startOfMonth, getDay } from 'date-fns';
-import { fr } from 'date-fns/locale';
+import { fr, enUS, de as deLocale, es as esLocale, it as itLocale, pt as ptLocale } from 'date-fns/locale';
+import { useTranslation } from 'react-i18next';
 import { useContacts, useUpcomingEvents } from '../../src/hooks/useContacts';
 import { scheduleAllReminders } from '../../src/services/notifications.service';
 import { loadNotifSchedule, getActiveDays } from '../../src/hooks/useNotifSchedule';
@@ -65,6 +66,9 @@ export default function CalendarScreen() {
   const [holidaysHelpVisible, setHolidaysHelpVisible] = useState(false);
   const [customHelpVisible, setCustomHelpVisible] = useState(false);
 
+  const { t, i18n } = useTranslation();
+  const dateFnsLocale = useMemo(() => ({ fr, en: enUS, de: deLocale, es: esLocale, it: itLocale, pt: ptLocale }[i18n.language] ?? fr), [i18n.language]);
+
   const [nameMeaningModal, setNameMeaningModal] = useState<{
     visible: boolean;
     name: string;
@@ -81,9 +85,9 @@ export default function CalendarScreen() {
       if (error) throw error;
       setNameMeaningModal((s) => ({ ...s, meaning: data?.meaning ?? null, loading: false }));
     } catch {
-      setNameMeaningModal((s) => ({ ...s, meaning: 'Impossible de charger la signification pour le moment.', loading: false }));
+      setNameMeaningModal((s) => ({ ...s, meaning: t('calendar.meaningError'), loading: false }));
     }
-  }, []);
+  }, [t]);
 
   // Filtrer les événements par type — si pas de type, afficher anniversaires ET fêtes
   const filteredEvents = useMemo(
@@ -140,7 +144,7 @@ export default function CalendarScreen() {
     [country, viewDate],
   );
 
-  const monthLabel = format(viewDate, 'MMMM yyyy', { locale: fr });
+  const monthLabel = format(viewDate, 'MMMM yyyy', { locale: dateFnsLocale });
   const monthLabelCapitalized = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
 
   // Signe zodiacal dominant du mois affiché (milieu du mois = jour 15)
@@ -200,12 +204,12 @@ export default function CalendarScreen() {
       const eventDate = new Date(y, mo - 1, d);
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const daysUntil = Math.ceil((eventDate.getTime() - today.getTime()) / 86400000);
-      const daysLabel = daysUntil === 0 ? "Aujourd'hui" : daysUntil === 1 ? 'Demain' : `Dans ${daysUntil} jours`;
-      const dateLabel = format(eventDate, 'd MMMM yyyy', { locale: fr });
+      const daysLabel = daysUntil === 0 ? t('calendar.customToday') : daysUntil === 1 ? t('calendar.customTomorrow') : t('calendar.customInDays', { count: daysUntil });
+      const dateLabel = format(eventDate, 'd MMMM yyyy', { locale: dateFnsLocale });
       const handleTap = () => {
         Alert.alert(event.title, daysLabel, [
           {
-            text: '✏️ Modifier',
+            text: t('calendar.alertEditBtn'),
             onPress: () => router.push({
               pathname: '/(app)/calendar/new-event',
               params: {
@@ -218,18 +222,18 @@ export default function CalendarScreen() {
             } as never),
           },
           {
-            text: '🗑 Supprimer',
+            text: t('calendar.alertDeleteBtn'),
             style: 'destructive',
             onPress: () => Alert.alert(
-              'Supprimer ?',
-              `"${event.title}" sera supprimé définitivement.`,
+              t('calendar.alertDeleteTitle'),
+              t('calendar.alertDeleteMsg', { title: event.title }),
               [
-                { text: 'Annuler', style: 'cancel' },
-                { text: 'Supprimer', style: 'destructive', onPress: () => deleteEvent(event.id) },
+                { text: t('calendar.alertDeleteCancel'), style: 'cancel' },
+                { text: t('calendar.alertDeleteConfirm'), style: 'destructive', onPress: () => deleteEvent(event.id) },
               ]
             ),
           },
-          { text: 'Annuler', style: 'cancel' },
+          { text: t('calendar.alertCancel'), style: 'cancel' },
         ]);
       };
       return (
@@ -263,8 +267,8 @@ export default function CalendarScreen() {
               <Text style={styles.monthTitle}>{monthLabelCapitalized}</Text>
               <Text style={styles.monthSub}>
                 {customThisMonth.length > 0
-                  ? `${customThisMonth.length} événement${customThisMonth.length > 1 ? 's' : ''} ce mois`
-                  : 'Aucun événement ce mois'}
+                  ? t('calendar.customEventsThisMonth', { count: customThisMonth.length })
+                  : t('calendar.customNoEventsThisMonth')}
               </Text>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -280,7 +284,7 @@ export default function CalendarScreen() {
                 <Text style={styles.navBtnText}>‹</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setViewDate(new Date())} style={styles.todayBtn}>
-                <Text style={styles.todayBtnText}>Auj.</Text>
+                <Text style={styles.todayBtnText}>{t('calendar.todayBtn')}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setViewDate((d) => addMonths(d, 1))} style={styles.navBtn}>
                 <Text style={styles.navBtnText}>›</Text>
@@ -291,21 +295,15 @@ export default function CalendarScreen() {
 
           {/* Intro autres événements */}
           <FeatureIntroCard
-            introText={"La tête, c'est fait pour penser... pas pour tout retenir ! 😄 Entre les rendez-vous, les courses, les billets à réserver et les mille choses du quotidien, il est si facile d'oublier... Note ici tout ce qui compte et laisse l'appli te souffler les bonnes choses au bon moment — pour ne plus jamais passer à côté de ce qui t'attend 📋✨"}
-            modeEmploiLines={[
-              '📋 Appuie sur le bouton + pour ajouter un nouvel événement',
-              '✨ Renseigne le titre, la date et une description optionnelle',
-              '📅 Les événements sont classés par ordre chronologique — les plus proches en premier',
-              '🔔 Tu reçois une notification au moment choisi pour ne rien oublier',
-              '🗑️ Supprime un événement passé en le faisant glisser vers la gauche 💛✨',
-            ]}
+            introText={t('calendar.customIntroText')}
+            modeEmploiLines={t('calendar.customModeEmploiLines', { returnObjects: true }) as string[]}
           />
 
           {/* Bannière signe zodiacal */}
           {zodiacBanner && (
             <View style={styles.zodiacBanner}>
               <Text style={styles.zodiacBannerText}>
-                {zodiacBanner.emoji} Saison {zodiacBanner.name} · {zodiacBanner.dateRange}
+                {zodiacBanner.emoji} {t('calendar.zodiacSeason', { name: zodiacBanner.name, range: zodiacBanner.dateRange })}
               </Text>
             </View>
           )}
@@ -313,7 +311,7 @@ export default function CalendarScreen() {
           {/* Grille calendrier */}
           <View style={styles.calCard}>
             <View style={styles.dayHeaders}>
-              {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
+              {(t('calendar.weekdays', { returnObjects: true }) as string[]).map((d, i) => (
                 <View key={i} style={styles.dayHeaderCell}>
                   <Text style={styles.dayHeaderText}>{d}</Text>
                 </View>
@@ -352,7 +350,7 @@ export default function CalendarScreen() {
           {/* Événements des autres mois */}
           {customOtherMonths.length > 0 && (
             <>
-              <Text style={[styles.listTitle, { marginTop: Spacing[5] }]}>Événements des autres mois :</Text>
+              <Text style={[styles.listTitle, { marginTop: Spacing[5] }]}>{t('calendar.otherMonthsTitle')}</Text>
               <View style={styles.eventsList}>
                 {customOtherMonths.sort((a, b) => a.event_date.localeCompare(b.event_date)).map(renderCustomEvent)}
               </View>
@@ -362,10 +360,8 @@ export default function CalendarScreen() {
           {customEvents.length === 0 && (
             <View style={styles.emptyWrap}>
               <Text style={styles.emptyEmoji}>📅</Text>
-              <Text style={styles.emptyTitle}>Aucun événement</Text>
-              <Text style={styles.emptySub}>
-                Créez des événements personnalisés (réunion, voyage, fête...) pour les retrouver ici.
-              </Text>
+              <Text style={styles.emptyTitle}>{t('calendar.customEmptyTitle')}</Text>
+              <Text style={styles.emptySub}>{t('calendar.customEmptySub')}</Text>
             </View>
           )}
 
@@ -375,7 +371,7 @@ export default function CalendarScreen() {
             activeOpacity={0.85}
           >
             <Text style={styles.addEventIcon}>＋</Text>
-            <Text style={styles.addEventText}>Ajouter un événement</Text>
+            <Text style={styles.addEventText}>{t('calendar.addEventBtn')}</Text>
           </TouchableOpacity>
         </ScrollView>
 
@@ -384,18 +380,12 @@ export default function CalendarScreen() {
           <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setCustomHelpVisible(false)}>
             <View style={styles.helpModalCard}>
               <View style={styles.helpModalHeader}>
-                <Text style={styles.helpModalTitle}>Comment fonctionne cette section ? 📋</Text>
+                <Text style={styles.helpModalTitle}>{t('calendar.customHelpTitle')}</Text>
                 <TouchableOpacity onPress={() => setCustomHelpVisible(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                  <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                  <Text style={styles.helpModalClose}>{t('calendar.helpClose')}</Text>
                 </TouchableOpacity>
               </View>
-              {[
-                { title: 'Ajouter un événement', body: 'Appuie sur le bouton + pour ajouter n\'importe quel événement — rendez-vous médical, billet de train à réserver, cadeau à acheter... tout ce dont tu veux te souvenir !' },
-                { title: 'Renseigner les détails', body: 'Pour chaque événement, renseigne le titre, la date et une description optionnelle. Tu peux aussi choisir l\'heure de la notification de rappel.' },
-                { title: 'Notifications', body: 'Tu reçois automatiquement une notification au moment choisi pour ne jamais rater ce qui compte 🔔' },
-                { title: 'Gérer tes événements', body: 'Fais glisser un événement vers la gauche pour le supprimer une fois passé. Appuie dessus pour le modifier à tout moment.' },
-                { title: 'Bon à savoir 💡', body: 'Cette section est ton bloc-notes personnel — note tout ce qui ne rentre pas dans les autres catégories de l\'appli !' },
-              ].map((s) => (
+              {(t('calendar.customHelpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
                 <View key={s.title} style={styles.helpModalSection}>
                   <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                   <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -423,8 +413,8 @@ export default function CalendarScreen() {
           {/* Header */}
           <View style={styles.monthHeader}>
             <View style={styles.monthInfo}>
-              <Text style={styles.monthTitle}>🎊 Fêtes spéciales</Text>
-              <Text style={styles.monthSub}>{allUpcoming.length} fêtes à venir cette année</Text>
+              <Text style={styles.monthTitle}>{t('calendar.holidaysHeaderTitle')}</Text>
+              <Text style={styles.monthSub}>{t('calendar.holidaysHeaderSub', { count: allUpcoming.length })}</Text>
             </View>
             <TouchableOpacity
               onPress={() => setHolidaysHelpVisible(true)}
@@ -436,14 +426,8 @@ export default function CalendarScreen() {
           </View>
 
           <FeatureIntroCard
-            introText={"Au-delà des anniversaires et des fêtes de prénoms, l'année est jalonnée de moments collectifs qui méritent d'être célébrés 🎊 La fête des secrétaires, la fête du travail, la journée des amis... autant d'occasions souvent oubliées de montrer aux gens qu'on pense à eux ! Ne laisse plus passer ces petits moments de partage — une pensée envoyée au bon moment peut faire toute la différence 💛✨"}
-            modeEmploiLines={[
-              "🎊 Toutes les fêtes et journées spéciales de l'année sont répertoriées automatiquement",
-              '📅 Classées par ordre chronologique — les plus proches en premier',
-              '👆 Appuie sur une fête pour créer un message personnalisé à envoyer à tes proches concernés',
-              '🔔 Tu reçois une notification la veille et le jour J de chaque fête spéciale',
-              '🎁 Ne laisse plus passer ces occasions uniques de faire plaisir 💛✨',
-            ]}
+            introText={t('calendar.holidaysIntroText')}
+            modeEmploiLines={t('calendar.holidaysModeEmploiLines', { returnObjects: true }) as string[]}
           />
 
           {/* Liste de toutes les fêtes à venir */}
@@ -451,7 +435,7 @@ export default function CalendarScreen() {
             {allUpcoming.map((h) => {
               const isToday = h.daysUntil === 0;
               const isNear  = h.daysUntil <= 7;
-              const dateLabel = h.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+              const dateLabel = h.date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' });
               return (
                 <View
                   key={h.id}
@@ -460,7 +444,7 @@ export default function CalendarScreen() {
                   {/* Countdown badge */}
                   <View style={[styles.specialHolidayBadge, isNear && !isToday && styles.specialHolidayBadgeNear, isToday && styles.specialHolidayBadgeToday]}>
                     <Text style={[styles.specialHolidayBadgeText, isNear && !isToday && styles.specialHolidayBadgeTextActive, isToday && { color: Colors.white }]}>
-                      {isToday ? "Aujourd'hui !" : h.daysUntil === 1 ? 'Demain' : `J-${h.daysUntil}`}
+                      {isToday ? t('calendar.holidayToday') : h.daysUntil === 1 ? t('calendar.holidayTomorrow') : t('calendar.holidayCountdown', { count: h.daysUntil })}
                     </Text>
                   </View>
                   {/* Contenu */}
@@ -479,7 +463,7 @@ export default function CalendarScreen() {
                         onPress={() => handleHolidayCta(h.occasion!)}
                         activeOpacity={0.85}
                       >
-                        <Text style={styles.specialHolidayCtaText}>{h.ctaLabel ?? '✨ Créer un message'}</Text>
+                        <Text style={styles.specialHolidayCtaText}>{h.ctaLabel ?? t('calendar.holidayDefaultCta')}</Text>
                       </TouchableOpacity>
                     )}
                   </View>
@@ -496,17 +480,12 @@ export default function CalendarScreen() {
           <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setHolidaysHelpVisible(false)}>
             <View style={styles.helpModalCard}>
               <View style={styles.helpModalHeader}>
-                <Text style={styles.helpModalTitle}>Comment fonctionne cette section ? 🎊</Text>
+                <Text style={styles.helpModalTitle}>{t('calendar.holidaysHelpTitle')}</Text>
                 <TouchableOpacity onPress={() => setHolidaysHelpVisible(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                  <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                  <Text style={styles.helpModalClose}>{t('calendar.helpClose')}</Text>
                 </TouchableOpacity>
               </View>
-              {[
-                { title: 'Toutes les fêtes spéciales', body: "Toutes les fêtes et journées spéciales de l'année sont répertoriées automatiquement — fête du travail, fête des mères, fête des secrétaires, journée mondiale des amis... et bien d'autres !" },
-                { title: 'Envoyer un message', body: "Appuie sur une fête pour créer un message personnalisé et l'envoyer aux proches concernés en quelques secondes." },
-                { title: 'Notifications', body: "Tu reçois automatiquement une notification la veille et le jour J de chaque fête spéciale pour ne jamais rater une occasion 🔔" },
-                { title: 'Bon à savoir 💡', body: "Ces fêtes spéciales sont différentes des fêtes de prénoms — elles concernent tout le monde et sont l'occasion parfaite d'envoyer un message collectif ou ciblé !" },
-              ].map((s) => (
+              {(t('calendar.holidaysHelpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
                 <View key={s.title} style={styles.helpModalSection}>
                   <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                   <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -521,7 +500,7 @@ export default function CalendarScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title="📅 Mon calendrier" />
+      <BackHeader title={t('calendar.title')} />
 
       <ScrollView ref={scrollRef} showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
 
@@ -532,11 +511,11 @@ export default function CalendarScreen() {
             <Text style={styles.monthSub}>
               {eventsThisMonth.length > 0
                 ? eventType === 'birthday'
-                  ? `${eventsThisMonth.length} anniversaire${eventsThisMonth.length > 1 ? 's' : ''} ce mois 🎁`
-                  : `${eventsThisMonth.length} fête${eventsThisMonth.length > 1 ? 's' : ''} ce mois 🌸`
+                  ? t('calendar.birthdaysThisMonth', { count: eventsThisMonth.length })
+                  : t('calendar.nameDaysThisMonth', { count: eventsThisMonth.length })
                 : eventType === 'birthday'
-                  ? 'Aucun anniversaire ce mois'
-                  : 'Aucune fête ce mois'}
+                  ? t('calendar.noBirthdaysThisMonth')
+                  : t('calendar.noNameDaysThisMonth')}
             </Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -563,7 +542,7 @@ export default function CalendarScreen() {
               <Text style={styles.navBtnText}>‹</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setViewDate(new Date())} style={styles.todayBtn}>
-              <Text style={styles.todayBtnText}>Auj.</Text>
+              <Text style={styles.todayBtnText}>{t('calendar.todayBtn')}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setViewDate((d) => addMonths(d, 1))} style={styles.navBtn}>
               <Text style={styles.navBtnText}>›</Text>
@@ -576,7 +555,7 @@ export default function CalendarScreen() {
         {zodiacBanner && (
           <View style={styles.zodiacBanner}>
             <Text style={styles.zodiacBannerText}>
-              {zodiacBanner.emoji} Saison {zodiacBanner.name} · {zodiacBanner.dateRange}
+              {zodiacBanner.emoji} {t('calendar.zodiacSeason', { name: zodiacBanner.name, range: zodiacBanner.dateRange })}
             </Text>
           </View>
         )}
@@ -584,29 +563,16 @@ export default function CalendarScreen() {
         {/* ── Intro anniversaires ── */}
         {eventType === 'birthday' && !isHolidays && (
           <FeatureIntroCard
-            introText={"Les plus belles surprises se préparent à l'avance 🎁 Retrouve ici tous les prochains anniversaires de tes contacts et prends le temps de leur offrir un message qui vient du cœur 💛"}
-            modeEmploiLines={[
-              "🎂 La liste s'affiche automatiquement à partir des dates de naissance de tes contacts",
-              '📅 Les anniversaires sont classés par ordre chronologique — les plus proches en premier',
-              '👆 Appuie sur un contact pour accéder à sa fiche et préparer ton message',
-              '🔔 Tu reçois une notification 7 jours avant, 3 jours avant et le jour J',
-              '🎁 Ne rate plus jamais un anniversaire de ceux qui comptent pour toi 💛✨',
-            ]}
+            introText={t('calendar.birthdayIntroText')}
+            modeEmploiLines={t('calendar.birthdayModeEmploiLines', { returnObjects: true }) as string[]}
           />
         )}
 
         {/* ── Intro fêtes des prénoms ── */}
         {eventType === 'name_day' && (
           <FeatureIntroCard
-            introText={"Chaque prénom a son jour de fête et chaque fête est une occasion unique de montrer aux gens qu'on pense à eux 💐 La vie va vite et ces petits moments passent souvent inaperçus... Ne laisse plus passer ces attentions qui font toute la différence et surprends ceux qui comptent pour toi avec un message qui vient du cœur ✨"}
-            modeEmploiLines={[
-              "🌸 La liste s'affiche automatiquement à partir des prénoms de tes contacts",
-              '📅 Les fêtes sont classées par ordre chronologique — les plus proches en premier',
-              '👆 Appuie sur un contact pour accéder à sa fiche et préparer ton message',
-              '🔔 Tu reçois une notification la veille et le jour de chaque fête de prénom',
-              '🎉 Pour les prénoms composés, tu peux célébrer une fête ou les deux !',
-              '🎁 Ne rate plus jamais une occasion de faire plaisir à ceux qui comptent pour toi 💛✨',
-            ]}
+            introText={t('calendar.nameDayIntroText')}
+            modeEmploiLines={t('calendar.nameDayModeEmploiLines', { returnObjects: true }) as string[]}
           />
         )}
 
@@ -614,7 +580,7 @@ export default function CalendarScreen() {
         <View style={styles.calCard}>
           {/* Entêtes jours */}
           <View style={styles.dayHeaders}>
-            {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
+            {(t('calendar.weekdays', { returnObjects: true }) as string[]).map((d, i) => (
               <View key={i} style={styles.dayHeaderCell}>
                 <Text style={styles.dayHeaderText}>{d}</Text>
               </View>
@@ -672,14 +638,14 @@ export default function CalendarScreen() {
         {publicHolidaysThisMonth.length > 0 && (
           <View style={styles.publicHolSection}>
             <Text style={styles.publicHolTitle}>
-              {COUNTRY_LABELS[country].flag} Jours fériés — {COUNTRY_LABELS[country].label}
+              {COUNTRY_LABELS[country].flag} {t('calendar.publicHolTitle', { country: COUNTRY_LABELS[country].label })}
             </Text>
             {publicHolidaysThisMonth.map((h) => (
               <View key={h.id} style={styles.publicHolRow}>
                 <Text style={styles.publicHolEmoji}>{h.emoji}</Text>
                 <Text style={styles.publicHolName}>{h.name}</Text>
                 <Text style={styles.publicHolDate}>
-                  {h.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+                  {h.date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' })}
                 </Text>
               </View>
             ))}
@@ -690,7 +656,7 @@ export default function CalendarScreen() {
         {eventsThisMonth.length > 0 && (
           <>
             <Text style={styles.listTitle}>
-              {eventType === 'birthday' ? 'Liste des anniversaires du mois :' : 'Liste des fêtes des prénoms du mois :'}
+              {eventType === 'birthday' ? t('calendar.birthdayListTitle') : t('calendar.nameDayListTitle')}
             </Text>
             <View style={styles.eventsList}>
               {eventsThisMonth
@@ -706,7 +672,7 @@ export default function CalendarScreen() {
                     const items: React.ReactElement[] = [];
                     items.push(
                       <View key={`banner-${event.contact.id}`} style={styles.compoundBanner}>
-                        <Text style={styles.compoundBannerText}>✨ {firstName} est un prénom composé ! Plusieurs fêtes à célébrer — laquelle tu veux retenir ?</Text>
+                        <Text style={styles.compoundBannerText}>{t('calendar.compoundBannerText', { name: firstName })}</Text>
                         <View style={styles.compoundBtns}>
                           <TouchableOpacity
                             style={[styles.compoundBtn, (!choice || choice === 'first') && styles.compoundBtnActive]}
@@ -728,7 +694,7 @@ export default function CalendarScreen() {
                             style={[styles.compoundBtn, choice === 'both' && styles.compoundBtnActive]}
                             onPress={() => setCompoundChoices((p) => ({ ...p, [event.contact.id]: 'both' }))}
                           >
-                            <Text style={[styles.compoundBtnText, choice === 'both' && styles.compoundBtnTextActive]}>🎉 Les deux !</Text>
+                            <Text style={[styles.compoundBtnText, choice === 'both' && styles.compoundBtnTextActive]}>{t('calendar.compoundBoth')}</Text>
                           </TouchableOpacity>
                         </View>
                       </View>
@@ -786,7 +752,7 @@ export default function CalendarScreen() {
         }).length > 0 && (
           <>
             <Text style={[styles.listTitle, { marginTop: Spacing[5] }]}>
-              {isAll ? 'Anniversaires & fêtes des mois suivants :' : eventType === 'birthday' ? 'Anniversaires des mois suivants :' : 'Fêtes des prénoms des mois suivants :'}
+              {isAll ? t('calendar.nextMonthsAll') : eventType === 'birthday' ? t('calendar.nextMonthsBirthday') : t('calendar.nextMonthsNameDay')}
             </Text>
             <View style={styles.eventsList}>
               {filteredEvents
@@ -820,15 +786,13 @@ export default function CalendarScreen() {
         {filteredEvents.length === 0 && (
           <View style={styles.emptyWrap}>
             <Text style={styles.emptyEmoji}>📅</Text>
-            <Text style={styles.emptyTitle}>Aucun anniversaire</Text>
-            <Text style={styles.emptySub}>
-              Ajoutez des contacts avec leur date de naissance pour voir apparaître leurs anniversaires ici.
-            </Text>
+            <Text style={styles.emptyTitle}>{t('calendar.emptyTitle')}</Text>
+            <Text style={styles.emptySub}>{t('calendar.emptySub')}</Text>
             <TouchableOpacity
               style={styles.emptyBtn}
               onPress={() => router.push({ pathname: '/(app)/contacts/new', params: { resetKey: Date.now().toString() } } as never)}
             >
-              <Text style={styles.emptyBtnText}>+ Ajouter un contact</Text>
+              <Text style={styles.emptyBtnText}>{t('calendar.emptyAddBtn')}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -840,12 +804,10 @@ export default function CalendarScreen() {
             {eventType === 'birthday' ? '🎂' : '🌸'}
           </Text>
           <Text style={styles.addContactHintTitle}>
-            {eventType === 'birthday' ? 'Qui fête son anniversaire ?' : 'Qui célèbre sa fête ?'}
+            {eventType === 'birthday' ? t('calendar.birthdayHintTitle') : t('calendar.nameDayHintTitle')}
           </Text>
           <Text style={styles.addContactHintSub}>
-            {eventType === 'birthday'
-              ? 'Tes proches, ta famille, tes amis… et même tes animaux !'
-              : 'Tes proches avec un prénom au calendrier français.'}
+            {eventType === 'birthday' ? t('calendar.birthdayHintSub') : t('calendar.nameDayHintSub')}
           </Text>
         </View>
         <TouchableOpacity
@@ -854,7 +816,7 @@ export default function CalendarScreen() {
           activeOpacity={0.85}
         >
           <Text style={styles.addEventIcon}>👤</Text>
-          <Text style={styles.addEventText}>+ Ajouter un contact</Text>
+          <Text style={styles.addEventText}>{t('calendar.addContactBtn')}</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -864,18 +826,12 @@ export default function CalendarScreen() {
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setNameDayHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne cette section ? 🌸</Text>
+              <Text style={styles.helpModalTitle}>{t('calendar.nameDayHelpTitle')}</Text>
               <TouchableOpacity onPress={() => setNameDayHelpVisible(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('calendar.helpClose')}</Text>
               </TouchableOpacity>
             </View>
-            {[
-              { title: 'Ta liste personnalisée', body: 'Tous tes contacts ayant un prénom avec une fête dans le calendrier français apparaissent automatiquement ici, classés par date.' },
-              { title: 'Préparer un message', body: 'Appuie sur un contact pour accéder à sa fiche et générer un message personnalisé pour sa fête de prénom.' },
-              { title: 'Notifications', body: 'Tu reçois automatiquement une notification la veille et le jour J pour ne jamais rater une fête 🔔' },
-              { title: 'Les prénoms composés 🎉', body: 'Pour les contacts ayant un prénom composé (Marie-Claire, Jean-Pierre...), tu peux choisir de célébrer la fête du premier prénom, du second, ou des deux ! Appuie sur les boutons pour sélectionner ton choix.' },
-              { title: 'Bon à savoir 💡', body: 'Les prénoms qui n\'ont pas de fête dans le calendrier français n\'apparaissent pas dans cette liste.' },
-            ].map((s) => (
+            {(t('calendar.nameDayHelpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -890,17 +846,12 @@ export default function CalendarScreen() {
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setBirthdayHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne cette section ? 🎂</Text>
+              <Text style={styles.helpModalTitle}>{t('calendar.birthdayHelpTitle')}</Text>
               <TouchableOpacity onPress={() => setBirthdayHelpVisible(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('calendar.helpClose')}</Text>
               </TouchableOpacity>
             </View>
-            {[
-              { title: 'Ta liste personnalisée', body: 'Tous tes contacts ayant une date de naissance renseignée apparaissent automatiquement ici, classés par ordre chronologique.' },
-              { title: 'Préparer un message', body: 'Appuie sur un contact pour accéder à sa fiche et générer un message personnalisé pour son anniversaire.' },
-              { title: 'Notifications', body: 'Tu reçois automatiquement une notification 7 jours avant, 3 jours avant et le jour J pour ne jamais rater un anniversaire 🔔' },
-              { title: 'Bon à savoir 💡', body: 'Les contacts sans date de naissance renseignée n\'apparaissent pas dans cette liste. Pense à compléter les fiches de tes contacts !' },
-            ].map((s) => (
+            {(t('calendar.birthdayHelpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -922,7 +873,7 @@ export default function CalendarScreen() {
             <View style={styles.meaningHandle} />
             <View style={styles.meaningHeader}>
               <View>
-                <Text style={styles.meaningEyebrow}>✨ En savoir plus sur {nameMeaningModal.name}</Text>
+                <Text style={styles.meaningEyebrow}>{t('calendar.meaningEyebrow', { name: nameMeaningModal.name })}</Text>
                 <Text style={styles.meaningTitle}>🌸 {nameMeaningModal.name}</Text>
               </View>
               <TouchableOpacity
@@ -936,11 +887,11 @@ export default function CalendarScreen() {
             <ScrollView style={styles.meaningBody} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
 
               {/* ── Signification du prénom ── */}
-              <Text style={styles.meaningSectionTitle}>📖 Signification du prénom {nameMeaningModal.name}</Text>
+              <Text style={styles.meaningSectionTitle}>{t('calendar.meaningSectionMeaning', { name: nameMeaningModal.name })}</Text>
               {nameMeaningModal.loading ? (
                 <View style={styles.meaningLoading}>
                   <ActivityIndicator color={Colors.primary} size="large" />
-                  <Text style={styles.meaningLoadingText}>Recherche en cours…</Text>
+                  <Text style={styles.meaningLoadingText}>{t('calendar.meaningLoading')}</Text>
                 </View>
               ) : (
                 <Text style={styles.meaningText}>{nameMeaningModal.meaning}</Text>
@@ -952,7 +903,7 @@ export default function CalendarScreen() {
                 if (!sign) return null;
                 return (
                   <View style={styles.astroBlock}>
-                    <Text style={styles.meaningSectionTitle}>🔮 Profil astrologique</Text>
+                    <Text style={styles.meaningSectionTitle}>{t('calendar.meaningSectionAstro')}</Text>
                     <View style={styles.astroSignRow}>
                       <Text style={styles.astroEmoji}>{sign.emoji}</Text>
                       <View>
@@ -974,7 +925,7 @@ export default function CalendarScreen() {
                   router.push({ pathname: '/(app)/create/', params: { contactId: nameMeaningModal.contactId } } as never);
                 }}
               >
-                <Text style={styles.meaningCtaText}>✨ Créer un message pour {nameMeaningModal.name}</Text>
+                <Text style={styles.meaningCtaText}>{t('calendar.meaningCta', { name: nameMeaningModal.name })}</Text>
               </TouchableOpacity>
 
             </ScrollView>
@@ -999,6 +950,7 @@ function EventCard({
   onLearnMore?: () => void;
 }) {
   const C = useColors();
+  const { t } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
   const urgent = isUrgent(event.daysUntil);
   const isBirthday = event.eventType === 'birthday';
@@ -1020,15 +972,15 @@ function EventCard({
         <Text style={styles.eventName}>{event.contact.name}</Text>
         <Text style={styles.eventSub}>
           {isBirthday && event.contact.birthday
-            ? `Né·e le ${formatDate(event.contact.birthday, 'd MMMM yyyy')}`
-            : 'Fête'}
+            ? t('calendar.eventBornOn', { date: formatDate(event.contact.birthday, 'd MMMM yyyy') })
+            : t('calendar.eventNameDay')}
         </Text>
         {onLearnMore && (
           <TouchableOpacity
             onPress={(e) => { e.stopPropagation(); onLearnMore(); }}
             hitSlop={{ top: 6, bottom: 6, left: 0, right: 6 }}
           >
-            <Text style={styles.learnMoreLink}>✨ En savoir plus sur {firstName}</Text>
+            <Text style={styles.learnMoreLink}>{t('calendar.learnMore', { name: firstName })}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -1041,7 +993,7 @@ function EventCard({
           onPress={(e) => { e.stopPropagation(); onCreateMessage(); }}
         >
           <Text style={[styles.createBtnText, !urgent && { color: Colors.primary }]}>
-            {isBirthday ? '✦ Créer' : '✦ Créer'}
+            {t('calendar.eventCreateBtn')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -1051,7 +1003,7 @@ function EventCard({
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
   backBtnText: { fontSize: 34, color: C.primary, lineHeight: 38 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },

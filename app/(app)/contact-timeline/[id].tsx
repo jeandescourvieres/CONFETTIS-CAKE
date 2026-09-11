@@ -13,29 +13,18 @@ import { useContactMessages } from '../../../src/hooks/useAIGenerate';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 import type { Message, MessageFormat, MessageTone } from '../../../src/types/models';
-
-// ── Labels ────────────────────────────────────────────────────────────────────
 
 const FORMAT_EMOJI: Record<string, string> = {
   song: '🎵', poem: '✍️', message: '💬', joke: '✨',
 };
-const FORMAT_LABEL: Record<string, string> = {
-  song: 'Chanson', poem: 'Poème', message: 'Message', joke: 'Humour',
-};
-const TONE_LABEL: Record<string, string> = {
-  humorous: 'Humoristique', touching: 'Touchant', poetic: 'Poétique',
-  playful: 'Ludique', professional: 'Professionnel',
-};
-const VIA_LABEL: Record<string, string> = {
-  sms: '📱 SMS', email: '📧 Email', whatsapp: '💬 WhatsApp', copy: '📋 Copié',
-};
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-function formatDateLong(iso: string): string {
+function formatDateLong(iso: string, lang: string): string {
   try {
-    return new Date(iso).toLocaleDateString('fr-FR', {
+    return new Date(iso).toLocaleDateString(lang, {
       day: 'numeric', month: 'long', year: 'numeric',
     });
   } catch {
@@ -60,6 +49,7 @@ function groupByYear(messages: Message[]): Record<string, Message[]> {
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export default function ContactTimelineScreen() {
+  const { t, i18n } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router  = useRouter();
   const C       = useColors();
@@ -87,29 +77,29 @@ export default function ContactTimelineScreen() {
         <View style={styles.hero}>
           <Text style={styles.heroEmoji}>📜</Text>
           <Text style={styles.heroTitle}>
-            Historique{contact ? ` — ${contact.name.split(' ')[0]}` : ''}
+            {t('contactTimeline.heroTitle')}{contact ? ` — ${contact.name.split(' ')[0]}` : ''}
           </Text>
           {messages.length > 0 && (
             <Text style={styles.heroSub}>
-              {messages.length} message{messages.length > 1 ? 's' : ''}
-              {sentCount > 0 ? ` · ${sentCount} envoyé${sentCount > 1 ? 's' : ''}` : ''}
-              {draftCount > 0 ? ` · ${draftCount} brouillon${draftCount > 1 ? 's' : ''}` : ''}
+              {t('contactTimeline.msgCount', { count: messages.length })}
+              {sentCount > 0 ? ` · ${t('contactTimeline.sentCount', { count: sentCount })}` : ''}
+              {draftCount > 0 ? ` · ${t('contactTimeline.draftCount', { count: draftCount })}` : ''}
             </Text>
           )}
         </View>
 
         {/* Loading */}
         {isLoading && (
-          <Text style={styles.emptyText}>Chargement...</Text>
+          <Text style={styles.emptyText}>{t('contactTimeline.loading')}</Text>
         )}
 
         {/* Empty */}
         {!isLoading && messages.length === 0 && (
           <View style={styles.emptyBlock}>
             <Text style={styles.emptyEmoji}>💬</Text>
-            <Text style={styles.emptyTitle}>Aucun message pour l'instant</Text>
+            <Text style={styles.emptyTitle}>{t('contactTimeline.emptyTitle')}</Text>
             <Text style={styles.emptyDesc}>
-              Les messages que tu crées pour {contact?.name.split(' ')[0] ?? 'ce contact'} apparaîtront ici, année par année.
+              {t('contactTimeline.emptyDesc', { name: contact?.name.split(' ')[0] ?? '' })}
             </Text>
             <TouchableOpacity
               style={[styles.ctaBtn, { backgroundColor: C.primary }]}
@@ -119,7 +109,7 @@ export default function ContactTimelineScreen() {
               } as never)}
               activeOpacity={0.85}
             >
-              <Text style={styles.ctaBtnText}>✨ Créer un premier message</Text>
+              <Text style={styles.ctaBtnText}>{t('contactTimeline.createFirstMsg')}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -150,10 +140,10 @@ export default function ContactTimelineScreen() {
                   </Text>
                   <View style={styles.cardMeta}>
                     <Text style={styles.cardFormat}>
-                      {FORMAT_LABEL[msg.format] ?? msg.format}
-                      {msg.tone ? ` · ${TONE_LABEL[msg.tone] ?? msg.tone}` : ''}
+                      {t(`contactTimeline.formats.${msg.format}`, { defaultValue: msg.format })}
+                      {msg.tone ? ` · ${t(`contactTimeline.tones.${msg.tone}`, { defaultValue: msg.tone })}` : ''}
                     </Text>
-                    <Text style={styles.cardDate}>{formatDateLong(msg.created_at)}</Text>
+                    <Text style={styles.cardDate}>{formatDateLong(msg.created_at, i18n.language)}</Text>
                   </View>
                   <View style={[
                     styles.statusPill,
@@ -165,7 +155,7 @@ export default function ContactTimelineScreen() {
                       styles.statusText,
                       { color: msg.status === 'sent' ? '#388E3C' : Colors.onSurfaceVariant },
                     ]}>
-                      {msg.status === 'sent' ? '✅ Envoyé' : '✏️ Brouillon'}
+                      {msg.status === 'sent' ? t('contactTimeline.statusSent') : t('contactTimeline.statusDraft')}
                     </Text>
                   </View>
                 </View>
@@ -179,10 +169,10 @@ export default function ContactTimelineScreen() {
                 {(msg.sent_via || msg.audio_url) && (
                   <View style={styles.cardFooter}>
                     {msg.sent_via && (
-                      <Text style={styles.cardVia}>{VIA_LABEL[msg.sent_via] ?? msg.sent_via}</Text>
+                      <Text style={styles.cardVia}>{t(`contactTimeline.via.${msg.sent_via}`, { defaultValue: msg.sent_via })}</Text>
                     )}
                     {msg.audio_url && (
-                      <Text style={styles.cardAudio}>🎵 Chanson générée</Text>
+                      <Text style={styles.cardAudio}>{t('contactTimeline.audioGenerated')}</Text>
                     )}
                   </View>
                 )}
@@ -202,7 +192,7 @@ export default function ContactTimelineScreen() {
             activeOpacity={0.85}
           >
             <Text style={[styles.newMsgBtnText, { color: C.primary }]}>
-              ✨ Créer un nouveau message
+              {t('contactTimeline.createNewMsg')}
             </Text>
           </TouchableOpacity>
         )}
@@ -217,7 +207,7 @@ export default function ContactTimelineScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     content:   { paddingHorizontal: Spacing[4], paddingBottom: 24 },
 
     hero: {

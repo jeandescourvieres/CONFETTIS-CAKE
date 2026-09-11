@@ -20,6 +20,7 @@ import { useAuthStore } from '../../../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../../src/constants/theme';
 import { useColors } from '../../../../src/hooks/useColors';
 import { HelpModal } from '../../../../src/components/ui/HelpModal';
+import { useTranslation } from 'react-i18next';
 
 // Montants suggérés rapides
 const QUICK_AMOUNTS = [5, 10, 20, 30, 50];
@@ -32,6 +33,7 @@ function SuccessView({ contributorName, amount, email, onClose }: {
   onClose: () => void;
 }) {
   const C = useColors();
+  const { t } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
@@ -42,36 +44,30 @@ function SuccessView({ contributorName, amount, email, onClose }: {
           style={styles.successHero}
         >
           <Text style={styles.successEmoji}>🎉</Text>
-          <Text style={styles.successTitle}>Merci {contributorName} !</Text>
+          <Text style={styles.successTitle}>{t('contribute.successTitle', { name: contributorName })}</Text>
           <Text style={styles.successAmount}>{amount.toFixed(2)} €</Text>
-          <Text style={styles.successSub}>Contribution enregistrée avec succès</Text>
+          <Text style={styles.successSub}>{t('contribute.successSub')}</Text>
         </LinearGradient>
 
         {/* Justificatif */}
         <View style={styles.receiptCard}>
-          <Text style={styles.receiptTitle}>📧 Ton justificatif comptable</Text>
-          <Text style={styles.receiptText}>
-            Un reçu de paiement officiel vient d'être envoyé automatiquement à :
-          </Text>
+          <Text style={styles.receiptTitle}>{t('contribute.receiptTitle')}</Text>
+          <Text style={styles.receiptText}>{t('contribute.receiptText')}</Text>
           <Text style={styles.receiptEmail}>{email}</Text>
-          <Text style={styles.receiptInfo}>
-            Ce reçu Stripe mentionne le montant, la date et la nature du paiement. Il est valable comme justificatif comptable pour un remboursement professionnel ou personnel.
-          </Text>
+          <Text style={styles.receiptInfo}>{t('contribute.receiptInfo')}</Text>
           <View style={styles.receiptBadge}>
-            <Text style={styles.receiptBadgeText}>🔒 Paiement sécurisé par Stripe</Text>
+            <Text style={styles.receiptBadgeText}>{t('contribute.receiptBadge')}</Text>
           </View>
         </View>
 
         {/* Info organisateur */}
         <View style={styles.infoCard}>
           <Text style={styles.infoEmoji}>💜</Text>
-          <Text style={styles.infoText}>
-            L'organisateur de la cagnotte sera notifié de ta participation. Ton nom apparaîtra dans la liste des contributeurs.
-          </Text>
+          <Text style={styles.infoText}>{t('contribute.infoText')}</Text>
         </View>
 
         <TouchableOpacity style={styles.closeBtn} onPress={onClose} activeOpacity={0.85}>
-          <Text style={styles.closeBtnText}>Fermer</Text>
+          <Text style={styles.closeBtnText}>{t('contribute.closeBtn')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
@@ -81,6 +77,7 @@ function SuccessView({ contributorName, amount, email, onClose }: {
 // ── Main screen ───────────────────────────────────────────────────────────────
 export default function ContributeScreen() {
   const C = useColors();
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { initPaymentSheet, presentPaymentSheet } = useStripeGate();
@@ -149,7 +146,7 @@ export default function ContributeScreen() {
       const { error: payError } = await presentPaymentSheet();
       if (payError) {
         if (payError.code !== 'Canceled') {
-          Alert.alert('Paiement échoué', payError.message);
+          Alert.alert(t('contribute.payFailed'), payError.message);
         }
         return;
       }
@@ -157,7 +154,7 @@ export default function ContributeScreen() {
       // 4. Succès
       setSuccess(true);
     } catch (err) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : 'Paiement impossible.');
+      Alert.alert(t('contribute.error'), err instanceof Error ? err.message : t('contribute.payImpossible'));
     } finally {
       setIsPaying(false);
     }
@@ -182,29 +179,14 @@ export default function ContributeScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('contribute.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1}>
-          {pot?.title ?? 'Contribuer'}
+          {pot?.title ?? t('contribute.defaultTitle')}
         </Text>
         <HelpModal
-          title="Contribuer à une cagnotte"
-          content={
-            "💳 COMMENT ÇA MARCHE ?\n\n" +
-            "1. Saisis ton prénom et nom\n" +
-            "2. Renseigne ton email — c'est là que tu recevras ton justificatif\n" +
-            "3. Choisis un montant (à partir de 1 €)\n" +
-            "4. Appuie sur 'Payer' — une fenêtre Stripe sécurisée s'ouvre\n\n" +
-            "📧 TON JUSTIFICATIF COMPTABLE\n" +
-            "Dès que ton paiement est validé, Stripe t'envoie automatiquement un reçu officiel par email. Ce reçu mentionne :\n" +
-            "• Ton nom\n" +
-            "• Le montant payé\n" +
-            "• La date et l'heure\n" +
-            "• La nature de la transaction\n\n" +
-            "Il est valable comme justificatif comptable (note de frais, remboursement professionnel ou personnel).\n\n" +
-            "⚠️ Garde cet email — Confettis & Cake ne peut pas réémettre les reçus.\n\n" +
-            "🔒 Paiement 100% sécurisé par Stripe. Tes données bancaires ne sont jamais stockées par l'appli."
-          }
+          title={t('contribute.helpModalTitle')}
+          content={t('contribute.helpContent')}
         />
       </View>
 
@@ -226,9 +208,9 @@ export default function ContributeScreen() {
             >
               <Text style={styles.heroEmoji}>🎁</Text>
               <Text style={styles.heroTitle}>{pot.title}</Text>
-              <Text style={styles.heroPour}>Pour {contact?.name ?? '—'}</Text>
+              <Text style={styles.heroPour}>{t('contribute.heroPour', { name: contact?.name ?? '—' })}</Text>
               {remaining !== null && remaining > 0 && (
-                <Text style={styles.heroRemaining}>Il manque encore {remaining.toFixed(2)} €</Text>
+                <Text style={styles.heroRemaining}>{t('contribute.heroRemaining', { amount: remaining.toFixed(2) })}</Text>
               )}
             </LinearGradient>
           )}
@@ -236,52 +218,50 @@ export default function ContributeScreen() {
           {/* Justificatif info (avant paiement) */}
           <View style={styles.receiptInfoBanner}>
             <Text style={styles.receiptInfoEmoji}>📧</Text>
-            <Text style={styles.receiptInfoText}>
-              Tu recevras automatiquement un reçu de paiement par email (via Stripe). Ce reçu est valable comme justificatif comptable.
-            </Text>
+            <Text style={styles.receiptInfoText}>{t('contribute.receiptInfoBanner')}</Text>
           </View>
 
           {/* Formulaire */}
-          <Text style={styles.sectionLabel}>Tes coordonnées</Text>
+          <Text style={styles.sectionLabel}>{t('contribute.sectionCoords')}</Text>
 
           <View style={styles.nameRow}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.fieldLabel}>Prénom *</Text>
+              <Text style={styles.fieldLabel}>{t('contribute.firstNameLabel')}</Text>
               <TextInput
                 style={styles.input}
                 value={firstName}
                 onChangeText={setFirstName}
-                placeholder="Jean"
+                placeholder={t('contribute.firstNamePh')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="words"
               />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.fieldLabel}>Nom *</Text>
+              <Text style={styles.fieldLabel}>{t('contribute.lastNameLabel')}</Text>
               <TextInput
                 style={styles.input}
                 value={lastName}
                 onChangeText={setLastName}
-                placeholder="Dupont"
+                placeholder={t('contribute.lastNamePh')}
                 placeholderTextColor={Colors.outlineVariant}
                 autoCapitalize="words"
               />
             </View>
           </View>
 
-          <Text style={styles.fieldLabel}>Ton adresse email * (pour le reçu)</Text>
+          <Text style={styles.fieldLabel}>{t('contribute.emailLabel')}</Text>
           <TextInput
             style={styles.input}
             value={email}
             onChangeText={setEmail}
-            placeholder="jean.dupont@gmail.com"
+            placeholder={t('contribute.emailPh')}
             placeholderTextColor={Colors.outlineVariant}
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
           />
 
-          <Text style={styles.sectionLabel}>Montant de ta contribution</Text>
+          <Text style={styles.sectionLabel}>{t('contribute.sectionAmount')}</Text>
 
           {/* Montants rapides */}
           <View style={styles.quickAmountsRow}>
@@ -310,7 +290,7 @@ export default function ContributeScreen() {
               style={[styles.input, { flex: 1 }]}
               value={amountInput}
               onChangeText={setAmountInput}
-              placeholder="Autre montant"
+              placeholder={t('contribute.amountOtherPh')}
               placeholderTextColor={Colors.outlineVariant}
               keyboardType="decimal-pad"
             />
@@ -320,15 +300,13 @@ export default function ContributeScreen() {
           </View>
           {parsedAmount >= 1 && (
             <Text style={styles.amountHint}>
-              Ta contribution : {parsedAmount.toFixed(2)} €
+              {t('contribute.amountHint', { amount: parsedAmount.toFixed(2) })}
             </Text>
           )}
 
           {/* Info Stripe */}
           <View style={styles.stripeInfo}>
-            <Text style={styles.stripeInfoText}>
-              🔒 Paiement sécurisé par Stripe. Confettis & Cake ne stocke jamais tes données bancaires.
-            </Text>
+            <Text style={styles.stripeInfoText}>{t('contribute.stripeInfo')}</Text>
           </View>
 
           {/* CTA */}
@@ -340,10 +318,10 @@ export default function ContributeScreen() {
           >
             <Text style={styles.payBtnText}>
               {isPaying
-                ? '⏳ Traitement...'
+                ? t('contribute.paying')
                 : isValid
-                ? `💳 Payer ${parsedAmount.toFixed(2)} €`
-                : '💳 Contribuer'}
+                ? t('contribute.payBtn', { amount: parsedAmount.toFixed(2) })
+                : t('contribute.payBtnEmpty')}
             </Text>
           </TouchableOpacity>
 
@@ -356,7 +334,7 @@ export default function ContributeScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   topbar: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     paddingHorizontal: Spacing[4], paddingVertical: 12,

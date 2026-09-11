@@ -45,6 +45,14 @@
         "android.permission.VIBRATE",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.WRITE_CONTACTS",
+        "android.permission.READ_CONTACTS",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.WRITE_CONTACTS"
       ],
       "edgeToEdgeEnabled": true
@@ -102,6 +110,12 @@
       },
       "router": {}
     },
-    "owner": "jeandescourvieres"
+    "owner": "jeandescourvieres",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d871f66f-f292-4605-8460-d60385ca2c6f"
+    }
   }
 }

@@ -21,6 +21,7 @@ import { useColors } from '../../src/hooks/useColors';
 import { calcNumerology, calcLifePath, getNumerologyProfile } from '../../src/utils/numerology';
 import { useAuthStore } from '../../src/stores/authStore';
 import { extractFirstName, extractLastName } from '../../src/utils/nameHelpers';
+import { useTranslation } from 'react-i18next';
 import { FeatureIntroCard } from '../../src/components/ui/FeatureIntroCard';
 
 // ── Suggestions ──────────────────────────────────────────────────────────────
@@ -34,6 +35,7 @@ export default function NumerologieScreen() {
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t } = useTranslation();
 
   const [prenom, setPrenom] = useState('');
   const [nom, setNom]       = useState('');
@@ -171,7 +173,7 @@ export default function NumerologieScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>🔢 Numérologie</Text>
+        <Text style={styles.headerTitle}>{t('numerologie.title')}</Text>
         <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
           <Text style={styles.helpBtnText}>ℹ️</Text>
         </TouchableOpacity>
@@ -189,23 +191,18 @@ export default function NumerologieScreen() {
         >
           {/* ── Intro ── */}
           <FeatureIntroCard
-            introText={"Et si les lettres d'un prénom en disaient plus long que tu ne le crois ? 🤔 La numérologie attribue une valeur numérique à chaque lettre et révèle à travers un chiffre unique la personnalité profonde et l'énergie vibratoire de celui qui porte ce prénom 🔢✨"}
-            modeEmploiLines={[
-              "🔍 Saisis n'importe quel prénom et découvre son chiffre vibratoire",
-              "✨ Ajoute le nom de famille pour le chiffre d'expression",
-              "🌟 Ajoute la date de naissance pour le chemin de vie",
-              "💫 Chaque chiffre révèle une personnalité et une énergie unique",
-            ]}
+            introText={t('numerologie.introText')}
+            modeEmploiLines={t('numerologie.modeEmploiLines', { returnObjects: true }) as string[]}
           />
 
           {/* ── Formulaire ── */}
           <View style={styles.formCard}>
-            <Text style={styles.formLabel}>Prénom</Text>
+            <Text style={styles.formLabel}>{t('numerologie.labelFirstName')}</Text>
             <TextInput
               style={styles.input}
               value={prenom}
               onChangeText={setPrenom}
-              placeholder="ex: Emma, Lucas, Jean..."
+              placeholder={t('numerologie.placeholderFirstName')}
               placeholderTextColor={Colors.onSurfaceVariant + '88'}
               autoCapitalize="words"
               returnKeyType="next"
@@ -226,12 +223,12 @@ export default function NumerologieScreen() {
               </ScrollView>
             )}
 
-            <Text style={[styles.formLabel, { marginTop: 12 }]}>Nom de famille <Text style={styles.optionalLabel}>(optionnel)</Text></Text>
+            <Text style={[styles.formLabel, { marginTop: 12 }]}>{t('numerologie.labelLastName')} <Text style={styles.optionalLabel}>{t('numerologie.optional')}</Text></Text>
             <TextInput
               style={styles.input}
               value={nom}
               onChangeText={setNom}
-              placeholder="ex: Martin, Dupont..."
+              placeholder={t('numerologie.placeholderLastName')}
               placeholderTextColor={Colors.onSurfaceVariant + '88'}
               autoCapitalize="words"
               returnKeyType="next"
@@ -251,12 +248,12 @@ export default function NumerologieScreen() {
               </ScrollView>
             )}
 
-            <Text style={[styles.formLabel, { marginTop: 12 }]}>Date de naissance <Text style={styles.optionalLabel}>(optionnel — pour le chemin de vie)</Text></Text>
+            <Text style={[styles.formLabel, { marginTop: 12 }]}>{t('numerologie.labelBirthday')} <Text style={styles.optionalLabel}>{t('numerologie.optionalLifePath')}</Text></Text>
             <TextInput
               style={styles.input}
               value={birthday}
               onChangeText={handleBirthdayChange}
-              placeholder="JJ/MM/AAAA"
+              placeholder={t('numerologie.placeholderBirthday')}
               placeholderTextColor={Colors.onSurfaceVariant + '88'}
               keyboardType="numeric"
               returnKeyType="done"
@@ -273,10 +270,10 @@ export default function NumerologieScreen() {
                   {prenom.trim()}{nom.trim() ? ` ${nom.trim()}` : ''}
                 </Text>
                 <View style={styles.summaryBadges}>
-                  {profilePrenom && numberBadge(chiffrePrenom!, profilePrenom.color, 'Prénom')}
-                  {profileNom && numberBadge(chiffreNom!, profileNom.color, 'Nom')}
-                  {profileExpression && numberBadge(chiffreExpression!, profileExpression.color, 'Expression')}
-                  {profileCdv && numberBadge(cheminDeVie!, profileCdv.color, 'Chemin de vie')}
+                  {profilePrenom && numberBadge(chiffrePrenom!, profilePrenom.color, t('numerologie.badgeFirstName'))}
+                  {profileNom && numberBadge(chiffreNom!, profileNom.color, t('numerologie.badgeLastName'))}
+                  {profileExpression && numberBadge(chiffreExpression!, profileExpression.color, t('numerologie.badgeExpression'))}
+                  {profileCdv && numberBadge(cheminDeVie!, profileCdv.color, t('numerologie.badgeLifePath'))}
                 </View>
 
                 <TouchableOpacity
@@ -284,20 +281,20 @@ export default function NumerologieScreen() {
                   style={styles.calcDetailBtn}
                 >
                   <Text style={[styles.calcDetailBtnText, { color: C.primary }]}>
-                    {showCalcDetail ? 'Masquer le calcul ▲' : 'Voir le calcul détaillé ▼'}
+                    {showCalcDetail ? t('numerologie.hideCalc') : t('numerologie.showCalc')}
                   </Text>
                 </TouchableOpacity>
 
                 {showCalcDetail && (
                   <View style={styles.calcDetail}>
-                    <CalcDetail label={`Prénom "${prenom.trim()}"`} text={prenom.trim()} />
-                    {nom.trim() && <CalcDetail label={`Nom "${nom.trim()}"`} text={nom.trim()} />}
+                    <CalcDetail label={t('numerologie.calcDetailFirstName', { name: prenom.trim() })} text={prenom.trim()} />
+                    {nom.trim() && <CalcDetail label={t('numerologie.calcDetailLastName', { name: nom.trim() })} text={nom.trim()} />}
                     {nom.trim() && (
-                      <CalcDetail label={`Expression "${prenom.trim()} ${nom.trim()}"`} text={`${prenom.trim()} ${nom.trim()}`} />
+                      <CalcDetail label={t('numerologie.calcDetailExpression', { name: `${prenom.trim()} ${nom.trim()}` })} text={`${prenom.trim()} ${nom.trim()}`} />
                     )}
                     {birthday.trim() && cheminDeVie !== null && lifePathDigitsSum && (
                       <View style={{ gap: 3 }}>
-                        <Text style={styles.calcRowLabel}>Chemin de vie ({birthday.trim()})</Text>
+                        <Text style={styles.calcRowLabel}>{t('numerologie.calcDetailLifePath', { date: birthday.trim() })}</Text>
                         {/* Somme brute des chiffres */}
                         <Text style={styles.calcRowValue}>
                           {lifePathDigitsSum.digits.join('+')} = {lifePathDigitsSum.sum}
@@ -317,7 +314,7 @@ export default function NumerologieScreen() {
                           <Text style={styles.calcRowValue}>
                             {'→ '}
                             <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: Colors.onSurface }}>{cheminDeVie}</Text>
-                            {(cheminDeVie === 11 || cheminDeVie === 22) ? ' ✨ (nombre maître)' : ''}
+                            {(cheminDeVie === 11 || cheminDeVie === 22) ? t('numerologie.masterNumber') : ''}
                           </Text>
                         )}
                       </View>
@@ -328,7 +325,7 @@ export default function NumerologieScreen() {
 
               {/* Profil chiffre du prénom */}
               {profilePrenom && profileCard(
-                `Chiffre du prénom · ${profilePrenom.colorName}`,
+                t('numerologie.titleFirstName', { color: profilePrenom.colorName }),
                 chiffrePrenom!,
                 profilePrenom.color,
                 profilePrenom.name,
@@ -336,9 +333,8 @@ export default function NumerologieScreen() {
                 profilePrenom.description,
               )}
 
-              {/* Profil chiffre du nom */}
               {profileNom && profileNom.number !== profilePrenom?.number && profileCard(
-                `Chiffre du nom · ${profileNom.colorName}`,
+                t('numerologie.titleLastName', { color: profileNom.colorName }),
                 chiffreNom!,
                 profileNom.color,
                 profileNom.name,
@@ -346,9 +342,8 @@ export default function NumerologieScreen() {
                 profileNom.description,
               )}
 
-              {/* Profil chiffre d'expression */}
               {profileExpression && profileExpression.number !== profilePrenom?.number && profileExpression.number !== profileNom?.number && profileCard(
-                `Chiffre d'expression · ${profileExpression.colorName}`,
+                t('numerologie.titleExpression', { color: profileExpression.colorName }),
                 chiffreExpression!,
                 profileExpression.color,
                 profileExpression.name,
@@ -359,34 +354,27 @@ export default function NumerologieScreen() {
               {/* Encadré explicatif — Chemin de vie */}
               {cheminDeVie !== null && (
                 <View style={[styles.lifePathExplainCard, profileCdv ? { borderLeftColor: profileCdv.color } : {}]}>
-                  <Text style={[styles.lifePathExplainTitle, { color: profileCdv?.color ?? C.primary }]}>✦ Le Chemin de Vie — le chiffre le plus important</Text>
+                  <Text style={[styles.lifePathExplainTitle, { color: profileCdv?.color ?? C.primary }]}>{t('numerologie.lifePathCardTitle')}</Text>
                   <View style={styles.lifePathExplainRows}>
                     <View style={styles.lifePathExplainRow}>
                       <Text style={styles.lifePathExplainIcon}>📐</Text>
                       <View style={{ flex: 1 }}>
-                        <Text style={styles.lifePathExplainLabel}>Comment il est calculé</Text>
-                        <Text style={styles.lifePathExplainBody}>
-                          On additionne tous les chiffres de la date de naissance (jour + mois + année), puis on réduit jusqu'à obtenir un chiffre entre 1 et 9.{'\n'}
-                          Exception : 11 et 22 sont des <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>nombres maîtres</Text> — on ne les réduit pas.
-                        </Text>
+                        <Text style={styles.lifePathExplainLabel}>{t('numerologie.lifePathCalcLabel')}</Text>
+                        <Text style={styles.lifePathExplainBody}>{t('numerologie.lifePathCalcBody')}</Text>
                       </View>
                     </View>
                     <View style={styles.lifePathExplainRow}>
                       <Text style={styles.lifePathExplainIcon}>🌟</Text>
                       <View style={{ flex: 1 }}>
-                        <Text style={styles.lifePathExplainLabel}>Ce qu'il révèle</Text>
-                        <Text style={styles.lifePathExplainBody}>
-                          Il indique la <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>mission de vie profonde</Text>, les talents naturels qu'on porte dès la naissance, et les défis à traverser pour s'accomplir. Contrairement au chiffre du prénom (énergie du quotidien), le chemin de vie est immuable — il parle de ce qu'on est venu faire ici.
-                        </Text>
+                        <Text style={styles.lifePathExplainLabel}>{t('numerologie.lifePathRevealLabel')}</Text>
+                        <Text style={styles.lifePathExplainBody}>{t('numerologie.lifePathRevealBody')}</Text>
                       </View>
                     </View>
                     <View style={styles.lifePathExplainRow}>
                       <Text style={styles.lifePathExplainIcon}>💡</Text>
                       <View style={{ flex: 1 }}>
-                        <Text style={styles.lifePathExplainLabel}>Ce qu'on en tire</Text>
-                        <Text style={styles.lifePathExplainBody}>
-                          Une boussole intérieure : mieux se comprendre, comprendre ses proches, et reconnaître pourquoi certains chemins nous attirent naturellement plus que d'autres.
-                        </Text>
+                        <Text style={styles.lifePathExplainLabel}>{t('numerologie.lifePathInsightLabel')}</Text>
+                        <Text style={styles.lifePathExplainBody}>{t('numerologie.lifePathInsightBody')}</Text>
                       </View>
                     </View>
                   </View>
@@ -395,7 +383,7 @@ export default function NumerologieScreen() {
 
               {/* Profil chemin de vie */}
               {profileCdv && profileCard(
-                `Chemin de vie · ${profileCdv.colorName}`,
+                t('numerologie.titleLifePath', { color: profileCdv.colorName }),
                 cheminDeVie!,
                 profileCdv.color,
                 profileCdv.name,
@@ -405,24 +393,24 @@ export default function NumerologieScreen() {
 
               {/* Comprendre les 3 chiffres */}
               <View style={[styles.explainCard, { backgroundColor: C.primaryContainer }]}>
-                <Text style={[styles.explainTitle, { color: C.primary }]}>Comprendre les 3 chiffres 🔢</Text>
+                <Text style={[styles.explainTitle, { color: C.primary }]}>{t('numerologie.understandTitle')}</Text>
                 <View style={styles.explainRows}>
                   <View style={styles.explainRow}>
                     <Text style={styles.explainNum}>1.</Text>
-                    <Text style={styles.explainText}><Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>Chiffre du prénom</Text> — la personnalité au quotidien, l'énergie visible</Text>
+                    <Text style={styles.explainText}>{t('numerologie.understand1')}</Text>
                   </View>
                   <View style={styles.explainRow}>
                     <Text style={styles.explainNum}>2.</Text>
-                    <Text style={styles.explainText}><Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>Chiffre du nom</Text> — l'héritage familial, les influences inconscientes</Text>
+                    <Text style={styles.explainText}>{t('numerologie.understand2')}</Text>
                   </View>
                   <View style={styles.explainRow}>
                     <Text style={styles.explainNum}>3.</Text>
-                    <Text style={styles.explainText}><Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>Chiffre d'expression</Text> — la mission de vie, le potentiel global</Text>
+                    <Text style={styles.explainText}>{t('numerologie.understand3')}</Text>
                   </View>
                   {cheminDeVie !== null && (
                     <View style={styles.explainRow}>
                       <Text style={styles.explainNum}>✦</Text>
-                      <Text style={styles.explainText}><Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>Chemin de vie</Text> — le plus important. Mission profonde, talents naturels, défis à surmonter</Text>
+                      <Text style={styles.explainText}>{t('numerologie.understand4')}</Text>
                     </View>
                   )}
                 </View>
@@ -433,7 +421,7 @@ export default function NumerologieScreen() {
                 onPress={() => { setPrenom(''); setNom(''); setBirthday(''); setShowCalcDetail(false); }}
                 style={[styles.resetBtn, { borderColor: C.primary }]}
               >
-                <Text style={[styles.resetBtnText, { color: C.primary }]}>Effacer et recommencer</Text>
+                <Text style={[styles.resetBtnText, { color: C.primary }]}>{t('numerologie.resetBtn')}</Text>
               </TouchableOpacity>
             </>
           )}
@@ -446,21 +434,21 @@ export default function NumerologieScreen() {
                 onPress={showOwnNumerology}
                 activeOpacity={0.85}
               >
-                <Text style={styles.contactsBtnText}>🔮 Voir ma numérologie</Text>
+                <Text style={styles.contactsBtnText}>{t('numerologie.ctaOwnBtn')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.contactsBtn, { backgroundColor: C.primary }]}
-                onPress={() => router.push({ pathname: '/(app)/contacts/', params: { redirectTo: 'numerologie' } } as never)}
+                onPress={() => router.push({ pathname: '/(app)/contacts/list', params: { redirectTo: 'numerologie' } } as never)}
                 activeOpacity={0.85}
               >
-                <Text style={styles.contactsBtnText}>👤 Voir la numérologie d'un de mes contacts et notre compatibilité</Text>
+                <Text style={styles.contactsBtnText}>{t('numerologie.ctaContactBtn')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.compatBtn, { borderColor: C.primary }]}
                 onPress={() => router.push('/(app)/compat' as never)}
                 activeOpacity={0.85}
               >
-                <Text style={[styles.compatBtnText, { color: C.primary }]}>💞 Tester la compatibilité de 2 prénoms</Text>
+                <Text style={[styles.compatBtnText, { color: C.primary }]}>{t('numerologie.ctaCompatBtn')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -474,41 +462,16 @@ export default function NumerologieScreen() {
         <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setHelpVisible(false)}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Comment fonctionne la numérologie ? 🔢</Text>
+              <Text style={styles.modalTitle}>{t('numerologie.modalTitle')}</Text>
               <TouchableOpacity onPress={() => setHelpVisible(false)}>
-                <Text style={[styles.modalClose, { color: C.primary }]}>Fermer ✕</Text>
+                <Text style={[styles.modalClose, { color: C.primary }]}>{t('numerologie.modalClose')}</Text>
               </TouchableOpacity>
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
-              {[
-                {
-                  t: 'Le calcul',
-                  b: "Chaque lettre est convertie en chiffre (A=1, B=2... I=9 puis on recommence). Les chiffres sont additionnés jusqu'à obtenir 1-9, sauf 11 et 22 (nombres maîtres).",
-                },
-                {
-                  t: 'Exemple JEAN',
-                  b: "J=1, E=5, A=1, N=5 → 1+5+1+5 = 12 → 1+2 = 3 — Le Créatif",
-                },
-                {
-                  t: 'Le chiffre vibratoire',
-                  b: "Révèle la personnalité profonde et l'énergie vibratoire. Chaque chiffre a un nom et une couleur associés.",
-                },
-                {
-                  t: 'Le chiffre d\'expression',
-                  b: "Calculé à partir du prénom ET du nom de famille — révèle la mission de vie et le potentiel global.",
-                },
-                {
-                  t: 'Le chemin de vie',
-                  b: "Calculé depuis la date de naissance complète en additionnant tous ses chiffres. Le plus important — révèle la mission profonde, les talents naturels et les défis à surmonter.",
-                },
-                {
-                  t: 'Bon à savoir 💡',
-                  b: "Les accents sont ignorés (José = JOSE). Les prénoms composés sont calculés comme un seul prénom en ignorant le trait d'union !",
-                },
-              ].map(({ t, b }) => (
-                <View key={t} style={styles.modalSection}>
-                  <Text style={[styles.modalSectionTitle, { color: C.primary }]}>{t}</Text>
-                  <Text style={styles.modalSectionBody}>{b}</Text>
+              {(t('numerologie.helpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map(({ title, body }) => (
+                <View key={title} style={styles.modalSection}>
+                  <Text style={[styles.modalSectionTitle, { color: C.primary }]}>{title}</Text>
+                  <Text style={styles.modalSectionBody}>{body}</Text>
                 </View>
               ))}
             </ScrollView>
@@ -582,7 +545,7 @@ function CalcDetail({ label, text }: { label: string; text: string }) {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container:    { flex: 1, backgroundColor: Colors.background },
+    container:    { flex: 1, backgroundColor: C.background },
     header:       { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: 8 },
     backBtn:      { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
     backBtnText:  { fontSize: 34, color: C.primary, lineHeight: 38 },

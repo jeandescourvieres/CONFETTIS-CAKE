@@ -13,6 +13,7 @@ import {
   Linking,
   Alert,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import * as Notifications from 'expo-notifications';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -32,30 +33,27 @@ type Tab = 'upcoming' | 'history';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-function notifTypeLabel(type: string): string {
-  switch (type) {
-    case 'birthday_reminder': return '🎂 Anniversaire';
-    case 'name_day_reminder': return '🌸 Fête du prénom';
-    case 'pot_update':        return '🎁 Cagnotte';
-    case 'system':            return '📢 Système';
-    default:                  return '🔔 Notification';
-  }
+type TFn = (key: string, opts?: object) => string;
+
+function notifTypeLabel(type: string, t: TFn): string {
+  const key = ['birthday_reminder', 'name_day_reminder', 'pot_update', 'system'].includes(type)
+    ? type : 'default';
+  return t(`notifications.types.${key}`);
 }
 
-function formatRelative(dateStr: string): string {
+function formatRelative(dateStr: string, t: TFn): string {
   const d = new Date(dateStr);
   const now = new Date();
-  const diffMs = d.getTime() - now.getTime();
-  const diffDays = Math.round(diffMs / 86400000);
-  if (diffDays === 0) return "Aujourd'hui";
-  if (diffDays === 1) return 'Demain';
-  if (diffDays === -1) return 'Hier';
-  if (diffDays > 0)  return `Dans ${diffDays} jour${diffDays > 1 ? 's' : ''}`;
-  return `Il y a ${Math.abs(diffDays)} jour${Math.abs(diffDays) > 1 ? 's' : ''}`;
+  const diffDays = Math.round((d.getTime() - now.getTime()) / 86400000);
+  if (diffDays === 0)  return t('notifications.relative.today');
+  if (diffDays === 1)  return t('notifications.relative.tomorrow');
+  if (diffDays === -1) return t('notifications.relative.yesterday');
+  if (diffDays > 0)    return t('notifications.relative.inDays', { count: diffDays });
+  return t('notifications.relative.daysAgo', { count: Math.abs(diffDays) });
 }
 
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('fr-FR', {
+function formatDate(dateStr: string, lang: string): string {
+  return new Date(dateStr).toLocaleDateString(lang, {
     weekday: 'long', day: 'numeric', month: 'long',
   });
 }
@@ -65,6 +63,7 @@ export default function NotificationsScreen() {
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t, i18n } = useTranslation();
 
   const [tab, setTab] = useState<Tab>('upcoming');
 
@@ -83,11 +82,11 @@ export default function NotificationsScreen() {
       setPermGranted(granted);
       if (!granted) {
         Alert.alert(
-          'Notifications désactivées',
-          'Tu as déjà refusé les notifications sur ce téléphone. Pour les activer, ouvre les réglages.',
+          t('notifications.permDeniedTitle'),
+          t('notifications.permDeniedMsg'),
           [
-            { text: 'Annuler', style: 'cancel' },
-            { text: 'Ouvrir les réglages', onPress: () => Linking.openSettings() },
+            { text: t('notifications.permDeniedCancel'), style: 'cancel' },
+            { text: t('notifications.permDeniedOpen'), onPress: () => Linking.openSettings() },
           ],
         );
       }
@@ -124,13 +123,16 @@ export default function NotificationsScreen() {
     const items: UpcomingItem[] = [];
 
     (upcomingEvents as import('../../../src/types/models').UpcomingEvent[]).forEach((ev) => {
+      const firstName = ev.contact.name.split(' ')[0];
       items.push({
         key: `${ev.eventType}-${ev.contact.id}`,
         type: ev.eventType === 'birthday' ? 'birthday' : 'nameday',
-        label: ev.eventType === 'birthday' ? `🎂 ${ev.contact.name}` : `🌸 Fête de ${ev.contact.name.split(' ')[0]}`,
+        label: ev.eventType === 'birthday'
+          ? `🎂 ${ev.contact.name}`
+          : `🌸 ${t('notifications.nameDay', { name: firstName })}`,
         subLabel: ev.eventType === 'birthday'
-          ? ev.daysUntil === 0 ? "C'est aujourd'hui !" : formatRelative(ev.date.toISOString())
-          : formatRelative(ev.date.toISOString()),
+          ? ev.daysUntil === 0 ? t('notifications.todayLabel') : formatRelative(ev.date.toISOString(), t)
+          : formatRelative(ev.date.toISOString(), t),
         daysUntil: ev.daysUntil,
         contactId: ev.contact.id,
         contactName: ev.contact.name,
@@ -143,7 +145,7 @@ export default function NotificationsScreen() {
         key: `holiday-${i}`,
         type: 'holiday',
         label: `🎊 ${h.name}`,
-        subLabel: formatRelative(h.date.toISOString()),
+        subLabel: formatRelative(h.date.toISOString(), t),
         daysUntil: h.daysUntil,
         scheduledDates: [],
       });
@@ -158,7 +160,7 @@ export default function NotificationsScreen() {
         key: `custom-${ev.id}`,
         type: 'custom',
         label: `📋 ${ev.title}`,
-        subLabel: formatRelative(ev.event_date),
+        subLabel: formatRelative(ev.event_date, t),
         daysUntil: diff,
         scheduledDates: [],
       });
@@ -170,17 +172,11 @@ export default function NotificationsScreen() {
   // ── Rendu ─────────────────────────────────────────────────────────────────────
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title="🔔 Notifications" />
+      <BackHeader title={t('notifications.title')} />
 
-      {/* Intro explicative */}
       <FeatureIntroCard
-        introText={"Toutes tes alertes au même endroit 🔔 L'onglet « À venir » te montre les anniversaires, fêtes et rappels qui approchent, pour t'organiser à l'avance. L'onglet « Historique » garde une trace de toutes les notifications déjà reçues, pour ne jamais perdre le fil."}
-        modeEmploiLines={[
-          "📅 « À venir » liste les 30 prochains jours : anniversaires, fêtes du prénom, jours fériés et rappels personnalisés",
-          "🔔 « Historique » regroupe toutes les notifications déjà envoyées, classées de la plus récente à la plus ancienne",
-          "✓ Touche « Tout marquer comme lu » pour faire le ménage d'un coup dans ton historique",
-          "⚙️ Pour choisir quand et comment être prévenu·e, rends-toi dans Paramètres → 🔔 Notifications",
-        ]}
+        introText={t('notifications.introText')}
+        modeEmploiLines={t('notifications.modeEmploiLines', { returnObjects: true }) as string[]}
         containerStyle={{ marginHorizontal: Spacing[4], marginTop: Spacing[3] }}
       />
 
@@ -189,8 +185,8 @@ export default function NotificationsScreen() {
         <View style={[styles.permBanner, { borderColor: C.primary + '40' }]}>
           <Text style={styles.permBannerEmoji}>🔔</Text>
           <View style={{ flex: 1 }}>
-            <Text style={styles.permBannerTitle}>Active les notifications</Text>
-            <Text style={styles.permBannerSub}>Pour ne plus jamais rater un anniversaire ou une fête.</Text>
+            <Text style={styles.permBannerTitle}>{t('notifications.permTitle')}</Text>
+            <Text style={styles.permBannerSub}>{t('notifications.permSub')}</Text>
           </View>
           <TouchableOpacity
             style={[styles.permBannerBtn, { backgroundColor: C.primary }, requestingPerm && { opacity: 0.6 }]}
@@ -200,7 +196,7 @@ export default function NotificationsScreen() {
           >
             {requestingPerm
               ? <ActivityIndicator size="small" color={Colors.white} />
-              : <Text style={styles.permBannerBtnText}>Activer</Text>}
+              : <Text style={styles.permBannerBtnText}>{t('notifications.permEnable')}</Text>}
           </TouchableOpacity>
         </View>
       )}
@@ -208,16 +204,16 @@ export default function NotificationsScreen() {
       {/* Onglets */}
       <View style={styles.tabs}>
         {([
-          { key: 'upcoming', label: 'À venir' },
-          { key: 'history',  label: `Historique${unreadCount > 0 ? ` · ${unreadCount}` : ''}` },
-        ] as { key: Tab; label: string }[]).map((t) => (
+          { key: 'upcoming', label: t('notifications.tabUpcoming') },
+          { key: 'history',  label: `${t('notifications.tabHistory')}${unreadCount > 0 ? ` · ${unreadCount}` : ''}` },
+        ] as { key: Tab; label: string }[]).map((tab_item) => (
           <TouchableOpacity
-            key={t.key}
-            style={[styles.tab, tab === t.key && styles.tabActive]}
-            onPress={() => setTab(t.key)}
+            key={tab_item.key}
+            style={[styles.tab, tab === tab_item.key && styles.tabActive]}
+            onPress={() => setTab(tab_item.key)}
           >
-            <Text style={[styles.tabText, tab === t.key && { color: C.primary }]}>{t.label}</Text>
-            {tab === t.key && <View style={[styles.tabUnderline, { backgroundColor: C.primary }]} />}
+            <Text style={[styles.tabText, tab === tab_item.key && { color: C.primary }]}>{tab_item.label}</Text>
+            {tab === tab_item.key && <View style={[styles.tabUnderline, { backgroundColor: C.primary }]} />}
           </TouchableOpacity>
         ))}
       </View>
@@ -232,15 +228,13 @@ export default function NotificationsScreen() {
           {!loadingEvents && upcomingItems.length === 0 && (
             <View style={styles.emptyWrap}>
               <Text style={styles.emptyEmoji}>🔔</Text>
-              <Text style={styles.emptyTitle}>Aucun événement à venir</Text>
-              <Text style={styles.emptySub}>
-                Ajoute des contacts avec leur date de naissance pour voir tes prochains rappels 💛
-              </Text>
+              <Text style={styles.emptyTitle}>{t('notifications.emptyUpcomingTitle')}</Text>
+              <Text style={styles.emptySub}>{t('notifications.emptyUpcomingSub')}</Text>
               <TouchableOpacity
                 style={[styles.emptyBtn, { backgroundColor: C.primary }]}
                 onPress={() => router.push('/(app)/contacts/new' as never)}
               >
-                <Text style={styles.emptyBtnText}>+ Ajouter un contact</Text>
+                <Text style={styles.emptyBtnText}>{t('notifications.addContact')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -274,11 +268,11 @@ export default function NotificationsScreen() {
                   {/* Rappels programmés */}
                   {item.scheduledDates.length > 0 && (
                     <View style={styles.scheduledDates}>
-                      <Text style={styles.scheduledLabel}>Rappels : </Text>
+                      <Text style={styles.scheduledLabel}>{t('notifications.scheduledLabel')}</Text>
                       {item.scheduledDates.map((d) => (
                         <View key={d} style={[styles.reminderChip, { backgroundColor: C.primaryContainer }]}>
                           <Text style={[styles.reminderChipText, { color: C.primary }]}>
-                            {d === 0 ? 'Jour J' : `J-${d}`}
+                            {d === 0 ? t('notifications.dayOf') : t('notifications.dayMinus', { count: d })}
                           </Text>
                         </View>
                       ))}
@@ -310,7 +304,7 @@ export default function NotificationsScreen() {
               disabled={isMarkingAll}
             >
               <Text style={[styles.markAllText, { color: C.primary }]}>
-                {isMarkingAll ? 'En cours...' : `✓ Tout marquer comme lu (${unreadCount})`}
+                {isMarkingAll ? t('notifications.markingAll') : t('notifications.markAllRead', { count: unreadCount })}
               </Text>
             </TouchableOpacity>
           )}
@@ -318,10 +312,8 @@ export default function NotificationsScreen() {
           {!loadingNotifs && notifications.length === 0 && (
             <View style={styles.emptyWrap}>
               <Text style={styles.emptyEmoji}>📭</Text>
-              <Text style={styles.emptyTitle}>Aucune notification</Text>
-              <Text style={styles.emptySub}>
-                Tes futures notifications d'anniversaires et fêtes apparaîtront ici 💛
-              </Text>
+              <Text style={styles.emptyTitle}>{t('notifications.emptyHistoryTitle')}</Text>
+              <Text style={styles.emptySub}>{t('notifications.emptyHistorySub')}</Text>
             </View>
           )}
 
@@ -345,6 +337,7 @@ function NotifRow({
   styles: ReturnType<typeof makeStyles>;
   router: ReturnType<typeof useRouter>;
 }) {
+  const { t, i18n } = useTranslation();
   const isUnread = !notif.read_at;
 
   return (
@@ -359,14 +352,14 @@ function NotifRow({
         {isUnread && <View style={[styles.unreadDot, { backgroundColor: C.primary }]} />}
         <View style={{ flex: 1 }}>
           <View style={styles.notifHeader}>
-            <Text style={[styles.notifType, { color: C.primary }]}>{notifTypeLabel(notif.type)}</Text>
+            <Text style={[styles.notifType, { color: C.primary }]}>{notifTypeLabel(notif.type, t)}</Text>
             <Text style={styles.notifDate}>
-              {new Date(notif.scheduled_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+              {new Date(notif.scheduled_at).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' })}
             </Text>
           </View>
           <Text style={styles.notifContent}>{notif.content}</Text>
           {notif.sent_at && (
-            <Text style={styles.notifSent}>Envoyé · {formatDate(notif.sent_at)}</Text>
+            <Text style={styles.notifSent}>{t('notifications.sentOn')}{formatDate(notif.sent_at, i18n.language)}</Text>
           )}
         </View>
       </View>
@@ -380,7 +373,7 @@ function NotifRow({
 // ── Styles ────────────────────────────────────────────────────────────────────
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
 
     permBanner: {
       flexDirection: 'row',

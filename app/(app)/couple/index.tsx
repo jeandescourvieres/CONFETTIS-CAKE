@@ -14,6 +14,7 @@ import {
   usePartnerContacts,
 } from '../../../src/hooks/useCouple';
 import { useAuthStore } from '../../../src/stores/authStore';
+import { useTranslation } from 'react-i18next';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
@@ -21,6 +22,7 @@ import { useColors } from '../../../src/hooks/useColors';
 export default function CoupleModeScreen() {
   const C       = useColors();
   const styles  = useMemo(() => makeStyles(C), [C]);
+  const { t }   = useTranslation();
   const user    = useAuthStore((s) => s.user);
 
   const { data: couple, isLoading } = useMyCouple();
@@ -36,7 +38,7 @@ export default function CoupleModeScreen() {
   const isActive  = couple?.status === 'active';
 
   const partnerName = couple?.partner_profile?.full_name?.split(' ')[0]
-    ?? (isActive ? 'ton partenaire' : null);
+    ?? (isActive ? t('couple.fallbackPartnerName') : null);
 
   // ── Actions ───────────────────────────────────────────────────────────────
 
@@ -47,14 +49,14 @@ export default function CoupleModeScreen() {
   const handleShare = async () => {
     if (!couple?.invite_code) return;
     await Share.share({
-      message: `💑 Rejoins-moi sur ConfettiCake pour partager nos contacts !\nCode : ${couple.invite_code}`,
+      message: t('couple.shareMsg', { code: couple.invite_code }),
     });
   };
 
   const handleCopy = () => {
     if (!couple?.invite_code) return;
     Clipboard.setString(couple.invite_code);
-    Alert.alert('Copié !', `Code ${couple.invite_code} copié dans le presse-papier.`);
+    Alert.alert(t('couple.copiedTitle'), t('couple.copiedMsg', { code: couple.invite_code }));
   };
 
   const handleAccept = async () => {
@@ -62,18 +64,18 @@ export default function CoupleModeScreen() {
     try {
       await acceptInvite(joinCode);
     } catch (e: unknown) {
-      Alert.alert('Erreur', e instanceof Error ? e.message : 'Code invalide.');
+      Alert.alert(t('couple.errorTitle'), e instanceof Error ? e.message : t('couple.errorInvalidCode'));
     }
   };
 
   const handleEnd = () => {
     Alert.alert(
-      'Dissocier le mode couple ?',
-      `Tu ne verras plus les contacts de ${partnerName ?? 'ton partenaire'} et vice versa.`,
+      t('couple.disconnectTitle'),
+      t('couple.disconnectMsg', { name: partnerName ?? t('couple.fallbackPartnerName') }),
       [
-        { text: 'Annuler', style: 'cancel' },
+        { text: t('couple.disconnectCancel'), style: 'cancel' },
         {
-          text: 'Dissocier', style: 'destructive',
+          text: t('couple.disconnectConfirm'), style: 'destructive',
           onPress: () => couple && endCouple(couple.id),
         },
       ],
@@ -99,31 +101,23 @@ export default function CoupleModeScreen() {
         {/* Hero */}
         <View style={styles.hero}>
           <Text style={styles.heroEmoji}>💑</Text>
-          <Text style={styles.heroTitle}>Mode couple</Text>
+          <Text style={styles.heroTitle}>{t('couple.heroTitle')}</Text>
           <Text style={styles.heroSub}>
             {isActive
-              ? `Connecté·e avec ${partnerName}`
+              ? t('couple.heroSubActive', { name: partnerName })
               : isPending && isUserA
-              ? 'En attente que ton partenaire rejoigne'
-              : 'Partage vos contacts pour ne jamais rater un anniversaire'}
+              ? t('couple.heroSubPending')
+              : t('couple.heroSubDefault')}
           </Text>
         </View>
 
         {/* ── Introduction (si pas encore en couple) ────────────────────── */}
         {!isActive && (
           <View style={styles.introCard}>
-            <Text style={styles.introDesc}>
-              Connecte ton compte avec celui de ton/ta partenaire pour partager vos agendas de contacts.
-            </Text>
+            <Text style={styles.introDesc}>{t('couple.introDesc')}</Text>
 
-            <Text style={styles.introSectionTitle}>Comment ça marche ?</Text>
-            {[
-              'L\'un de vous va dans "Mode couple" (accueil → "💑 Mode couple").',
-              'Il crée une invitation → un code à 6 lettres s\'affiche (ex. ABCDEF).',
-              'Il partage ce code à l\'autre.',
-              'L\'autre saisit le code dans "Rejoindre avec un code".',
-              'Le lien est activé !',
-            ].map((step, i) => (
+            <Text style={styles.introSectionTitle}>{t('couple.introHowTitle')}</Text>
+            {(t('couple.introSteps', { returnObjects: true }) as string[]).map((step, i) => (
               <View key={i} style={styles.introStep}>
                 <View style={[styles.introStepNum, { backgroundColor: C.primary }]}>
                   <Text style={styles.introStepNumText}>{i + 1}</Text>
@@ -132,12 +126,8 @@ export default function CoupleModeScreen() {
               </View>
             ))}
 
-            <Text style={styles.introSectionTitle}>Une fois en mode couple :</Text>
-            {[
-              'Vous voyez chacun les contacts de l\'autre dans vos listes (avec le badge 💑).',
-              'Les anniversaires et fêtes du partenaire apparaissent dans l\'agenda principal.',
-              'Un bloc "Agenda de [prénom]" s\'affiche sur l\'accueil.',
-            ].map((point, i) => (
+            <Text style={styles.introSectionTitle}>{t('couple.introOnceTitle')}</Text>
+            {(t('couple.introBullets', { returnObjects: true }) as string[]).map((point, i) => (
               <View key={i} style={styles.introBullet}>
                 <Text style={[styles.introBulletDot, { color: C.primary }]}>•</Text>
                 <Text style={styles.introBulletText}>{point}</Text>
@@ -145,9 +135,7 @@ export default function CoupleModeScreen() {
             ))}
 
             <View style={[styles.introFooter, { borderLeftColor: C.primary }]}>
-              <Text style={styles.introFooterText}>
-                💔 Dissocier le lien à tout moment depuis la page "Mode couple" → "Dissocier le mode couple". Les contacts redeviennent privés immédiatement.
-              </Text>
+              <Text style={styles.introFooterText}>{t('couple.introFooter')}</Text>
             </View>
           </View>
         )}
@@ -158,9 +146,9 @@ export default function CoupleModeScreen() {
             <View style={[styles.activeCard, { borderColor: C.primary }]}>
               <Text style={styles.activeEmoji}>💞</Text>
               <View style={styles.activeInfo}>
-                <Text style={styles.activeTitle}>Connecté·e avec {partnerName}</Text>
+                <Text style={styles.activeTitle}>{t('couple.activeTitle', { name: partnerName })}</Text>
                 <Text style={styles.activeSub}>
-                  {partnerContacts.length} contact{partnerContacts.length !== 1 ? 's' : ''} partagé{partnerContacts.length !== 1 ? 's' : ''}
+                  {t('couple.sharedContacts', { count: partnerContacts.length })}
                 </Text>
               </View>
             </View>
@@ -168,19 +156,19 @@ export default function CoupleModeScreen() {
             <View style={styles.statsRow}>
               <View style={[styles.statBox, { backgroundColor: C.primaryContainer }]}>
                 <Text style={[styles.statNum, { color: C.primary }]}>{partnerContacts.filter(c => c.birthday).length}</Text>
-                <Text style={styles.statLabel}>anniversaires</Text>
+                <Text style={styles.statLabel}>{t('couple.statBirthdays')}</Text>
               </View>
               <View style={[styles.statBox, { backgroundColor: C.primaryContainer }]}>
                 <Text style={[styles.statNum, { color: C.primary }]}>{partnerContacts.filter(c => c.name_day).length}</Text>
-                <Text style={styles.statLabel}>fêtes</Text>
+                <Text style={styles.statLabel}>{t('couple.statNamedays')}</Text>
               </View>
               <View style={[styles.statBox, { backgroundColor: C.primaryContainer }]}>
                 <Text style={[styles.statNum, { color: C.primary }]}>{partnerContacts.length}</Text>
-                <Text style={styles.statLabel}>contacts</Text>
+                <Text style={styles.statLabel}>{t('couple.statContacts')}</Text>
               </View>
             </View>
 
-            <Text style={styles.sectionLabel}>Contacts de {partnerName}</Text>
+            <Text style={styles.sectionLabel}>{t('couple.partnerContactsLabel', { name: partnerName })}</Text>
             {partnerContacts.slice(0, 5).map((c) => (
               <View key={c.id} style={styles.contactRow}>
                 <Text style={styles.contactEmoji}>👤</Text>
@@ -195,7 +183,7 @@ export default function CoupleModeScreen() {
             ))}
             {partnerContacts.length > 5 && (
               <Text style={styles.moreContacts}>
-                + {partnerContacts.length - 5} autre{partnerContacts.length - 5 > 1 ? 's' : ''}...
+                {t('couple.moreContacts', { count: partnerContacts.length - 5 })}
               </Text>
             )}
 
@@ -206,7 +194,7 @@ export default function CoupleModeScreen() {
               activeOpacity={0.8}
             >
               <Text style={styles.endBtnText}>
-                {isEnding ? 'Dissociation...' : '💔 Dissocier le mode couple'}
+                {isEnding ? t('couple.endBtnLoading') : t('couple.endBtn')}
               </Text>
             </TouchableOpacity>
           </>
@@ -216,23 +204,21 @@ export default function CoupleModeScreen() {
         {isPending && isUserA && (
           <>
             <View style={[styles.codeCard, { borderColor: C.primaryContainer }]}>
-              <Text style={styles.codeLabel}>Ton code d'invitation</Text>
+              <Text style={styles.codeLabel}>{t('couple.codeLabel')}</Text>
               <Text style={[styles.codeValue, { color: C.primary }]}>{couple.invite_code}</Text>
-              <Text style={styles.codeSub}>
-                Envoie ce code à ton/ta partenaire. Une fois qu'il/elle l'a saisi, vous serez connecté·e·s !
-              </Text>
+              <Text style={styles.codeSub}>{t('couple.codeSub')}</Text>
               <View style={styles.codeActions}>
                 <TouchableOpacity
                   style={[styles.codeBtn, { backgroundColor: C.primary }]}
                   onPress={handleShare}
                 >
-                  <Text style={styles.codeBtnText}>📤 Partager</Text>
+                  <Text style={styles.codeBtnText}>{t('couple.shareBtn')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.codeBtn, { backgroundColor: Colors.surfaceContainer }]}
                   onPress={handleCopy}
                 >
-                  <Text style={[styles.codeBtnText, { color: Colors.onSurface }]}>📋 Copier</Text>
+                  <Text style={[styles.codeBtnText, { color: Colors.onSurface }]}>{t('couple.copyBtn')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -242,7 +228,7 @@ export default function CoupleModeScreen() {
               onPress={() => couple && endCouple(couple.id)}
               activeOpacity={0.8}
             >
-              <Text style={styles.endBtnText}>Annuler l'invitation</Text>
+              <Text style={styles.endBtnText}>{t('couple.cancelInvite')}</Text>
             </TouchableOpacity>
           </>
         )}
@@ -250,14 +236,14 @@ export default function CoupleModeScreen() {
         {/* ── Pas de couple — Créer ou rejoindre ────────────────────────── */}
         {!couple && (
           <>
-            <Text style={styles.sectionLabel}>Tu as reçu un code ?</Text>
+            <Text style={styles.sectionLabel}>{t('couple.joinSectionLabel')}</Text>
             <View style={styles.joinRow}>
               <TextInput
                 style={[styles.joinInput, { flex: 1 }]}
                 placeholder="XXXXXX"
                 placeholderTextColor={Colors.onSurfaceVariant}
                 value={joinCode}
-                onChangeText={(t) => setJoinCode(t.toUpperCase())}
+                onChangeText={(v) => setJoinCode(v.toUpperCase())}
                 maxLength={6}
                 autoCapitalize="characters"
                 autoCorrect={false}
@@ -269,21 +255,19 @@ export default function CoupleModeScreen() {
               >
                 {isAccepting
                   ? <ActivityIndicator color="#fff" size="small" />
-                  : <Text style={styles.joinBtnText}>Rejoindre</Text>
+                  : <Text style={styles.joinBtnText}>{t('couple.joinBtn')}</Text>
                 }
               </TouchableOpacity>
             </View>
 
             <View style={styles.divider}>
               <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>ou</Text>
+              <Text style={styles.dividerText}>{t('couple.orDivider')}</Text>
               <View style={styles.dividerLine} />
             </View>
 
-            <Text style={styles.sectionLabel}>Inviter ton/ta partenaire</Text>
-            <Text style={styles.inviteDesc}>
-              Génère un code unique et envoie-le à ton/ta partenaire. Une fois qu'il/elle l'a saisi dans son appli, vous partagerez automatiquement vos contacts.
-            </Text>
+            <Text style={styles.sectionLabel}>{t('couple.inviteSectionLabel')}</Text>
+            <Text style={styles.inviteDesc}>{t('couple.inviteDesc')}</Text>
             <TouchableOpacity
               style={[styles.createBtn, { backgroundColor: C.primary }]}
               onPress={handleCreate}
@@ -292,7 +276,7 @@ export default function CoupleModeScreen() {
             >
               {isCreating
                 ? <ActivityIndicator color="#fff" size="small" />
-                : <Text style={styles.createBtnText}>💑 Générer mon code d'invitation</Text>
+                : <Text style={styles.createBtnText}>{t('couple.createBtn')}</Text>
               }
             </TouchableOpacity>
           </>
@@ -307,7 +291,7 @@ export default function CoupleModeScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     content:   { paddingHorizontal: Spacing[4], paddingBottom: 100 },
     center:    { flex: 1, alignItems: 'center', justifyContent: 'center' },
 

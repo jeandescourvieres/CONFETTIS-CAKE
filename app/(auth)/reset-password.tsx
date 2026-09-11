@@ -3,11 +3,15 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, KeyboardAvo
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../src/services/supabase';
 import { Colors, Typography, Spacing, Radii } from '../../src/constants/theme';
+import { useThemeStore } from '../../src/stores/themeStore';
 
 export default function ResetPasswordScreen() {
   const router = useRouter();
+  const { t } = useTranslation();
+  const appTheme = useThemeStore((s) => s.theme);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [loading, setLoading] = useState(false);
@@ -42,43 +46,43 @@ export default function ResetPasswordScreen() {
 
   const handleSubmit = async () => {
     if (!sessionReady) {
-      Alert.alert('Chargement', 'Session en cours d\'initialisation, réessaie dans un instant.');
+      Alert.alert(t('resetPassword.sessionLoading'), t('resetPassword.sessionLoadingMsg'));
       return;
     }
     if (password.length < 8) {
-      Alert.alert('Mot de passe trop court', 'Minimum 8 caractères.');
+      Alert.alert(t('resetPassword.tooShort'), t('resetPassword.tooShortMsg'));
       return;
     }
     if (password !== confirm) {
-      Alert.alert('Erreur', 'Les mots de passe ne correspondent pas.');
+      Alert.alert(t('resetPassword.mismatch'), t('resetPassword.mismatchMsg'));
       return;
     }
     setLoading(true);
     try {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
-      Alert.alert('Succès !', 'Ton mot de passe a été mis à jour.', [
-        { text: 'OK', onPress: () => router.replace('/(app)' as never) },
+      Alert.alert(t('resetPassword.success'), t('resetPassword.successMsg'), [
+        { text: t('resetPassword.ok'), onPress: () => router.replace('/(app)' as never) },
       ]);
     } catch (err) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : 'Impossible de mettre à jour le mot de passe.');
+      Alert.alert(t('resetPassword.error'), err instanceof Error ? err.message : t('resetPassword.errorMsg'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={[styles.container, { backgroundColor: appTheme.primary }]} edges={['top', 'bottom']}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <View style={styles.content}>
           <Text style={styles.emoji}>🔐</Text>
-          <Text style={styles.title}>Nouveau mot de passe</Text>
-          <Text style={styles.sub}>Choisis un mot de passe d'au moins 8 caractères.</Text>
+          <Text style={styles.title}>{t('resetPassword.title')}</Text>
+          <Text style={styles.sub}>{t('resetPassword.sub')}</Text>
 
           <View style={styles.inputRow}>
             <TextInput
               style={styles.inputFlex}
-              placeholder="Nouveau mot de passe"
+              placeholder={t('resetPassword.placeholder')}
               placeholderTextColor={Colors.outlineVariant}
               secureTextEntry={!showPassword}
               value={password}
@@ -92,7 +96,7 @@ export default function ResetPasswordScreen() {
           <View style={styles.inputRow}>
             <TextInput
               style={styles.inputFlex}
-              placeholder="Confirmer le mot de passe"
+              placeholder={t('resetPassword.confirmPlaceholder')}
               placeholderTextColor={Colors.outlineVariant}
               secureTextEntry={!showConfirm}
               value={confirm}
@@ -110,7 +114,7 @@ export default function ResetPasswordScreen() {
             disabled={loading}
             activeOpacity={0.8}
           >
-            <Text style={styles.btnText}>{loading ? 'Mise à jour...' : 'Valider'}</Text>
+            <Text style={styles.btnText}>{loading ? t('resetPassword.updating') : t('resetPassword.submit')}</Text>
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>

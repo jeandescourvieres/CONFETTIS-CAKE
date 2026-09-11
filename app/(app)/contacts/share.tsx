@@ -7,13 +7,10 @@ import { Colors, Spacing, Typography, Radii, Shadows } from '../../../src/consta
 import { useContacts } from '../../../src/hooks/useContacts';
 import { supabase } from '../../../src/services/supabase';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
-
-const RELATION_LABELS: Record<string, string> = {
-  friend: 'Ami·e', family: 'Famille', partner: 'Partenaire',
-  colleague: 'Collègue', pet: 'Animal', child_of: 'Enfant',
-};
+import { useTranslation } from 'react-i18next';
 
 export default function ShareContactsScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -46,11 +43,11 @@ export default function ShareContactsScreen() {
       if (error || !data?.url) throw new Error(error?.message ?? 'Erreur');
 
       await Share.share({
-        message: `🎁 Je te partage ${selected.size} contact${selected.size > 1 ? 's' : ''} depuis ConfettiCake !\n\nClique sur ce lien pour les importer en un clin d'œil :\n${data.url}\n\n⏳ Lien valable 24h`,
+        message: t('contactsShare.shareMsg', { count: selected.size, url: data.url }),
         url: data.url,
       });
     } catch (e) {
-      Alert.alert('Erreur', (e as Error).message ?? 'Impossible de créer le lien de partage.');
+      Alert.alert(t('common.error'), (e as Error).message ?? t('contactsShare.errShare'));
     } finally {
       setLoading(false);
     }
@@ -70,18 +67,18 @@ export default function ShareContactsScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title="Partager mes contacts" />
+      <BackHeader title={t('contactsShare.title')} />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         {/* Explication */}
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>🎁 Comment ça marche ?</Text>
+          <Text style={styles.infoTitle}>{t('contactsShare.infoTitle')}</Text>
           <View style={{ gap: 8, marginTop: 8 }}>
             {[
-              { emoji: '1️⃣', text: 'Sélectionne les contacts que tu veux partager' },
-              { emoji: '2️⃣', text: 'Un lien unique est généré — valable 24h' },
-              { emoji: '3️⃣', text: 'Envoie ce lien par WhatsApp, SMS, email…' },
-              { emoji: '4️⃣', text: 'La personne choisit quels contacts importer dans son appli' },
+              { emoji: '1️⃣', text: t('contactsShare.step1') },
+              { emoji: '2️⃣', text: t('contactsShare.step2') },
+              { emoji: '3️⃣', text: t('contactsShare.step3') },
+              { emoji: '4️⃣', text: t('contactsShare.step4') },
             ].map((item, i) => (
               <View key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
                 <Text style={{ fontSize: 16 }}>{item.emoji}</Text>
@@ -90,16 +87,16 @@ export default function ShareContactsScreen() {
             ))}
           </View>
           <View style={[styles.privacyBadge]}>
-            <Text style={styles.privacyText}>🔒 Seuls les noms, dates d'anniversaire et relations sont partagés. Tes messages restent privés.</Text>
+            <Text style={styles.privacyText}>{t('contactsShare.privacy')}</Text>
           </View>
         </View>
 
         {/* Sélection */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>{humanContacts.length} contact{humanContacts.length > 1 ? 's' : ''}</Text>
+          <Text style={styles.sectionTitle}>{t('contactsShare.contacts', { count: humanContacts.length })}</Text>
           <TouchableOpacity onPress={toggleAll} activeOpacity={0.7}>
             <Text style={[styles.selectAll, { color: C.primary }]}>
-              {selected.size === humanContacts.length ? 'Tout déselectionner' : 'Tout sélectionner'}
+              {selected.size === humanContacts.length ? t('contactsShare.deselectAll') : t('contactsShare.selectAll')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -108,7 +105,7 @@ export default function ShareContactsScreen() {
           {humanContacts.map((c) => {
             const isSelected = selected.has(c.id);
             const bd = formatBirthday((c as any).birthday ?? null);
-            const rel = RELATION_LABELS[(c as any).relation] ?? (c as any).relation;
+            const rel = t(`contactsShare.relations.${(c as any).relation}`, { defaultValue: (c as any).relation });
             return (
               <TouchableOpacity
                 key={c.id}
@@ -141,7 +138,7 @@ export default function ShareContactsScreen() {
         >
           {loading
             ? <ActivityIndicator color="#fff" />
-            : <Text style={styles.shareBtnText}>🔗 Générer le lien de partage ({selected.size})</Text>
+            : <Text style={styles.shareBtnText}>{t('contactsShare.shareBtn', { count: selected.size })}</Text>
           }
         </TouchableOpacity>
       </View>
@@ -151,7 +148,7 @@ export default function ShareContactsScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     content: { padding: Spacing[4], gap: Spacing[4] },
     infoCard: { backgroundColor: C.primaryContainer + '60', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 1, borderColor: C.primary + '30' },
     infoTitle: { fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: C.primary, marginBottom: 4 },

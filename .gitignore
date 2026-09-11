@@ -30,6 +30,11 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# debug artifacts
+*.zip
+expo_log.txt
+metro_dev.log
+
 # local env files
 .env
 .env.local

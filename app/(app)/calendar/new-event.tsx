@@ -13,16 +13,13 @@ import { scheduleCustomEventReminders } from '../../../src/services/notification
 import Constants from 'expo-constants';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 import { Button3D } from '../../../src/components/ui/Button3D';
 
-const REMIND_OPTIONS = [
-  { value: 0, label: 'Le jour même' },
-  { value: 1, label: 'La veille' },
-  { value: 3, label: '3 jours avant' },
-  { value: 7, label: '1 semaine avant' },
-];
+const REMIND_VALUES = [0, 1, 3, 7] as const;
 
 export default function NewEventScreen() {
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const C = useColors();
   const { editId, editTitle, editDate, editDescription, editRemind } =
@@ -63,7 +60,7 @@ export default function NewEventScreen() {
 
   const handleSave = async () => {
     if (!title.trim()) {
-      Alert.alert('Titre requis', 'Veuillez entrer un titre pour cet événement.');
+      Alert.alert(t('newEvent.errTitleRequired'), t('newEvent.errTitleMsg'));
       return;
     }
 
@@ -102,7 +99,7 @@ export default function NewEventScreen() {
           : typeof err === 'object' && err !== null
           ? JSON.stringify(err)
           : String(err);
-      Alert.alert('Erreur lors de la sauvegarde', msg);
+      Alert.alert(t('newEvent.errSave'), msg);
     }
   };
 
@@ -113,17 +110,17 @@ export default function NewEventScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>
-          {isEditing ? 'Modifier l\'événement' : 'Nouvel événement'}
+          {isEditing ? t('newEvent.titleEdit') : t('newEvent.titleCreate')}
         </Text>
         <TouchableOpacity
           onPress={handleSave}
           disabled={isPending || !title.trim()}
           style={[styles.saveBtn, (!title.trim() || isPending) && { opacity: 0.4 }]}
         >
-          <Text style={styles.saveBtnText}>Enregistrer</Text>
+          <Text style={styles.saveBtnText}>{t('newEvent.save')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -132,39 +129,37 @@ export default function NewEventScreen() {
         {/* Intro -- création uniquement */}
         {!isEditing && (
           <View style={styles.introCard}>
-            <Text style={styles.introTitle}>📅 Un événement personnel</Text>
-            <Text style={styles.introText}>
-              {'Ajoute ici tout ce que tu veux retrouver dans ton agenda : un voyage, une réunion de famille, un anniversaire de mariage, une soirée entre amis…\n\nL\'appli t\'envoie une notification au moment choisi pour ne jamais l\'oublier.'}
-            </Text>
+            <Text style={styles.introTitle}>{t('newEvent.introTitle')}</Text>
+            <Text style={styles.introText}>{t('newEvent.introText')}</Text>
           </View>
         )}
 
         {/* Titre */}
-        <Text style={styles.label}>Titre *</Text>
+        <Text style={styles.label}>{t('newEvent.labelTitle')}</Text>
         <TextInput
           style={styles.input}
           value={title}
           onChangeText={setTitle}
-          placeholder="Ex: Réunion famille, Voyage à Paris..."
+          placeholder={t('newEvent.placeholderTitle')}
           placeholderTextColor={Colors.outlineVariant}
           autoCapitalize="sentences"
           autoFocus={!isEditing}
         />
 
         {/* Date */}
-        <Text style={styles.label}>Date *</Text>
+        <Text style={styles.label}>{t('newEvent.labelDate')}</Text>
         <TouchableOpacity style={styles.input} onPress={() => setShowPicker(true)}>
           <Text style={styles.inputText}>
-            {date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+            {date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })}
           </Text>
         </TouchableOpacity>
 
         {showPicker && (
           <View style={styles.pickerWrap}>
             <View style={styles.pickerHeader}>
-              <Text style={styles.pickerTitle}>Choisir la date</Text>
+              <Text style={styles.pickerTitle}>{t('newEvent.pickerTitle')}</Text>
               <TouchableOpacity onPress={() => setShowPicker(false)}>
-                <Text style={styles.pickerOk}>OK</Text>
+                <Text style={styles.pickerOk}>{t('common.ok')}</Text>
               </TouchableOpacity>
             </View>
             <DateTimePicker
@@ -184,28 +179,28 @@ export default function NewEventScreen() {
         )}
 
         {/* Description */}
-        <Text style={styles.label}>Description (optionnel)</Text>
+        <Text style={styles.label}>{t('newEvent.labelDesc')}</Text>
         <TextInput
           style={[styles.input, styles.textArea]}
           value={description}
           onChangeText={setDescription}
-          placeholder="Détails, notes..."
+          placeholder={t('newEvent.placeholderDesc')}
           placeholderTextColor={Colors.outlineVariant}
           multiline
           numberOfLines={3}
         />
 
         {/* Rappel */}
-        <Text style={styles.label}>Me rappeler</Text>
+        <Text style={styles.label}>{t('newEvent.labelRemind')}</Text>
         <View style={styles.remindGrid}>
-          {REMIND_OPTIONS.map((o) => (
+          {REMIND_VALUES.map((v) => (
             <TouchableOpacity
-              key={o.value}
-              style={[styles.remindBtn, remindBefore === o.value && styles.remindBtnActive]}
-              onPress={() => setRemindBefore(o.value)}
+              key={v}
+              style={[styles.remindBtn, remindBefore === v && styles.remindBtnActive]}
+              onPress={() => setRemindBefore(v)}
             >
-              <Text style={[styles.remindLabel, remindBefore === o.value && styles.remindLabelActive]}>
-                {o.label}
+              <Text style={[styles.remindLabel, remindBefore === v && styles.remindLabelActive]}>
+                {t(`newEvent.remindOptions.${v}`)}
               </Text>
             </TouchableOpacity>
           ))}
@@ -213,7 +208,7 @@ export default function NewEventScreen() {
 
         {/* Bouton */}
         <Button3D
-          label={isPending ? 'Enregistrement...' : isEditing ? 'Enregistrer les modifications' : "Ajouter l'événement"}
+          label={isPending ? t('newEvent.saving') : isEditing ? t('newEvent.saveEdit') : t('newEvent.addEvent')}
           onPress={handleSave}
           fullWidth
           size="lg"
@@ -226,7 +221,7 @@ export default function NewEventScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   topbar: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     paddingHorizontal: Spacing[4], paddingVertical: 12,

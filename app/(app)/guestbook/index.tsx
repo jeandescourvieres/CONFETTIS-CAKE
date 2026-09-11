@@ -22,6 +22,7 @@ import { useContact } from '../../../src/hooks/useContacts';
 import { useColors } from '../../../src/hooks/useColors';
 import { useGuestbooks, useCreateGuestbook, useDeleteGuestbook, useToggleGuestbook, useGuestbookEntries } from '../../../src/hooks/useGuestbook';
 import type { Guestbook } from '../../../src/hooks/useGuestbook';
+import { useTranslation } from 'react-i18next';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
 
 function shareLink(token: string): string {
@@ -33,6 +34,7 @@ export default function GuestbookListScreen() {
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t, i18n } = useTranslation();
   const { contactId } = useLocalSearchParams<{ contactId?: string }>();
   const { data: contactData } = useContact(contactId ?? '');
 
@@ -50,7 +52,7 @@ export default function GuestbookListScreen() {
   useEffect(() => {
     if (contactData) {
       const firstName = contactData.name.split(' ').slice(1).join(' ') || contactData.name.split(' ')[0];
-      setNewTitle(`Livre d'or — ${firstName}`);
+      setNewTitle(t('guestbook.prefillTitle', { name: firstName }));
       setCreateVisible(true);
     }
   }, [contactData?.id]);
@@ -72,18 +74,18 @@ export default function GuestbookListScreen() {
       setNewTitle('');
       setNewDate('');
     } catch {
-      Alert.alert('Erreur', 'Impossible de créer le livre d\'or pour le moment.');
+      Alert.alert(t('guestbook.errorTitle'), t('guestbook.errorCreate'));
     }
   };
 
   const handleDelete = (book: Guestbook) => {
     Alert.alert(
-      'Supprimer le livre d\'or ?',
-      `"${book.title}" et toutes ses contributions seront supprimés définitivement.`,
+      t('guestbook.deleteTitle'),
+      t('guestbook.deleteMsg', { title: book.title }),
       [
-        { text: 'Annuler', style: 'cancel' },
+        { text: t('guestbook.deleteCancel'), style: 'cancel' },
         {
-          text: 'Supprimer',
+          text: t('guestbook.deleteConfirm'),
           style: 'destructive',
           onPress: async () => {
             await deleteBook(book.id);
@@ -100,7 +102,7 @@ export default function GuestbookListScreen() {
   const handleShare = async (book: Guestbook) => {
     const link = shareLink(book.token);
     await Share.share({
-      message: `💛 Tu es invité·e à contribuer au livre d'or "${book.title}" — laisse un mot ici :\n${link}`,
+      message: t('guestbook.shareMsg', { title: book.title, link }),
     });
   };
 
@@ -114,9 +116,9 @@ export default function GuestbookListScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('guestbook.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>📒 Livre d'or</Text>
+        <Text style={styles.topbarTitle}>{t('guestbook.title')}</Text>
         <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
           <Text style={styles.helpBtnText}>ℹ️</Text>
         </TouchableOpacity>
@@ -125,14 +127,8 @@ export default function GuestbookListScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         <FeatureIntroCard
-          introText={"Parce qu'un message venant de tous ceux qu'on aime vaut mille cadeaux 💛 Réunis les mots de tes proches en un seul endroit et créez ensemble un souvenir inoubliable ✨"}
-          modeEmploiLines={[
-            '🌟 Crée un livre d\'or depuis ce bouton',
-            '✨ Partage le lien par SMS ou WhatsApp — pas besoin d\'installer l\'appli',
-            '💫 Chacun contribue à son rythme — un mot, un souvenir',
-            '👁️ Suis les contributions en temps réel',
-            '🎉 Le jour J, envoie le livre d\'or final 💛✨',
-          ]}
+          introText={t('guestbook.introText')}
+          modeEmploiLines={t('guestbook.modeEmploiLines', { returnObjects: true }) as string[]}
         />
 
         {/* Bouton créer */}
@@ -141,7 +137,7 @@ export default function GuestbookListScreen() {
           onPress={() => setCreateVisible(true)}
           activeOpacity={0.85}
         >
-          <Text style={styles.createBtnText}>+ Créer un livre d'or</Text>
+          <Text style={styles.createBtnText}>{t('guestbook.createBtn')}</Text>
         </TouchableOpacity>
 
         {/* Loading */}
@@ -155,8 +151,8 @@ export default function GuestbookListScreen() {
         {!isLoading && books.length === 0 && (
           <View style={styles.emptyWrap}>
             <Text style={styles.emptyEmoji}>📒</Text>
-            <Text style={styles.emptyTitle}>Aucun livre d'or</Text>
-            <Text style={styles.emptySub}>Crée ton premier livre d'or et invite tes proches à laisser un mot 💛</Text>
+            <Text style={styles.emptyTitle}>{t('guestbook.emptyTitle')}</Text>
+            <Text style={styles.emptySub}>{t('guestbook.emptySub')}</Text>
           </View>
         )}
 
@@ -173,12 +169,12 @@ export default function GuestbookListScreen() {
                 <Text style={styles.bookTitle}>{book.title}</Text>
                 {book.event_date && (
                   <Text style={styles.bookDate}>
-                    📅 {new Date(book.event_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    📅 {new Date(book.event_date).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })}
                   </Text>
                 )}
                 <View style={[styles.bookStatusPill, book.is_open ? styles.bookStatusOpen : styles.bookStatusClosed]}>
                   <Text style={[styles.bookStatusText, book.is_open ? { color: '#2E7D32' } : { color: Colors.onSurfaceVariant }]}>
-                    {book.is_open ? '✅ Ouvert aux contributions' : '🔒 Fermé'}
+                    {book.is_open ? t('guestbook.statusOpen') : t('guestbook.statusClosed')}
                   </Text>
                 </View>
               </View>
@@ -196,35 +192,33 @@ export default function GuestbookListScreen() {
           <View style={styles.modalSheet}>
             <View style={styles.modalHandle} />
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Nouveau livre d'or</Text>
+              <Text style={styles.modalTitle}>{t('guestbook.createModalTitle')}</Text>
               <TouchableOpacity onPress={() => setCreateVisible(false)} style={styles.modalCloseBtn}>
                 <Text style={styles.modalCloseText}>✕</Text>
               </TouchableOpacity>
             </View>
             <ScrollView style={styles.modalBody} keyboardShouldPersistTaps="handled">
-              <Text style={styles.fieldLabel}>Pour qui ? (titre)</Text>
+              <Text style={styles.fieldLabel}>{t('guestbook.fieldForWho')}</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Ex : Anniversaire de Marie, Retraite de Papa..."
+                placeholder={t('guestbook.placeholderTitle')}
                 placeholderTextColor="#aaa"
                 value={newTitle}
                 onChangeText={setNewTitle}
                 autoCapitalize="sentences"
                 returnKeyType="next"
               />
-              <Text style={styles.fieldLabel}>Date de l'événement (optionnel)</Text>
+              <Text style={styles.fieldLabel}>{t('guestbook.fieldDate')}</Text>
               <TextInput
                 style={styles.input}
-                placeholder="JJ/MM/AAAA"
+                placeholder={t('guestbook.placeholderDate')}
                 placeholderTextColor="#aaa"
                 value={newDate}
                 onChangeText={setNewDate}
                 keyboardType="numbers-and-punctuation"
                 returnKeyType="done"
               />
-              <Text style={styles.fieldHint}>
-                💡 Un lien unique est généré automatiquement. Tu pourras l'envoyer à tes proches par SMS ou WhatsApp — ils n'ont pas besoin d'installer l'appli.
-              </Text>
+              <Text style={styles.fieldHint}>{t('guestbook.fieldHint')}</Text>
               <TouchableOpacity
                 style={[styles.saveBtn, { backgroundColor: C.primary }, (!newTitle.trim() || isCreating) && { opacity: 0.4 }]}
                 onPress={handleCreate}
@@ -233,7 +227,7 @@ export default function GuestbookListScreen() {
               >
                 {isCreating
                   ? <ActivityIndicator color="#fff" />
-                  : <Text style={styles.saveBtnText}>Créer le livre d'or</Text>}
+                  : <Text style={styles.saveBtnText}>{t('guestbook.saveBtn')}</Text>}
               </TouchableOpacity>
               <View style={{ height: 40 }} />
             </ScrollView>
@@ -261,27 +255,27 @@ export default function GuestbookListScreen() {
                   onPress={() => handleShare(selectedBook)}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.bookActionBtnText}>💬 Partager le lien</Text>
+                  <Text style={styles.bookActionBtnText}>{t('guestbook.actionShare')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.bookActionBtn, { backgroundColor: selectedBook.is_open ? Colors.onSurfaceVariant : C.primary }]}
                   onPress={() => toggleBook({ id: selectedBook.id, is_open: !selectedBook.is_open })}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.bookActionBtnText}>{selectedBook.is_open ? '🔒 Fermer' : '✅ Rouvrir'}</Text>
+                  <Text style={styles.bookActionBtnText}>{selectedBook.is_open ? t('guestbook.actionClose') : t('guestbook.actionReopen')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.bookActionBtn, { backgroundColor: Colors.error }]}
                   onPress={() => handleDelete(selectedBook)}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.bookActionBtnText}>🗑 Supprimer</Text>
+                  <Text style={styles.bookActionBtnText}>{t('guestbook.actionDelete')}</Text>
                 </TouchableOpacity>
               </View>
 
               {/* Compteur */}
               <Text style={styles.entriesCount}>
-                {isLoadingEntries ? 'Chargement...' : `${entries.length} contribution${entries.length !== 1 ? 's' : ''}`}
+                {isLoadingEntries ? t('guestbook.loading') : t('guestbook.entriesCount', { count: entries.length })}
               </Text>
 
               {/* Liste contributions */}
@@ -289,7 +283,7 @@ export default function GuestbookListScreen() {
                 {entries.length === 0 && !isLoadingEntries && (
                   <View style={styles.entriesEmpty}>
                     <Text style={styles.entriesEmptyText}>
-                      Aucune contribution pour l'instant.{'\n'}Partage le lien pour inviter tes proches 💛
+                      {t('guestbook.entriesEmpty')}
                     </Text>
                   </View>
                 )}
@@ -298,7 +292,7 @@ export default function GuestbookListScreen() {
                     <View style={styles.entryHeader}>
                       <Text style={[styles.entryName, { color: C.primary }]}>{entry.contributor_name}</Text>
                       <Text style={styles.entryDate}>
-                        {new Date(entry.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+                        {new Date(entry.created_at).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' })}
                       </Text>
                     </View>
                     <Text style={styles.entryMessage}>{entry.message}</Text>
@@ -313,14 +307,14 @@ export default function GuestbookListScreen() {
                   <TouchableOpacity
                     style={[styles.sendFinalBtn, { backgroundColor: C.primary }]}
                     onPress={async () => {
-                      const recap = entries.map((e) => `— ${e.contributor_name} : "${e.message}"`).join('\n');
+                      const recap = entries.map((e) => t('guestbook.sendFinalEntry', { name: e.contributor_name, message: e.message })).join('\n');
                       await Share.share({
-                        message: `📒 Livre d'or — ${selectedBook.title}\n\n${recap}\n\n💛 Créé avec ConfettiCake`,
+                        message: t('guestbook.sendFinalMsg', { title: selectedBook.title, entries: recap }),
                       });
                     }}
                     activeOpacity={0.85}
                   >
-                    <Text style={styles.sendFinalBtnText}>🎉 Envoyer le livre d'or final</Text>
+                    <Text style={styles.sendFinalBtnText}>{t('guestbook.sendFinalBtn')}</Text>
                   </TouchableOpacity>
                 </View>
               )}
@@ -334,18 +328,12 @@ export default function GuestbookListScreen() {
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne le livre d'or numérique ? 💛</Text>
+              <Text style={styles.helpModalTitle}>{t('guestbook.helpTitle')}</Text>
               <TouchableOpacity onPress={() => setHelpVisible(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('guestbook.helpClose')}</Text>
               </TouchableOpacity>
             </View>
-            {[
-              { title: 'Créer le livre d\'or', body: 'Appuie sur + Créer un livre d\'or. Indique le contact concerné et la date de l\'événement.' },
-              { title: 'Inviter les proches', body: 'Via le bouton Partager le lien — par SMS, WhatsApp ou toute autre appli. Aucune installation requise pour les contributeurs !' },
-              { title: 'Les contributions', body: 'Chaque invité dépose un mot ou un souvenir à son rythme. Tu suis en temps réel depuis cet écran.' },
-              { title: 'Envoyer le livre d\'or', body: 'Le jour J, appuie sur Envoyer le livre d\'or final — toutes les contributions sont compilées et partagées en un message.' },
-              { title: 'Bon à savoir 💡', body: 'Ferme le livre d\'or pour arrêter les nouvelles contributions. Tu peux le rouvrir à tout moment !' },
-            ].map((s) => (
+            {(t('guestbook.helpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -360,7 +348,7 @@ export default function GuestbookListScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
 
   topbar: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',

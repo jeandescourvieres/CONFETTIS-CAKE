@@ -15,11 +15,13 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/consta
 import { useColors } from '../../../src/hooks/useColors';
 import { useQrQuota, QR_FREE_QUOTA } from '../../../src/hooks/useQrQuota';
 import { PremiumWall } from '../../../src/components/ui/PremiumWall';
+import { useTranslation } from 'react-i18next';
 
 const FORMAT_EMOJI: Record<string, string> = { song: '🎵', poem: '✍️', message: '💬', joke: '✨' };
 
 export default function QRScreen() {
   const C = useColors();
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const svgRef = useRef<{ toDataURL: (cb: (data: string) => void) => void } | null>(null);
@@ -39,14 +41,14 @@ export default function QRScreen() {
 
   // The QR code encodes a short text version of the message
   const qrValue = message
-    ? `${FORMAT_EMOJI[message.format] ?? '💬'} Pour ${message.contact_name}\n\n${message.content.slice(0, 500)}`
-    : 'Chargement...';
+    ? `${FORMAT_EMOJI[message.format] ?? '💬'} ${t('qrCode.forContact', { name: message.contact_name })}\n\n${message.content.slice(0, 500)}`
+    : t('qrCode.loading');
 
   const handleShareText = async () => {
     if (!message) return;
     await Share.share({
       message: qrValue,
-      title: `Message pour ${message.contact_name}`,
+      title: t('qrCode.shareTitle', { name: message.contact_name }),
     });
   };
 
@@ -56,7 +58,7 @@ export default function QRScreen() {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.center}>
-          <Text style={styles.loadingText}>Chargement...</Text>
+          <Text style={styles.loadingText}>{t('qrCode.loading')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -67,15 +69,15 @@ export default function QRScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+            <Text style={[styles.backLinkText, { color: C.primary }]}>{t('qrCode.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>QR Code</Text>
+          <Text style={styles.topbarTitle}>{t('qrCode.title')}</Text>
           <View style={{ minWidth: 70 }} />
         </View>
         <PremiumWall
           emoji="⬛"
-          title="Tu as utilisé tes 3 QR codes gratuits ✨"
-          description="Avec Premium, génère des QR codes à l'infini pour partager tous tes messages d'un coup de scan — sans aucune limite."
+          title={t('qrCode.premiumTitle', { quota: QR_FREE_QUOTA })}
+          description={t('qrCode.premiumDesc')}
         />
       </SafeAreaView>
     );
@@ -86,18 +88,17 @@ export default function QRScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('qrCode.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>QR Code</Text>
+        <Text style={styles.topbarTitle}>{t('qrCode.title')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {!alreadyGenerated && (() => {
           const after = remaining - 1;
-          if (after > 1) return <Text style={styles.quotaHint}>{`✨ Il te restera ${after} QR codes gratuits après celui-ci`}</Text>;
-          if (after === 1) return <Text style={styles.quotaHint}>{'✨ Il te restera 1 QR code gratuit après celui-ci'}</Text>;
-          if (after === 0) return <Text style={styles.quotaHint}>{'✨ Dernier QR code gratuit — les suivants sont réservés à Premium'}</Text>;
+          if (after > 0) return <Text style={styles.quotaHint}>{t('qrCode.quotaRemaining', { count: after })}</Text>;
+          if (after === 0) return <Text style={styles.quotaHint}>{t('qrCode.quotaLast')}</Text>;
           return null;
         })()}
 
@@ -106,8 +107,8 @@ export default function QRScreen() {
         <View style={styles.infoCard}>
           <Text style={styles.infoEmoji}>{FORMAT_EMOJI[message.format] ?? '💬'}</Text>
           <View style={styles.infoText}>
-            <Text style={styles.infoName}>Pour {message.contact_name}</Text>
-            <Text style={styles.infoSub}>Scannez pour lire le message</Text>
+            <Text style={styles.infoName}>{t('qrCode.forContact', { name: message.contact_name })}</Text>
+            <Text style={styles.infoSub}>{t('qrCode.scanHint')}</Text>
           </View>
         </View>
 
@@ -134,13 +135,11 @@ export default function QRScreen() {
         </View>
 
         {/* ── Hint ──────────────────────────────────── */}
-        <Text style={styles.hint}>
-          Faites scanner ce QR code par le destinataire pour qu'il puisse lire le message
-        </Text>
+        <Text style={styles.hint}>{t('qrCode.hint')}</Text>
 
         {/* ── Preview du contenu ────────────────────── */}
         <View style={styles.previewCard}>
-          <Text style={styles.previewLabel}>Aperçu du contenu</Text>
+          <Text style={styles.previewLabel}>{t('qrCode.previewLabel')}</Text>
           <Text style={styles.previewText} numberOfLines={6}>
             {message.content}
           </Text>
@@ -148,7 +147,7 @@ export default function QRScreen() {
 
         {/* ── Actions ──────────────────────────────── */}
         <TouchableOpacity style={styles.shareBtn} onPress={handleShareText} activeOpacity={0.85}>
-          <Text style={styles.shareBtnText}>📤 Partager le texte</Text>
+          <Text style={styles.shareBtnText}>{t('qrCode.shareBtn')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -156,7 +155,7 @@ export default function QRScreen() {
           onPress={() => router.back()}
           activeOpacity={0.8}
         >
-          <Text style={styles.backToMsgBtnText}>← Retour au message</Text>
+          <Text style={styles.backToMsgBtnText}>{t('qrCode.backToMsg')}</Text>
         </TouchableOpacity>
 
         <View style={{ height: 40 }} />
@@ -167,7 +166,7 @@ export default function QRScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   loadingText: {
     fontFamily: 'BeVietnamPro_400Regular',

@@ -107,7 +107,7 @@ export default function DashboardScreen() {
         <TouchableOpacity
           onPress={() => router.push('/(app)/glossaire' as never)}
           activeOpacity={0.85}
-          style={{ marginBottom: 16, backgroundColor: C.primaryContainer, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: C.primary + '40' }}
+          style={{ marginHorizontal: Spacing[4], marginBottom: 16, backgroundColor: C.primaryContainer, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: C.primary + '40' }}
         >
           <Text style={{ fontSize: 28 }}>📚</Text>
           <View style={{ flex: 1 }}>
@@ -121,7 +121,7 @@ export default function DashboardScreen() {
         <TouchableOpacity
           onPress={() => router.push('/(app)/help' as never)}
           activeOpacity={0.85}
-          style={{ marginBottom: 16, backgroundColor: C.primaryContainer, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: C.primary + '40' }}
+          style={{ marginHorizontal: Spacing[4], marginBottom: 16, backgroundColor: C.primaryContainer, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: C.primary + '40' }}
         >
           <Text style={{ fontSize: 28 }}>📖</Text>
           <View style={{ flex: 1 }}>
@@ -155,7 +155,7 @@ export default function DashboardScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   content: { paddingBottom: 80 },
 
   header: {
@@ -234,6 +234,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   introCard: {
     marginHorizontal: Spacing[4],
     marginTop: Spacing[4],
+    marginBottom: Spacing[4],
     backgroundColor: C.primaryContainer,
     borderRadius: Radii.xl,
     padding: Spacing[4],

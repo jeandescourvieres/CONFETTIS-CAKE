@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
 
   bottomGroup: {
     alignItems: 'center',
-    paddingBottom: 12,
+    paddingBottom: 18,
   },
   textWrap: {
     alignItems: 'center',

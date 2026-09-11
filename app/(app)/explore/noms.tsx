@@ -23,6 +23,7 @@ import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme
 import { useColors } from '../../../src/hooks/useColors';
 import { calcNumerology, getNumerologyProfile } from '../../../src/utils/numerology';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
+import { useTranslation } from 'react-i18next';
 
 const SUGGESTIONS = ['Martin', 'Dupont', 'Bernard', 'Moreau', 'Petit', 'Durand', 'Leroy', 'Simon'];
 
@@ -39,6 +40,8 @@ export default function ExploreNoms() {
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+
+  const { t } = useTranslation();
 
   const [query, setQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -61,12 +64,12 @@ export default function ExploreNoms() {
       const { data } = await withTimeout(supabase.functions.invoke('name-meaning', {
         body: { name: trimmed, type: 'nom de famille' },
       }));
-      setMeaning(data?.meaning ?? 'Signification introuvable pour ce nom de famille.');
+      setMeaning(data?.meaning ?? t('exploreNoms.meaningNotFound'));
     } catch (e: any) {
       if (e?.message === 'timeout') {
-        setError('Service temporairement indisponible — réessaie dans quelques secondes 🔄');
+        setError(t('exploreNoms.errorTimeout'));
       } else {
-        setError('Impossible de charger la signification pour le moment.');
+        setError(t('exploreNoms.errorGeneric'));
       }
     } finally {
       setIsLoading(false);
@@ -76,7 +79,7 @@ export default function ExploreNoms() {
   const handleShare = async () => {
     if (!currentName || !meaning) return;
     const numProfile = getNumerologyProfile(calcNumerology(currentName));
-    const text = `🌍 Le nom ${currentName}\n\n${meaning}\n\n🔢 Numérologie : ${numProfile.number} — ${numProfile.name}\n${numProfile.keywords.join(' · ')}\n\nVia ConfettiCake 🎂`;
+    const text = t('exploreNoms.shareMsg', { name: currentName, meaning, number: numProfile.number, numName: numProfile.name, keywords: numProfile.keywords.join(' · ') });
     await Share.share({ message: text });
   };
 
@@ -89,9 +92,9 @@ export default function ExploreNoms() {
         {/* Topbar */}
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+            <Text style={[styles.backLinkText, { color: C.primary }]}>{t('exploreNoms.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Explorer les noms</Text>
+          <Text style={styles.topbarTitle}>{t('exploreNoms.title')}</Text>
           <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
             <Text style={styles.helpBtnText}>ℹ️</Text>
           </TouchableOpacity>
@@ -101,14 +104,8 @@ export default function ExploreNoms() {
 
           {/* Intro */}
           <FeatureIntroCard
-            introText={"Ton nom de famille t'accompagne depuis ta naissance et pourtant... sais-tu vraiment d'où il vient ? 🤔 Un nom de famille c'est bien plus qu'une simple étiquette 💛 C'est un héritage transmis de génération en génération, un morceau d'histoire familiale qui traverse les siècles. Chaque nom est une pièce unique du puzzle de l'histoire 🌍 Certains viennent d'un lieu, d'autres d'un métier, d'une caractéristique physique... Explore et découvre l'histoire fascinante qui se cache derrière le tien ✨"}
-            modeEmploiLines={[
-              "🔍 Saisis n'importe quel nom de famille et appuie sur Découvrir",
-              "📖 Découvre : origine géographique, étymologie, signification, variantes, anecdote historique",
-              "🔢 Consulte aussi la signification numérologique du nom",
-              "💫 Partage la fiche avec tes proches en un tap",
-              "🌍 Suggestions : Martin, Dupont, Bernard, Moreau, Petit, Durand",
-            ]}
+            introText={t('exploreNoms.introText')}
+            modeEmploiLines={t('exploreNoms.modeEmploiLines', { returnObjects: true }) as string[]}
           />
 
           {/* Barre de recherche */}
@@ -117,7 +114,7 @@ export default function ExploreNoms() {
               style={styles.searchInput}
               value={query}
               onChangeText={setQuery}
-              placeholder="Saisir un nom de famille..."
+              placeholder={t('exploreNoms.placeholder')}
               placeholderTextColor={Colors.outlineVariant}
               autoCapitalize="words"
               returnKeyType="search"
@@ -131,14 +128,14 @@ export default function ExploreNoms() {
             >
               {isLoading
                 ? <ActivityIndicator size="small" color={Colors.white} />
-                : <Text style={styles.searchBtnText}>Découvrir</Text>}
+                : <Text style={styles.searchBtnText}>{t('exploreNoms.searchBtn')}</Text>}
             </TouchableOpacity>
           </View>
 
           {/* Suggestions */}
           {!currentName && (
             <>
-              <Text style={styles.suggestionsLabel}>Suggestions</Text>
+              <Text style={styles.suggestionsLabel}>{t('exploreNoms.suggestionsLabel')}</Text>
               <View style={styles.suggestionsRow}>
                 {SUGGESTIONS.map((s) => (
                   <TouchableOpacity
@@ -168,26 +165,21 @@ export default function ExploreNoms() {
               <View style={[styles.nameHeader, { backgroundColor: C.primaryContainer }]}>
                 <Text style={[styles.nameHeaderText, { color: C.primary }]}>{currentName}</Text>
                 <TouchableOpacity onPress={handleShare} style={[styles.shareBtn, { borderColor: C.primary }]}>
-                  <Text style={[styles.shareBtnText, { color: C.primary }]}>Partager 💫</Text>
+                  <Text style={[styles.shareBtnText, { color: C.primary }]}>{t('exploreNoms.shareBtn')}</Text>
                 </TouchableOpacity>
               </View>
 
               {/* Étymologie & histoire */}
               <View style={styles.meaningCard}>
-                <Text style={styles.meaningTitle}>🌍 Origine & Étymologie</Text>
+                <Text style={styles.meaningTitle}>{t('exploreNoms.etymologyTitle')}</Text>
                 <Text style={styles.meaningText}>{meaning}</Text>
               </View>
 
               {/* Numérologie — intro */}
               {numProfile && (
                 <FeatureIntroCard
-                  introText={"Et si les lettres de ce nom de famille en disaient plus long que tu ne le crois ? 🤔 La numérologie révèle à travers un chiffre unique l'héritage familial et les influences inconscientes transmises de génération en génération 🔢✨"}
-                  modeEmploiLines={[
-                    "🔢 Le chiffre vibratoire du nom est calculé automatiquement",
-                    "✨ Le chiffre s'affiche avec son nom et sa couleur associée",
-                    "💫 Consulte les traits de caractère et l'héritage familial associé",
-                    "🎯 Ajoute le prénom pour découvrir aussi le chiffre d'expression 🌟",
-                  ]}
+                  introText={t('exploreNoms.numIntroText')}
+                  modeEmploiLines={t('exploreNoms.numModeEmploiLines', { returnObjects: true }) as string[]}
                   accentColor={numProfile.color}
                 />
               )}
@@ -196,7 +188,7 @@ export default function ExploreNoms() {
               {numProfile && (
                 <View style={[styles.numCard, { borderLeftColor: numProfile.color }]}>
                   <View style={styles.numTitleRow}>
-                    <Text style={styles.numTitle}>🔢 Numérologie du nom</Text>
+                    <Text style={styles.numTitle}>{t('exploreNoms.numCardTitle')}</Text>
                     <TouchableOpacity onPress={() => setNumHelpVisible(true)} style={styles.numHelpBtn}>
                       <Text style={styles.numHelpBtnText}>ℹ️</Text>
                     </TouchableOpacity>
@@ -221,19 +213,15 @@ export default function ExploreNoms() {
                   </View>
                   <Text style={styles.numDesc}>{numProfile.description}</Text>
                   <Text style={styles.numNote}>
-                    {`💡 Révèle l'héritage familial et les influences inconscientes transmises de génération en génération`}
+                    {t('exploreNoms.numNote')}
                   </Text>
                 </View>
               )}
 
               {/* Partage de carte — intro */}
               <FeatureIntroCard
-                introText={"Tu viens de découvrir quelque chose de fascinant sur ce nom de famille ? Ne le garde pas pour toi ! 😊 Partage cette fiche avec tes proches en un tap — un cadeau unique qui célèbre leur héritage familial 💛✨"}
-                modeEmploiLines={[
-                  "💫 Appuie sur le bouton Partager ci-dessus",
-                  "🌍 Le nom, son origine, son étymologie et sa numérologie sont inclus",
-                  "📲 Choisis ton appli et envoie !",
-                ]}
+                introText={t('exploreNoms.shareIntroText')}
+                modeEmploiLines={t('exploreNoms.shareModeEmploiLines', { returnObjects: true }) as string[]}
               />
 
               {/* Nouveau nom */}
@@ -241,7 +229,7 @@ export default function ExploreNoms() {
                 style={[styles.newSearchBtn, { borderColor: C.primary }]}
                 onPress={() => { setCurrentName(null); setMeaning(null); setQuery(''); setError(null); }}
               >
-                <Text style={[styles.newSearchText, { color: C.primary }]}>🔍 Rechercher un autre nom</Text>
+                <Text style={[styles.newSearchText, { color: C.primary }]}>{t('exploreNoms.newSearchBtn')}</Text>
               </TouchableOpacity>
             </>
           )}
@@ -249,7 +237,7 @@ export default function ExploreNoms() {
           {isLoading && (
             <View style={styles.loadingCard}>
               <ActivityIndicator color={C.primary} size="large" />
-              <Text style={styles.loadingText}>Exploration en cours...</Text>
+              <Text style={styles.loadingText}>{t('exploreNoms.loadingText')}</Text>
             </View>
           )}
 
@@ -259,7 +247,7 @@ export default function ExploreNoms() {
             activeOpacity={0.8}
             onPress={() => router.push('/(app)/explore/prenoms' as never)}
           >
-            <Text style={[styles.seeAlsoText, { color: C.primary }]}>🌟 Voir aussi : Explorer les prénoms →</Text>
+            <Text style={[styles.seeAlsoText, { color: C.primary }]}>{t('exploreNoms.seeAlsoBtn')}</Text>
           </TouchableOpacity>
 
           <View style={{ height: 40 }} />
@@ -271,16 +259,10 @@ export default function ExploreNoms() {
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setNumHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne la numérologie d'un nom ? 🔢</Text>
-              <TouchableOpacity onPress={() => setNumHelpVisible(false)}><Text style={styles.helpModalClose}>Fermer ✕</Text></TouchableOpacity>
+              <Text style={styles.helpModalTitle}>{t('exploreNoms.numHelpTitle')}</Text>
+              <TouchableOpacity onPress={() => setNumHelpVisible(false)}><Text style={styles.helpModalClose}>{t('exploreNoms.helpClose')}</Text></TouchableOpacity>
             </View>
-            {[
-              { title: 'Le calcul', body: "Chaque lettre est convertie en chiffre. Les chiffres sont additionnés jusqu'à obtenir 1-9, sauf 11 et 22 (nombres maîtres)." },
-              { title: 'Exemple DUPONT', body: "D=4, U=3, P=7, O=6, N=5, T=2 → 4+3+7+6+5+2 = 27 → 2+7 = 9 — L'Humaniste" },
-              { title: 'Le chiffre du nom', body: "Révèle l'héritage familial et les influences inconscientes transmises de génération en génération." },
-              { title: "Le chiffre d'expression", body: "Ajoute le prénom pour calculer la combinaison prénom+nom — révèle la mission de vie et le potentiel global." },
-              { title: 'Bon à savoir 💡', body: "Les accents sont ignorés. Les noms composés avec trait d'union sont calculés comme un seul nom en ignorant le trait d'union !" },
-            ].map((s) => (
+            {(t('exploreNoms.numHelpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -299,18 +281,12 @@ export default function ExploreNoms() {
         >
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne Explorer les noms ? 🌍</Text>
+              <Text style={styles.helpModalTitle}>{t('exploreNoms.helpTitle')}</Text>
               <TouchableOpacity onPress={() => setHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('exploreNoms.helpClose')}</Text>
               </TouchableOpacity>
             </View>
-            {[
-              { title: 'Rechercher un nom', body: "Saisis n'importe quel nom de famille dans le champ de recherche et appuie sur Découvrir. Tu peux aussi appuyer sur l'une des suggestions pour démarrer rapidement." },
-              { title: 'La fiche complète', body: "Pour chaque nom tu découvres son origine géographique, son étymologie, sa signification, ses variantes orthographiques et une anecdote historique fascinante." },
-              { title: 'La numérologie', body: "Découvre la vibration numérologique du nom — son chiffre, sa couleur et ce qu'il révèle de l'héritage familial 🔢" },
-              { title: 'Partager', body: "Appuie sur le bouton Partager pour envoyer la fiche du nom à tes proches en un tap 💛" },
-              { title: 'Bon à savoir 💡', body: "Tu peux rechercher n'importe quel nom de famille — français, étranger... Confetticake gère tous les noms en alphabet latin !" },
-            ].map((s) => (
+            {(t('exploreNoms.helpItems', { returnObjects: true }) as Array<{ title: string; body: string }>).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -325,7 +301,7 @@ export default function ExploreNoms() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
 
   topbar: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',

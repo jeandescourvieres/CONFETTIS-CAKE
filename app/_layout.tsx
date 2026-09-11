@@ -148,6 +148,7 @@ export default function RootLayout() {
   const initialize = useAuthStore((s) => s.initialize);
   const isInitialized = useAuthStore((s) => s.isInitialized);
   const loadTheme = useThemeStore((s) => s.loadTheme);
+  const appTheme = useThemeStore((s) => s.theme);
   const [navigationReady, setNavigationReady] = useState(false);
 
   useEffect(() => { loadTheme(); }, [loadTheme]);
@@ -191,14 +192,20 @@ export default function RootLayout() {
     initialize();
   }, [initialize]);
 
-  // Cacher le splash uniquement quand navigation + fonts + auth sont prêts
+  // Cacher le splash dès que auth + navigation sont prêts (fonts = best-effort)
   useEffect(() => {
-    if (fontsLoaded && isInitialized && navigationReady) {
+    if (isInitialized && navigationReady) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, isInitialized, navigationReady]);
+  }, [isInitialized, navigationReady]);
 
-  if (!fontsLoaded || !isInitialized) return null;
+  // Filet de sécurité : si une des conditions ne se résout jamais
+  useEffect(() => {
+    const timeout = setTimeout(() => { SplashScreen.hideAsync(); }, 8000);
+    return () => clearTimeout(timeout);
+  }, []);
+
+  if (!isInitialized) return null;
 
   return (
     <StripeProviderGate>
@@ -206,7 +213,7 @@ export default function RootLayout() {
         <AuthGate onReady={() => setNavigationReady(true)} />
         <NavigationLogger />
         <LanguageSync />
-        <StatusBar style="auto" backgroundColor={Colors.background} />
+        <StatusBar style="auto" backgroundColor={appTheme.primary} />
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(auth)" />
           <Stack.Screen name="(app)" />

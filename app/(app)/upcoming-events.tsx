@@ -11,7 +11,8 @@ import { useRouter } from 'expo-router';
 import { useUpcomingEvents } from '../../src/hooks/useContacts';
 import { useUpcomingCustomEvents } from '../../src/hooks/useCustomEvents';
 import { useCreateStore } from '../../src/stores/createStore';
-import { humanDaysUntil, isUrgent, formatDate } from '../../src/utils/dateHelpers';
+import { humanDaysUntil, isUrgent } from '../../src/utils/dateHelpers';
+import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { BackHeader } from '../../src/components/ui/BackHeader';
@@ -23,6 +24,7 @@ function EventRow({ event, onPress, onCreate }: {
   onPress: () => void;
   onCreate: () => void;
 }) {
+  const { t, i18n } = useTranslation();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const urgent = isUrgent(event.daysUntil);
@@ -52,8 +54,8 @@ function EventRow({ event, onPress, onCreate }: {
         <Text style={styles.name} numberOfLines={1}>{event.contact.name}</Text>
         <Text style={[styles.days, urgent && styles.daysUrgent]}>
           {isBirthday && event.contact.birthday
-            ? `Né·e le ${formatDate(event.contact.birthday, 'd MMMM yyyy')} · ${humanDaysUntil(event.daysUntil)}`
-            : humanDaysUntil(event.daysUntil)}
+            ? `${t('upcomingEvents.bornOn')} ${new Date(event.contact.birthday).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })} · ${humanDaysUntil(event.daysUntil, t)}`
+            : humanDaysUntil(event.daysUntil, t)}
         </Text>
       </View>
 
@@ -62,7 +64,7 @@ function EventRow({ event, onPress, onCreate }: {
         onPress={(e) => { e.stopPropagation(); onCreate(); }}
         activeOpacity={0.85}
       >
-        <Text style={styles.createBtnText}>✦ Créer</Text>
+        <Text style={styles.createBtnText}>{t('upcomingEvents.createBtn')}</Text>
       </TouchableOpacity>
     </TouchableOpacity>
   );
@@ -77,6 +79,7 @@ function SectionTitle({ label }: { label: string }) {
 
 // ── Main Screen ───────────────────────────────────────────────────────────────
 export default function UpcomingEventsScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
@@ -128,7 +131,7 @@ export default function UpcomingEventsScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title="Événements à venir" />
+      <BackHeader title={t('upcomingEvents.title')} />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         {/* Bouton créer un événement */}
@@ -137,20 +140,20 @@ export default function UpcomingEventsScreen() {
           onPress={() => router.push('/(app)/calendar/new-event' as never)}
           activeOpacity={0.85}
         >
-          <Text style={styles.createEventBtnText}>＋ Créer un événement</Text>
+          <Text style={styles.createEventBtnText}>{t('upcomingEvents.createEventBtn')}</Text>
         </TouchableOpacity>
 
         {isEmpty ? (
           <View style={styles.emptyState}>
             <Text style={styles.emptyEmoji}>😌</Text>
-            <Text style={styles.emptyTitle}>Tout est calme !</Text>
-            <Text style={styles.emptyDesc}>Aucun événement dans les 30 prochains jours.</Text>
+            <Text style={styles.emptyTitle}>{t('upcomingEvents.emptyTitle')}</Text>
+            <Text style={styles.emptyDesc}>{t('upcomingEvents.emptyDesc')}</Text>
           </View>
         ) : (
           <>
             {birthdayEvents.length > 0 && (
               <>
-                <SectionTitle label="🎁 Anniversaires à venir" />
+                <SectionTitle label={t('upcomingEvents.sectionBirthdays')} />
                 <View style={styles.list}>
                   {birthdayEvents.map((event, i) => (
                     <View key={`${event.contact.id}-birthday`}>
@@ -168,7 +171,7 @@ export default function UpcomingEventsScreen() {
 
             {nameDayEvents.length > 0 && (
               <>
-                <SectionTitle label="🌸 Fêtes des prénoms à venir" />
+                <SectionTitle label={t('upcomingEvents.sectionNameDays')} />
                 <View style={styles.list}>
                   {nameDayEvents.map((event, i) => (
                     <View key={`${event.contact.id}-name_day`}>
@@ -186,14 +189,11 @@ export default function UpcomingEventsScreen() {
 
             {sortedCustomEvents.length > 0 && (
               <>
-                <SectionTitle label="📅 Autres événements à venir" />
+                <SectionTitle label={t('upcomingEvents.sectionCustom')} />
                 <View style={styles.list}>
                   {sortedCustomEvents.map((event, i) => {
                     const urgent = event.daysUntil <= 15;
-                    const daysLabel =
-                      event.daysUntil === 0 ? "Aujourd'hui 🎉"
-                      : event.daysUntil === 1 ? 'Demain 🔥'
-                      : `Dans ${event.daysUntil} jour${event.daysUntil > 1 ? 's' : ''}`;
+                    const daysLabel = humanDaysUntil(event.daysUntil, t);
                     return (
                       <View key={event.id}>
                         <View style={[styles.row, urgent && styles.rowUrgent]}>
@@ -223,7 +223,7 @@ export default function UpcomingEventsScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     content: { paddingBottom: 80, paddingHorizontal: Spacing[4] },
 
     createEventBtn: {

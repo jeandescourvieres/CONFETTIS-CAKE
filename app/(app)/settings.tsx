@@ -19,6 +19,7 @@ import { useContacts } from '../../src/hooks/useContacts';
 import { useMessages } from '../../src/hooks/useAIGenerate';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { AppThemePicker } from '../../src/components/ui/AppThemePicker';
 import { supabase } from '../../src/services/supabase';
 import { SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY, setLanguage, type AppLanguageOrSystem } from '../../src/i18n';
 
@@ -397,6 +398,11 @@ export default function SettingsScreen() {
           />
         </SectionCard>
 
+        {/* ── Couleur de l'appli ──────────────────────────── */}
+        <SectionCard title="Couleur de l'appli">
+          <AppThemePicker />
+        </SectionCard>
+
         {/* ── Parrainage ───────────────────────────────────── */}
         <SectionCard title={t('settings.sections.referral')}>
           <RowBtn
@@ -634,7 +640,7 @@ export default function SettingsScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     header: {
       flexDirection: 'row', alignItems: 'center',
       paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: 8,
@@ -643,9 +649,9 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     backBtnText: { fontSize: 34, color: C.primary, lineHeight: 38 },
     headerTitle: {
       flex: 1, fontFamily: 'BeVietnamPro_700Bold',
-      fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center',
+      fontSize: Typography.xl, color: C.onBackground, textAlign: 'center',
     },
-    content: { paddingHorizontal: Spacing[4], gap: 16, paddingTop: Spacing[3] },
+    content: { paddingHorizontal: Spacing[4], gap: 16, paddingTop: Spacing[3], paddingBottom: 120 },
 
     backupInfo: { gap: 2 },
     backupInfoLabel: { fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.sm, color: Colors.onSurfaceVariant },

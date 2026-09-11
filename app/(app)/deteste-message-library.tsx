@@ -9,11 +9,13 @@ import { DETESTE_MESSAGES, type DestesteMessage } from '../../src/constants/dest
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useContacts } from '../../src/hooks/useContacts';
+import { useTranslation } from 'react-i18next';
 
 const ACCENT = '#374151';
 const ACCENT_LIGHT = '#F9FAFB';
 
 export default function DestesteMessageLibraryScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const { data: contacts = [] } = useContacts();
@@ -56,11 +58,11 @@ export default function DestesteMessageLibraryScreen() {
   };
 
   const occasionLabel = {
-    birthday: '🎂 Anniversaire',
-    nameday: '🌸 Fête du prénom',
-    graduation: '🎓 Diplôme',
-    first_job: '💼 Premier job',
-    ado_parent: '🫂 Ado → Parent',
+    birthday: t('destesteMsgLib.occasionBirthday'),
+    nameday: t('destesteMsgLib.occasionNameday'),
+    graduation: t('destesteMsgLib.occasionGraduation'),
+    first_job: t('destesteMsgLib.occasionFirstJob'),
+    ado_parent: t('destesteMsgLib.occasionAdoParent'),
   }[occasion ?? 'birthday'];
 
   const useMessage = (msg: DestesteMessage) => {
@@ -74,9 +76,9 @@ export default function DestesteMessageLibraryScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>🙄 Je déteste les messages</Text>
+        <Text style={styles.topbarTitle}>{t('destesteMsgLib.topbarTitle')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -89,9 +91,9 @@ export default function DestesteMessageLibraryScreen() {
           <View style={[styles.heroBanner, { backgroundColor: ACCENT_LIGHT, borderWidth: 1.5, borderColor: '#E5E7EB' }]}>
             <Text style={{ fontSize: 28 }}>🙄</Text>
             <View style={{ flex: 1 }}>
-              <Text style={[styles.heroTitle, { color: ACCENT }]}>Je déteste les messages</Text>
+              <Text style={[styles.heroTitle, { color: ACCENT }]}>{t('destesteMsgLib.heroTitle')}</Text>
               <Text style={[styles.heroSub, { color: C.onSurfaceVariant }]}>
-                {occasionLabel} · {messages.length} messages
+                {t('destesteMsgLib.heroSub', { occasionLabel, count: messages.length })}
               </Text>
             </View>
           </View>
@@ -106,14 +108,14 @@ export default function DestesteMessageLibraryScreen() {
             </Text>
             <View style={styles.msgBtnRow}>
               <TouchableOpacity onPress={() => setPreviewMsg(item)} activeOpacity={0.75}>
-                <Text style={[styles.seeMoreBtn, { color: ACCENT }]}>👁️ Voir en entier</Text>
+                <Text style={[styles.seeMoreBtn, { color: ACCENT }]}>{t('msgLib.viewBtn')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.useBtn, { backgroundColor: ACCENT }]}
                 onPress={() => useMessage(item)}
                 activeOpacity={0.85}
               >
-                <Text style={styles.useBtnText}>✉️ Utiliser ›</Text>
+                <Text style={styles.useBtnText}>{t('msgLib.useBtn')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -123,7 +125,7 @@ export default function DestesteMessageLibraryScreen() {
       <Modal visible={!!previewMsg} transparent animationType="slide" onRequestClose={() => setPreviewMsg(null)}>
         <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setPreviewMsg(null)}>
           <TouchableOpacity activeOpacity={1} style={[styles.modalCard, { backgroundColor: C.surface }]}>
-            <Text style={[styles.modalTitle, { color: C.onSurface }]}>📄 Message complet</Text>
+            <Text style={[styles.modalTitle, { color: C.onSurface }]}>{t('msgLib.modalTitle')}</Text>
             <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
               <Text style={[styles.modalText, { color: C.onSurface }]}>
                 {previewMsg ? fillMessage(previewMsg.body) : ''}
@@ -131,13 +133,13 @@ export default function DestesteMessageLibraryScreen() {
             </ScrollView>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
               <TouchableOpacity style={[styles.modalBtn, { borderColor: C.outline, flex: 1 }]} onPress={() => setPreviewMsg(null)}>
-                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>Fermer</Text>
+                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>{t('msgLib.close')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.modalBtn, { backgroundColor: ACCENT, flex: 1 }]}
                 onPress={() => { const m = previewMsg; setPreviewMsg(null); if (m) useMessage(m); }}
               >
-                <Text style={[styles.modalBtnText, { color: '#fff' }]}>✉️ Utiliser ›</Text>
+                <Text style={[styles.modalBtnText, { color: '#fff' }]}>{t('msgLib.useBtn')}</Text>
               </TouchableOpacity>
             </View>
           </TouchableOpacity>

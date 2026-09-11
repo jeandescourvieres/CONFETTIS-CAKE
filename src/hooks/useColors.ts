@@ -17,14 +17,23 @@ export function useColors() {
   const primary = useThemeStore((s) => s.theme.primary);
   const primaryContainer = useThemeStore((s) => s.theme.primaryContainer);
   const gradient = useThemeStore((s) => s.theme.gradient);
-  return useMemo(() => ({
-    ...Colors,
-    primary,
-    primaryContainer,
-    primaryDim: primary,
-    surfaceTint: primary,
-    gradient: gradient as [string, string, ...string[]],
-    // Texte lisible sur fond primary (noir si couleur claire, blanc sinon)
-    onPrimary: isLight(primary) ? '#1A1A1A' : '#FFFFFF',
-  }), [primary, primaryContainer, gradient]);
+  return useMemo(() => {
+    const backgroundIsLight = isLight(primary);
+    return {
+      ...Colors,
+      primary,
+      primaryContainer,
+      primaryDim: primary,
+      surfaceTint: primary,
+      gradient: gradient as [string, string, ...string[]],
+      // Texte lisible sur fond primary (noir si couleur claire, blanc sinon)
+      onPrimary: backgroundIsLight ? '#1A1A1A' : '#FFFFFF',
+      // Fond d'écran — suit la couleur de thème choisie (presets ou personnalisée)
+      background: primary,
+      // Texte lisible directement sur ce fond (pour les écrans qui n'enveloppent pas
+      // tout dans des cartes blanches)
+      onBackground: backgroundIsLight ? Colors.onSurface : '#FFFFFF',
+      onBackgroundVariant: backgroundIsLight ? Colors.onSurfaceVariant : 'rgba(255,255,255,0.75)',
+    };
+  }, [primary, primaryContainer, gradient]);
 }

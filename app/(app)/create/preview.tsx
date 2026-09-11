@@ -51,7 +51,7 @@ import { useColors } from '../../../src/hooks/useColors';
 import { useTablet } from '../../../src/hooks/useTablet';
 import { supabase } from '../../../src/services/supabase';
 import { MANUAL_STARTERS, pickRandom } from '../../../src/constants/manualStarters';
-import { FESTIVE_IMAGES, FESTIVE_OVERLAY, getFestiveImageUrl, hasFestiveImages } from '../../../src/utils/festiveImageUrl';
+import { FESTIVE_IMAGES, FESTIVE_OVERLAY, getFestiveImageUrl, hasFestiveImages, unbirthdaySlugForLang } from '../../../src/utils/festiveImageUrl';
 import { resolveGenderTokens } from '../../../src/utils/genderTokens';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { saveMessage } from '../../../src/services/messages.service';
@@ -61,6 +61,7 @@ import type { Contact } from '../../../src/types/models';
 function AudioPreviewPlayer({ messageId }: { messageId: string | null }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t } = useTranslation();
   const soundRef = useRef<Audio.Sound | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -113,7 +114,7 @@ function AudioPreviewPlayer({ messageId }: { messageId: string | null }) {
         <Text style={styles.playBtnText}>{isPlaying ? '⏸' : '▶'}</Text>
       </TouchableOpacity>
       <View style={{ flex: 1, gap: 6 }}>
-        <Text style={styles.audioLabel}>🎵 Écouter la chanson</Text>
+        <Text style={styles.audioLabel}>{t('createPreview.listenSong')}</Text>
         <View style={styles.progressTrack}>
           <View style={[styles.progressFill, { flex: progress || 0.001 }]} />
           <View style={[styles.progressBg, { flex: Math.max(1 - progress, 0.001) }]} />
@@ -131,6 +132,7 @@ function AudioPreviewPlayer({ messageId }: { messageId: string | null }) {
 function TTSPlayer({ ttsUrl }: { ttsUrl: string }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { t } = useTranslation();
   const soundRef   = useRef<Audio.Sound | null>(null);
   const mountedRef = useRef(true);
   const [isPlaying,   setIsPlaying]   = useState(false);
@@ -181,7 +183,7 @@ function TTSPlayer({ ttsUrl }: { ttsUrl: string }) {
         <Text style={styles.playBtnText}>{isPlaying ? '⏸' : '▶'}</Text>
       </TouchableOpacity>
       <View style={{ flex: 1, gap: 6 }}>
-        <Text style={styles.audioLabel}>🎙️ Écouter le message vocal</Text>
+        <Text style={styles.audioLabel}>{t('createPreview.listenVoice')}</Text>
         <View style={styles.progressTrack}>
           <View style={[styles.progressFill, { flex: progress || 0.001 }]} />
           <View style={[styles.progressBg, { flex: Math.max(1 - progress, 0.001) }]} />
@@ -409,7 +411,7 @@ export default function PreviewScreen() {
   const isManualEntry = manualMode === '1';
   const isFromTemplate = fromTemplate === '1' || (!!prefillMessage && prefillMessage.trim().length > 0);
   const { generate, isPending } = useAIGenerate();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const profile = useAuthStore((s) => s.profile);
 
   const {
@@ -535,16 +537,16 @@ export default function PreviewScreen() {
   const [festiveSlug, setFestiveSlug]                   = useState<string | null>(null);
 
   const handlePickSenderPhoto = (onCancel?: () => void) => {
-    Alert.alert('Ta photo', 'Choisir depuis…', [
-      { text: 'Annuler', style: 'cancel', onPress: () => onCancel?.() },
+    Alert.alert(t('createPreview.photoPickTitle'), t('createPreview.photoPickMsg'), [
+      { text: t('common.cancel'), style: 'cancel', onPress: () => onCancel?.() },
       {
-        text: '📷 Prendre un selfie',
+        text: t('createPreview.photoPickSelfie'),
         onPress: () => {
           Alert.alert(
-            'Astuce recadrage',
-            'Après la photo, centre ton visage dans le cadre puis appuie sur "Redimensionner" en haut pour valider.',
+            t('createPreview.photoCropTitle'),
+            t('createPreview.photoCropMsg'),
             [{
-              text: "C'est parti ! 📸",
+              text: t('createPreview.photoCropGo'),
               onPress: async () => {
                 const { status } = await ImagePicker.requestCameraPermissionsAsync();
                 if (status !== 'granted') { onCancel?.(); return; }
@@ -560,12 +562,12 @@ export default function PreviewScreen() {
                 } else { onCancel?.(); }
               },
             },
-            { text: 'Annuler', style: 'cancel', onPress: () => onCancel?.() }],
+            { text: t('common.cancel'), style: 'cancel', onPress: () => onCancel?.() }],
           );
         },
       },
       {
-        text: '🖼️ Choisir dans la galerie',
+        text: t('createPreview.photoPickGallery'),
         onPress: async () => {
           const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
           if (status !== 'granted') { onCancel?.(); return; }
@@ -582,7 +584,7 @@ export default function PreviewScreen() {
         },
       },
       {
-        text: '👤 Utiliser ma photo de profil',
+        text: t('createPreview.photoPickProfile'),
         onPress: () => {
           if (profile?.avatar_url) {
             setSenderPhotoUri(profile.avatar_url);
@@ -624,6 +626,9 @@ export default function PreviewScreen() {
       isContentReplaceRef.current = true;
       setGeneratedContent(data.content as string);
       if (isEditing) setLocalContent(data.content as string);
+      if (occasion === 'unbirthday' && showFestiveImage) {
+        setFestiveSlug(unbirthdaySlugForLang(targetLang));
+      }
       // Tout est intégré dans le corps traduit — on vide les éléments séparés pour éviter les doublons
       setOpeningFormula(null);
       setClosingFormula(null);
@@ -632,7 +637,7 @@ export default function PreviewScreen() {
         try { await import('../../../src/services/messages.service').then(m => m.updateMessageContent(savedMessageId, data.content as string)); } catch { /* non-bloquant */ }
       }
     } catch {
-      Alert.alert('Traduction', 'La traduction a échoué. Réessaie dans un instant.');
+      Alert.alert(t('createPreview.translateTitle'), t('createPreview.translateError'));
     } finally {
       setIsTranslating(false);
     }
@@ -655,7 +660,7 @@ export default function PreviewScreen() {
         try { await import('../../../src/services/messages.service').then(m => m.updateMessageContent(savedMessageId, data.content as string)); } catch { /* non-bloquant */ }
       }
     } catch {
-      Alert.alert('Poème', 'La réécriture a échoué. Réessaie dans un instant.');
+      Alert.alert(t('createPreview.poemTitle'), t('createPreview.poemError'));
     } finally {
       setIsRewritingPoem(false);
     }
@@ -681,6 +686,8 @@ export default function PreviewScreen() {
   const [copyHelpVisible, setCopyHelpVisible] = useState(false);
   const [imageHelpVisible, setImageHelpVisible] = useState(false);
   const [fontPickerVisible, setFontPickerVisible] = useState(false);
+  const [messageValidated, setMessageValidated] = useState(false);
+  const [validatedPopupVisible, setValidatedPopupVisible] = useState(false);
 
   // Charger la police préférée au montage
   useEffect(() => {
@@ -846,7 +853,7 @@ export default function PreviewScreen() {
   const handlePickPhoto = async () => {
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
-      Alert.alert('Permission refusée', 'L\'accès à la galerie est nécessaire pour joindre une photo.');
+      Alert.alert(t('createPreview.permissionDenied'), t('createPreview.galleryPermission'));
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -1175,7 +1182,7 @@ export default function PreviewScreen() {
     }
   })();
 
-  const title = recipientLabel ? `Pour ${recipientLabel}` : 'Votre message';
+  const title = recipientLabel ? t('createPreview.titleFor', { name: recipientLabel }) : t('createPreview.titleDefault');
   const emoji = formatEmoji[format] ?? '💬';
 
   const senderFirstName = (petDirection === 'from' || petDirection === 'from_to_third') && petName
@@ -1369,7 +1376,7 @@ export default function PreviewScreen() {
     } catch {
       setSending(false);
       setMultiSendProgress(null);
-      Alert.alert('Erreur', 'Impossible d\'ouvrir ce canal. Essayez "Copier" pour copier le message manuellement.');
+      Alert.alert(t('common.error'), t('createPreview.shareError'));
     }
   };
 
@@ -1487,9 +1494,9 @@ export default function PreviewScreen() {
           }}
           style={styles.backLink}
         >
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('createPreview.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{isEditing ? 'Modifier' : 'Aperçu'}</Text>
+        <Text style={styles.topbarTitle}>{isEditing ? t('createPreview.titleEdit') : t('createPreview.titlePreview')}</Text>
         <View style={styles.topbarActions}>
           {!isEditing && !isManualMode.current && (
             <TouchableOpacity
@@ -1506,7 +1513,7 @@ export default function PreviewScreen() {
               onPress={handleSaveEdit}
               disabled={!localContent.trim()}
             >
-              <Text style={styles.topbarValidateBtnText}>✅ Valider</Text>
+              <Text style={styles.topbarValidateBtnText}>{t('createPreview.validateBtn')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -1525,7 +1532,7 @@ export default function PreviewScreen() {
           <Text style={styles.albumTitle}>{title}</Text>
           <Text style={styles.albumBrand}>by ConfettiCake</Text>
           <Text style={styles.albumFormat}>
-            {format === 'song' ? 'Chanson' : format === 'poem' ? 'Poème' : format === 'joke' ? 'Humour' : 'Message'}
+            {format === 'song' ? t('createPreview.formatSong') : format === 'poem' ? t('createPreview.formatPoem') : format === 'joke' ? t('createPreview.formatJoke') : t('createPreview.formatMessage')}
           </Text>
         </LinearGradient>
 
@@ -1561,14 +1568,14 @@ export default function PreviewScreen() {
             : <View style={styles.musicStatus}>
                 <Text style={styles.musicStatusText}>
                   {music.isLoading || music.isQueued
-                    ? '🎵 Génération de ta chanson en cours...'
+                    ? t('createPreview.musicGenerating')
                     : music.isFailed
-                    ? '⚠️ Génération échouée — '
-                    : '🎵 Préparation de ta chanson...'}
+                    ? t('createPreview.musicFailed')
+                    : t('createPreview.musicPreparing')}
                 </Text>
                 {music.isFailed && (
                   <TouchableOpacity onPress={music.trigger}>
-                    <Text style={styles.musicRetryText}>Réessayer</Text>
+                    <Text style={styles.musicRetryText}>{t('createPreview.musicRetry')}</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -1618,7 +1625,7 @@ export default function PreviewScreen() {
 
         {/* ── Aperçu complet du message reçu ───────────── */}
         <View style={styles.previewEnvelope}>
-          <Text style={styles.previewEnvelopeLabel}>📩 Ce que ton contact va recevoir</Text>
+          <Text style={styles.previewEnvelopeLabel}>{t('createPreview.previewLabel')}</Text>
           <Text style={styles.previewEnvelopeSub}>{'Cet écran reflète en temps réel le message final — avec ta formule d\'ouverture, ton texte, ta signature et tous les ajouts que tu as activés ci-dessous. Ce que tu vois ici, c\'est exactement ce que ton proche recevra 👇'}</Text>
 
           {/* ── Style d'écriture ────────────────────────── */}
@@ -1629,7 +1636,7 @@ export default function PreviewScreen() {
                 <View style={{ marginTop: 10, borderRadius: Radii.xl, backgroundColor: '#FFF7ED', padding: 14, gap: 10, borderWidth: 1, borderColor: '#FED7AA' }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: '#D97706' }}>🎊 Image festive dans le message</Text>
+                      <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: '#D97706' }}>{t('createPreview.festiveImage')}</Text>
                       <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 3, lineHeight: 18 }}>
                         Ajoute une image avec le prénom de {contactName.split(' ').find((p: string) => p !== p.toUpperCase()) ?? contactName.split(' ')[0]}
                       </Text>
@@ -1638,7 +1645,12 @@ export default function PreviewScreen() {
                       value={showFestiveImage}
                       onValueChange={(v) => {
                         setShowFestiveImage(v);
-                        if (v && !festiveSlug) setFestiveSlug(FESTIVE_IMAGES[occasion]?.[0]?.slug ?? null);
+                        if (v && !festiveSlug) {
+                          const defaultSlug = occasion === 'unbirthday'
+                            ? unbirthdaySlugForLang(i18n.language)
+                            : FESTIVE_IMAGES[occasion]?.[0]?.slug ?? null;
+                          setFestiveSlug(defaultSlug);
+                        }
                       }}
                       trackColor={{ false: Colors.outlineVariant, true: '#D97706' }}
                       thumbColor="#fff"
@@ -1665,7 +1677,7 @@ export default function PreviewScreen() {
               <View style={{ marginTop: 10, borderRadius: Radii.xl, backgroundColor: C.primaryContainer + '60', padding: 14, gap: 10, borderWidth: 1, borderColor: C.primary + '30' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: C.primary }}>📷 Ma photo dans le message</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: C.primary }}>{t('createPreview.senderPhoto')}</Text>
                     <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurface, marginTop: 3, lineHeight: 18 }}>
                       Ajoute la photo de ton visage (ou une autre photo) en haut du message pour le personnaliser
                     </Text>
@@ -1692,7 +1704,7 @@ export default function PreviewScreen() {
                         >
                           <Text style={{ fontSize: 16 }}>{s === 'round' ? '⬤' : '■'}</Text>
                           <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: photoShape === s ? C.primary : Colors.onSurfaceVariant, marginTop: 2 }}>
-                            {s === 'round' ? 'Rond' : 'Carré'}
+                            {s === 'round' ? t('createPreview.photoShapeRound') : t('createPreview.photoShapeSquare')}
                           </Text>
                         </TouchableOpacity>
                       ))}
@@ -1704,7 +1716,7 @@ export default function PreviewScreen() {
                         activeOpacity={0.7}
                         style={{ backgroundColor: C.primary, borderRadius: Radii.full, paddingVertical: 7, paddingHorizontal: 14 }}
                       >
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#fff' }}>Changer la photo</Text>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#fff' }}>{t('createPreview.changePhoto')}</Text>
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -1713,7 +1725,7 @@ export default function PreviewScreen() {
 
               {/* Style d'écriture */}
               <View style={styles.writingSectionHeader}>
-                <Text style={styles.writingSectionTitle}>✍️ Style d'écriture</Text>
+                <Text style={styles.writingSectionTitle}>{t('createPreview.writingStyle')}</Text>
                 <TouchableOpacity onPress={() => setWritingHelpVisible(true)} style={styles.writingHelpBtn}>
                   <Text style={styles.writingHelpBtnText}>ℹ️</Text>
                 </TouchableOpacity>
@@ -1730,12 +1742,12 @@ export default function PreviewScreen() {
                 <Text style={{ fontFamily: getFontFamily(fontStyle), fontSize: 14, color: Colors.onSurface }}>
                   {FONT_STYLES.find(s => s.value === fontStyle)?.label ?? 'Standard'}
                 </Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: C.primary }}>Changer ▸</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: C.primary }}>{t('createPreview.fontChangeBtn')}</Text>
               </TouchableOpacity>
 
               {/* Taille */}
               <View style={styles.fontSizeRow}>
-                <Text style={styles.fontSizeLabel}>Taille :</Text>
+                <Text style={styles.fontSizeLabel}>{t('createPreview.fontSizeLabel')}</Text>
                 {FONT_SIZES.map((sz) => (
                   <TouchableOpacity
                     key={sz.key}
@@ -1773,13 +1785,13 @@ export default function PreviewScreen() {
                   activeOpacity={0.7}
                 >
                   <Text style={{ fontSize: 14 }}>🎤</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: 11, color: Colors.onSurfaceVariant }}>Dicter</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: 11, color: Colors.onSurfaceVariant }}>{t('createPreview.dictateBtn')}</Text>
                 </TouchableOpacity>
               </View>
               {showMicHint && (
                 <View style={{ backgroundColor: '#1A1A2E', borderRadius: 10, paddingVertical: 6, paddingHorizontal: 12, marginBottom: 6, alignSelf: 'center' }}>
                   <Text style={{ color: '#fff', fontSize: 12, fontFamily: 'BeVietnamPro_400Regular' }}>
-                    Appuie sur le 🎤 de ton clavier pour dicter
+                    {t('createPreview.dictateHint')}
                   </Text>
                 </View>
               )}
@@ -1801,7 +1813,7 @@ export default function PreviewScreen() {
                 }}
                 multiline
                 textAlignVertical="top"
-                placeholder="Écris ton message… ou inspire-toi 💡"
+                placeholder={t('createPreview.editPlaceholder')}
                 placeholderTextColor={Colors.outlineVariant}
               />
 
@@ -1827,7 +1839,7 @@ export default function PreviewScreen() {
               {!isFromTemplate && !isManualEntry && assist.completion && !assist.improved && (
                 <View style={styles.completionCard}>
                   <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 11, color: Colors.onSurfaceVariant, marginBottom: 4 }}>
-                    💡 Suggestion — → pour accepter, ✕ pour ignorer
+                    {t('createPreview.completionHint')}
                   </Text>
                   <Text style={styles.completionText}>
                     <Text style={styles.completionDots}>…</Text>
@@ -1842,7 +1854,7 @@ export default function PreviewScreen() {
                         assist.dismissCompletion();
                       }}
                     >
-                      <Text style={styles.completionAcceptText}>→ Compléter</Text>
+                      <Text style={styles.completionAcceptText}>{t('createPreview.completionAccept')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={assist.dismissCompletion} style={styles.completionDismissBtn}>
                       <Text style={styles.completionDismissText}>✕</Text>
@@ -1854,7 +1866,7 @@ export default function PreviewScreen() {
               {/* ── Résultat "Améliorer" ─────────────────────── */}
               {assist.improved && (
                 <View style={styles.improvedCard}>
-                  <Text style={styles.improvedLabel}>✨ Version améliorée</Text>
+                  <Text style={styles.improvedLabel}>{t('createPreview.improvedLabel')}</Text>
                   <Text style={styles.improvedText}>{assist.improved}</Text>
                   <View style={styles.completionActions}>
                     <TouchableOpacity
@@ -1864,7 +1876,7 @@ export default function PreviewScreen() {
                         assist.dismissImproved();
                       }}
                     >
-                      <Text style={styles.completionAcceptText}>→ Utiliser cette version</Text>
+                      <Text style={styles.completionAcceptText}>{t('createPreview.improvedAccept')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={assist.dismissImproved} style={styles.completionDismissBtn}>
                       <Text style={styles.completionDismissText}>✕</Text>
@@ -1885,7 +1897,7 @@ export default function PreviewScreen() {
                   disabled={assist.isLoading || localContent.trim().length < 5}
                 >
                   <Text style={[styles.assistBtnText, assist.activeAction === 'improve' && { color: C.primary }]}>
-                    {assist.activeAction === 'improve' ? '⏳ …' : '✨ Améliorer'}
+                    {assist.activeAction === 'improve' ? '⏳ …' : t('createPreview.improveBtn')}
                   </Text>
                 </TouchableOpacity>
                 {isFromTemplate ? (
@@ -1899,7 +1911,7 @@ export default function PreviewScreen() {
                     }}
                     activeOpacity={0.8}
                   >
-                    <Text style={styles.assistBtnText}>🔄 Autre modèle</Text>
+                    <Text style={styles.assistBtnText}>{t('createPreview.otherTemplate')}</Text>
                   </TouchableOpacity>
                 ) : !isManualEntry ? (
                   <TouchableOpacity
@@ -1908,7 +1920,7 @@ export default function PreviewScreen() {
                     activeOpacity={0.8}
                   >
                     <Text style={[styles.assistBtnText, ideasStep !== 'closed' && { color: C.primary }]}>
-                      {ideasStep !== 'closed' ? '✕ Fermer' : '💡 Idées'}
+                      {ideasStep !== 'closed' ? t('createPreview.ideasClose') : t('createPreview.ideasBtn')}
                     </Text>
                   </TouchableOpacity>
                 ) : null}
@@ -1930,7 +1942,7 @@ export default function PreviewScreen() {
                     activeOpacity={0.8}
                     style={{ backgroundColor: C.primary, borderRadius: 99, paddingHorizontal: 20, paddingVertical: 8 }}
                   >
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>Voir les modèles</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>{t('createPreview.modelsBtn')}</Text>
                   </TouchableOpacity>
                 </View>
               )}
@@ -1959,8 +1971,8 @@ export default function PreviewScreen() {
                       activeOpacity={0.8}
                     >
                       <View style={{ flex: 1 }}>
-                        <Text style={styles.ideasLibraryBtnText}>📚 Toute la bibliothèque</Text>
-                        <Text style={styles.ideasLibraryBtnSub}>BFF, Mode Jeune, Sans filtre, Ado→Parent…</Text>
+                        <Text style={styles.ideasLibraryBtnText}>{t('createPreview.ideasLibraryBtn')}</Text>
+                        <Text style={styles.ideasLibraryBtnSub}>{t('createPreview.ideasLibraryBtnSub')}</Text>
                       </View>
                       <Text style={{ fontSize: 18, color: '#7C3AED' }}>›</Text>
                     </TouchableOpacity>
@@ -1981,7 +1993,7 @@ export default function PreviewScreen() {
                     </Text>
                   </View>
 
-                  <Text style={styles.ideasPanelTitle}>Pour quelle occasion ?</Text>
+                  <Text style={styles.ideasPanelTitle}>{t('createPreview.ideasOccasionTitle')}</Text>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7 }}>
                     {IDEAS_OCCASIONS.map((o) => (
                       <TouchableOpacity
@@ -2017,7 +2029,7 @@ export default function PreviewScreen() {
                     }}
                   >
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#16A34A' }}>
-                      📋 Choisir un modèle →
+                      {t('createPreview.ideasChooseModelBtn')}
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -2037,15 +2049,15 @@ export default function PreviewScreen() {
                   </View>
                   {/* Filtre Tu / Vous */}
                   <View style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}>
-                    {(['tu', 'vous'] as const).map((t) => (
+                    {(['tu', 'vous'] as const).map((ton) => (
                       <TouchableOpacity
-                        key={t}
-                        style={[styles.ideasFilterBtn, ideasTon === t && styles.ideasFilterBtnActive]}
-                        onPress={() => changeIdeasFilter(t, ideasLongueur)}
+                        key={ton}
+                        style={[styles.ideasFilterBtn, ideasTon === ton && styles.ideasFilterBtnActive]}
+                        onPress={() => changeIdeasFilter(ton, ideasLongueur)}
                         activeOpacity={0.75}
                       >
-                        <Text style={[styles.ideasFilterText, ideasTon === t && styles.ideasFilterTextActive]}>
-                          {t === 'tu' ? 'Tutoiement' : 'Vouvoiement'}
+                        <Text style={[styles.ideasFilterText, ideasTon === ton && styles.ideasFilterTextActive]}>
+                          {ton === 'tu' ? t('createPreview.ideasTutoiement') : t('createPreview.ideasVouvoiement')}
                         </Text>
                       </TouchableOpacity>
                     ))}
@@ -2053,9 +2065,9 @@ export default function PreviewScreen() {
                   {/* Filtre Court / Moyen / Long */}
                   <View style={{ flexDirection: 'row', gap: 6, marginBottom: 10 }}>
                     {([
-                      { key: 'court', label: 'Court' },
-                      { key: 'moyen', label: 'Moyen' },
-                      { key: 'long',  label: 'Long'  },
+                      { key: 'court', label: t('createPreview.ideasCourt') },
+                      { key: 'moyen', label: t('createPreview.ideasMoyen') },
+                      { key: 'long',  label: t('createPreview.ideasLong')  },
                     ] as const).map(({ key, label }) => (
                       <TouchableOpacity
                         key={key}
@@ -2072,7 +2084,7 @@ export default function PreviewScreen() {
                   {ideasLoading ? (
                     <ActivityIndicator color={C.primary} style={{ marginVertical: 16 }} />
                   ) : ideasTemplates.length === 0 ? (
-                    <Text style={styles.templateEmpty}>Aucun modèle disponible.</Text>
+                    <Text style={styles.templateEmpty}>{t('createPreview.ideasNoTemplate')}</Text>
                   ) : (
                     ideasTemplates.map((tpl) => {
                       const _parts = contactName.trim().split(/\s+/);
@@ -2091,13 +2103,13 @@ export default function PreviewScreen() {
                               onPress={() => setIdeasFullPreview({ display: filled, raw: tpl.content })}
                               activeOpacity={0.75}
                             >
-                              <Text style={styles.ideasTemplateSeeMore}>👁️ Voir en entier</Text>
+                              <Text style={styles.ideasTemplateSeeMore}>{t('createPreview.ideasSeeAll')}</Text>
                             </TouchableOpacity>
                             <TouchableOpacity
                               onPress={() => applyIdeasTemplate(tpl.content)}
                               activeOpacity={0.8}
                             >
-                              <Text style={styles.ideasTemplateCta}>✉️ Utiliser ce modèle</Text>
+                              <Text style={styles.ideasTemplateCta}>{t('createPreview.ideasUseTemplate')}</Text>
                             </TouchableOpacity>
                           </View>
                         </View>
@@ -2123,7 +2135,7 @@ export default function PreviewScreen() {
                 {isTranslating ? (
                   <View style={styles.translateLoadingRow}>
                     <ActivityIndicator size="small" color="#7C3AED" />
-                    <Text style={styles.translateLoadingText}>Traduction en cours…</Text>
+                    <Text style={styles.translateLoadingText}>{t('createPreview.translateLoading')}</Text>
                   </View>
                 ) : (
                   <>
@@ -2133,7 +2145,7 @@ export default function PreviewScreen() {
                         onPress={() => setShowTranslatePicker((v) => !v)}
                         activeOpacity={0.8}
                       >
-                        <Text style={styles.translateBtnText}>🌍 Traduire ce message</Text>
+                        <Text style={styles.translateBtnText}>{t('createPreview.translateBtn')}</Text>
                       </TouchableOpacity>
                       {originalContentRef.current && (
                         <TouchableOpacity
@@ -2141,7 +2153,7 @@ export default function PreviewScreen() {
                           onPress={handleRestoreOriginal}
                           activeOpacity={0.8}
                         >
-                          <Text style={styles.translateRestoreText}>↩ Texte original</Text>
+                          <Text style={styles.translateRestoreText}>{t('createPreview.translateRestore')}</Text>
                         </TouchableOpacity>
                       )}
                     </View>
@@ -2179,7 +2191,7 @@ export default function PreviewScreen() {
                   onPress={handleRegenerate}
                   disabled={isPending}
                 >
-                  <Text style={styles.regenFullBtnText}>🗑 Effacer et réécrire</Text>
+                  <Text style={styles.regenFullBtnText}>{t('createPreview.eraseRewrite')}</Text>
                 </TouchableOpacity>
               )}
 
@@ -2266,7 +2278,7 @@ export default function PreviewScreen() {
             isFromTemplate ? (
               <View style={styles.templateActionRow}>
                 <TouchableOpacity style={[styles.templateActionBtn, styles.templateActionBtnEdit]} onPress={() => setIsEditing(true)} activeOpacity={0.8}>
-                  <Text style={styles.templateActionBtnEditText}>✏️ Modifier ce texte</Text>
+                  <Text style={styles.templateActionBtnEditText}>{t('createPreview.editTextBtn')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.templateActionBtn, styles.templateActionBtnChange]}
@@ -2278,12 +2290,12 @@ export default function PreviewScreen() {
                   }}
                   activeOpacity={0.8}
                 >
-                  <Text style={styles.templateActionBtnChangeText}>🔄 Autre modèle</Text>
+                  <Text style={styles.templateActionBtnChangeText}>{t('createPreview.otherTemplate')}</Text>
                 </TouchableOpacity>
               </View>
             ) : (
               <TouchableOpacity style={styles.editPromptBtn} onPress={() => setIsEditing(true)}>
-                <Text style={styles.editPromptText}>✏️ Modifier moi-même le texte</Text>
+                <Text style={styles.editPromptText}>{t('createPreview.editMyself')}</Text>
               </TouchableOpacity>
             )
           )}
@@ -2295,7 +2307,7 @@ export default function PreviewScreen() {
               disabled={isPending}
             >
               <Text style={styles.regenFullBtnText}>
-                {isPending ? '⏳ Génération...' : '↺ Nouvelle version avec l\'IA'}
+                {isPending ? t('createPreview.regenPending') : t('createPreview.regenBtn')}
               </Text>
             </TouchableOpacity>
           )}
@@ -2306,7 +2318,7 @@ export default function PreviewScreen() {
               onPress={() => router.push({ pathname: '/(app)/cards', params: { contactId, contactName, occasion } } as never)}
               activeOpacity={0.85}
             >
-              <Text style={[styles.regenFullBtnText, { color: '#F59E0B' }]}>🎴 Accompagner d'une carte animée</Text>
+              <Text style={[styles.regenFullBtnText, { color: '#F59E0B' }]}>{t('createPreview.cardBtn')}</Text>
             </TouchableOpacity>
           )}
 
@@ -2320,7 +2332,7 @@ export default function PreviewScreen() {
               ) : isRewritingPoem ? (
                 <View style={styles.translateLoadingRow}>
                   <ActivityIndicator size="small" color="#7C3AED" />
-                  <Text style={styles.translateLoadingText}>Réécriture en poème…</Text>
+                  <Text style={styles.translateLoadingText}>{t('createPreview.poemLoading')}</Text>
                 </View>
               ) : (
                 <>
@@ -2366,7 +2378,7 @@ export default function PreviewScreen() {
                       onPress={handleRewriteAsPoem}
                       activeOpacity={0.8}
                     >
-                      <Text style={styles.poemBtnText}>🎭 Transformer en poème</Text>
+                      <Text style={styles.poemBtnText}>{t('createPreview.poemBtn')}</Text>
                     </TouchableOpacity>
                   </View>
                 </>
@@ -2398,13 +2410,13 @@ export default function PreviewScreen() {
               activeOpacity={0.7}
             >
               <View style={[styles.accordionLeft, { gap: 4 }]}>
-                <Text style={styles.recipientSectionTitle}>🎯 Adresser à</Text>
+                <Text style={styles.recipientSectionTitle}>{t('createPreview.recipientSection')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 17 }}>
-                  {'Le prénom qui s\'affichera en tête du message reçu par ton contact.'}
+                  {'Le nom qui apparaîtra en haut du message, tel que ton contact le verra.'}
                 </Text>
                 {!recipientOpen && (
                   <Text style={styles.accordionBadge}>
-                    {recipientType === 'aucun' ? '🚫 Non affiché' : `Adressé à : ${recipientLabel ?? '—'}`}
+                    {recipientType === 'aucun' ? t('createPreview.recipientNone') : t('createPreview.recipientAddrTo', { name: recipientLabel ?? '—' })}
                   </Text>
                 )}
               </View>
@@ -2417,16 +2429,16 @@ export default function PreviewScreen() {
               <>
                 <View style={[styles.recipientIntroCard, { borderLeftColor: C.primary }]}>
                   <Text style={styles.recipientIntroText}>
-                    {"Choisis comment le nom du destinataire apparaîtra en haut de ta carte — prénom seul, prénom + nom, ou une appellation affectueuse à toi 💛"}
+                    {"Choisis comment ton contact sera nommé en haut du message : prénom seul, nom complet, un petit surnom, ou rien du tout 💛"}
                   </Text>
                 </View>
 
                 <View style={styles.recipientChipsRow}>
                   {([
                     { type: 'prenom'     as RecipientType, label: `Prénom — ${contactFirstName}`      },
-                    { type: 'prenom_nom' as RecipientType, label: `Complet — ${contactFullName}`      },
-                    { type: 'surnom'     as RecipientType, label: '✏️ Appellation libre'              },
-                    { type: 'aucun'      as RecipientType, label: '🚫 Ne pas afficher'               },
+                    { type: 'prenom_nom' as RecipientType, label: `Nom complet — ${contactFullName}`  },
+                    { type: 'surnom'     as RecipientType, label: t('createPreview.recipientNickname') },
+                    { type: 'aucun'      as RecipientType, label: t('createPreview.recipientHide')    },
                   ]).map((opt) => (
                     <TouchableOpacity
                       key={opt.type}
@@ -2446,7 +2458,7 @@ export default function PreviewScreen() {
                     style={styles.recipientInput}
                     value={recipientCustom}
                     onChangeText={setRecipientCustom}
-                    placeholder="Ex: Ma chérie, Mon pote, Tonton Michel..."
+                    placeholder={t('createPreview.recipientInputPlaceholder')}
                     placeholderTextColor={Colors.outlineVariant}
                     autoCapitalize="sentences"
                     returnKeyType="done"
@@ -2455,8 +2467,8 @@ export default function PreviewScreen() {
 
                 {recipientType !== 'aucun' && recipientLabel && (
                   <View style={styles.recipientPreview}>
-                    <Text style={styles.recipientPreviewLabel}>Aperçu :</Text>
-                    <Text style={[styles.recipientPreviewValue, { color: C.primary }]}>Pour {recipientLabel}</Text>
+                    <Text style={styles.recipientPreviewLabel}>{t('createPreview.previewLabelShort')}</Text>
+                    <Text style={[styles.recipientPreviewValue, { color: C.primary }]}>{t('createPreview.recipientPreviewValue', { name: recipientLabel })}</Text>
                   </View>
                 )}
               </>
@@ -2473,7 +2485,7 @@ export default function PreviewScreen() {
               activeOpacity={0.7}
             >
               <View style={[styles.accordionLeft, { gap: 4 }]}>
-                <Text style={[styles.sigSectionTitle, { color: '#7C3AED' }]}>👋 Le début du message</Text>
+                <Text style={[styles.sigSectionTitle, { color: '#7C3AED' }]}>{t('createPreview.openingSection')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 17 }}>
                   {'Les premiers mots donnent le ton avant même que ton proche ait lu la suite. "Bonjour Sophie" c\'est chaleureux. "Chère Sophie" c\'est touchant. "Coucou Sophie" c\'est complice. Choisis les mots qui vous ressemblent.'}
                 </Text>
@@ -2483,7 +2495,7 @@ export default function PreviewScreen() {
                   </Text>
                 )}
                 {!openingOpen && !openingFormula && (
-                  <Text style={[styles.accordionBadge, { color: Colors.onSurface, marginTop: 2 }]}>▸ Choisir une formule</Text>
+                  <Text style={[styles.accordionBadge, { color: Colors.onSurface, marginTop: 2 }]}>{t('createPreview.chooseFormula')}</Text>
                 )}
               </View>
               <Text style={[styles.accordionArrow, { color: '#7C3AED', marginTop: 2 }]}>{openingOpen ? '▾' : '▸'}</Text>
@@ -2497,7 +2509,7 @@ export default function PreviewScreen() {
                     activeOpacity={0.8}
                     style={[styles.sigChip, !openingFormula && styles.sigChipActive]}
                   >
-                    <Text style={[styles.sigChipLabel, !openingFormula && styles.sigChipLabelActive]}>Aucun</Text>
+                    <Text style={[styles.sigChipLabel, !openingFormula && styles.sigChipLabelActive]}>{t('createPreview.openingNone')}</Text>
                   </TouchableOpacity>
                   {OPENING_FORMULAS.map((f) => {
                     const displayed = resolveOpening(f.value).replace('{prénom}', contactFirstName);
@@ -2515,7 +2527,7 @@ export default function PreviewScreen() {
                 </View>
                 {openingFormula && (
                   <View style={[styles.sigPreview, { borderColor: '#7C3AED' + '40', marginTop: 12 }]}>
-                    <Text style={styles.sigPreviewLabel}>Aperçu :</Text>
+                    <Text style={styles.sigPreviewLabel}>{t('createPreview.previewLabelShort')}</Text>
                     <Text style={[styles.sigPreviewValue, { color: '#7C3AED' }]}>{resolveOpening(openingFormula).replace('{prénom}', contactFirstName)}</Text>
                   </View>
                 )}
@@ -2533,7 +2545,7 @@ export default function PreviewScreen() {
               activeOpacity={0.7}
             >
               <View style={[styles.accordionLeft, { gap: 4 }]}>
-                <Text style={[styles.sigSectionTitle, { color: '#5C8FA8' }]}>💌 La fin du message</Text>
+                <Text style={[styles.sigSectionTitle, { color: '#5C8FA8' }]}>{t('createPreview.closingSection')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 17 }}>
                   {'C\'est la petite phrase qui clôt un message avant la signature — "Bien à toi", "Cordialement", "Bisous"… Un détail qui change tout dans la façon dont ton message est reçu.'}
                 </Text>
@@ -2541,7 +2553,7 @@ export default function PreviewScreen() {
                   <Text style={[styles.accordionBadge, { backgroundColor: '#EFF6FF', color: '#5C8FA8', marginTop: 2 }]}>{closingFormula}</Text>
                 )}
                 {!closingOpen && !closingFormula && (
-                  <Text style={[styles.accordionBadge, { color: Colors.onSurface, marginTop: 2 }]}>▸ Choisir une formule</Text>
+                  <Text style={[styles.accordionBadge, { color: Colors.onSurface, marginTop: 2 }]}>{t('createPreview.chooseFormula')}</Text>
                 )}
               </View>
               <Text style={[styles.accordionArrow, { color: '#5C8FA8', marginTop: 2 }]}>{closingOpen ? '▾' : '▸'}</Text>
@@ -2558,7 +2570,7 @@ export default function PreviewScreen() {
                   activeOpacity={0.8}
                   style={[styles.sigChip, !closingFormula && styles.sigChipActive, { marginBottom: 10 }]}
                 >
-                  <Text style={[styles.sigChipLabel, !closingFormula && styles.sigChipLabelActive]}>Aucune</Text>
+                  <Text style={[styles.sigChipLabel, !closingFormula && styles.sigChipLabelActive]}>{t('createPreview.closingNoneLabel')}</Text>
                 </TouchableOpacity>
                 {CLOSING_GROUPS.map((group) => (
                   <View key={group} style={{ marginBottom: 10 }}>
@@ -2589,7 +2601,7 @@ export default function PreviewScreen() {
                 ))}
                 {closingFormula && (
                   <View style={[styles.sigPreview, { borderColor: '#5C8FA8' + '40' }]}>
-                    <Text style={styles.sigPreviewLabel}>Aperçu :</Text>
+                    <Text style={styles.sigPreviewLabel}>{t('createPreview.previewLabelShort')}</Text>
                     <Text style={[styles.sigPreviewValue, { color: '#5C8FA8' }]}>{closingFormula}</Text>
                   </View>
                 )}
@@ -2611,7 +2623,7 @@ export default function PreviewScreen() {
             >
               <View style={styles.accordionLeft}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Text style={styles.sigSectionTitle}>✍️ Ta signature</Text>
+                  <Text style={styles.sigSectionTitle}>{t('createPreview.signatureSection')}</Text>
                   <TouchableOpacity onPress={() => setSigHelpVisible(true)} style={styles.sigHelpBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
                     <Text style={styles.sigHelpBtnText}>ℹ️</Text>
                   </TouchableOpacity>
@@ -2619,10 +2631,10 @@ export default function PreviewScreen() {
                 {!sigOpen && (
                   <>
                     <Text style={styles.accordionBadge}>
-                      {computedSig ? `Par défaut, c'est : ${computedSig}.` : 'Personnalise ta signature'}
+                      {computedSig ? t('createPreview.signatureDefaultBadge', { name: computedSig }) : t('createPreview.signatureCustomize')}
                     </Text>
                     {!!computedSig && (
-                      <Text style={styles.accordionBadge}>Mais tu as d'autres options.</Text>
+                      <Text style={styles.accordionBadge}>{t('createPreview.signatureOtherOptions')}</Text>
                     )}
                   </>
                 )}
@@ -2645,7 +2657,7 @@ export default function PreviewScreen() {
                     onPress={() => handleSigTypeChange('none')}
                     activeOpacity={0.8}
                   >
-                    <Text style={[styles.sigChipLabel, sigType === 'none' && styles.sigChipLabelActive]}>Aucune signature</Text>
+                    <Text style={[styles.sigChipLabel, sigType === 'none' && styles.sigChipLabelActive]}>{t('createPreview.noSignature')}</Text>
                   </TouchableOpacity>
                   {(relation === 'family'
                     ? ([
@@ -2679,7 +2691,7 @@ export default function PreviewScreen() {
                     style={styles.sigInput}
                     value={sigCustom}
                     onChangeText={setSigCustom}
-                    placeholder="Ex: Tata Marie, Pépère, Ta grande sœur..."
+                    placeholder={t('createPreview.nicknameInput')}
                     placeholderTextColor={Colors.outlineVariant}
                     autoCapitalize="sentences"
                     returnKeyType="done"
@@ -2688,7 +2700,7 @@ export default function PreviewScreen() {
                 {/* Aperçu */}
                 {computedSig && (
                   <View style={styles.sigPreview}>
-                    <Text style={styles.sigPreviewLabel}>Aperçu :</Text>
+                    <Text style={styles.sigPreviewLabel}>{t('createPreview.previewLabelShort')}</Text>
                     <Text style={styles.sigPreviewValue}>{computedSig}</Text>
                   </View>
                 )}
@@ -2706,12 +2718,12 @@ export default function PreviewScreen() {
               activeOpacity={0.7}
             >
               <View style={[styles.accordionLeft, { gap: 4 }]}>
-                <Text style={[styles.sigSectionTitle, { color: '#92400E' }]}>😅 En retard ?</Text>
+                <Text style={[styles.sigSectionTitle, { color: '#92400E' }]}>{t('createPreview.latePSSection')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 17 }}>
                   {'Tu envoies ce message un peu en retard ? Choisis le ton de ton excuse et elle s\'ajoutera automatiquement sous ta signature. 💛'}
                 </Text>
                 {showLatePS && !latePSOpen && (
-                  <Text style={[styles.accordionBadge, { backgroundColor: '#FEF3C7', color: '#92400E' }]}>PS activé</Text>
+                  <Text style={[styles.accordionBadge, { backgroundColor: '#FEF3C7', color: '#92400E' }]}>{t('createPreview.latePSActivated')}</Text>
                 )}
               </View>
               <View style={styles.accordionRight}>
@@ -2722,7 +2734,7 @@ export default function PreviewScreen() {
               <View style={{ backgroundColor: '#FFFBEB', borderRadius: 14, padding: 14, gap: 12, borderWidth: 1, borderColor: '#FCD34D' }}>
                 <View style={{ height: 1, backgroundColor: '#FCD34D80' }} />
                 <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: '#78350F' }}>
-                  Choisis ton excuse :
+                  {t('createPreview.latePSChoose')}
                 </Text>
                 {LATE_PS_OPTIONS.map((opt, idx) => (
                   <TouchableOpacity
@@ -2749,7 +2761,7 @@ export default function PreviewScreen() {
                 <View style={{ height: 1, backgroundColor: '#FCD34D80' }} />
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 2 }}>
                   <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: '#78350F' }}>
-                    Ajouter ce PS à mon message
+                    {t('createPreview.latePSAddToMessage')}
                   </Text>
                   <Switch
                     value={showLatePS}
@@ -2773,8 +2785,8 @@ export default function PreviewScreen() {
               activeOpacity={0.7}
             >
               <View style={styles.accordionLeft}>
-                <Text style={styles.multiSectionTitle}>👥 Envoyer à plusieurs contacts</Text>
-                <Text style={styles.accordionSub}>Envoie le même message à plusieurs personnes en un clic</Text>
+                <Text style={styles.multiSectionTitle}>{t('createPreview.multiSection')}</Text>
+                <Text style={styles.accordionSub}>{t('createPreview.multiSub')}</Text>
                 {!multiOpen && extraContacts.length > 0 && (
                   <Text style={styles.accordionBadge}>+{extraContacts.length} contact{extraContacts.length > 1 ? 's' : ''}</Text>
                 )}
@@ -2795,7 +2807,7 @@ export default function PreviewScreen() {
                 {extraContacts.length > 0 && (
                   <View style={styles.multiSelected}>
                     <Text style={styles.multiSelectedLabel}>
-                      Destinataires sélectionnés ({extraContacts.length}) :
+                      {t('createPreview.multiSelectedLabel', { count: extraContacts.length })}
                     </Text>
                     <View style={styles.multiSelectedChips}>
                       {extraContacts.map((c) => (
@@ -2821,7 +2833,7 @@ export default function PreviewScreen() {
                     style={styles.multiSearchInput}
                     value={contactSearch}
                     onChangeText={setContactSearch}
-                    placeholder="Rechercher un contact..."
+                    placeholder={t('createPreview.multiSearchPlaceholder')}
                     placeholderTextColor={Colors.outlineVariant}
                   />
                   {contactSearch.length > 0 && (
@@ -2888,7 +2900,7 @@ export default function PreviewScreen() {
                   return (
                     <View style={styles.multiContactList}>
                       {humanList.length === 0 && petList.length === 0 && (
-                        <Text style={styles.multiNoResult}>Aucun contact trouvé</Text>
+                        <Text style={styles.multiNoResult}>{t('createPreview.multiNoResult')}</Text>
                       )}
                       {humanList.map(renderRow)}
                       {petList.length > 0 && (
@@ -2912,7 +2924,7 @@ export default function PreviewScreen() {
               <View style={[styles.multiProgressBar, { backgroundColor: C.primaryContainer }]}>
                 <ActivityIndicator size="small" color={C.primary} />
                 <Text style={[styles.multiProgressText, { color: C.primary }]}>
-                  Envoi {multiSendProgress.current}/{multiSendProgress.total}...
+                  {t('createPreview.multiSendProgress', { current: multiSendProgress.current, total: multiSendProgress.total })}
                 </Text>
               </View>
             )}
@@ -2928,10 +2940,10 @@ export default function PreviewScreen() {
               activeOpacity={0.7}
             >
               <View style={styles.accordionLeft}>
-                <Text style={styles.photoSectionTitle}>📷 Ajouter une photo</Text>
-                <Text style={styles.accordionSub}>Ta photo, ou une photo de ton choix, apparaît en signature — une touche personnelle qui fait la différence</Text>
+                <Text style={styles.photoSectionTitle}>{t('createPreview.photoSection')}</Text>
+                <Text style={styles.accordionSub}>{t('createPreview.photoSub')}</Text>
                 {!photoOpen && photoUri && (
-                  <Text style={styles.accordionBadge}>📸 Photo ajoutée</Text>
+                  <Text style={styles.accordionBadge}>{t('createPreview.photoAdded')}</Text>
                 )}
               </View>
               <View style={styles.accordionRight}>
@@ -2948,7 +2960,7 @@ export default function PreviewScreen() {
 
                 {/* Mode de placement */}
                 <View style={styles.photoModeRow}>
-                  {([{ id: 'under', label: '📝 Texte en dessous' }, { id: 'overlay', label: '🖼 Texte sur la photo' }] as const).map((m) => (
+                  {([{ id: 'under', label: t('createPreview.photoModeUnder') }, { id: 'overlay', label: t('createPreview.photoModeOverlay') }] as const).map((m) => (
                     <TouchableOpacity
                       key={m.id}
                       style={[styles.photoModeChip, photoMode === m.id && styles.photoModeChipActive]}
@@ -2977,19 +2989,19 @@ export default function PreviewScreen() {
                       </View>
                     )}
                     <TouchableOpacity style={styles.photoRemoveBtn} onPress={handleRemovePhoto}>
-                      <Text style={styles.photoRemoveBtnText}>🗑 Supprimer la photo</Text>
+                      <Text style={styles.photoRemoveBtnText}>{t('createPreview.photoRemove')}</Text>
                     </TouchableOpacity>
                   </View>
                 ) : (
                   <TouchableOpacity style={[styles.photoPickBtn, { borderColor: C.primary }]} onPress={handlePickPhoto} activeOpacity={0.8}>
                     <Text style={styles.photoPickBtnEmoji}>📷</Text>
-                    <Text style={[styles.photoPickBtnText, { color: C.primary }]}>Choisir une photo</Text>
+                    <Text style={[styles.photoPickBtnText, { color: C.primary }]}>{t('createPreview.photoChoose')}</Text>
                   </TouchableOpacity>
                 )}
                 {photoUploading && (
                   <View style={styles.photoUploadingRow}>
                     <ActivityIndicator size="small" color={C.primary} />
-                    <Text style={[styles.photoUploadingText, { color: C.primary }]}>Envoi de la photo...</Text>
+                    <Text style={[styles.photoUploadingText, { color: C.primary }]}>{t('createPreview.photoUploading')}</Text>
                   </View>
                 )}
               </>
@@ -3004,7 +3016,7 @@ export default function PreviewScreen() {
               style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
               onPress={handleSaveEdit}
             >
-              <Text style={styles.editValidateBtnText}>✅ Je valide mon message</Text>
+              <Text style={styles.editValidateBtnText}>{t('createPreview.validateMessage')}</Text>
             </TouchableOpacity>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: Colors.onSurfaceVariant, marginTop: 6, textAlign: 'center' }}>
               {'⚠️ Valide d\'abord ton message si tu veux générer le message vocal avec tes modifications'}
@@ -3047,21 +3059,21 @@ export default function PreviewScreen() {
                 <View style={styles.ttsBannerTextBlock}>
                   <Text style={styles.ttsBannerTitle}>
                     {tts.isReady
-                      ? 'Vocal prêt à partager !'
-                      : 'Transforme ton message en voix et partage le grâce à un lien'}
+                      ? t('createPreview.ttsVocalReady')
+                      : t('createPreview.ttsVocalCta')}
                   </Text>
                   <Text style={styles.ttsBannerSub}>
                     {tts.isReady
-                      ? 'Tes proches peuvent l\'écouter depuis n\'importe où 🎧'
-                      : 'Une attention unique — fais entendre ce que tu ressens 💛'}
+                      ? t('createPreview.ttsVocalReadySub')
+                      : t('createPreview.ttsVocalCtaSub')}
                   </Text>
                   <View style={styles.ttsBannerPill}>
                     <Text style={styles.ttsBannerPillText}>
                       {ttsOpen
-                        ? '▾ Réduire'
+                        ? t('createPreview.ttsReduce')
                         : tts.isReady
-                          ? '▸ Voir le vocal'
-                          : '▸ Créer le vocal'}
+                          ? t('createPreview.ttsSeeVoice')
+                          : t('createPreview.ttsCreateVoice')}
                     </Text>
                   </View>
                 </View>
@@ -3081,12 +3093,12 @@ export default function PreviewScreen() {
                 style={styles.ttsCancelBtn}
                 onPress={() =>
                   Alert.alert(
-                    'Annuler le message vocal ?',
-                    'Le fichier audio sera supprimé. Tu pourras en créer un nouveau si tu le souhaites.',
+                    t('createPreview.ttsCancelTitle'),
+                    t('createPreview.ttsCancelMsg'),
                     [
-                      { text: 'Non, garder', style: 'cancel' },
+                      { text: t('createPreview.ttsCancelNo'), style: 'cancel' },
                       {
-                        text: 'Oui, annuler',
+                        text: t('createPreview.ttsCancelYes'),
                         style: 'destructive',
                         onPress: () => {
                           tts.reset();
@@ -3098,7 +3110,7 @@ export default function PreviewScreen() {
                 }
                 activeOpacity={0.7}
               >
-                <Text style={styles.ttsCancelBtnText}>✕ Annuler ce message vocal</Text>
+                <Text style={styles.ttsCancelBtnText}>{t('createPreview.ttsCancelVoice')}</Text>
               </TouchableOpacity>
             )}
 
@@ -3120,7 +3132,7 @@ export default function PreviewScreen() {
 
                 {/* Sélecteur de voix */}
                 <View style={{ gap: 8 }}>
-                  <Text style={styles.ttsPickerLabel}>🎤 Choisis ta voix :</Text>
+                  <Text style={styles.ttsPickerLabel}>{t('createPreview.ttsChooseVoice')}</Text>
                   <View style={styles.ttsVoicesRow}>
                     {TTS_VOICES.map((v) => (
                       <TouchableOpacity
@@ -3143,7 +3155,7 @@ export default function PreviewScreen() {
 
                 {/* Sélecteur fond sonore */}
                 <View style={{ gap: 8 }}>
-                  <Text style={styles.ttsPickerLabel}>🎵 Choisis ton fond sonore :</Text>
+                  <Text style={styles.ttsPickerLabel}>{t('createPreview.ttsChooseBgMusic')}</Text>
                   <View style={styles.ttsVoicesRow}>
                     {TTS_BG_MUSIC.map((m) => (
                       <TouchableOpacity
@@ -3242,7 +3254,7 @@ export default function PreviewScreen() {
                       ) : (
                         <>
                           <Text style={{ fontSize: 22 }}>🎙️</Text>
-                          <Text style={styles.ttsGenerateHeroText}>Transformer en vocal</Text>
+                          <Text style={styles.ttsGenerateHeroText}>{t('createPreview.ttsTransformBtn')}</Text>
                           <Text style={{ fontSize: 20 }}>🎧</Text>
                         </>
                       )}
@@ -3253,9 +3265,9 @@ export default function PreviewScreen() {
                 {/* Erreur */}
                 {tts.isFailed && (
                   <View style={styles.ttsErrorCard}>
-                    <Text style={styles.ttsErrorText}>⚠️ {tts.error ?? 'La génération a échoué.'}</Text>
+                    <Text style={styles.ttsErrorText}>⚠️ {tts.error ?? t('createPreview.ttsError')}</Text>
                     <TouchableOpacity onPress={() => tts.reset()}>
-                      <Text style={[styles.ttsErrorRetry, { color: C.primary }]}>↺ Réessayer</Text>
+                      <Text style={[styles.ttsErrorRetry, { color: C.primary }]}>{t('createPreview.ttsRetry')}</Text>
                     </TouchableOpacity>
                   </View>
                 )}
@@ -3277,7 +3289,7 @@ export default function PreviewScreen() {
                         }}
                         activeOpacity={0.8}
                       >
-                        <Text style={styles.ttsPreviewFullBtnText}>🎵 Écouter avec le fond sonore →</Text>
+                        <Text style={styles.ttsPreviewFullBtnText}>{t('createPreview.ttsListenWithBg')}</Text>
                       </TouchableOpacity>
                     )}
                     <TouchableOpacity
@@ -3300,7 +3312,7 @@ export default function PreviewScreen() {
                         style={styles.ttsShareHeroGradient}
                       >
                         <Text style={{ fontSize: 20 }}>📲</Text>
-                        <Text style={styles.ttsShareHeroText}>Partager le message vocal</Text>
+                        <Text style={styles.ttsShareHeroText}>{t('createPreview.ttsShareBtn')}</Text>
                       </LinearGradient>
                     </TouchableOpacity>
                     <TouchableOpacity
@@ -3308,7 +3320,7 @@ export default function PreviewScreen() {
                       onPress={() => tts.reset()}
                       activeOpacity={0.8}
                     >
-                      <Text style={[styles.ttsRegenBtnText, { color: C.primary }]}>↺ Changer de voix</Text>
+                      <Text style={[styles.ttsRegenBtnText, { color: C.primary }]}>{t('createPreview.ttsChangeVoice')}</Text>
                     </TouchableOpacity>
                   </>
                 )}
@@ -3336,7 +3348,7 @@ export default function PreviewScreen() {
               </View>
               <View style={styles.morseBannerTextBlock}>
                 <Text style={styles.morseBannerTitle}>
-                  Mode Morse{morseMode ? ' — ACTIVÉ 😄' : ''}
+                  {morseMode ? t('createPreview.morseModeActive') : t('createPreview.morseModeTitle')}
                 </Text>
                 <Text style={styles.morseBannerSub}>
                   {morseMode
@@ -3346,7 +3358,7 @@ export default function PreviewScreen() {
                 <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
                   <View style={styles.morseBannerPill}>
                     <Text style={styles.morseBannerPillText}>
-                      {morseMode ? '✓ Activé — Appuie pour désactiver' : '👆 Appuie ici pour activer'}
+                      {morseMode ? t('createPreview.morseDeactivate') : t('createPreview.morseActivate')}
                     </Text>
                   </View>
                   <TouchableOpacity
@@ -3359,7 +3371,7 @@ export default function PreviewScreen() {
                     activeOpacity={0.8}
                     style={styles.morseBannerPill}
                   >
-                    <Text style={styles.morseBannerPillText}>🔊 Écouter un exemple</Text>
+                    <Text style={styles.morseBannerPillText}>{t('createPreview.morseListenExample')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -3370,10 +3382,13 @@ export default function PreviewScreen() {
         {/* ── Prêt + Boutons action ────────────────────── */}
         {!isEditing && (
           <>
-            <Text style={styles.readyTitle}>Ton message est prêt ! 🎉</Text>
+            <Text style={styles.readyTitle}>{t('createPreview.readyTitle')}</Text>
+            {!messageValidated && (
+              <Text style={styles.readySub}>{t('createPreview.readyValidateSub')}</Text>
+            )}
 
             {/* Régénérer avec l'IA */}
-            {!isManualMode.current && (
+            {!isManualMode.current && !messageValidated && (
               <TouchableOpacity
                 style={[styles.regenBtn, isPending && { opacity: 0.5 }]}
                 onPress={handleRegenerate}
@@ -3381,16 +3396,35 @@ export default function PreviewScreen() {
                 activeOpacity={0.85}
               >
                 <Text style={styles.regenBtnText}>
-                  {isPending ? '⏳ Génération en cours...' : '↺ Générer une nouvelle version avec l\'IA'}
+                  {isPending ? t('createPreview.regenPending') : t('createPreview.regenBtn')}
                 </Text>
               </TouchableOpacity>
+            )}
+
+            {/* Valider le message */}
+            {!messageValidated ? (
+              <View style={{ alignItems: 'center', marginTop: Spacing[4] }}>
+                <TouchableOpacity
+                  style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
+                  onPress={() => { setMessageValidated(true); setValidatedPopupVisible(true); }}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.editValidateBtnText}>{t('createPreview.readyValidateBtn')}</Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <View style={{ alignItems: 'center', marginTop: Spacing[4] }}>
+                <View style={{ borderRadius: Radii.full, backgroundColor: '#DCFCE7', borderWidth: 1.5, borderColor: '#22C55E', paddingVertical: 8, paddingHorizontal: 18 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#15803D' }}>{t('createPreview.messageValidatedBadge')}</Text>
+                </View>
+              </View>
             )}
 
           </>
         )}
 
         {/* ── Bandeau "comment envoyer" ─────────────────── */}
-        {!isEditing && (
+        {!isEditing && messageValidated && (
           <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[6] }}>
             <View style={{ borderRadius: 18, backgroundColor: '#E53935', paddingVertical: 16, paddingHorizontal: 20, alignItems: 'center', gap: 5 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -3402,42 +3436,44 @@ export default function PreviewScreen() {
                 </Text>
               </View>
               <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: 13, color: 'rgba(255,255,255,0.88)', textAlign: 'center' }}>
-                {'Choisis ton canal ci-dessous — WhatsApp, SMS, e-mail…'}
+                {t('createPreview.sendChannelHint')}
               </Text>
             </View>
           </View>
         )}
 
         {/* ── Envoi ────────────────────────────────────── */}
-        <View style={[styles.shareGrid, { marginTop: Spacing[6] }]}>
-          {SHARE_CHANNELS.map((ch) => (
+        {!isEditing && messageValidated && (
+          <View style={[styles.shareGrid, { marginTop: Spacing[6] }]}>
+            {SHARE_CHANNELS.map((ch) => (
+              <TouchableOpacity
+                key={ch.id}
+                style={[styles.shareBtn, sending && { opacity: 0.5 }]}
+                onPress={() => (ch as any).info && ch.id === 'copy' ? setCopyHelpVisible(true) : handleShare(ch.id)}
+                disabled={sending}
+                activeOpacity={0.8}
+              >
+                <View style={[styles.shareIcon, { backgroundColor: ch.color + '18', borderColor: ch.color + '60' }]}>
+                  <Text style={styles.shareEmoji}>{ch.emoji}</Text>
+                </View>
+                <Text style={[styles.shareLabel, { color: ch.color }]}>{ch.label}</Text>
+                {(ch as any).sub && <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 9, color: Colors.onSurfaceVariant, textAlign: 'center' }}>{(ch as any).sub}</Text>}
+              </TouchableOpacity>
+            ))}
             <TouchableOpacity
-              key={ch.id}
               style={[styles.shareBtn, sending && { opacity: 0.5 }]}
-              onPress={() => (ch as any).info && ch.id === 'copy' ? setCopyHelpVisible(true) : handleShare(ch.id)}
+              onPress={() => setImageHelpVisible(true)}
               disabled={sending}
               activeOpacity={0.8}
             >
-              <View style={[styles.shareIcon, { backgroundColor: ch.color + '18', borderColor: ch.color + '60' }]}>
-                <Text style={styles.shareEmoji}>{ch.emoji}</Text>
+              <View style={[styles.shareIcon, { backgroundColor: '#6366F118', borderColor: '#6366F160' }]}>
+                <Text style={styles.shareEmoji}>🖼️</Text>
               </View>
-              <Text style={[styles.shareLabel, { color: ch.color }]}>{ch.label}</Text>
-              {(ch as any).sub && <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 9, color: Colors.onSurfaceVariant, textAlign: 'center' }}>{(ch as any).sub}</Text>}
+              <Text style={[styles.shareLabel, { color: '#6366F1' }]}>Image</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 9, color: Colors.onSurfaceVariant, textAlign: 'center' }}>{'Insta, Snap,\ngalerie…'}</Text>
             </TouchableOpacity>
-          ))}
-          <TouchableOpacity
-            style={[styles.shareBtn, sending && { opacity: 0.5 }]}
-            onPress={() => setImageHelpVisible(true)}
-            disabled={sending}
-            activeOpacity={0.8}
-          >
-            <View style={[styles.shareIcon, { backgroundColor: '#6366F118', borderColor: '#6366F160' }]}>
-              <Text style={styles.shareEmoji}>🖼️</Text>
-            </View>
-            <Text style={[styles.shareLabel, { color: '#6366F1' }]}>Image</Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 9, color: Colors.onSurfaceVariant, textAlign: 'center' }}>{'Insta, Snap,\ngalerie…'}</Text>
-          </TouchableOpacity>
-        </View>
+          </View>
+        )}
 
         {/* ── Co-signature de groupe ───────────────────── */}
         {savedMessageId && (
@@ -3449,11 +3485,11 @@ export default function PreviewScreen() {
           >
             <Text style={styles.groupSignEmoji}>👥</Text>
             <View style={{ flex: 1 }}>
-              <Text style={styles.groupSignTitle}>Inviter à co-signer</Text>
+              <Text style={styles.groupSignTitle}>{t('createPreview.coSignBtn')}</Text>
               <Text style={styles.groupSignSub}>
                 {existingGroup && existingGroup.signatures && existingGroup.signatures.length > 0
-                  ? `${existingGroup.signatures.length} signature${existingGroup.signatures.length > 1 ? 's' : ''} — ${formatSigners(existingGroup.signatures)}`
-                  : 'Partager un lien pour co-signer "De la part de nous tous"'}
+                  ? t('createPreview.coSignSubCount', { count: existingGroup.signatures.length, names: formatSigners(existingGroup.signatures) })
+                  : t('createPreview.coSignSub')}
               </Text>
             </View>
             <Text style={[styles.groupSignArrow, { color: C.primary }]}>›</Text>
@@ -3471,8 +3507,8 @@ export default function PreviewScreen() {
           >
             <Text style={styles.reactionsBtnEmoji}>🎉</Text>
             <View style={{ flex: 1 }}>
-              <Text style={styles.reactionsBtnTitle}>Voir les réactions reçues</Text>
-              <Text style={styles.reactionsBtnSub}>Tes proches peuvent réagir via le lien partagé</Text>
+              <Text style={styles.reactionsBtnTitle}>{t('createPreview.reactionsBtn')}</Text>
+              <Text style={styles.reactionsBtnSub}>{t('createPreview.reactionsSub')}</Text>
             </View>
             <Text style={[styles.reactionsBtnArrow, { color: C.primary }]}>›</Text>
           </TouchableOpacity>
@@ -3486,13 +3522,13 @@ export default function PreviewScreen() {
       <Modal visible={!!ideasFullPreview} transparent animationType="slide" onRequestClose={() => setIdeasFullPreview(null)}>
         <TouchableOpacity style={styles.ideasFullOverlay} activeOpacity={1} onPress={() => setIdeasFullPreview(null)}>
           <TouchableOpacity activeOpacity={1} style={styles.ideasFullCard}>
-            <Text style={styles.ideasFullTitle}>📄 Aperçu du modèle</Text>
+            <Text style={styles.ideasFullTitle}>{t('createPreview.ideasModalTitle')}</Text>
             <ScrollView style={styles.ideasFullScroll} showsVerticalScrollIndicator={false}>
               <Text style={styles.ideasFullText}>{ideasFullPreview?.display ?? ''}</Text>
             </ScrollView>
             <View style={styles.ideasFullActions}>
               <TouchableOpacity style={styles.ideasFullCancelBtn} onPress={() => setIdeasFullPreview(null)}>
-                <Text style={styles.ideasFullCancelText}>Fermer</Text>
+                <Text style={styles.ideasFullCancelText}>{t('createPreview.modalClose')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.ideasFullUseBtn, { backgroundColor: C.primary }]}
@@ -3502,7 +3538,7 @@ export default function PreviewScreen() {
                   applyIdeasTemplate(ideasFullPreview.raw);
                 }}
               >
-                <Text style={styles.ideasFullUseBtnText}>✉️ Utiliser ce modèle</Text>
+                <Text style={styles.ideasFullUseBtnText}>{t('createPreview.ideasUseTemplate')}</Text>
               </TouchableOpacity>
             </View>
           </TouchableOpacity>
@@ -3514,9 +3550,9 @@ export default function PreviewScreen() {
         <TouchableOpacity style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' }} activeOpacity={1} onPress={() => setFontPickerVisible(false)} />
         <View style={{ backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: 32, maxHeight: '80%', position: 'absolute', bottom: 0, left: 0, right: 0 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: Colors.outlineVariant }}>
-            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 17, color: Colors.onSurface }}>✍️ Choisir une police</Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 17, color: Colors.onSurface }}>{t('createPreview.fontPickerTitle')}</Text>
             <TouchableOpacity onPress={() => setFontPickerVisible(false)}>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant }}>Fermer ✕</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant }}>{t('createPreview.modalCloseX')}</Text>
             </TouchableOpacity>
           </View>
           {(() => {
@@ -3549,14 +3585,31 @@ export default function PreviewScreen() {
         </View>
       </Modal>
 
+      {/* Modal — Message validé */}
+      <Modal visible={validatedPopupVisible} transparent animationType="fade" onRequestClose={() => setValidatedPopupVisible(false)}>
+        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setValidatedPopupVisible(false)}>
+          <View style={styles.helpModalCard}>
+            <View style={styles.helpModalHeader}>
+              <Text style={styles.helpModalTitle}>{t('createPreview.messageValidatedPopupTitle')}</Text>
+              <TouchableOpacity onPress={() => setValidatedPopupVisible(false)}>
+                <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
+              </TouchableOpacity>
+            </View>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurface, lineHeight: 20, textAlign: 'center' }}>
+              {t('createPreview.messageValidatedPopupBody')}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
       {/* Modal — Copier */}
       <Modal visible={copyHelpVisible} transparent animationType="fade" onRequestClose={() => setCopyHelpVisible(false)}>
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setCopyHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>📋 Copier le message</Text>
+              <Text style={styles.helpModalTitle}>{t('createPreview.copyModalTitle')}</Text>
               <TouchableOpacity onPress={() => setCopyHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurface, lineHeight: 20, marginBottom: 20 }}>
@@ -3566,7 +3619,7 @@ export default function PreviewScreen() {
               style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
               onPress={() => { setCopyHelpVisible(false); handleShare('copy'); }}
             >
-              <Text style={styles.editValidateBtnText}>📋 Copier maintenant</Text>
+              <Text style={styles.editValidateBtnText}>{t('createPreview.copyNowBtn')}</Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>
@@ -3577,9 +3630,9 @@ export default function PreviewScreen() {
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setImageHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>🖼️ Envoyer en image</Text>
+              <Text style={styles.helpModalTitle}>{t('createPreview.imageModalTitle')}</Text>
               <TouchableOpacity onPress={() => setImageHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurface, lineHeight: 20, marginBottom: 20 }}>
@@ -3589,7 +3642,7 @@ export default function PreviewScreen() {
               style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
               onPress={async () => { setImageHelpVisible(false); setSending(true); const ok = await captureAndShare(); setSending(false); if (!ok) Alert.alert('Erreur', 'Impossible de capturer l\'image.'); }}
             >
-              <Text style={styles.editValidateBtnText}>🖼️ Créer et partager l'image</Text>
+              <Text style={styles.editValidateBtnText}>{t('createPreview.imageCreateBtn')}</Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>
@@ -3600,9 +3653,9 @@ export default function PreviewScreen() {
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setWritingHelpVisible(false)}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne le style d'écriture ? ✍️</Text>
+              <Text style={styles.helpModalTitle}>{t('createPreview.writingHelpTitle')}</Text>
               <TouchableOpacity onPress={() => setWritingHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
             <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
@@ -3632,9 +3685,9 @@ export default function PreviewScreen() {
         >
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne le message vocal ? 🎙️🎭</Text>
+              <Text style={styles.helpModalTitle}>{t('createPreview.ttsHelpTitle')}</Text>
               <TouchableOpacity onPress={() => setTtsHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
             <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
@@ -3667,9 +3720,9 @@ export default function PreviewScreen() {
         >
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne la signature personnalisée ? ✍️</Text>
+              <Text style={styles.helpModalTitle}>{t('createPreview.sigHelpTitle')}</Text>
               <TouchableOpacity onPress={() => setSigHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
             <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
@@ -3694,7 +3747,7 @@ export default function PreviewScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
 
   topbar: {
     flexDirection: 'row',

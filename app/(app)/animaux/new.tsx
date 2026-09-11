@@ -16,6 +16,10 @@ import { useColors } from '../../../src/hooks/useColors';
 import { Avatar } from '../../../src/components/ui/Avatar';
 import type { Contact } from '../../../src/types/models';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { useTranslation } from 'react-i18next';
+
+const toTagKey = (tag: string): string =>
+  tag.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[-\s]+/g, '_').toLowerCase();
 
 // ── Types d'animaux ───────────────────────────────────────────────────────────
 const PET_TYPES: { value: string; emoji: string; label: string }[] = [
@@ -54,6 +58,7 @@ function tagsForSpecies(species: string | null): string[] {
 }
 
 export default function NewPetScreen() {
+  const { t, i18n } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -95,7 +100,7 @@ export default function NewPetScreen() {
     );
 
   const petEmoji = PET_TYPES.find((p) => p.value === species)?.emoji ?? '🐾';
-  const displayName = name.trim() || 'ton animal';
+  const displayName = name.trim() || t('animauxNew.animalPlaceholder');
 
   const filteredContacts = useMemo(() => {
     const q = ownerSearch.toLowerCase().trim();
@@ -112,11 +117,11 @@ export default function NewPetScreen() {
     };
     setErrors(newErrors);
     if (Object.values(newErrors).some(Boolean)) {
-      Alert.alert('Champs obligatoires', 'Merci de renseigner les champs indiqués en rouge avant de continuer.');
+      Alert.alert(t('animauxNew.errRequiredTitle'), t('animauxNew.errRequiredMsg'));
       return;
     }
     if (!user) {
-      Alert.alert('Erreur', 'Utilisateur non connecté.');
+      Alert.alert(t('common.error'), t('animauxNew.errNotConnected'));
       return;
     }
     setSaving(true);
@@ -149,7 +154,7 @@ export default function NewPetScreen() {
         (err as { message?: string })?.message ??
         JSON.stringify(err) ??
         'Erreur inconnue';
-      Alert.alert('Erreur sauvegarde', msg);
+      Alert.alert(t('animauxNew.errSaveTitle'), msg);
     } finally {
       setSaving(false);
     }
@@ -160,9 +165,9 @@ export default function NewPetScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{isMyPet ? 'Mon animal 🐾' : 'Nouvel animal 🐾'}</Text>
+        <Text style={styles.headerTitle}>{isMyPet ? t('animauxNew.headerMy') : t('animauxNew.headerNew')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -173,20 +178,20 @@ export default function NewPetScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* ── Nom ──────────────────────────────────────── */}
-        <Text style={styles.label}>Nom {petEmoji} <Text style={{ color: Colors.error }}>*</Text></Text>
+        <Text style={styles.label}>{t('animauxNew.nameLabel', { emoji: petEmoji })} <Text style={{ color: Colors.error }}>*</Text></Text>
         <TextInput
           style={[styles.input, { borderColor: errors.name ? Colors.error : name ? C.primary : Colors.surfaceContainerHighest }]}
-          placeholder="Ex : Rex, Luna, Micio…"
+          placeholder={t('animauxNew.namePlaceholder')}
           placeholderTextColor={Colors.onSurfaceVariant}
           value={name}
           onChangeText={(v) => { setName(v); if (v.trim()) setErrors((e) => ({ ...e, name: false })); }}
           autoCapitalize="words"
         />
-        {errors.name && <Text style={styles.errorMsg}>⚠ Le nom est obligatoire</Text>}
+        {errors.name && <Text style={styles.errorMsg}>{t('animauxNew.nameError')}</Text>}
 
         {/* ── Type d'animal ─────────────────────────────── */}
-        <Text style={styles.label}>Type d'animal <Text style={{ color: Colors.error }}>*</Text></Text>
-        {errors.species && <Text style={styles.errorMsg}>⚠ Choisis le type d'animal</Text>}
+        <Text style={styles.label}>{t('animauxNew.speciesLabel')} <Text style={{ color: Colors.error }}>*</Text></Text>
+        {errors.species && <Text style={styles.errorMsg}>{t('animauxNew.speciesError')}</Text>}
         <View style={[styles.chipGrid, errors.species && { borderWidth: 1.5, borderColor: Colors.error, borderRadius: Radii.lg, padding: 8 }]}>
           {PET_TYPES.map((p) => {
             const active = species === p.value;
@@ -199,7 +204,7 @@ export default function NewPetScreen() {
               >
                 <Text style={styles.typeChipEmoji}>{p.emoji}</Text>
                 <Text style={[styles.typeChipLabel, active && { color: C.primary, fontFamily: 'BeVietnamPro_700Bold' }]}>
-                  {p.label}
+                  {t(`animauxNew.speciesLabels.${p.value}`)}
                 </Text>
               </TouchableOpacity>
             );
@@ -209,7 +214,7 @@ export default function NewPetScreen() {
         {/* ── Races (chien ou chat) ─────────────────────── */}
         {(species === 'chien' || species === 'chat') && (
           <View style={styles.breedSection}>
-            <Text style={styles.label}>{species === 'chien' ? 'Race 🐶' : 'Race 🐱'}</Text>
+            <Text style={styles.label}>{species === 'chien' ? t('animauxNew.breedDog') : t('animauxNew.breedCat')}</Text>
             <View style={styles.breedGrid}>
               {(species === 'chien' ? DOG_BREEDS : CAT_BREEDS).map((b) => (
                 <TouchableOpacity
@@ -228,8 +233,8 @@ export default function NewPetScreen() {
         )}
 
         {/* ── Genre ─────────────────────────────────────── */}
-        <Text style={styles.label}>Genre <Text style={{ color: Colors.error }}>*</Text></Text>
-        {errors.gender && <Text style={styles.errorMsg}>⚠ Le genre est obligatoire</Text>}
+        <Text style={styles.label}>{t('animauxNew.genderLabel')} <Text style={{ color: Colors.error }}>*</Text></Text>
+        {errors.gender && <Text style={styles.errorMsg}>{t('animauxNew.genderError')}</Text>}
         <View style={[styles.genderRow, errors.gender && { borderWidth: 1.5, borderColor: Colors.error, borderRadius: Radii.lg, padding: 8 }]}>
           {([
             { value: 'male',   label: '♂ Mâle',    emoji: '🔵' },
@@ -245,7 +250,7 @@ export default function NewPetScreen() {
               >
                 <Text style={styles.genderEmoji}>{g.emoji}</Text>
                 <Text style={[styles.genderLabel, active && { color: C.primary, fontFamily: 'BeVietnamPro_700Bold' }]}>
-                  {g.label}
+                  {g.value === 'male' ? t('animauxNew.genderMale') : t('animauxNew.genderFemale')}
                 </Text>
               </TouchableOpacity>
             );
@@ -253,7 +258,7 @@ export default function NewPetScreen() {
         </View>
 
         {/* ── Date de naissance ─────────────────────────── */}
-        <Text style={styles.label}>Date de naissance (optionnel)</Text>
+        <Text style={styles.label}>{t('animauxNew.birthdayLabel')}</Text>
         <TouchableOpacity
           style={[styles.dateBtn, { borderColor: birthday ? C.primary : Colors.surfaceContainerHighest }]}
           onPress={() => setShowDatePicker(true)}
@@ -261,8 +266,8 @@ export default function NewPetScreen() {
         >
           <Text style={[styles.dateBtnText, !birthday && { color: Colors.onSurfaceVariant }]}>
             {birthday
-              ? birthday.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-              : 'Choisir une date…'}
+              ? birthday.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
+              : t('animauxNew.birthdayPlaceholder')}
           </Text>
           <Text style={styles.dateBtnIcon}>📅</Text>
         </TouchableOpacity>
@@ -283,16 +288,15 @@ export default function NewPetScreen() {
             style={[styles.dateConfirmBtn, { backgroundColor: C.primary }]}
             onPress={() => setShowDatePicker(false)}
           >
-            <Text style={styles.dateConfirmBtnText}>Confirmer</Text>
+            <Text style={styles.dateConfirmBtnText}>{t('common.confirm')}</Text>
           </TouchableOpacity>
         )}
 
         {/* ── Caractère ─────────────────────────────────── */}
         <Text style={styles.label}>
-          Caractère de l'animal
-          {species === 'chien' ? ' 🐶' : species === 'chat' ? ' 🐱' : ' 🐾'}
+          {t('animauxNew.personalityLabel', { emoji: species === 'chien' ? '🐶' : species === 'chat' ? '🐱' : '🐾' })}
         </Text>
-        <Text style={styles.subLabel}>Plusieurs choix possibles</Text>
+        <Text style={styles.subLabel}>{t('animauxNew.personalityMultiple')}</Text>
         <View style={styles.chipGrid}>
           {availableTags.map((tag) => {
             const active = personalityTags.includes(tag);
@@ -304,7 +308,7 @@ export default function NewPetScreen() {
                 activeOpacity={0.8}
               >
                 <Text style={[styles.tagChipText, active && { color: C.primary, fontFamily: 'BeVietnamPro_700Bold' }]}>
-                  {tag}
+                  {t(`animauxNew.tags.${toTagKey(tag)}`)}
                 </Text>
               </TouchableOpacity>
             );
@@ -318,7 +322,7 @@ export default function NewPetScreen() {
             <View style={{ backgroundColor: C.primaryContainer, borderRadius: Radii.lg, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <Text style={{ fontSize: 22 }}>🐾</Text>
               <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary, lineHeight: 20 }}>
-                {'Cet animal sera ajouté à votre profil — il pourra ensuite écrire à vos contacts pour leurs occasions 💛'}
+                {t('animauxNew.myPetInfo')}
               </Text>
             </View>
             <TouchableOpacity
@@ -327,13 +331,13 @@ export default function NewPetScreen() {
               style={{ alignSelf: 'flex-start' }}
             >
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, textDecorationLine: 'underline' }}>
-                Ce n'est pas mon animal → assigner à un contact
+                {t('animauxNew.notMyPet')}
               </Text>
             </TouchableOpacity>
           </View>
         ) : (
           <>
-            <Text style={styles.label}>À qui appartient cet animal ? 👤 <Text style={{ color: Colors.error }}>*</Text></Text>
+            <Text style={styles.label}>{t('animauxNew.ownerLabel')} <Text style={{ color: Colors.error }}>*</Text></Text>
 
             {/* Bouton "C'est mon animal" */}
             <TouchableOpacity
@@ -344,10 +348,10 @@ export default function NewPetScreen() {
               <Text style={{ fontSize: 22 }}>🙋</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.primary }}>
-                  C'est mon animal
+                  {t('animauxNew.myPetTitle')}
                 </Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: C.primary, opacity: 0.8, marginTop: 2 }}>
-                  Il pourra écrire à mes contacts depuis l'appli
+                  {t('animauxNew.myPetDesc')}
                 </Text>
               </View>
               <Text style={{ fontSize: 18, color: C.primary }}>›</Text>
@@ -356,19 +360,19 @@ export default function NewPetScreen() {
             <Text style={[styles.subLabel, { textAlign: 'center', marginVertical: 4 }]}>— ou —</Text>
 
             <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginBottom: -4 }}>
-              Cet animal appartient à un de mes contacts
+              {t('animauxNew.ownerContactLabel')}
             </Text>
             <Text style={styles.subLabel}>
-              Cette info permettra de relier l'animal à son maître ou sa maîtresse.
+              {t('animauxNew.ownerContactDesc')}
             </Text>
-            {errors.owner && <Text style={styles.errorMsg}>⚠ Relie cet animal à un contact ou choisis "C'est mon animal"</Text>}
+            {errors.owner && <Text style={styles.errorMsg}>{t('animauxNew.ownerError')}</Text>}
 
             {ownerContact ? (
               <View style={[styles.ownerCard, { borderColor: C.primary }]}>
                 <Avatar uri={ownerContact.avatar_url} name={ownerContact.name} size="sm" />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.ownerName}>{ownerContact.name}</Text>
-                  <Text style={styles.ownerSub}>Contact sélectionné</Text>
+                  <Text style={styles.ownerSub}>{t('animauxNew.ownerSelected')}</Text>
                 </View>
                 <TouchableOpacity onPress={() => setOwnerContact(null)} style={styles.ownerRemoveBtn}>
                   <Text style={[styles.ownerRemoveText, { color: Colors.error }]}>✕</Text>
@@ -381,7 +385,7 @@ export default function NewPetScreen() {
                 activeOpacity={0.8}
               >
                 <Text style={[styles.ownerPickerBtnText, { color: errors.owner ? Colors.error : C.primary }]}>
-                  {showOwnerPicker ? '▲ Fermer la liste' : '👥 Choisir parmi mes contacts'}
+                  {showOwnerPicker ? t('animauxNew.ownerCloseBtn') : t('animauxNew.ownerOpenBtn')}
                 </Text>
               </TouchableOpacity>
             )}
@@ -390,7 +394,7 @@ export default function NewPetScreen() {
               <View style={styles.ownerPickerBox}>
                 <TextInput
                   style={[styles.ownerSearchInput, { borderColor: C.primaryContainer }]}
-                  placeholder="Rechercher…"
+                  placeholder={t('animauxNew.searchPlaceholder')}
                   placeholderTextColor={Colors.onSurfaceVariant}
                   value={ownerSearch}
                   onChangeText={setOwnerSearch}
@@ -418,7 +422,7 @@ export default function NewPetScreen() {
                   activeOpacity={0.8}
                 >
                   <Text style={[styles.ownerNewContactText, { color: C.primary }]}>
-                    + Créer une nouvelle fiche contact
+                    {t('animauxNew.newContactBtn')}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -428,7 +432,7 @@ export default function NewPetScreen() {
 
         {/* ── Bouton Enregistrer ────────────────────────── */}
         <Button3D
-          label={saving ? 'Enregistrement...' : `Enregistrer ${petEmoji}`}
+          label={saving ? t('animauxNew.savingBtn') : t('animauxNew.saveBtn', { emoji: petEmoji })}
           onPress={handleSave}
           fullWidth
           size="lg"
@@ -442,7 +446,7 @@ export default function NewPetScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     header: {
       flexDirection: 'row', alignItems: 'center',
       paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: 8,

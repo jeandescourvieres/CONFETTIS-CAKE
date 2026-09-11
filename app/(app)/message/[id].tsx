@@ -224,7 +224,7 @@ export default function MessageDetailScreen() {
     : [message.content];
 
   const date = new Date(message.created_at);
-  const dateLabel = date.toLocaleDateString('fr-FR', {
+  const dateLabel = date.toLocaleDateString(i18n.language, {
     weekday: 'long', day: 'numeric', month: 'long',
   });
 
@@ -385,7 +385,7 @@ export default function MessageDetailScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   loadingCenter: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   loadingText: {
     fontFamily: 'BeVietnamPro_400Regular',

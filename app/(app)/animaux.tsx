@@ -2,75 +2,71 @@ import React, { useMemo } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useContacts } from '../../src/hooks/useContacts';
 import { BackHeader } from '../../src/components/ui/BackHeader';
 
-const PET_TYPE_LABEL: Record<string, string> = {
-  chien:        '🐶 Chien',
-  chat:         '🐱 Chat',
-  lapin:        '🐰 Lapin',
-  perroquet:    '🦜 Perroquet',
-  hamster:      '🐹 Hamster',
-  poisson:      '🐠 Poisson',
-  cheval:       '🐴 Cheval',
-  oiseau:       '🐦 Oiseau',
-  cochon_d_inde:'🐹 Cochon d\'Inde',
-  souris:       '🐭 Souris',
-  tortue:       '🐢 Tortue',
-  autre:        '🐾 Animal',
-};
-
 export default function AnimauxScreen() {
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { data: contacts = [] } = useContacts();
+
+  const PET_TYPE_LABEL: Record<string, string> = {
+    chien:        t('animaux.petTypes.chien'),
+    chat:         t('animaux.petTypes.chat'),
+    lapin:        t('animaux.petTypes.lapin'),
+    perroquet:    t('animaux.petTypes.perroquet'),
+    hamster:      t('animaux.petTypes.hamster'),
+    poisson:      t('animaux.petTypes.poisson'),
+    cheval:       t('animaux.petTypes.cheval'),
+    oiseau:       t('animaux.petTypes.oiseau'),
+    cochon_d_inde:t('animaux.petTypes.cochon_d_inde'),
+    souris:       t('animaux.petTypes.souris'),
+    tortue:       t('animaux.petTypes.tortue'),
+    autre:        t('animaux.petTypes.autre'),
+  };
 
   // Tous les contacts qui sont des animaux de compagnie
   const pets = contacts.filter((c) => c.relation === 'pet');
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title="🐾 Mes animaux" />
+      <BackHeader title={t('animaux.title')} />
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         {/* Intro */}
         <View style={styles.introCard}>
-          <Text style={styles.introTitle}>Messages depuis le monde animal 😄</Text>
-          <Text style={styles.introText}>
-            {'Ajoute les animaux de tes contacts pour débloquer deux types de messages fun :\n\n🎂 Un message adressé directement à l\'animal — son anniversaire mérite d\'être fêté !\n\n💌 Un message écrit par toi-même, comme si c\'était l\'animal qui tenait la plume — jalousie, réclamations de croquettes, déclarations d\'amour à son maître… l\'IA se glisse dans sa tête.'}
-          </Text>
+          <Text style={styles.introTitle}>{t('animaux.introTitle')}</Text>
+          <Text style={styles.introText}>{t('animaux.introText')}</Text>
         </View>
 
         {pets.length === 0 ? (
           <View style={styles.emptyState}>
             <Text style={styles.emptyEmoji}>🐶🐱🐰🦜🐹🐠🐴</Text>
-            <Text style={styles.emptyTitle}>
-              {'Ajoute ici les boules de poils\n— et les autres — de tes contacts 🐾'}
-            </Text>
-            <Text style={styles.emptyText}>
-              {'Tu pourras ainsi leur envoyer un message ou\n(et c\'est complètement fun 😄)\nleur faire envoyer un message à leur maître · maîtresse,\ncomme si c\'était eux qui leur écrivaient ! 🐾✨'}
-            </Text>
+            <Text style={styles.emptyTitle}>{t('animaux.emptyTitle')}</Text>
+            <Text style={styles.emptyText}>{t('animaux.emptyText')}</Text>
             <View style={styles.animalRow}>
               {[
-                { emoji: '🐶', label: 'Chien' },
-                { emoji: '🐱', label: 'Chat' },
-                { emoji: '🐰', label: 'Lapin' },
-                { emoji: '🐦', label: 'Oiseau' },
-                { emoji: '🐴', label: 'Cheval' },
-                { emoji: '🐹', label: 'Hamster' },
-                { emoji: '🦜', label: 'Perroquet' },
-                { emoji: '🐭', label: 'Souris' },
-                { emoji: '🐠', label: 'Poisson' },
-                { emoji: '🐢', label: 'Tortue' },
-                { emoji: '🐾', label: 'Autre' },
+                { emoji: '🐶', key: 'chien' },
+                { emoji: '🐱', key: 'chat' },
+                { emoji: '🐰', key: 'lapin' },
+                { emoji: '🐦', key: 'oiseau' },
+                { emoji: '🐴', key: 'cheval' },
+                { emoji: '🐹', key: 'hamster' },
+                { emoji: '🦜', key: 'perroquet' },
+                { emoji: '🐭', key: 'souris' },
+                { emoji: '🐠', key: 'poisson' },
+                { emoji: '🐢', key: 'tortue' },
+                { emoji: '🐾', key: 'autre' },
               ].map((a) => (
-                <View key={a.label} style={styles.animalChip}>
+                <View key={a.key} style={styles.animalChip}>
                   <Text style={styles.animalChipEmoji}>{a.emoji}</Text>
-                  <Text style={styles.animalChipLabel}>{a.label}</Text>
+                  <Text style={styles.animalChipLabel}>{t(`animaux.chipLabels.${a.key}`)}</Text>
                 </View>
               ))}
             </View>
@@ -79,12 +75,12 @@ export default function AnimauxScreen() {
               onPress={() => router.push('/(app)/animaux/new' as never)}
               activeOpacity={0.85}
             >
-              <Text style={styles.addBtnText}>Ajoute un animal 🐾</Text>
+              <Text style={styles.addBtnText}>{t('animaux.addBtn')}</Text>
             </TouchableOpacity>
           </View>
         ) : (
           <>
-            <Text style={styles.sectionTitle}>Mes boules de poils et les autres ({pets.length})</Text>
+            <Text style={styles.sectionTitle}>{t('animaux.sectionTitle', { count: pets.length })}</Text>
             {pets.map((pet) => (
               <TouchableOpacity
                 key={pet.id}
@@ -119,7 +115,7 @@ export default function AnimauxScreen() {
                     </Text>
                   ) : pet.birthday ? (
                     <Text style={styles.petSub}>
-                      {new Date(pet.birthday).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                      {new Date(pet.birthday).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })}
                     </Text>
                   ) : null}
                 </View>
@@ -131,7 +127,7 @@ export default function AnimauxScreen() {
               onPress={() => router.push('/(app)/animaux/new' as never)}
               activeOpacity={0.85}
             >
-              <Text style={[styles.addBtnSmallText, { color: C.primary }]}>Ajoute un animal 🐾</Text>
+              <Text style={[styles.addBtnSmallText, { color: C.primary }]}>{t('animaux.addBtn')}</Text>
             </TouchableOpacity>
           </>
         )}
@@ -142,7 +138,7 @@ export default function AnimauxScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     content: { paddingHorizontal: Spacing[4], gap: 12, paddingTop: Spacing[4], paddingBottom: 120 },
 
     introCard: {

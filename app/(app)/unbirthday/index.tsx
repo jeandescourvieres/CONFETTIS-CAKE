@@ -1,0 +1,342 @@
+import React, { useMemo, useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, ActivityIndicator, Modal, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../src/i18n';
+import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
+import { Button3D } from '../../../src/components/ui/Button3D';
+import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
+import { ContactRow } from '../../../src/components/ContactRow';
+import { InspirationPicker } from '../../../src/components/unbirthday/InspirationPicker';
+import { UnbirthdayResultCard } from '../../../src/components/unbirthday/UnbirthdayResultCard';
+import { useContacts } from '../../../src/hooks/useContacts';
+import { useUnbirthdayMessages } from '../../../src/hooks/useUnbirthdayMessages';
+import { useUnbirthdayFavorites, useAddUnbirthdayFavorite, useRemoveUnbirthdayFavorite } from '../../../src/hooks/useUnbirthdayFavorites';
+import { useRecordUnbirthdaySend } from '../../../src/hooks/useUnbirthdayHistory';
+import { pickRandomMessage } from '../../../src/utils/pickRandomMessage';
+import { renderMessage } from '../../../src/utils/renderMessage';
+import { extractFirstName } from '../../../src/utils/nameHelpers';
+import { shareViaChannel, SHARE_CHANNELS } from '../../../src/utils/shareText';
+import type { UnbirthdayInspiration, UnbirthdayLanguage, UnbirthdayMessage, UnbirthdayShareChannel } from '../../../src/types/unbirthday';
+import { useUIStore } from '../../../src/stores/uiStore';
+import { useAuthStore } from '../../../src/stores/authStore';
+import { useCreateStore } from '../../../src/stores/createStore';
+import { saveMessage } from '../../../src/services/messages.service';
+
+// Longueur fixe pour l'instant : seule "long" a du contenu. Le jour où
+// court/moyen sont ajoutés, cet écran pourra exposer un choix — aucune
+// autre partie de l'architecture n'a besoin de changer.
+const LONGUEUR = 'long' as const;
+
+type Step = 'contact' | 'inspiration' | 'result';
+
+const MODE_EMPLOI_KEYS = [0, 1, 2, 3, 4];
+
+export default function UnbirthdayScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const showToast = useUIStore((s) => s.showToast);
+  const user = useAuthStore((s) => s.user);
+  const { reset: resetCreateStore, setContact, setOccasion, setGeneratedContent, setSavedMessageId } = useCreateStore();
+  const { data: contacts = [] } = useContacts();
+  const [isPersonalizing, setIsPersonalizing] = useState(false);
+
+  const [step, setStep] = useState<Step>('contact');
+  const [search, setSearch] = useState('');
+  const [contactId, setContactId] = useState<string | null>(null);
+  const [inspiration, setInspiration] = useState<UnbirthdayInspiration | null>(null);
+  const [currentMessage, setCurrentMessage] = useState<UnbirthdayMessage | null>(null);
+  const [editedText, setEditedText] = useState<string | null>(null);
+  const [channelPickerVisible, setChannelPickerVisible] = useState(false);
+
+  // Langue automatique : celle de l'appli, jamais affichée à l'utilisateur.
+  const langue = ((i18n.language as UnbirthdayLanguage) || 'fr');
+
+  const { data: pack, isLoading: packLoading } = useUnbirthdayMessages(langue);
+  const { data: favorites = [] } = useUnbirthdayFavorites();
+  const addFavorite = useAddUnbirthdayFavorite();
+  const removeFavorite = useRemoveUnbirthdayFavorite();
+  const recordSend = useRecordUnbirthdaySend();
+
+  const contact = useMemo(() => contacts.find((c) => c.id === contactId) ?? null, [contacts, contactId]);
+  const firstName = contact ? extractFirstName(contact.name) : '';
+
+  const filteredContacts = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return contacts;
+    return contacts.filter((c) => c.name.toLowerCase().includes(q));
+  }, [contacts, search]);
+
+  const pool = useMemo(() => {
+    if (!pack || !inspiration) return [];
+    return pack[inspiration]?.[LONGUEUR] ?? [];
+  }, [pack, inspiration]);
+
+  const displayedText = currentMessage
+    ? (editedText ?? renderMessage(currentMessage, firstName))
+    : '';
+
+  const currentFavorite = currentMessage
+    ? favorites.find((f) => f.message_id === currentMessage.id && f.contact_id === contactId)
+    : undefined;
+
+  const handlePickContact = (id: string) => {
+    setContactId(id);
+    setStep('inspiration');
+  };
+
+  const handleGenerate = () => {
+    if (!inspiration) return;
+    const message = pickRandomMessage(pool);
+    if (!message) {
+      showToast(t('unbirthday.empty.noMessages'), 'error');
+      return;
+    }
+    setCurrentMessage(message);
+    setEditedText(null);
+    setStep('result');
+  };
+
+  const handleAnother = () => {
+    if (!currentMessage) return;
+    const message = pickRandomMessage(pool, currentMessage.id);
+    if (!message) return;
+    setCurrentMessage(message);
+    setEditedText(null);
+  };
+
+  const handleToggleFavorite = () => {
+    if (!currentMessage) return;
+    if (currentFavorite) {
+      removeFavorite.mutate(currentFavorite.id);
+    } else {
+      addFavorite.mutate({
+        contact_id: contactId,
+        message_id: currentMessage.id,
+        inspiration: currentMessage.inspiration,
+        langue: currentMessage.langue,
+        longueur: currentMessage.longueur,
+        texte_snapshot: displayedText,
+      });
+    }
+  };
+
+  const handleSaveEdit = (newText: string) => {
+    setEditedText(newText);
+  };
+
+  const handleCopy = async () => {
+    const ok = await shareViaChannel('copy', displayedText);
+    if (ok) showToast(t('unbirthday.copy.success'), 'success');
+  };
+
+  const handlePickChannel = async (channelId: UnbirthdayShareChannel) => {
+    setChannelPickerVisible(false);
+    if (!currentMessage || !contact) return;
+    const ok = await shareViaChannel(channelId, displayedText, {
+      phone: contact.phone,
+      email: contact.email,
+      subject: t('unbirthday.title'),
+    });
+    if (ok && contactId) {
+      recordSend.mutate({
+        contact_id: contactId,
+        message_id: currentMessage.id,
+        inspiration: currentMessage.inspiration,
+        langue: currentMessage.langue,
+        longueur: currentMessage.longueur,
+        channel: channelId,
+      });
+    }
+  };
+
+  const handlePersonalize = async () => {
+    if (!user || !contact || !currentMessage) return;
+    setIsPersonalizing(true);
+    try {
+      const saved = await saveMessage(user.id, {
+        contact_id: contact.id,
+        contact_name: contact.name,
+        format: 'message',
+        tone: 'playful',
+        content: displayedText,
+        relation: contact.relation,
+      });
+      resetCreateStore();
+      setContact(contact.id, contact.name, contact.relation, contact.phone ?? null, contact.email ?? null, contact.civilite ?? null);
+      setOccasion('unbirthday');
+      setGeneratedContent(displayedText);
+      setSavedMessageId(saved.id);
+      router.push({ pathname: '/(app)/create/preview', params: { fromTemplate: '1' } } as never);
+    } catch (err) {
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('create.alertTemplateError'));
+    } finally {
+      setIsPersonalizing(false);
+    }
+  };
+
+  const headerTitle = step === 'contact' ? t('unbirthday.contactTitle') : t('unbirthday.inspirationTitle');
+  const handleBack = step === 'result'
+    ? () => setStep('inspiration')
+    : step === 'inspiration'
+    ? () => setStep('contact')
+    : undefined;
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <BackHeader title={headerTitle} onBack={handleBack} />
+      <ScrollView contentContainerStyle={styles.content}>
+        {step === 'contact' && (
+          <>
+            <FeatureIntroCard
+              introText={t('unbirthday.introText')}
+              modeEmploiLines={MODE_EMPLOI_KEYS.map((i) => t(`unbirthday.modeEmploi.${i}`))}
+              accentColor="#DB2777"
+              backgroundColor="#FCE7F3"
+              containerStyle={{ marginBottom: Spacing[3] }}
+            />
+            <TextInput
+              style={styles.search}
+              placeholder={t('contacts.search')}
+              placeholderTextColor={Colors.outlineVariant}
+              value={search}
+              onChangeText={setSearch}
+            />
+            <View style={styles.contactList}>
+              {filteredContacts.map((c) => (
+                <ContactRow key={c.id} contact={c} onPress={() => handlePickContact(c.id)} />
+              ))}
+            </View>
+          </>
+        )}
+
+        {step === 'inspiration' && (
+          <>
+            <InspirationPicker value={inspiration} onChange={setInspiration} />
+            <View style={{ marginTop: Spacing[4] }}>
+              <Button3D
+                label={packLoading ? '…' : t('unbirthday.generate')}
+                onPress={handleGenerate}
+                disabled={!inspiration || packLoading}
+                fullWidth
+              />
+            </View>
+            {packLoading && <ActivityIndicator style={{ marginTop: Spacing[3] }} color={Colors.primary} />}
+          </>
+        )}
+
+        {step === 'result' && currentMessage && (
+          <>
+            <UnbirthdayResultCard
+              title={currentMessage.title}
+              text={displayedText}
+              isFavorite={!!currentFavorite}
+              onToggleFavorite={handleToggleFavorite}
+              onAnother={handleAnother}
+              onSaveEdit={handleSaveEdit}
+              onCopy={handleCopy}
+              onShare={() => setChannelPickerVisible(true)}
+            />
+            <TouchableOpacity
+              style={styles.personalizeBtn}
+              onPress={handlePersonalize}
+              activeOpacity={0.85}
+              disabled={isPersonalizing}
+            >
+              <Text style={styles.personalizeBtnEmoji}>🖼️</Text>
+              <Text style={styles.personalizeBtnText}>{t('unbirthday.action.personalize')}</Text>
+            </TouchableOpacity>
+          </>
+        )}
+      </ScrollView>
+
+      <Modal visible={channelPickerVisible} transparent animationType="fade" onRequestClose={() => setChannelPickerVisible(false)}>
+        <TouchableOpacity
+          style={styles.modalOverlay}
+          activeOpacity={1}
+          onPress={() => setChannelPickerVisible(false)}
+        >
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>{t('unbirthday.share.channelPicker.title')}</Text>
+            {SHARE_CHANNELS.filter((c) => c.id !== 'copy').map((channel) => (
+              <TouchableOpacity
+                key={channel.id}
+                style={styles.channelRow}
+                onPress={() => handlePickChannel(channel.id)}
+              >
+                <Text style={styles.channelEmoji}>{channel.emoji}</Text>
+                <Text style={styles.channelLabel}>{t(channel.labelKey)}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </TouchableOpacity>
+      </Modal>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: Colors.background },
+  content: { padding: Spacing[4], paddingBottom: Spacing[8], gap: Spacing[2] },
+  search: {
+    fontFamily: 'BeVietnamPro_400Regular',
+    fontSize: Typography.sm,
+    backgroundColor: Colors.white,
+    borderRadius: Radii.lg,
+    paddingHorizontal: Spacing[3],
+    paddingVertical: 10,
+    color: Colors.onSurface,
+    marginBottom: Spacing[2],
+  },
+  contactList: { gap: 0 },
+  personalizeBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: Spacing[3],
+    backgroundColor: Colors.white,
+    borderWidth: 1.5,
+    borderColor: Colors.primary,
+    borderRadius: Radii.full,
+    paddingVertical: 12,
+  },
+  personalizeBtnEmoji: { fontSize: 18 },
+  personalizeBtnText: {
+    fontFamily: 'BeVietnamPro_700Bold',
+    fontSize: Typography.sm,
+    color: Colors.primary,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    justifyContent: 'center',
+    padding: Spacing[5],
+  },
+  modalCard: {
+    backgroundColor: Colors.white,
+    borderRadius: Radii.xl,
+    padding: Spacing[4],
+    gap: Spacing[1],
+  },
+  modalTitle: {
+    fontFamily: 'PlusJakartaSans_800ExtraBold',
+    fontSize: Typography.lg,
+    color: Colors.onSurface,
+    marginBottom: Spacing[2],
+  },
+  channelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing[3],
+    paddingVertical: 12,
+  },
+  channelEmoji: { fontSize: 22 },
+  channelLabel: {
+    fontFamily: 'BeVietnamPro_600SemiBold',
+    fontSize: Typography.base,
+    color: Colors.onSurface,
+  },
+});

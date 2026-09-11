@@ -9,6 +9,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing, Radii } from '../../src/constants/theme';
 import { useCreateStore } from '../../src/stores/createStore';
+import { useColors } from '../../src/hooks/useColors';
 
 const MODES = [
   { emoji: '✨', key: 'ia',       color: '#7C3AED', bg: '#F3EFFF', action: 'ia' },
@@ -20,6 +21,7 @@ export default function MessageGuideScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { setFormat } = useCreateStore();
+  const C = useColors();
 
   const go = (action: string) => {
     if (action === 'manual') {
@@ -30,13 +32,13 @@ export default function MessageGuideScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top', 'bottom']}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: Colors.primary }]}>‹ {t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('messageGuide.headerTitle')}</Text>
+        <Text style={[styles.headerTitle, { color: C.onBackground }]}>{t('messageGuide.headerTitle')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 

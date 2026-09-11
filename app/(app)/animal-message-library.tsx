@@ -23,6 +23,7 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants
 import { useColors } from '../../src/hooks/useColors';
 import { useAuthStore } from '../../src/stores/authStore';
 import { useContacts } from '../../src/hooks/useContacts';
+import { useTranslation } from 'react-i18next';
 
 const PET_EMOJI: Record<string, string> = {
   chien: '🐶',
@@ -32,6 +33,7 @@ const PET_EMOJI: Record<string, string> = {
 type ViewMode = 'themes' | 'subgroups' | 'messages';
 
 export default function AnimalMessageLibraryScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const myProfile = useAuthStore((s) => s.profile);
@@ -98,13 +100,11 @@ export default function AnimalMessageLibraryScreen() {
   }, [view, previewMsg]);
 
   const headerTitle = useMemo(() => {
-    const animalNameStr = petName ?? '';
-    const targetStr = targetName ?? '';
-    return `${animalNameStr} écrit à ${targetStr}`;
-  }, [petName, targetName]);
+    return t('animalMsgLib.headerTitle', { petName: petName ?? '', targetName: targetName ?? '' });
+  }, [petName, targetName, t]);
 
   const subtitle = view === 'themes'
-    ? 'Choisis une humeur'
+    ? t('animalMsgLib.chooseVibe')
     : view === 'subgroups'
       ? selectedTheme?.label ?? ''
       : selectedSubGroup?.label ?? '';
@@ -171,28 +171,28 @@ export default function AnimalMessageLibraryScreen() {
       <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+            <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Librairie indisponible</Text>
+          <Text style={styles.topbarTitle}>{t('animalMsgLib.topbarUnavailable')}</Text>
           <View style={{ width: 60 }} />
         </View>
         <View style={{ padding: Spacing[4] }}>
           <Text style={{ color: C.onSurface, fontFamily: 'BeVietnamPro_400Regular' }}>
-            Cette librairie n'est disponible que pour le chien et le chat, sur anniversaire ou fête du prénom.
+            {t('animalMsgLib.unavailableText')}
           </Text>
         </View>
       </SafeAreaView>
     );
   }
 
-  const totalMessages = library.themes.reduce((acc, t) => acc + t.count, 0);
+  const totalMessages = library.themes.reduce((acc, theme) => acc + theme.count, 0);
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{petEmoji} {headerTitle}</Text>
         <View style={{ width: 60 }} />
@@ -205,7 +205,7 @@ export default function AnimalMessageLibraryScreen() {
         </Text>
         {view === 'themes' && (
           <Text style={[styles.subtitleHint, { color: C.outlineVariant }]}>
-            {totalMessages} messages — répartis par thème
+            {t('animalMsgLib.themesCount', { count: totalMessages })}
           </Text>
         )}
       </View>
@@ -224,7 +224,7 @@ export default function AnimalMessageLibraryScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={[styles.themeLabel, { color: C.onSurface }]}>{theme.label}</Text>
                 <Text style={[styles.themeCount, { color: C.onSurfaceVariant }]}>
-                  {theme.count} message{theme.count > 1 ? 's' : ''}
+                  {t('msgLib.messagesCount', { count: theme.count })}
                 </Text>
               </View>
               <Text style={[styles.themeArrow, { color: C.outlineVariant }]}>›</Text>
@@ -250,7 +250,7 @@ export default function AnimalMessageLibraryScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={[styles.subGroupLabel, { color: C.onSurface }]}>{sg.label}</Text>
                 <Text style={[styles.subGroupCount, { color: C.onSurfaceVariant }]}>
-                  {sg.messages.length} message{sg.messages.length > 1 ? 's' : ''}
+                  {t('msgLib.messagesCount', { count: sg.messages.length })}
                 </Text>
               </View>
               <Text style={[styles.themeArrow, { color: C.outlineVariant }]}>›</Text>
@@ -273,7 +273,7 @@ export default function AnimalMessageLibraryScreen() {
                   {selectedSubGroup.label}
                 </Text>
                 <Text style={[styles.themeHeroSub, { color: C.onSurfaceVariant }]}>
-                  {selectedSubGroup.messages.length} message{selectedSubGroup.messages.length > 1 ? 's' : ''}
+                  {t('msgLib.messagesCount', { count: selectedSubGroup.messages.length })}
                 </Text>
               </View>
             </View>
@@ -288,14 +288,14 @@ export default function AnimalMessageLibraryScreen() {
               </Text>
               <View style={styles.msgBtnRow}>
                 <TouchableOpacity onPress={() => setPreviewMsg(item)} activeOpacity={0.75}>
-                  <Text style={[styles.seeMoreBtn, { color: C.primary }]}>👁️ Voir en entier</Text>
+                  <Text style={[styles.seeMoreBtn, { color: C.primary }]}>{t('msgLib.viewBtn')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.useBtn, { backgroundColor: C.primary }]}
                   onPress={() => useMessage(item)}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.useBtnText}>✉️ Utiliser ›</Text>
+                  <Text style={styles.useBtnText}>{t('msgLib.useBtn')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -317,7 +317,7 @@ export default function AnimalMessageLibraryScreen() {
           onPress={() => setPreviewMsg(null)}
         >
           <TouchableOpacity activeOpacity={1} style={[styles.modalCard, { backgroundColor: C.surface }]}>
-            <Text style={[styles.modalTitle, { color: C.onSurface }]}>📄 Message complet</Text>
+            <Text style={[styles.modalTitle, { color: C.onSurface }]}>{t('msgLib.modalTitle')}</Text>
             <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
               <Text style={[styles.modalText, { color: C.onSurface }]}>{previewMsg ? fillMessage(previewMsg.body) : ''}</Text>
             </ScrollView>
@@ -326,7 +326,7 @@ export default function AnimalMessageLibraryScreen() {
                 style={[styles.modalBtn, { borderColor: C.outline, flex: 1 }]}
                 onPress={() => setPreviewMsg(null)}
               >
-                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>Fermer</Text>
+                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>{t('msgLib.close')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.modalBtn, { backgroundColor: C.primary, flex: 1 }]}
@@ -336,7 +336,7 @@ export default function AnimalMessageLibraryScreen() {
                   if (m) useMessage(m);
                 }}
               >
-                <Text style={[styles.modalBtnText, { color: '#fff' }]}>✉️ Utiliser ›</Text>
+                <Text style={[styles.modalBtnText, { color: '#fff' }]}>{t('msgLib.useBtn')}</Text>
               </TouchableOpacity>
             </View>
           </TouchableOpacity>

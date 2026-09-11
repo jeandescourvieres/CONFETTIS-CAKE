@@ -8,21 +8,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { useColors } from '../../src/hooks/useColors';
 
 const STEP_EMOJIS = ['1️⃣', '2️⃣', '3️⃣'] as const;
 
 export default function CagnotteGuideScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const C = useColors();
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top', 'bottom']}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: Colors.primary }]}>‹ {t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('cagnotteGuide.headerTitle')}</Text>
+        <Text style={[styles.headerTitle, { color: C.onBackground }]}>{t('cagnotteGuide.headerTitle')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 

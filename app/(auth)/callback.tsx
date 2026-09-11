@@ -2,14 +2,18 @@ import { useEffect } from 'react';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../src/services/supabase';
 import { Colors, Typography } from '../../src/constants/theme';
+import { useThemeStore } from '../../src/stores/themeStore';
 
 // Cet écran intercepte le deep link confettiscake://auth/callback?access_token=...
 // envoyé par Supabase après clic sur le magic link email
 
 export default function AuthCallbackScreen() {
   const router = useRouter();
+  const { t } = useTranslation();
+  const appTheme = useThemeStore((s) => s.theme);
 
   useEffect(() => {
     const handleUrl = async (url: string) => {
@@ -63,9 +67,9 @@ export default function AuthCallbackScreen() {
   }, []);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: appTheme.primary }]}>
       <ActivityIndicator size="large" color={Colors.primary} />
-      <Text style={styles.text}>Connexion en cours...</Text>
+      <Text style={styles.text}>{t('auth.callbackLoading')}</Text>
     </View>
   );
 }

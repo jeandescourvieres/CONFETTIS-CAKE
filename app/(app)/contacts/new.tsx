@@ -113,7 +113,7 @@ export default function NewContactScreen() {
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
   const [personalityTags, setPersonalityTags] = useState<string[]>([]);
-  const [preferredChannel, setPreferredChannel] = useState<'sms' | 'email' | null>(null);
+  const [preferredChannel, setPreferredChannel] = useState<'sms' | 'email' | 'whatsapp' | null>(null);
   const [preferredSendTime, setPreferredSendTime] = useState<'morning' | 'afternoon' | 'evening' | 'anytime' | null>(null);
   const [petOwnerName, setPetOwnerName] = useState(ownerNameParam ?? '');
   const [petType, setPetType] = useState<'chien' | 'chat' | 'lapin' | 'perroquet' | 'hamster' | 'poisson' | 'cheval' | 'oiseau' | 'autre' | null>(null);
@@ -948,7 +948,7 @@ export default function NewContactScreen() {
           {t('contactNew.channelSublabel', { name: firstName.trim() || t('contactNew.defaultContact') })}
         </Text>
         <View style={styles.channelRow}>
-          {([{ value: 'sms', label: t('contactNew.channelSms'), emoji: '📱' }, { value: 'email', label: t('contactNew.channelEmail'), emoji: '📧' }] as const).map((c) => (
+          {([{ value: 'sms', label: t('contactNew.channelSms'), emoji: '📱' }, { value: 'email', label: t('contactNew.channelEmail'), emoji: '📧' }, { value: 'whatsapp', label: t('contactNew.channelWhatsapp'), emoji: '💬' }] as const).map((c) => (
             <TouchableOpacity
               key={c.value}
               style={[styles.channelBtn, preferredChannel === c.value && styles.channelBtnActive]}
@@ -1288,7 +1288,7 @@ const compoundStyles = StyleSheet.create({
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   topbar: {
     flexDirection: 'row',
     alignItems: 'center',

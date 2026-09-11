@@ -8,6 +8,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { CREMAILLERE_GROUPS, type CremaillereSubGroup } from '../../src/constants/cremaillereMessages';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 
 const ACCENT = '#7C3AED';
 const ACCENT_LIGHT = '#EDE9FE';
@@ -15,6 +16,7 @@ const ACCENT_LIGHT = '#EDE9FE';
 type ViewMode = 'groups' | 'messages';
 
 export default function CremaillereLibraryScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
   const { contactId, contactName } = useLocalSearchParams<{ contactId: string; contactName: string }>();
@@ -55,9 +57,9 @@ export default function CremaillereLibraryScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>🏠 Crémaillère</Text>
+        <Text style={styles.topbarTitle}>{t('cremaillereLib.topbarTitle')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -66,9 +68,9 @@ export default function CremaillereLibraryScreen() {
           <View style={[styles.heroBanner, { backgroundColor: ACCENT_LIGHT, borderWidth: 1.5, borderColor: ACCENT + '40' }]}>
             <Text style={{ fontSize: 32 }}>🏠</Text>
             <View style={{ flex: 1 }}>
-              <Text style={[styles.heroTitle, { color: ACCENT }]}>Bienvenue chez toi</Text>
+              <Text style={[styles.heroTitle, { color: ACCENT }]}>{t('cremaillereLib.heroTitle')}</Text>
               <Text style={[styles.heroSub, { color: C.onSurfaceVariant }]}>
-                Pour {firstName} · {totalMessages} messages · 5 ambiances
+                {t('cremaillereLib.heroSub', { name: firstName, count: totalMessages })}
               </Text>
             </View>
           </View>
@@ -82,7 +84,7 @@ export default function CremaillereLibraryScreen() {
               <Text style={styles.groupEmoji}>{group.emoji}</Text>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.groupLabel, { color: C.onSurface }]}>{group.title}</Text>
-                <Text style={[styles.groupCount, { color: C.onSurfaceVariant }]}>{group.messages.length} messages</Text>
+                <Text style={[styles.groupCount, { color: C.onSurfaceVariant }]}>{t('msgLib.messagesCount', { count: group.messages.length })}</Text>
               </View>
               <Text style={[styles.arrow, { color: ACCENT }]}>›</Text>
             </TouchableOpacity>
@@ -102,7 +104,7 @@ export default function CremaillereLibraryScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={[styles.heroTitle, { color: ACCENT }]}>{selectedGroup.title}</Text>
                 <Text style={[styles.heroSub, { color: C.onSurfaceVariant }]}>
-                  {selectedGroup.messages.length} messages · pour {firstName}
+                  {t('cremaillereLib.listSub', { count: selectedGroup.messages.length, name: firstName })}
                 </Text>
               </View>
             </View>
@@ -118,10 +120,10 @@ export default function CremaillereLibraryScreen() {
                 </Text>
                 <View style={styles.msgBtnRow}>
                   <TouchableOpacity onPress={() => setPreviewText(item.text)} activeOpacity={0.75}>
-                    <Text style={[styles.seeMoreBtn, { color: ACCENT }]}>👁️ Voir en entier</Text>
+                    <Text style={[styles.seeMoreBtn, { color: ACCENT }]}>{t('msgLib.viewBtn')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity style={[styles.useBtn, { backgroundColor: ACCENT }]} onPress={() => useMessage(item.text)} activeOpacity={0.85}>
-                    <Text style={styles.useBtnText}>✉️ Utiliser ›</Text>
+                    <Text style={styles.useBtnText}>{t('msgLib.useBtn')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -133,19 +135,19 @@ export default function CremaillereLibraryScreen() {
       <Modal visible={!!previewText} transparent animationType="slide" onRequestClose={() => setPreviewText(null)}>
         <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setPreviewText(null)}>
           <TouchableOpacity activeOpacity={1} style={[styles.modalCard, { backgroundColor: C.surface }]}>
-            <Text style={[styles.modalTitle, { color: C.onSurface }]}>📄 Message complet</Text>
+            <Text style={[styles.modalTitle, { color: C.onSurface }]}>{t('msgLib.modalTitle')}</Text>
             <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
               <Text style={[styles.modalText, { color: C.onSurface }]}>{previewText ? fillMessage(previewText) : ''}</Text>
             </ScrollView>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
               <TouchableOpacity style={[styles.modalBtn, { borderColor: C.outline, flex: 1 }]} onPress={() => setPreviewText(null)}>
-                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>Fermer</Text>
+                <Text style={[styles.modalBtnText, { color: C.onSurface }]}>{t('msgLib.close')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.modalBtn, { backgroundColor: ACCENT, flex: 1 }]}
-                onPress={() => { const t = previewText; setPreviewText(null); if (t) useMessage(t); }}
+                onPress={() => { const msgText = previewText; setPreviewText(null); if (msgText) useMessage(msgText); }}
               >
-                <Text style={[styles.modalBtnText, { color: '#fff' }]}>✉️ Utiliser ›</Text>
+                <Text style={[styles.modalBtnText, { color: '#fff' }]}>{t('msgLib.useBtn')}</Text>
               </TouchableOpacity>
             </View>
           </TouchableOpacity>

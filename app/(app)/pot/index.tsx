@@ -29,7 +29,7 @@ function ProgressBar({ current, target }: { current: number; target: number }) {
 
 // ── Pot card ──────────────────────────────────────────────────────────────────
 function PotCard({ pot, onPress }: { pot: Pot; onPress: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const pct = Math.min(Math.round((pot.current_amount / pot.target_amount) * 100), 100);
@@ -39,7 +39,7 @@ function PotCard({ pot, onPress }: { pot: Pot; onPress: () => void }) {
   const statusLabel = isCompleted ? t('pot.list.statusCompleted') : isClosed ? t('pot.list.statusClosed') : t('pot.list.statusOngoing');
   const contact = pot.contact as { name?: string } | undefined;
   const deadline = pot.deadline
-    ? new Date(pot.deadline).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+    ? new Date(pot.deadline).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
     : null;
 
   return (
@@ -178,7 +178,7 @@ export default function PotListScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -16,6 +16,7 @@ import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { useTranslation } from 'react-i18next';
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -36,6 +37,7 @@ const RECURRENCE_OPTIONS: { value: Recurrence; label: string; emoji: string; des
 const DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
 export default function NewReminderScreen() {
+  const { t, i18n } = useTranslation();
   const router  = useRouter();
   const C       = useColors();
   const styles  = useMemo(() => makeStyles(C), [C]);
@@ -89,7 +91,7 @@ export default function NewReminderScreen() {
       }
       router.back();
     } catch (e: unknown) {
-      Alert.alert('Erreur', e instanceof Error ? e.message : isEditing ? 'Impossible de modifier le rappel' : 'Impossible de créer le rappel');
+      Alert.alert(t('common.error'), e instanceof Error ? e.message : isEditing ? t('reminderNew.errEdit') : t('reminderNew.errCreate'));
     }
   };
 
@@ -101,13 +103,13 @@ export default function NewReminderScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.pageTitle}>{isEditing ? 'Modifier le rappel' : 'Nouveau rappel'}</Text>
+        <Text style={styles.pageTitle}>{isEditing ? t('reminderNew.pageTitleEdit') : t('reminderNew.pageTitle')}</Text>
 
         {/* ── Titre ───────────────────────────────────────── */}
-        <Text style={styles.label}>De quoi veux-tu te rappeler ?</Text>
+        <Text style={styles.label}>{t('reminderNew.titleLabel')}</Text>
         <TextInput
           style={styles.input}
-          placeholder='ex: "Appelle papa", "Envoie des fleurs"'
+          placeholder={t('reminderNew.titlePlaceholder')}
           placeholderTextColor={Colors.onSurfaceVariant}
           value={title}
           onChangeText={setTitle}
@@ -116,14 +118,14 @@ export default function NewReminderScreen() {
         />
 
         {/* ── Contact (optionnel) ─────────────────────────── */}
-        <Text style={styles.label}>Contact associé <Text style={styles.optional}>(optionnel)</Text></Text>
+        <Text style={styles.label}>{t('reminderNew.contactLabel')} <Text style={styles.optional}>{t('reminderNew.contactOptional')}</Text></Text>
         <TouchableOpacity
           style={styles.selector}
           onPress={() => setShowContactPicker(!showContactPicker)}
           activeOpacity={0.8}
         >
           <Text style={[styles.selectorText, !selectedContact && styles.selectorPlaceholder]}>
-            {selectedContact ? `👤 ${selectedContact.name}` : 'Choisir un contact...'}
+            {selectedContact ? `👤 ${selectedContact.name}` : t('reminderNew.contactPlaceholder')}
           </Text>
           <Text style={styles.selectorChevron}>
             {showContactPicker ? '▲' : '▼'}
@@ -136,7 +138,7 @@ export default function NewReminderScreen() {
               style={styles.pickerItem}
               onPress={() => { setContactId(null); setShowContactPicker(false); }}
             >
-              <Text style={styles.pickerItemText}>— Aucun contact —</Text>
+              <Text style={styles.pickerItemText}>{t('reminderNew.noContact')}</Text>
             </TouchableOpacity>
             {contacts.map((c) => (
               <TouchableOpacity
@@ -153,7 +155,7 @@ export default function NewReminderScreen() {
         )}
 
         {/* ── Récurrence ──────────────────────────────────── */}
-        <Text style={[styles.label, { marginTop: 20 }]}>Fréquence</Text>
+        <Text style={[styles.label, { marginTop: 20 }]}>{t('reminderNew.frequencyLabel')}</Text>
         <View style={styles.recurrenceGrid}>
           {RECURRENCE_OPTIONS.map((opt) => {
             const active = recurrence === opt.value;
@@ -165,8 +167,8 @@ export default function NewReminderScreen() {
                 activeOpacity={0.8}
               >
                 <Text style={styles.recurrenceEmoji}>{opt.emoji}</Text>
-                <Text style={[styles.recurrenceLabel, active && { color: C.primary }]}>{opt.label}</Text>
-                <Text style={styles.recurrenceDesc}>{opt.desc}</Text>
+                <Text style={[styles.recurrenceLabel, active && { color: C.primary }]}>{t(`reminderNew.recurrenceLabels.${opt.value}`)}</Text>
+                <Text style={styles.recurrenceDesc}>{t(`reminderNew.recurrenceDescs.${opt.value}`)}</Text>
               </TouchableOpacity>
             );
           })}
@@ -177,7 +179,7 @@ export default function NewReminderScreen() {
         {/* Hebdo → jour de la semaine */}
         {recurrence === 'weekly' && (
           <View>
-            <Text style={styles.label}>Quel jour ?</Text>
+            <Text style={styles.label}>{t('reminderNew.dayLabel')}</Text>
             <View style={styles.chipRow}>
               {DOW_ORDER.map((dow) => (
                 <TouchableOpacity
@@ -192,7 +194,7 @@ export default function NewReminderScreen() {
               ))}
             </View>
             <Text style={styles.previewText}>
-              Rappel chaque {DOW_FULL[dayOfWeek]}
+              {t('reminderNew.previewWeekly', { day: DOW_FULL[dayOfWeek] })}
             </Text>
           </View>
         )}
@@ -200,7 +202,7 @@ export default function NewReminderScreen() {
         {/* Mensuel → jour du mois */}
         {recurrence === 'monthly' && (
           <View>
-            <Text style={styles.label}>Quel jour du mois ? (1–28)</Text>
+            <Text style={styles.label}>{t('reminderNew.dayOfMonthLabel')}</Text>
             <View style={styles.chipRow}>
               {[1, 5, 10, 14, 15, 20, 25, 28].map((d) => (
                 <TouchableOpacity
@@ -213,7 +215,7 @@ export default function NewReminderScreen() {
               ))}
             </View>
             <Text style={styles.previewText}>
-              Rappel le {dayOfMonth} de chaque mois
+              {t('reminderNew.previewMonthly', { day: dayOfMonth })}
             </Text>
           </View>
         )}
@@ -222,7 +224,7 @@ export default function NewReminderScreen() {
         {recurrence === 'yearly' && (
           <View style={{ gap: 12 }}>
             <View>
-              <Text style={styles.label}>Quel mois ?</Text>
+              <Text style={styles.label}>{t('reminderNew.monthLabel')}</Text>
               <View style={styles.chipRow}>
                 {[1,2,3,4,5,6,7,8,9,10,11,12].map((m) => (
                   <TouchableOpacity
@@ -238,7 +240,7 @@ export default function NewReminderScreen() {
               </View>
             </View>
             <View>
-              <Text style={styles.label}>Quel jour ? (1–28)</Text>
+              <Text style={styles.label}>{t('reminderNew.dayOfMonthLabel')}</Text>
               <View style={styles.chipRow}>
                 {[1, 5, 8, 10, 14, 15, 20, 25, 28].map((d) => (
                   <TouchableOpacity
@@ -252,7 +254,7 @@ export default function NewReminderScreen() {
               </View>
             </View>
             <Text style={styles.previewText}>
-              Rappel chaque {dayOfMonth} {MONTH_FR[month]}
+              {t('reminderNew.previewYearly', { day: dayOfMonth, month: MONTH_FR[month] })}
             </Text>
           </View>
         )}
@@ -260,13 +262,13 @@ export default function NewReminderScreen() {
         {/* Une fois → date picker */}
         {recurrence === 'once' && (
           <View>
-            <Text style={styles.label}>Quelle date ?</Text>
+            <Text style={styles.label}>{t('reminderNew.onceDateLabel')}</Text>
             <TouchableOpacity
               style={styles.selector}
               onPress={() => setShowDatePicker(true)}
             >
               <Text style={styles.selectorText}>
-                📅 {onceDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                📅 {onceDate.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })}
               </Text>
             </TouchableOpacity>
             {showDatePicker && (
@@ -285,7 +287,7 @@ export default function NewReminderScreen() {
 
         {/* ── Bouton sauvegarder ──────────────────────────── */}
         <Button3D
-          label={isPending ? 'Enregistrement...' : isEditing ? 'Enregistrer les modifications' : 'Créer le rappel'}
+          label={isPending ? t('reminderNew.savingBtn') : isEditing ? t('reminderNew.saveBtnEdit') : t('reminderNew.saveBtn')}
           onPress={handleSave}
           fullWidth
           size="lg"
@@ -302,7 +304,7 @@ export default function NewReminderScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     content:   { paddingHorizontal: Spacing[4], paddingBottom: 24 },
 
     pageTitle: {

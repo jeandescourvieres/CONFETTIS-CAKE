@@ -22,7 +22,29 @@ export const FESTIVE_IMAGES: Record<string, FestiveImageOption[]> = {
     { slug: 'gateau5',  label: '🎂 Gâteau 5'  },
     { slug: 'ballon1',  label: '🎈 Ballon'    },
   ],
+  unbirthday: [
+    { slug: 'fr', label: '🇫🇷 Français'  },
+    { slug: 'en', label: '🇬🇧 English'   },
+    { slug: 'de', label: '🇩🇪 Deutsch'   },
+    { slug: 'es', label: '🇪🇸 Español'   },
+    { slug: 'it', label: '🇮🇹 Italiano'  },
+    { slug: 'pt', label: '🇵🇹 Português' },
+  ],
+  baptism: [
+    { slug: 'bapteme1', label: '🕊️ Colombe 1'  },
+    { slug: 'bapteme2', label: '🕊️ Cœur'       },
+    { slug: 'bapteme3', label: '🕊️ Colombe 2'  },
+    { slug: 'bapteme4', label: '🕊️ Croix'      },
+    { slug: 'bapteme5', label: '🕊️ Colombe 3'  },
+  ],
 };
+
+// Slugs de FESTIVE_IMAGES.unbirthday : un slug par code langue (fr/en/de/es/it/pt).
+// Sert à choisir automatiquement le bon visuel selon la langue de l'appli ou de traduction.
+export function unbirthdaySlugForLang(lang: string): string {
+  const code = lang.split('-')[0];
+  return FESTIVE_IMAGES.unbirthday.some((img) => img.slug === code) ? code : 'fr';
+}
 
 export const FESTIVE_OVERLAY: Record<string, string> = {
   birthday: 'Joyeux anniversaire',

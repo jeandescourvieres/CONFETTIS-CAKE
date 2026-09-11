@@ -18,6 +18,7 @@ import { usePot, useContributions, useUpdatePotStatus, useUpdatePotDeadline, use
 import { useAuthStore } from '../../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import type { Contribution } from '../../../src/types/models';
 
@@ -39,6 +40,7 @@ function getGiftSuggestions(amount: number): { label: string; gifts: string[] } 
 
 // ── Bloc suggestions de cadeaux ───────────────────────────────────────────────
 function GiftSuggestionsBlock({ amount, compact = false }: { amount: number; compact?: boolean }) {
+  const { t } = useTranslation();
   const C = useColors();
   const styles = useMemo(() => makeSuggestionStyles(C), [C]);
   if (amount <= 0) return null;
@@ -46,8 +48,8 @@ function GiftSuggestionsBlock({ amount, compact = false }: { amount: number; com
   return (
     <View style={[styles.container, compact && styles.containerCompact]}>
       <View style={styles.header}>
-        <Text style={styles.title}>💡 Idées de cadeaux</Text>
-        <Text style={styles.budget}>Budget {label}</Text>
+        <Text style={styles.title}>{t('potDetail.giftTitle')}</Text>
+        <Text style={styles.budget}>{t('potDetail.giftBudget', { label })}</Text>
       </View>
       <View style={styles.grid}>
         {gifts.map((g) => (
@@ -117,6 +119,7 @@ function OrganizerView({
   contributions: Contribution[];
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
@@ -133,17 +136,17 @@ function OrganizerView({
       <View style={styles.statsRow}>
         <View style={styles.statBox}>
           <Text style={styles.statValue}>{total.toFixed(2)} €</Text>
-          <Text style={styles.statLabel}>Collectés</Text>
+          <Text style={styles.statLabel}>{t('potDetail.statCollected')}</Text>
         </View>
         <View style={styles.statDivider} />
         <View style={styles.statBox}>
           <Text style={styles.statValue}>{target.toFixed(2)} €</Text>
-          <Text style={styles.statLabel}>Objectif</Text>
+          <Text style={styles.statLabel}>{t('potDetail.statTarget')}</Text>
         </View>
         <View style={styles.statDivider} />
         <View style={styles.statBox}>
           <Text style={[styles.statValue, { color: Colors.primary }]}>{pct} %</Text>
-          <Text style={styles.statLabel}>Atteint</Text>
+          <Text style={styles.statLabel}>{t('potDetail.statReached')}</Text>
         </View>
       </View>
 
@@ -153,7 +156,7 @@ function OrganizerView({
       <GiftSuggestionsBlock amount={total} />
 
       {/* Lien de partage */}
-      <Text style={styles.sectionLabel}>Lien de partage</Text>
+      <Text style={styles.sectionLabel}>{t('potDetail.sectionShare')}</Text>
       <TouchableOpacity
         style={styles.shareLink}
         onPress={() => Share.share({ message: shareUrl, url: shareUrl })}
@@ -164,13 +167,11 @@ function OrganizerView({
       </TouchableOpacity>
 
       {/* Contributions individuelles */}
-      <Text style={styles.sectionLabel}>
-        Contributions ({contributions.length})
-      </Text>
+      <Text style={styles.sectionLabel}>{t('potDetail.sectionContribs', { count: contributions.length })}</Text>
       {contributions.length === 0 ? (
         <View style={styles.emptyContribs}>
-          <Text style={styles.emptyContribsText}>Aucune contribution pour l'instant</Text>
-          <Text style={styles.emptyContribsSub}>Partagez le lien ci-dessus pour collecter !</Text>
+          <Text style={styles.emptyContribsText}>{t('potDetail.emptyContribs')}</Text>
+          <Text style={styles.emptyContribsSub}>{t('potDetail.emptyContribsSub')}</Text>
         </View>
       ) : (
         contributions.map((c) => (
@@ -192,16 +193,16 @@ function OrganizerView({
       {/* Actions clôture */}
       {pot.status === 'open' && (
         <>
-          <Text style={styles.sectionLabel}>Actions</Text>
+          <Text style={styles.sectionLabel}>{t('potDetail.sectionActions')}</Text>
           <TouchableOpacity
             style={styles.contributeBtn}
             onPress={() => router.push(`/(app)/pot/contribute/${pot.id}` as never)}
             activeOpacity={0.85}
           >
-            <Text style={styles.contributeBtnText}>💳 Contribuer</Text>
+            <Text style={styles.contributeBtnText}>{t('potDetail.contributeBtn')}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.closeBtn} onPress={onClose} activeOpacity={0.85}>
-            <Text style={styles.closeBtnText}>Clôturer la cagnotte</Text>
+            <Text style={styles.closeBtnText}>{t('potDetail.closeBtn')}</Text>
           </TouchableOpacity>
         </>
       )}
@@ -217,6 +218,7 @@ function ParticipantView({
   pot: ReturnType<typeof usePot>['data'];
   contributions: Contribution[];
 }) {
+  const { t } = useTranslation();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
@@ -230,7 +232,7 @@ function ParticipantView({
       {/* Progress hero */}
       <View style={styles.participantProgress}>
         <Text style={styles.participantPct}>{pct} %</Text>
-        <Text style={styles.participantSub}>de l'objectif atteint</Text>
+        <Text style={styles.participantSub}>{t('potDetail.participantSub')}</Text>
         <ProgressBar current={total} target={target} large />
         <Text style={styles.participantAmounts}>
           {total.toFixed(2)} € / {target.toFixed(2)} €
@@ -238,12 +240,10 @@ function ParticipantView({
       </View>
 
       {/* Contributeurs (sans montants) */}
-      <Text style={styles.sectionLabel}>
-        Participants ({contributions.length})
-      </Text>
+      <Text style={styles.sectionLabel}>{t('potDetail.sectionParticipants', { count: contributions.length })}</Text>
       {contributions.length === 0 ? (
         <View style={styles.emptyContribs}>
-          <Text style={styles.emptyContribsText}>Soyez le premier à contribuer !</Text>
+          <Text style={styles.emptyContribsText}>{t('potDetail.emptyParticipant')}</Text>
         </View>
       ) : (
         <View style={styles.participantsGrid}>
@@ -263,7 +263,7 @@ function ParticipantView({
           onPress={() => router.push(`/(app)/pot/contribute/${pot.id}` as never)}
           activeOpacity={0.85}
         >
-          <Text style={styles.contributeBtnText}>💳 Contribuer au cadeau</Text>
+          <Text style={styles.contributeBtnText}>{t('potDetail.contributeBtnGift')}</Text>
         </TouchableOpacity>
       )}
     </>
@@ -280,6 +280,7 @@ function CloseModal({
   currentAmount: number;
   onDismiss: () => void;
 }) {
+  const { t, i18n } = useTranslation();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const [newDeadline, setNewDeadline] = useState<Date | null>(null);
@@ -302,24 +303,24 @@ function CloseModal({
         onDismiss();
       } else if (option === 'refund') {
         Alert.alert(
-          'Remboursement',
-          'Le remboursement sera traité manuellement via ton tableau de bord Stripe.',
-          [{ text: 'Compris', onPress: async () => {
+          t('potDetail.refundTitle'),
+          t('potDetail.refundMsg'),
+          [{ text: t('potDetail.refundOk'), onPress: async () => {
             await statusMutation.mutateAsync({ id: potId, status: 'closed' });
             onDismiss();
           }}],
         );
       }
     } catch (err: unknown) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : 'Une erreur est survenue.');
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('potDetail.errAction'));
     }
   };
 
   return (
     <View style={styles.modalOverlay}>
       <View style={styles.modal}>
-        <Text style={styles.modalTitle}>Clôturer la cagnotte</Text>
-        <Text style={styles.modalSub}>Choisissez comment clôturer :</Text>
+        <Text style={styles.modalTitle}>{t('potDetail.modalTitle')}</Text>
+        <Text style={styles.modalSub}>{t('potDetail.modalSub')}</Text>
 
         {/* Option 1 : prolonger */}
         <TouchableOpacity
@@ -328,8 +329,8 @@ function CloseModal({
         >
           <Text style={styles.optionEmoji}>📅</Text>
           <View style={styles.optionText}>
-            <Text style={[styles.optionTitle, option === 'extend' && styles.optionTitleActive]}>Prolonger</Text>
-            <Text style={styles.optionDesc}>Étendre la date limite</Text>
+            <Text style={[styles.optionTitle, option === 'extend' && styles.optionTitleActive]}>{t('potDetail.optionExtend')}</Text>
+            <Text style={styles.optionDesc}>{t('potDetail.optionExtendDesc')}</Text>
           </View>
         </TouchableOpacity>
         {option === 'extend' && (
@@ -337,8 +338,8 @@ function CloseModal({
             <TouchableOpacity style={styles.datePickerBtn} onPress={() => setShowPicker(true)}>
               <Text style={styles.datePickerBtnText}>
                 {newDeadline
-                  ? newDeadline.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
-                  : 'Choisir une nouvelle date'}
+                  ? newDeadline.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' })
+                  : t('potDetail.datePickerBtn')}
               </Text>
             </TouchableOpacity>
             {showPicker && (
@@ -360,8 +361,8 @@ function CloseModal({
         >
           <Text style={styles.optionEmoji}>🎁</Text>
           <View style={styles.optionText}>
-            <Text style={[styles.optionTitle, option === 'adapt' && styles.optionTitleActive]}>Adapter le cadeau</Text>
-            <Text style={styles.optionDesc}>Choisir un cadeau correspondant au montant collecté</Text>
+            <Text style={[styles.optionTitle, option === 'adapt' && styles.optionTitleActive]}>{t('potDetail.optionAdapt')}</Text>
+            <Text style={styles.optionDesc}>{t('potDetail.optionAdaptDesc')}</Text>
           </View>
         </TouchableOpacity>
         {option === 'adapt' && (
@@ -371,7 +372,7 @@ function CloseModal({
               style={[styles.optionInput, { marginTop: 10 }]}
               value={newGift}
               onChangeText={setNewGift}
-              placeholder="Décris le cadeau choisi..."
+              placeholder={t('potDetail.placeholderGift')}
               placeholderTextColor={Colors.outlineVariant}
             />
           </View>
@@ -384,21 +385,21 @@ function CloseModal({
         >
           <Text style={styles.optionEmoji}>↩️</Text>
           <View style={styles.optionText}>
-            <Text style={[styles.optionTitle, option === 'refund' && styles.optionTitleActive]}>Rembourser</Text>
-            <Text style={styles.optionDesc}>Rembourser tous les participants via Stripe</Text>
+            <Text style={[styles.optionTitle, option === 'refund' && styles.optionTitleActive]}>{t('potDetail.optionRefund')}</Text>
+            <Text style={styles.optionDesc}>{t('potDetail.optionRefundDesc')}</Text>
           </View>
         </TouchableOpacity>
 
         <View style={styles.modalActions}>
           <TouchableOpacity style={styles.modalCancel} onPress={onDismiss}>
-            <Text style={styles.modalCancelText}>Annuler</Text>
+            <Text style={styles.modalCancelText}>{t('potDetail.modalCancel')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.modalConfirm, !option && { opacity: 0.4 }]}
             onPress={handleConfirm}
             disabled={!option}
           >
-            <Text style={styles.modalConfirmText}>Confirmer</Text>
+            <Text style={styles.modalConfirmText}>{t('potDetail.modalConfirm')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -408,6 +409,7 @@ function CloseModal({
 
 // ── Main screen ───────────────────────────────────────────────────────────────
 export default function PotDetailScreen() {
+  const { t } = useTranslation();
   const C = useColors();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
@@ -429,7 +431,7 @@ export default function PotDetailScreen() {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.loadingCenter}>
-          <Text style={styles.loadingText}>Chargement...</Text>
+          <Text style={styles.loadingText}>{t('potDetail.loading')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -440,11 +442,11 @@ export default function PotDetailScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1}>{pot.title}</Text>
         <HelpModal
-          title="Cagnotte — mode d'emploi"
+          title={t('potDetail.helpTitleOrganizer')}
           content={
             isOrganizer
               ? (
@@ -485,17 +487,17 @@ export default function PotDetailScreen() {
         >
           <Text style={styles.heroEmoji}>🎁</Text>
           <Text style={styles.heroTitle}>{pot.title}</Text>
-          <Text style={styles.heroPour}>Pour {contact?.name ?? '—'}</Text>
+          <Text style={styles.heroPour}>{t('potDetail.heroPour', { name: contact?.name ?? '—' })}</Text>
           <View style={[styles.heroBadge, { backgroundColor: statusColor + '30' }]}>
             <Text style={[styles.heroBadgeText, { color: Colors.white }]}>
-              {pot.status === 'completed' ? '✓ Objectif atteint'
-                : pot.status === 'closed' ? 'Clôturée'
-                : '● En cours'}
+              {pot.status === 'completed' ? t('potDetail.statusCompleted')
+                : pot.status === 'closed' ? t('potDetail.statusClosed')
+                : t('potDetail.statusOpen')}
             </Text>
           </View>
           {isOrganizer && (
             <View style={styles.roleTag}>
-              <Text style={styles.roleTagText}>👑 Organisateur</Text>
+              <Text style={styles.roleTagText}>{t('potDetail.roleOrganizer')}</Text>
             </View>
           )}
         </LinearGradient>
@@ -526,7 +528,7 @@ export default function PotDetailScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   loadingCenter: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   loadingText: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: Colors.onSurfaceVariant },
 

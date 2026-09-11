@@ -4,6 +4,7 @@ import type { AppLanguage, MessageFormat, MessageTone, Relation } from '../types
 export type Occasion =
   | 'birthday'
   | 'nameday'
+  | 'unbirthday'
   | 'wedding'
   | 'engagement'
   | 'birth'

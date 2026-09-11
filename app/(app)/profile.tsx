@@ -3,7 +3,6 @@ import {
   View,
   Text,
   ScrollView,
-  Dimensions,
   TouchableOpacity,
   StyleSheet,
   Switch,
@@ -26,17 +25,13 @@ import { useContacts, useMyPets } from '../../src/hooks/useContacts';
 import { useMyPots } from '../../src/hooks/usePot';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { SUPPORTED_LANGUAGES, type AppLanguage } from '../../src/i18n';
-import { useThemeStore } from '../../src/stores/themeStore';
-import { APP_THEMES } from '../../src/constants/appThemes';
 import { useColors } from '../../src/hooks/useColors';
+import { AppThemePicker } from '../../src/components/ui/AppThemePicker';
 import { schedulePetBirthdayReminders } from '../../src/services/notifications.service';
 import Constants from 'expo-constants';
 import { Button3D } from '../../src/components/ui/Button3D';
 import { getTrialDaysLeft, isTrialEnded } from '../../src/utils/trial';
 
-const SCREEN_WIDTH = Dimensions.get('window').width;
-// settingsCard : marginH=16×2, themeGrid : padding=16×2, gap=12×2 (entre 3 colonnes)
-const SWATCH_W = Math.floor((SCREEN_WIDTH - 32 - 32 - 24) / 3);
 
 // ── Stat card ─────────────────────────────────────────────────────────────────
 function StatCard({ value, label, emoji }: { value: number; label: string; emoji: string }) {
@@ -109,7 +104,6 @@ export default function ProfileScreen() {
   const { data: contacts = [] } = useContacts();
   const { data: pots = [] } = useMyPots();
 
-  const { theme: appTheme, setTheme } = useThemeStore();
 
   const [notifsBirthday, setNotifsBirthday] = useState(profile?.notif_birthday !== false);
   const [notifsNameday, setNotifsNameday] = useState(profile?.notif_nameday !== false);
@@ -184,15 +178,15 @@ export default function ProfileScreen() {
 
   const handleSaveProfile = async () => {
     const missing: string[] = [];
-    if (!editLastName.trim())  missing.push('• Nom de famille');
-    if (!editFirstName.trim()) missing.push('• Prénom');
-    if (!editCivilite)         missing.push('• Civilité (M. ou Mme)');
-    if (!editBirthday)         missing.push('• Date de naissance');
+    if (!editLastName.trim())  missing.push(t('profile.editModal.missingLastName'));
+    if (!editFirstName.trim()) missing.push(t('profile.editModal.missingFirstName'));
+    if (!editCivilite)         missing.push(t('profile.editModal.missingCivilite'));
+    if (!editBirthday)         missing.push(t('profile.editModal.missingBirthday'));
     if (missing.length > 0) {
       Alert.alert(
-        'Champs obligatoires manquants',
-        'L\'enregistrement n\'est pas possible tant que les champs suivants ne sont pas renseignés :\n\n' + missing.join('\n'),
-        [{ text: 'OK' }]
+        t('profile.editModal.missingTitle'),
+        t('profile.editModal.missingBody') + missing.join('\n'),
+        [{ text: t('profile.editModal.missingOk') }]
       );
       return;
     }
@@ -202,8 +196,8 @@ export default function ProfileScreen() {
       await updateProfile({ full_name: fullName, birthday: birthdayStr, civilite: editCivilite });
       setShowEditProfile(false);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erreur inconnue';
-      Alert.alert('Erreur de sauvegarde', msg);
+      const msg = err instanceof Error ? err.message : t('profile.editModal.unknownError');
+      Alert.alert(t('profile.editModal.saveError'), msg);
     }
   };
 
@@ -233,7 +227,7 @@ export default function ProfileScreen() {
           style={styles.hero}
         >
           <TouchableOpacity onPress={() => router.back()} style={{ position: 'absolute', top: 14, left: 16 }} activeOpacity={0.75}>
-            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 15, color: 'rgba(255,255,255,0.9)' }}>‹ Retour</Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 15, color: 'rgba(255,255,255,0.9)' }}>{t('profile.back')}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => router.back()} style={{ position: 'absolute', top: 10, right: 16, backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: 20, width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }} activeOpacity={0.75}>
             <Text style={{ fontSize: 18, color: '#fff', fontWeight: '700' }}>✕</Text>
@@ -245,7 +239,7 @@ export default function ProfileScreen() {
           {user?.email ? (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.8)', marginTop: 2 }}>{user.email}</Text>
           ) : null}
-          <Text style={styles.heroSelfie}>C'est moi ! 🙋‍♂️✨😎</Text>
+          <Text style={styles.heroSelfie}>{t('profile.selfieText')}</Text>
           <View style={styles.planBadge}>
             <Text style={styles.planBadgeText}>
               {trialDaysLeft != null
@@ -328,11 +322,11 @@ export default function ProfileScreen() {
           if (familyContacts.length === 0) return null;
           return (
             <>
-              <Text style={styles.sectionTitle}>👨‍👩‍👧 Ma famille</Text>
-              <View style={{ backgroundColor: Colors.white, borderRadius: Radii.xl, padding: Spacing[4], gap: 8, ...Shadows.sm }}>
+              <Text style={styles.sectionTitle}>{t('profile.familySection')}</Text>
+              <View style={{ backgroundColor: Colors.white, borderRadius: Radii.xl, padding: Spacing[4], gap: 8, marginHorizontal: Spacing[4], ...Shadows.sm }}>
                 {familyContacts.map((contact) => {
                   const linkMatch = contact.notes?.match(/^Lien\s*:\s*(.+?)(\n|$)/);
-                  const link = linkMatch ? linkMatch[1].trim() : contact.relation === 'partner' ? 'Partenaire' : 'Famille';
+                  const link = linkMatch ? linkMatch[1].trim() : contact.relation === 'partner' ? t('profile.partnerLabel') : t('profile.familyLabel');
                   const nameParts = contact.name.trim().split(' ');
                   const displayName = nameParts.length > 1
                     ? `${nameParts.slice(1).join(' ')} ${nameParts[0]}`
@@ -356,7 +350,7 @@ export default function ProfileScreen() {
                         onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: contact.id } } as never)}
                         activeOpacity={0.8}
                       >
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: Colors.white }}>✉ Écrire</Text>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: Colors.white }}>{t('profile.writeBtn')}</Text>
                       </TouchableOpacity>
                     </TouchableOpacity>
                   );
@@ -367,17 +361,17 @@ export default function ProfileScreen() {
         })()}
 
         {/* ── Mes animaux ──────────────────────────── */}
-        <Text style={styles.sectionTitle}>🐾 Mes animaux</Text>
-        <View style={{ backgroundColor: Colors.white, borderRadius: Radii.xl, padding: Spacing[4], gap: 10, ...Shadows.sm }}>
+        <Text style={styles.sectionTitle}>{t('profile.animauxSection')}</Text>
+        <View style={{ backgroundColor: Colors.white, borderRadius: Radii.xl, padding: Spacing[4], gap: 10, marginHorizontal: Spacing[4], ...Shadows.sm }}>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 20 }}>
-            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: C.onSurface }}>{'Ton chien a des choses à dire.\nTon chat aussi — même s\'il fait semblant que non. 🐾\n\n'}</Text>
-            {'Ajoute tes animaux ici et laisse l\'IA parler en leur nom pour les occasions de tes contacts. Anniversaire, fête... '}
-            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: C.onSurface }}>C'est complètement dingue. C'est complètement génial.</Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: C.onSurface }}>{t('profile.animaux.intro1')}</Text>
+            {t('profile.animaux.intro2')}
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: C.onSurface }}>{t('profile.animaux.intro3')}</Text>
             {'\n\n'}
-            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: C.primary }}>Comment ça marche ?</Text>
-            {'\n→ Va sur la fiche d\'un contact\n→ Appuie sur '}
-            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: '#92400E' }}>"🐾 Un de mes animaux lui écrit"</Text>
-            {'\n→ Choisis ton animal\n→ L\'IA rédige le message comme si c\'était LUI qui l\'avait écrit 🤣'}
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: C.primary }}>{t('profile.animaux.how')}</Text>
+            {t('profile.animaux.steps1')}
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: '#92400E' }}>{t('profile.animaux.cta')}</Text>
+            {t('profile.animaux.steps2')}
           </Text>
           {myPets.map((pet) => {
             const petEmoji = ({ chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', cochon_d_inde: '🐾', souris: '🐭', poisson: '🐠', tortue: '🐢' } as Record<string, string>)[pet.pet_type ?? ''] ?? '🐾';
@@ -405,37 +399,18 @@ export default function ProfileScreen() {
             activeOpacity={0.85}
           >
             <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.primary }}>
-              🐾 {myPets.length === 0 ? 'Ajouter mon animal' : 'Ajouter un autre animal'}
+              🐾 {myPets.length === 0 ? t('profile.animaux.addBtn') : t('profile.animaux.addAnotherBtn')}
             </Text>
           </TouchableOpacity>
         </View>
 
         {/* ── Thème couleur ────────────────────────── */}
-        <Text style={styles.sectionTitle}>Couleur de l'appli</Text>
+        <Text style={styles.sectionTitle}>{t('profile.themeSection')}</Text>
         <View style={styles.themeHint}>
           <Text style={styles.themeHintEmoji}>🎨</Text>
-          <Text style={styles.themeHintText}>Choisis l'ambiance qui te ressemble — le changement est immédiat sur toute l'appli !</Text>
+          <Text style={styles.themeHintText}>{t('profile.themeHint')}</Text>
         </View>
-        <View style={styles.settingsCard}>
-          <View style={styles.themeGrid}>
-            {APP_THEMES.map((t) => {
-              const active = appTheme.id === t.id;
-              return (
-                <TouchableOpacity
-                  key={t.id}
-                  style={[styles.themeSwatch, active && styles.themeSwatchActive]}
-                  onPress={() => setTheme(t.id)}
-                  activeOpacity={0.8}
-                >
-                  <View style={[styles.themeCircle, { backgroundColor: t.primary }]}>
-                    {active && <Text style={styles.themeCheck}>✓</Text>}
-                  </View>
-                  <Text style={[styles.themeLabel, active && { color: t.primary }]}>{t.emoji} {t.name}</Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        </View>
+        <AppThemePicker style={{ marginHorizontal: Spacing[4] }} />
 
         {/* ── Notifications ────────────────────────── */}
         <Text style={styles.sectionTitle}>{t('profile.sections.notifications')}</Text>
@@ -492,7 +467,7 @@ export default function ProfileScreen() {
               <View style={styles.rowDivider} />
               <SettingRow
                 emoji="✍️"
-                label="Signature Confettis & Cake"
+                label={t('profile.signatureLabel')}
                 isToggle
                 toggled={showSignature}
                 onToggle={handleToggleSignature}
@@ -540,10 +515,10 @@ export default function ProfileScreen() {
             >
               <ScrollView style={{ width: '100%' }} contentContainerStyle={{ paddingBottom: 16 }} keyboardShouldPersistTaps="handled">
               <View style={styles.modalSheet}>
-                <Text style={styles.modalTitle}>Mon profil</Text>
-                <Text style={styles.modalSub}>Ta civilité, ton prénom et ton nom apparaîtront dans l'appli.</Text>
+                <Text style={styles.modalTitle}>{t('profile.editModal.title')}</Text>
+                <Text style={styles.modalSub}>{t('profile.editModal.sub')}</Text>
 
-                <Text style={styles.editLabel}>Civilité *</Text>
+                <Text style={styles.editLabel}>{t('profile.editModal.civiliteLabel')}</Text>
                 <View style={styles.civiliteRow}>
                   {(['M.', 'Mme'] as const).map((val) => (
                     <TouchableOpacity
@@ -559,27 +534,27 @@ export default function ProfileScreen() {
                   ))}
                 </View>
 
-                <Text style={styles.editLabel}>Prénom</Text>
+                <Text style={styles.editLabel}>{t('profile.editModal.firstNameLabel')}</Text>
                 <TextInput
                   style={styles.editInput}
                   value={editFirstName}
                   onChangeText={(v) => setEditFirstName(formatFirstName(v))}
-                  placeholder="Ton prénom"
+                  placeholder={t('profile.editModal.firstNamePh')}
                   placeholderTextColor={Colors.outlineVariant}
                   autoCapitalize="none"
                   returnKeyType="next"
                 />
-                <Text style={styles.editLabel}>Nom</Text>
+                <Text style={styles.editLabel}>{t('profile.editModal.lastNameLabel')}</Text>
                 <TextInput
                   style={styles.editInput}
                   value={editLastName}
                   onChangeText={(v) => setEditLastName(formatLastName(v))}
-                  placeholder="Ton nom de famille"
+                  placeholder={t('profile.editModal.lastNamePh')}
                   placeholderTextColor={Colors.outlineVariant}
                   autoCapitalize="none"
                   returnKeyType="next"
                 />
-                <Text style={styles.editLabel}>Ta date de naissance ✨</Text>
+                <Text style={styles.editLabel}>{t('profile.editModal.birthdayLabel')}</Text>
                 <TouchableOpacity
                   style={styles.editInput}
                   onPress={() => setShowBirthdayPicker(true)}
@@ -587,8 +562,8 @@ export default function ProfileScreen() {
                 >
                   <Text style={editBirthday ? styles.editInputText : styles.editInputPlaceholder}>
                     {editBirthday
-                      ? editBirthday.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-                      : 'Sélectionner ta date de naissance'}
+                      ? editBirthday.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
+                      : t('profile.editModal.birthdayPh')}
                   </Text>
                 </TouchableOpacity>
 
@@ -598,7 +573,7 @@ export default function ProfileScreen() {
                     <TouchableOpacity style={styles.pickerOverlay} activeOpacity={1} onPress={() => setShowBirthdayPicker(false)}>
                       <View style={styles.pickerSheet}>
                         <View style={styles.pickerHeader}>
-                          <Text style={styles.pickerTitle}>Date de naissance</Text>
+                          <Text style={styles.pickerTitle}>{t('profile.editModal.birthdayPickerTitle')}</Text>
                           <TouchableOpacity onPress={() => setShowBirthdayPicker(false)}>
                             <Text style={styles.pickerOk}>OK ✓</Text>
                           </TouchableOpacity>
@@ -634,10 +609,8 @@ export default function ProfileScreen() {
                   />
                 )}
 
-                <Text style={styles.editHint}>
-                  🔮 Permet de calculer ta compatibilité zodiacale avec tes contacts !
-                </Text>
-                <Button3D label="Enregistrer" onPress={handleSaveProfile} fullWidth />
+                <Text style={styles.editHint}>{t('profile.editModal.zodiacHint')}</Text>
+                <Button3D label={t('profile.editModal.save')} onPress={handleSaveProfile} fullWidth />
               </View>
               </ScrollView>
             </TouchableOpacity>
@@ -652,8 +625,8 @@ export default function ProfileScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  scroll: { paddingBottom: 80, paddingTop: 12 },
+  container: { flex: 1, backgroundColor: C.background },
+  scroll: { paddingBottom: 120, paddingTop: 12 },
 
   hero: {
     padding: Spacing[6],
@@ -801,41 +774,6 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     fontSize: Typography.sm,
     color: Colors.onPrimaryContainer,
     lineHeight: 18,
-  },
-
-  // Theme selector
-  themeGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    padding: Spacing[4],
-    gap: 12,
-  },
-  themeSwatch: {
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: 5,
-    width: SWATCH_W,
-    minHeight: 58,
-  },
-  themeSwatchActive: {},
-  themeCircle: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  themeCheck: {
-    color: Colors.white,
-    fontSize: 16,
-    fontFamily: 'BeVietnamPro_700Bold',
-  },
-  themeLabel: {
-    fontFamily: 'BeVietnamPro_600SemiBold',
-    fontSize: Typography.sm,
-    color: Colors.onSurfaceVariant,
-    textAlign: 'center',
-    lineHeight: 16,
   },
 
   // Language selector

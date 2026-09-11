@@ -2,13 +2,12 @@
 //  Confettis & Cake — Jours fériés nationaux
 // ═══════════════════════════════════════════════════════════
 
-export type Country = 'fr' | 'ch' | 'be' | 'ca';
+export type Country = 'fr' | 'ch' | 'be';
 
 export const COUNTRY_LABELS: Record<Country, { label: string; flag: string }> = {
   fr: { label: 'France',   flag: '🇫🇷' },
   ch: { label: 'Suisse',   flag: '🇨🇭' },
   be: { label: 'Belgique', flag: '🇧🇪' },
-  ca: { label: 'Canada',   flag: '🇨🇦' },
 };
 
 export interface PublicHoliday {
@@ -90,29 +89,11 @@ const HOLIDAYS_BE: PublicHoliday[] = [
   { id: 'be_noel',       name: 'Noël',                   emoji: '🎄', getDate: (y) => new Date(y, 11, 25) },
 ];
 
-// ── 🇨🇦 Canada — Jours fériés fédéraux ───────────────────
-const HOLIDAYS_CA: PublicHoliday[] = [
-  { id: 'ca_nouvel_an',  name: "Jour de l'An",         emoji: '🎆', getDate: (y) => new Date(y, 0, 1) },
-  { id: 'ca_vendredi',   name: 'Vendredi Saint',        emoji: '✨', getDate: (y) => addDays(easter(y), -2) },
-  { id: 'ca_victoria',   name: 'Journée Victoria',      emoji: '👑', getDate: (y) => {
-    const may25 = new Date(y, 4, 25);
-    const daysBack = (may25.getDay() - 1 + 7) % 7;
-    return new Date(y, 4, 25 - daysBack);
-  }},
-  { id: 'ca_nationale',  name: 'Fête du Canada',        emoji: '🇨🇦', getDate: (y) => new Date(y, 6, 1) },
-  { id: 'ca_labour',     name: 'Fête du Travail',       emoji: '🌹', getDate: (y) => nthWeekday(y, 9, 1, 1) },
-  { id: 'ca_thanks',     name: "Action de grâce",       emoji: '🦃', getDate: (y) => nthWeekday(y, 10, 1, 2) },
-  { id: 'ca_souvenir',   name: 'Jour du Souvenir',      emoji: '🌺', getDate: (y) => new Date(y, 10, 11) },
-  { id: 'ca_noel',       name: 'Noël',                  emoji: '🎄', getDate: (y) => new Date(y, 11, 25) },
-  { id: 'ca_boxing',     name: 'Lendemain de Noël',     emoji: '🎁', getDate: (y) => new Date(y, 11, 26) },
-];
-
 // ── Table principale ──────────────────────────────────────
 export const PUBLIC_HOLIDAYS: Record<Country, PublicHoliday[]> = {
   fr: HOLIDAYS_FR,
   ch: HOLIDAYS_CH,
   be: HOLIDAYS_BE,
-  ca: HOLIDAYS_CA,
 };
 
 // ── Utilitaires ───────────────────────────────────────────

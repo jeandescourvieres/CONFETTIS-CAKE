@@ -19,6 +19,7 @@ import { useContact } from '../../../../src/hooks/useContacts';
 import { useAuthStore } from '../../../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii } from '../../../../src/constants/theme';
 import { useColors } from '../../../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 import { FeatureIntroCard } from '../../../../src/components/ui/FeatureIntroCard';
 import {
   getZodiacSign,
@@ -36,6 +37,7 @@ import {
 type Tab = 'numerologie' | 'occidental' | 'chinois';
 
 export default function CompatScreen() {
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const C = useColors();
@@ -93,16 +95,16 @@ export default function CompatScreen() {
   const globalScore = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
   const globalPct   = globalScore ? Math.round((globalScore / 5) * 100) : null;
   const globalInfo  = globalPct !== null
-    ? globalPct >= 80 ? { emoji: '💫', label: 'Une connexion exceptionnelle !' }
-    : globalPct >= 60 ? { emoji: '✨', label: 'Une belle complicité !' }
-    : globalPct >= 40 ? { emoji: '🌟', label: 'Une relation complémentaire !' }
-    :                   { emoji: '🌱', label: 'Une relation qui grandit !' }
+    ? globalPct >= 80 ? { emoji: '💫', label: t('contactCompat.globalScore80') }
+    : globalPct >= 60 ? { emoji: '✨', label: t('contactCompat.globalScore60') }
+    : globalPct >= 40 ? { emoji: '🌟', label: t('contactCompat.globalScore40') }
+    :                   { emoji: '🌱', label: t('contactCompat.globalScore20') }
     : null;
 
   const TABS: { id: Tab; label: string; emoji: string }[] = [
-    { id: 'numerologie', label: 'Numérologie',  emoji: '🔢' },
-    { id: 'occidental',  label: 'Astrologie',   emoji: '⭐' },
-    { id: 'chinois',     label: 'Zodiaque 🐉',  emoji: '🐉' },
+    { id: 'numerologie', label: t('contactCompat.tabNumerologie'), emoji: '🔢' },
+    { id: 'occidental',  label: t('contactCompat.tabAstrologie'),  emoji: '⭐' },
+    { id: 'chinois',     label: t('contactCompat.tabChinois'),     emoji: '🐉' },
   ];
 
   if (isLoading || !contact) {
@@ -120,9 +122,9 @@ export default function CompatScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>Compatibilité 💫</Text>
+        <Text style={styles.topbarTitle}>{t('contactCompat.topbarTitle')}</Text>
         <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
           <Text style={styles.helpBtnText}>ℹ️</Text>
         </TouchableOpacity>
@@ -134,20 +136,12 @@ export default function CompatScreen() {
         <LinearGradient colors={C.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.heroBanner}>
           <Text style={styles.heroEmoji}>💫</Text>
           <Text style={styles.heroTitle}>{myFirstName} & {contactFirstName}</Text>
-          <Text style={styles.heroSub}>Certaines rencontres ne sont pas dues au hasard</Text>
+          <Text style={styles.heroSub}>{t('contactCompat.heroSub')}</Text>
         </LinearGradient>
 
         <FeatureIntroCard
-          introText={"Certaines rencontres ne sont pas dues au hasard 💫 Chaque relation est unique et mystérieuse — et trois clés complémentaires peuvent nous aider à mieux la comprendre. La numérologie, l'astrologie occidentale et l'astrologie chinoise dévoilent chacune à leur façon les forces, les défis et ce qui vous unit vraiment 🌟 Explore les trois et laisse l'univers te surprendre ✨💛"}
-          modeEmploiLines={[
-            '💫 La page Compatibilité est organisée en trois onglets :',
-            '🔢 Numérologie — basée sur les vibrations de vos prénoms',
-            '⭐ Astrologie occidentale — basée sur vos signes du zodiaque',
-            '🐉 Astrologie chinoise — basée sur vos animaux du zodiaque chinois',
-            '🌟 Un score global en bas de page combine les trois analyses',
-            '👆 Appuie sur chaque onglet pour explorer une approche différente',
-            "💛 Plus tu renseignes d'informations dans les fiches contacts, plus les analyses seront précises ✨",
-          ]}
+          introText={t('contactCompat.introText')}
+          modeEmploiLines={t('contactCompat.modeEmploi', { returnObjects: true }) as string[]}
           containerStyle={{ marginHorizontal: Spacing[4], marginBottom: Spacing[3] }}
         />
 
@@ -173,9 +167,7 @@ export default function CompatScreen() {
         ══════════════════════════════════════════════════ */}
         {activeTab === 'numerologie' && (
           <View style={styles.tabContent}>
-            <Text style={styles.tabIntro}>
-              {"Vos prénoms ne se sont peut-être pas rencontrés par hasard 🌟 En numérologie, chaque prénom vibre à une fréquence unique 🔢 Découvrez comment les vibrations cachées derrière chaque lettre s'harmonisent, se complètent ou se confrontent et ce qu'elles révèlent sur la nature profonde de votre relation 💛✨"}
-            </Text>
+            <Text style={styles.tabIntro}>{t('contactCompat.tabIntroNumerologie')}</Text>
 
             {myNumProfile && cntNumProfile ? (
               <>
@@ -193,14 +185,14 @@ export default function CompatScreen() {
                   <View style={styles.lifePathRow}>
                     {myLifePath && (
                       <View style={[styles.lifePathCard, { borderColor: myLifePath.color + '80' }]}>
-                        <Text style={styles.lifePathMini}>🌟 Chemin de vie de {myFirstName}</Text>
+                        <Text style={styles.lifePathMini}>{t('contactCompat.lifePath', { name: myFirstName })}</Text>
                         <Text style={[styles.lifePathNumber, { color: myLifePath.color }]}>{myLifePath.number}</Text>
                         <Text style={styles.lifePathName}>{myLifePath.name}</Text>
                       </View>
                     )}
                     {cntLifePath && (
                       <View style={[styles.lifePathCard, { borderColor: cntLifePath.color + '80' }]}>
-                        <Text style={styles.lifePathMini}>🌟 Chemin de vie de {contactFirstName}</Text>
+                        <Text style={styles.lifePathMini}>{t('contactCompat.lifePath', { name: contactFirstName })}</Text>
                         <Text style={[styles.lifePathNumber, { color: cntLifePath.color }]}>{cntLifePath.number}</Text>
                         <Text style={styles.lifePathName}>{cntLifePath.name}</Text>
                       </View>
@@ -215,7 +207,7 @@ export default function CompatScreen() {
               </>
             ) : (
               <MissingDataCard
-                message="Pour voir la compatibilité numérologique, assure-toi que ton prénom est renseigné dans Mon Profil et que la fiche contact est complète."
+                message={t('contactCompat.missingNumerologie')}
                 C={C} styles={styles}
               />
             )}
@@ -227,9 +219,7 @@ export default function CompatScreen() {
         ══════════════════════════════════════════════════ */}
         {activeTab === 'occidental' && (
           <View style={styles.tabContent}>
-            <Text style={styles.tabIntro}>
-              {"Depuis des millénaires, les astres guident les relations humaines ⭐ Bélier et Lion, Vierge et Poissons... certaines associations font vibrer l'univers ! Découvrez ce que vos deux signes du zodiaque disent de votre compatibilité et explorez à travers le prisme fascinant de l'astrologie occidentale les forces, les défis et ce que les astres ont peut-être prévu pour votre relation 🌟💛✨"}
-            </Text>
+            <Text style={styles.tabIntro}>{t('contactCompat.tabIntroAstrologie')}</Text>
 
             {myZodiac && cntZodiac ? (
               <>
@@ -244,11 +234,7 @@ export default function CompatScreen() {
               </>
             ) : (
               <MissingDataCard
-                message={
-                  !myBirthday
-                    ? "Pour voir la compatibilité astrologique, renseigne ta date de naissance dans Mon Profil."
-                    : "Pour voir la compatibilité astrologique, renseigne la date de naissance complète de ton contact."
-                }
+                message={!myBirthday ? t('contactCompat.missingAstrologieSelf') : t('contactCompat.missingAstrologieContact')}
                 C={C} styles={styles}
               />
             )}
@@ -260,9 +246,7 @@ export default function CompatScreen() {
         ══════════════════════════════════════════════════ */}
         {activeTab === 'chinois' && (
           <View style={styles.tabContent}>
-            <Text style={styles.tabIntro}>
-              {"Depuis plus de 2000 ans, le zodiaque chinois guide les destinées et les relations 🐉 Dans la tradition chinoise, l'année de votre naissance vous associe à un animal aux vertus et aux énergies uniques — Dragon et Tigre, Lapin et Cheval... certaines associations traversent les millénaires ! Découvrez vos deux animaux et explorez ce que la sagesse ancestrale chinoise révèle sur la nature profonde de votre compatibilité 🌟💛✨"}
-            </Text>
+            <Text style={styles.tabIntro}>{t('contactCompat.tabIntroChinois')}</Text>
 
             {myChinese && cntChinese ? (
               <>
@@ -277,11 +261,7 @@ export default function CompatScreen() {
               </>
             ) : (
               <MissingDataCard
-                message={
-                  !myBirthday
-                    ? "Pour voir la compatibilité chinoise, renseigne ta date de naissance dans Mon Profil."
-                    : "Pour voir la compatibilité chinoise, renseigne l'année de naissance de ton contact."
-                }
+                message={!myBirthday ? t('contactCompat.missingChinoisSelf') : t('contactCompat.missingChinoisContact')}
                 C={C} styles={styles}
               />
             )}
@@ -291,21 +271,19 @@ export default function CompatScreen() {
         {/* ── Score global ─────────────────────────────────── */}
         {globalInfo && globalPct !== null && scores.length >= 2 && (
           <View style={[styles.globalCard, { borderColor: C.primary }]}>
-            <Text style={styles.globalLabel}>Score global de compatibilité</Text>
+            <Text style={styles.globalLabel}>{t('contactCompat.globalScoreLabel')}</Text>
             <Text style={styles.globalEmoji}>{globalInfo.emoji}</Text>
             <View style={styles.globalPctRow}>
               <Text style={[styles.globalPct, { color: C.primary }]}>{globalPct}%</Text>
               <Text style={styles.globalPctLabel}>{globalInfo.label}</Text>
             </View>
-            <Text style={styles.globalIntro}>
-              {"La numérologie, les astres occidentaux et la sagesse chinoise ont parlé ✨ Trois regards différents sur une même relation — et maintenant place à la synthèse ! Le score global combine ces trois approches complémentaires pour vous donner en un seul chiffre une vision complète et unique de la force de votre connexion 🌟💛"}
-            </Text>
+            <Text style={styles.globalIntro}>{t('contactCompat.globalIntro')}</Text>
             {/* Barres des scores individuels */}
             <View style={styles.scoreBreakdown}>
               {[
-                { label: '🔢 Numérologie',        score: numCompat?.score },
-                { label: '⭐ Astrologie',          score: zodiacCompat?.score },
-                { label: '🐉 Zodiaque chinois',    score: chineseCompat?.score },
+                { label: t('contactCompat.scoreNumerologie'), score: numCompat?.score },
+                { label: t('contactCompat.scoreAstrologie'),  score: zodiacCompat?.score },
+                { label: t('contactCompat.scoreChinois'),     score: chineseCompat?.score },
               ].filter((r) => r.score !== undefined).map((row) => (
                 <View key={row.label} style={styles.scoreRow}>
                   <Text style={styles.scoreRowLabel}>{row.label}</Text>
@@ -324,9 +302,7 @@ export default function CompatScreen() {
                 </View>
               ))}
             </View>
-            <Text style={styles.globalNote}>
-              💡 La compatibilité est donnée à titre indicatif et ludique — une relation qui demande du travail n'est pas une mauvaise relation, c'est une relation qui grandit !
-            </Text>
+            <Text style={styles.globalNote}>{t('contactCompat.globalNote')}</Text>
           </View>
         )}
 
@@ -342,18 +318,12 @@ export default function CompatScreen() {
         >
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>Comment fonctionne la page Compatibilité ? 💫</Text>
+              <Text style={styles.helpModalTitle}>{t('contactCompat.helpTitle')}</Text>
               <TouchableOpacity onPress={() => setHelpVisible(false)}>
-                <Text style={styles.helpModalClose}>Fermer ✕</Text>
+                <Text style={styles.helpModalClose}>{t('contactCompat.helpClose')}</Text>
               </TouchableOpacity>
             </View>
-            {[
-              { title: 'Trois approches complémentaires', body: 'Numérologie, astrologie occidentale et astrologie chinoise. Chaque approche révèle une facette unique de votre connexion.' },
-              { title: 'Les trois onglets', body: 'Chaque onglet affiche les profils des deux personnes et un score de compatibilité avec un commentaire personnalisé.' },
-              { title: 'Le score global', body: 'En bas de page, combine les trois approches pour une vision complète — avec un emoji et un message selon le résultat global.' },
-              { title: 'Les données utilisées', body: 'Basées sur prénom, nom, date de naissance des fiches contacts. Plus les fiches sont complètes, plus les analyses sont précises.' },
-              { title: 'Bon à savoir 💡', body: 'La compatibilité est donnée à titre indicatif et ludique — elle ne prédit pas l\'avenir mais peut aider à mieux se comprendre et à valoriser vos différences !' },
-            ].map((s) => (
+            {(t('contactCompat.helpSections', { returnObjects: true }) as { title: string; body: string }[]).map((s) => (
               <View key={s.title} style={styles.helpModalSection}>
                 <Text style={styles.helpModalSectionTitle}>{s.title}</Text>
                 <Text style={styles.helpModalSectionBody}>{s.body}</Text>
@@ -468,7 +438,7 @@ function MissingDataCard({ message, C, styles }: {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   center:    { flex: 1, alignItems: 'center', justifyContent: 'center' },
 
   topbar: {

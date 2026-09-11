@@ -17,9 +17,6 @@ import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { useColors } from '../../../src/hooks/useColors';
 import { getSignatureLabels } from '../../../src/utils/signature';
 
-// ── Sujet de l'email d'invitation ─────────────────────────────────────────────
-const EMAIL_SUBJECT = "Je t'invite sur ConfettiCake 🎁";
-
 export default function ReferralScreen() {
   const C = useColors();
   const { t } = useTranslation();
@@ -55,17 +52,17 @@ export default function ReferralScreen() {
   // ── Actions de partage ────────────────────────────────────────────────────
   const handleShareEmail = () => {
     const body    = buildMessage(inviteName);
-    const subject = encodeURIComponent(EMAIL_SUBJECT);
+    const subject = encodeURIComponent(t('referral.emailSubject'));
     const bEncoded = encodeURIComponent(body);
     const to = inviteEmail.trim() ? inviteEmail.trim() : '';
     Linking.openURL(`mailto:${to}?subject=${subject}&body=${bEncoded}`)
-      .catch(() => showToast("Impossible d'ouvrir le client mail", 'error'));
+      .catch(() => showToast(t('referral.emailError'), 'error'));
   };
 
   const handleShareWhatsApp = () => {
     const text = encodeURIComponent(buildMessage(inviteName));
     Linking.openURL(`https://wa.me/?text=${text}`)
-      .catch(() => showToast('WhatsApp non disponible', 'error'));
+      .catch(() => showToast(t('referral.whatsappError'), 'error'));
   };
 
   const handleShareSMS = () => {
@@ -77,14 +74,14 @@ export default function ReferralScreen() {
 
   const handleCopy = async () => {
     await Clipboard.setStringAsync(buildMessage(inviteName));
-    showToast('Texte copié dans le presse-papier !', 'success');
+    showToast(t('referral.textCopied'), 'success');
   };
 
   const handleShareNative = async () => {
     try {
       await Share.share({
         message: buildMessage(inviteName),
-        title: EMAIL_SUBJECT,
+        title: t('referral.emailSubject'),
       });
     } catch { /* silent */ }
   };
@@ -95,11 +92,11 @@ export default function ReferralScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <BackHeader
-        title="Parrainage"
+        title={t('referral.pageTitle')}
         rightElement={
           <HelpModal
-            title="Parrainage"
-            content={"Partage ton code unique — dès qu'un ami s'inscrit avec ton code, vous recevez chacun 5 crédits IA offerts !\n\n👈 Tu as été parrainé·e ? Lors de ton inscription, tu pouvais saisir le code de ton parrain dans le champ dédié."}
+            title={t('referral.pageTitle')}
+            content={t('referral.helpContent')}
           />
         }
       />
@@ -113,17 +110,14 @@ export default function ReferralScreen() {
           style={styles.heroCard}
         >
           <Text style={styles.heroEmojis}>🌟 ✨ 🌟</Text>
-          <Text style={styles.heroName}>{firstName || 'Toi'},</Text>
-          <Text style={styles.heroQuestion}>pourquoi parrainer tes proches ?</Text>
+          <Text style={styles.heroName}>{firstName || t('referral.heroYou')},</Text>
+          <Text style={styles.heroQuestion}>{t('referral.heroQuestion')}</Text>
         </LinearGradient>
 
         {/* ── Accroche ──────────────────────────────── */}
         <View style={styles.catchCard}>
-          <Text style={styles.catchText}>
-            En les parrainant, tu gagneras des crédits gratuits pour envoyer des messages IA – et tes filleuls en recevront autant !{'\n'}
-            ET plus tu parraineras, plus tu auras la possibilité en retour d'envoyer des messages IA sans dépenser un centime. 🤣
-          </Text>
-          <Text style={styles.catchNote}>(Une bonne raison de partager l'appli avec ceux qui comptent pour toi !) 😉</Text>
+          <Text style={styles.catchText}>{t('referral.catchText')}</Text>
+          <Text style={styles.catchNote}>{t('referral.catchNote')}</Text>
         </View>
 
         <Text style={styles.title}>{t('profile.referral.title')}</Text>
@@ -138,14 +132,14 @@ export default function ReferralScreen() {
           <View style={styles.creditsRow}>
             <Text style={styles.creditsEmoji}>💜</Text>
             <Text style={styles.creditsText}>
-              Tes crédits IA : <Text style={styles.creditsValue}>{credits} disponible{credits > 1 ? 's' : ''}</Text>
+              {t('referral.creditsLabel')} <Text style={styles.creditsValue}>{t('referral.creditsCount', { count: credits })}</Text>
             </Text>
           </View>
         )}
         {isPremium && (
           <View style={[styles.creditsRow, styles.creditsRowPremium]}>
             <Text style={styles.creditsEmoji}>⭐</Text>
-            <Text style={styles.creditsText}>Tu es Premium — créations illimitées !</Text>
+            <Text style={styles.creditsText}>{t('referral.premiumUnlimited')}</Text>
           </View>
         )}
 
@@ -157,8 +151,8 @@ export default function ReferralScreen() {
             return (
               <View style={styles.challengeWonCard}>
                 <Text style={styles.challengeWonEmoji}>🏆</Text>
-                <Text style={styles.challengeWonTitle}>Challenge réussi !</Text>
-                <Text style={styles.challengeWonSub}>Notre équipe te contacte sous 48h pour ton cadeau 🎁</Text>
+                <Text style={styles.challengeWonTitle}>{t('referral.challengeWonTitle')}</Text>
+                <Text style={styles.challengeWonSub}>{t('referral.challengeWonSub')}</Text>
               </View>
             );
           }
@@ -167,8 +161,8 @@ export default function ReferralScreen() {
               <View style={styles.challengeHeader}>
                 <Text style={styles.challengeEmoji}>🏆</Text>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.challengeTitle}>Challenge prescripteurs</Text>
-                  <Text style={styles.challengeSub}>Parraine 5 amis → 1 mois Premium offert !</Text>
+                  <Text style={styles.challengeTitle}>{t('referral.challengeTitle')}</Text>
+                  <Text style={styles.challengeSub}>{t('referral.challengeSub')}</Text>
                 </View>
                 <TouchableOpacity onPress={() => setChallengeHelpVisible(true)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
                   <Text style={styles.challengeInfoBtn}>ℹ️</Text>
@@ -177,7 +171,7 @@ export default function ReferralScreen() {
               <View style={styles.challengeBarBg}>
                 <View style={[styles.challengeBarFill, { width: `${Math.round(pct * 100)}%` as any }]} />
               </View>
-              <Text style={styles.challengeCount}>{progress} / {CHALLENGE_GOAL} amis parrainés</Text>
+              <Text style={styles.challengeCount}>{t('referral.challengeCount', { progress, goal: CHALLENGE_GOAL })}</Text>
             </View>
           );
         })()}
@@ -187,7 +181,7 @@ export default function ReferralScreen() {
           <View style={styles.rankingCard}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Text style={[styles.rankingTitle, { flex: 1 }]}>
-                🏆 Classement du mois — {new Date(monthlyChallenge.period_start).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}
+                {t('referral.rankingTitle', { date: new Date(monthlyChallenge.period_start).toLocaleDateString(i18n.language, { month: 'long', year: 'numeric' }) })}
               </Text>
               <TouchableOpacity onPress={() => setRankingHelpVisible(true)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
                 <Text style={styles.challengeInfoBtn}>ℹ️</Text>
@@ -198,7 +192,7 @@ export default function ReferralScreen() {
                 <Text style={styles.rankingEmoji}>🥇</Text>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.rankingName}>{monthlyChallenge.volume_winner_name}</Text>
-                  <Text style={styles.rankingDesc}>Le plus de filleuls parrainés</Text>
+                  <Text style={styles.rankingDesc}>{t('referral.rankingVolumeDesc')}</Text>
                 </View>
                 <Text style={styles.rankingScore}>{monthlyChallenge.volume_winner_count}</Text>
               </View>
@@ -208,32 +202,32 @@ export default function ReferralScreen() {
                 <Text style={styles.rankingEmoji}>💎</Text>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.rankingName}>{monthlyChallenge.quality_winner_name}</Text>
-                  <Text style={styles.rankingDesc}>Le plus de filleuls passés en Premium</Text>
+                  <Text style={styles.rankingDesc}>{t('referral.rankingQualityDesc')}</Text>
                 </View>
                 <Text style={styles.rankingScore}>{monthlyChallenge.quality_winner_count}</Text>
               </View>
             )}
-            <Text style={styles.rankingFooter}>Un nouveau classement est tiré chaque mois — à toi de grimper ! ✨</Text>
+            <Text style={styles.rankingFooter}>{t('referral.rankingFooter')}</Text>
           </View>
         )}
 
         {/* Qui m'a parrainé */}
         {myReferral && (
           <View style={styles.myReferralCard}>
-            <Text style={styles.myReferralTitle}>🎁 Tu as été parrainé·e</Text>
+            <Text style={styles.myReferralTitle}>{t('referral.myReferralTitle')}</Text>
             <View style={styles.myReferralRow}>
               <Text style={styles.myReferralEmoji}>👤</Text>
               <View style={styles.myReferralInfo}>
                 <Text style={styles.myReferralName}>
-                  {myReferral.referrer_name ?? 'Un ami'}
+                  {myReferral.referrer_name ?? t('referral.anonymousReferrer')}
                 </Text>
                 <Text style={styles.myReferralDate}>
-                  {new Date(myReferral.created_at).toLocaleDateString('fr-FR', {
+                  {new Date(myReferral.created_at).toLocaleDateString(i18n.language, {
                     day: 'numeric', month: 'long', year: 'numeric',
                   })}
                 </Text>
               </View>
-              <Text style={styles.myReferralCredits}>+{myReferral.credits_awarded} crédits</Text>
+              <Text style={styles.myReferralCredits}>{t('referral.creditsAwarded', { count: myReferral.credits_awarded })}</Text>
             </View>
           </View>
         )}
@@ -241,10 +235,10 @@ export default function ReferralScreen() {
         {/* Historique parrainages */}
         {referralHistory.length > 0 && (
           <View style={styles.historyCard}>
-            <Text style={styles.historyTitle}>👥 Tes filleuls</Text>
+            <Text style={styles.historyTitle}>{t('referral.historyTitle')}</Text>
             {referralHistory.map((r: any) => {
               const date = new Date(r.created_at);
-              const label = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+              const label = date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' });
               const email = r.referred_email ?? 'Anonyme';
               const shortEmail = email.length > 22 ? email.slice(0, 20) + '…' : email;
               const isNew = (Date.now() - date.getTime()) < 7 * 24 * 60 * 60 * 1000;
@@ -256,14 +250,14 @@ export default function ReferralScreen() {
                       <Text style={styles.historyEmail}>{shortEmail}</Text>
                       {isNew && (
                         <View style={styles.newBadge}>
-                          <Text style={styles.newBadgeText}>Nouveau !</Text>
+                          <Text style={styles.newBadgeText}>{t('referral.newBadge')}</Text>
                         </View>
                       )}
                     </View>
-                    <Text style={styles.historyDate}>Inscrit le {label}</Text>
+                    <Text style={styles.historyDate}>{t('referral.registeredOn', { date: label })}</Text>
                   </View>
                   <Text style={[styles.historyCredits, isNew && { color: '#4CAF50' }]}>
-                    +{r.credits_awarded} crédits
+                    {t('referral.creditsAwarded', { count: r.credits_awarded })}
                   </Text>
                 </View>
               );
@@ -272,39 +266,33 @@ export default function ReferralScreen() {
         )}
 
         {/* Explication */}
-        <Text style={styles.howTitle}>Comment ça marche ?</Text>
+        <Text style={styles.howTitle}>{t('referral.howTitle')}</Text>
         <View style={styles.infoCard}>
           <View style={styles.infoRow}>
             <Text style={styles.infoEmoji}>🎁</Text>
-            <Text style={styles.infoText}>Partage ton code avec un ami</Text>
+            <Text style={styles.infoText}>{t('referral.step1')}</Text>
           </View>
           <View style={styles.infoDivider} />
           <View style={styles.infoRow}>
             <Text style={styles.infoEmoji}>✅</Text>
-            <Text style={styles.infoText}>Il s'inscrit avec ton code</Text>
+            <Text style={styles.infoText}>{t('referral.step2')}</Text>
           </View>
           <View style={styles.infoDivider} />
           {isPremium ? (
             <View style={styles.infoRow}>
               <Text style={styles.infoEmoji}>💜</Text>
-              <Text style={styles.infoText}>
-                Votre ami reçoit <Text style={styles.infoHighlight}>5 crédits IA</Text> offerts pour démarrer
-              </Text>
+              <Text style={styles.infoText}>{t('referral.step3Premium')}</Text>
             </View>
           ) : (
             <>
               <View style={styles.infoRow}>
                 <Text style={styles.infoEmoji}>💜</Text>
-                <Text style={styles.infoText}>
-                  Toi et lui, vous gagnez <Text style={styles.infoHighlight}>5 crédits IA</Text> chacun
-                </Text>
+                <Text style={styles.infoText}>{t('referral.step3Free')}</Text>
               </View>
               <View style={styles.infoDivider} />
               <View style={styles.infoRow}>
                 <Text style={styles.infoEmoji}>✨</Text>
-                <Text style={styles.infoText}>
-                  <Text style={styles.infoHighlight}>1 crédit</Text> = 1 message généré par l'IA.{'\n'}ET tu peux le régénérer gratuitement autant de fois que tu veux ! Jusqu'à ce qu'il te convienne.
-                </Text>
+                <Text style={styles.infoText}>{t('referral.creditExplain')}</Text>
               </View>
             </>
           )}
@@ -312,7 +300,7 @@ export default function ReferralScreen() {
 
         {/* Bouton partager */}
         <TouchableOpacity style={styles.shareBtn} onPress={openForm} activeOpacity={0.85}>
-          <Text style={styles.shareBtnText}>🎁 Je partage mon code</Text>
+          <Text style={styles.shareBtnText}>{t('referral.shareBtn')}</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -336,28 +324,26 @@ export default function ReferralScreen() {
 
             {shareStep === 'form' ? (
               <>
-                <Text style={styles.sheetTitle}>📬 À qui envoies-tu l'invitation ?</Text>
-                <Text style={styles.sheetSub}>
-                  Renseigne le prénom pour personnaliser le message — l'email est optionnel mais pratique pour l'envoyer directement.
-                </Text>
+                <Text style={styles.sheetTitle}>{t('referral.formTitle')}</Text>
+                <Text style={styles.sheetSub}>{t('referral.formSub')}</Text>
 
-                <Text style={styles.fieldLabel}>Prénom *</Text>
+                <Text style={styles.fieldLabel}>{t('referral.nameLabel')}</Text>
                 <TextInput
                   style={[styles.input, { borderColor: C.primaryContainer }]}
                   value={inviteName}
                   onChangeText={setInviteName}
-                  placeholder="Ex : Sophie"
+                  placeholder={t('referral.namePh')}
                   placeholderTextColor={Colors.outlineVariant}
                   autoCapitalize="words"
                   returnKeyType="next"
                 />
 
-                <Text style={styles.fieldLabel}>Email (optionnel)</Text>
+                <Text style={styles.fieldLabel}>{t('referral.emailLabel')}</Text>
                 <TextInput
                   style={[styles.input, { borderColor: C.primaryContainer }]}
                   value={inviteEmail}
                   onChangeText={setInviteEmail}
-                  placeholder="sophie@example.com"
+                  placeholder={t('referral.emailPh')}
                   placeholderTextColor={Colors.outlineVariant}
                   keyboardType="email-address"
                   autoCapitalize="none"
@@ -370,17 +356,13 @@ export default function ReferralScreen() {
                   disabled={!inviteName.trim()}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.nextBtnText}>Voir les options de partage →</Text>
+                  <Text style={styles.nextBtnText}>{t('referral.nextBtn')}</Text>
                 </TouchableOpacity>
               </>
             ) : (
               <>
-                <Text style={styles.sheetTitle}>
-                  Envoyer l'invitation à {inviteName} 🎉
-                </Text>
-                <Text style={styles.sheetSub}>
-                  Choisis comment partager ton code avec {inviteName} :
-                </Text>
+                <Text style={styles.sheetTitle}>{t('referral.optionsTitle', { name: inviteName })}</Text>
+                <Text style={styles.sheetSub}>{t('referral.optionsSub', { name: inviteName })}</Text>
 
                 {/* Email */}
                 <TouchableOpacity style={styles.channelBtn} onPress={handleShareEmail} activeOpacity={0.8}>
@@ -391,8 +373,8 @@ export default function ReferralScreen() {
                     <Text style={styles.channelLabel}>Email</Text>
                     <Text style={styles.channelDesc}>
                       {inviteEmail.trim()
-                        ? `Envoyer à ${inviteEmail}`
-                        : 'Ouvre ton client mail'}
+                        ? t('referral.emailSendTo', { email: inviteEmail })
+                        : t('referral.emailOpen')}
                     </Text>
                   </View>
                   <Text style={styles.channelArrow}>›</Text>
@@ -405,7 +387,7 @@ export default function ReferralScreen() {
                   </View>
                   <View style={styles.channelInfo}>
                     <Text style={styles.channelLabel}>WhatsApp</Text>
-                    <Text style={styles.channelDesc}>Message personnalisé</Text>
+                    <Text style={styles.channelDesc}>{t('referral.whatsappDesc')}</Text>
                   </View>
                   <Text style={styles.channelArrow}>›</Text>
                 </TouchableOpacity>
@@ -417,7 +399,7 @@ export default function ReferralScreen() {
                   </View>
                   <View style={styles.channelInfo}>
                     <Text style={styles.channelLabel}>SMS</Text>
-                    <Text style={styles.channelDesc}>Via l'appli Messages</Text>
+                    <Text style={styles.channelDesc}>{t('referral.smsDesc')}</Text>
                   </View>
                   <Text style={styles.channelArrow}>›</Text>
                 </TouchableOpacity>
@@ -428,8 +410,8 @@ export default function ReferralScreen() {
                     <Text style={styles.channelEmoji}>📋</Text>
                   </View>
                   <View style={styles.channelInfo}>
-                    <Text style={styles.channelLabel}>Copier le texte</Text>
-                    <Text style={styles.channelDesc}>Colle-le où tu veux</Text>
+                    <Text style={styles.channelLabel}>{t('referral.copyLabel')}</Text>
+                    <Text style={styles.channelDesc}>{t('referral.copyDesc')}</Text>
                   </View>
                   <Text style={styles.channelArrow}>›</Text>
                 </TouchableOpacity>
@@ -440,14 +422,14 @@ export default function ReferralScreen() {
                     <Text style={styles.channelEmoji}>📤</Text>
                   </View>
                   <View style={styles.channelInfo}>
-                    <Text style={styles.channelLabel}>Autres applications</Text>
-                    <Text style={styles.channelDesc}>Messenger, Telegram…</Text>
+                    <Text style={styles.channelLabel}>{t('referral.otherApps')}</Text>
+                    <Text style={styles.channelDesc}>{t('referral.otherAppsDesc')}</Text>
                   </View>
                   <Text style={styles.channelArrow}>›</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity onPress={() => setShareStep('form')} style={styles.backLink}>
-                  <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Modifier le prénom / email</Text>
+                  <Text style={[styles.backLinkText, { color: C.primary }]}>{t('referral.backEdit')}</Text>
                 </TouchableOpacity>
               </>
             )}
@@ -468,41 +450,33 @@ export default function ReferralScreen() {
           onPress={() => setChallengeHelpVisible(false)}
         >
           <TouchableOpacity activeOpacity={1} style={[styles.helpPanel, { borderTopColor: '#F59E0B' }]}>
-            <Text style={styles.helpPanelTitle}>🏆 Challenge prescripteurs</Text>
+            <Text style={styles.helpPanelTitle}>{t('referral.challengeHelpTitle')}</Text>
 
             <View style={styles.helpSection}>
-              <Text style={styles.helpSectionTitle}>C'est quoi ?</Text>
-              <Text style={styles.helpSectionBody}>
-                Un défi réservé aux utilisateurs qui adorent partager l'appli avec leurs proches. Parraine 5 amis et gagne 1 mois Premium offert !
-              </Text>
+              <Text style={styles.helpSectionTitle}>{t('referral.helpWhat')}</Text>
+              <Text style={styles.helpSectionBody}>{t('referral.challengeHelp1Body')}</Text>
             </View>
 
             <View style={styles.helpSection}>
-              <Text style={styles.helpSectionTitle}>Comment ça marche ?</Text>
-              <Text style={styles.helpSectionBody}>
-                {'1️⃣  Partage ton code unique avec des amis.\n2️⃣  Ils s\'inscrivent en saisissant ton code.\n3️⃣  Chaque inscription compte comme 1 filleul.\n4️⃣  Dès 5 filleuls atteints, tu gagnes !'}
-              </Text>
+              <Text style={styles.helpSectionTitle}>{t('referral.helpHow')}</Text>
+              <Text style={styles.helpSectionBody}>{t('referral.challengeHelp2Body')}</Text>
             </View>
 
             <View style={styles.helpSection}>
-              <Text style={styles.helpSectionTitle}>La récompense 🎁</Text>
-              <Text style={styles.helpSectionBody}>
-                1 mois Premium offert, soit l'accès illimité à toutes les fonctions de l'appli sans dépenser un centime. Notre équipe te contacte sous 48h dès que tu atteins l'objectif.
-              </Text>
+              <Text style={styles.helpSectionTitle}>{t('referral.helpReward')}</Text>
+              <Text style={styles.helpSectionBody}>{t('referral.challengeHelp3Body')}</Text>
             </View>
 
             <View style={styles.helpSection}>
-              <Text style={styles.helpSectionTitle}>Suivre ma progression</Text>
-              <Text style={styles.helpSectionBody}>
-                La barre de progression en bas de la carte se met à jour en temps réel à chaque inscription d'un filleul. Tes filleuls sont aussi listés dans la section "Tes filleuls" ci-dessous.
-              </Text>
+              <Text style={styles.helpSectionTitle}>{t('referral.challengeHelp4Title')}</Text>
+              <Text style={styles.helpSectionBody}>{t('referral.challengeHelp4Body')}</Text>
             </View>
 
             <TouchableOpacity
               style={[styles.helpCloseBtn, { backgroundColor: '#F59E0B' }]}
               onPress={() => setChallengeHelpVisible(false)}
             >
-              <Text style={styles.helpCloseBtnText}>Compris !</Text>
+              <Text style={styles.helpCloseBtnText}>{t('referral.helpClose')}</Text>
             </TouchableOpacity>
           </TouchableOpacity>
         </TouchableOpacity>
@@ -521,41 +495,33 @@ export default function ReferralScreen() {
           onPress={() => setRankingHelpVisible(false)}
         >
           <TouchableOpacity activeOpacity={1} style={[styles.helpPanel, { borderTopColor: '#9b6bb5' }]}>
-            <Text style={styles.helpPanelTitle}>🏆 Classement du mois</Text>
+            <Text style={styles.helpPanelTitle}>{t('referral.rankingHelpTitle')}</Text>
 
             <View style={styles.helpSection}>
-              <Text style={styles.helpSectionTitle}>C'est quoi ?</Text>
-              <Text style={styles.helpSectionBody}>
-                Chaque mois, on met à l'honneur les deux meilleurs prescripteurs de ConfettiCake — ceux qui font le plus rayonner l'appli autour d'eux.
-              </Text>
+              <Text style={styles.helpSectionTitle}>{t('referral.helpWhat')}</Text>
+              <Text style={styles.helpSectionBody}>{t('referral.rankingHelp1Body')}</Text>
             </View>
 
             <View style={styles.helpSection}>
-              <Text style={styles.helpSectionTitle}>Deux façons de gagner</Text>
-              <Text style={styles.helpSectionBody}>
-                {'🥇  Volume — la personne qui a parrainé le plus de filleuls dans le mois.\n💎  Qualité — la personne dont le plus de filleuls ont choisi de passer en Premium.'}
-              </Text>
+              <Text style={styles.helpSectionTitle}>{t('referral.rankingHelp2Title')}</Text>
+              <Text style={styles.helpSectionBody}>{t('referral.rankingHelp2Body')}</Text>
             </View>
 
             <View style={styles.helpSection}>
-              <Text style={styles.helpSectionTitle}>La récompense 🎁</Text>
-              <Text style={styles.helpSectionBody}>
-                Notre équipe contacte les gagnants pour leur offrir une récompense (Premium offert, et même un cadeau surprise pour les plus exceptionnels sur la durée !).
-              </Text>
+              <Text style={styles.helpSectionTitle}>{t('referral.helpReward')}</Text>
+              <Text style={styles.helpSectionBody}>{t('referral.rankingHelp3Body')}</Text>
             </View>
 
             <View style={styles.helpSection}>
-              <Text style={styles.helpSectionTitle}>Le classement repart à zéro</Text>
-              <Text style={styles.helpSectionBody}>
-                Un nouveau podium est calculé le 1er de chaque mois sur la base du mois écoulé — une nouvelle chance de briller à chaque fois !
-              </Text>
+              <Text style={styles.helpSectionTitle}>{t('referral.rankingHelp4Title')}</Text>
+              <Text style={styles.helpSectionBody}>{t('referral.rankingHelp4Body')}</Text>
             </View>
 
             <TouchableOpacity
               style={[styles.helpCloseBtn, { backgroundColor: '#9b6bb5' }]}
               onPress={() => setRankingHelpVisible(false)}
             >
-              <Text style={styles.helpCloseBtnText}>Compris !</Text>
+              <Text style={styles.helpCloseBtnText}>{t('referral.helpClose')}</Text>
             </TouchableOpacity>
           </TouchableOpacity>
         </TouchableOpacity>
@@ -567,7 +533,7 @@ export default function ReferralScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   content: {
     alignItems: 'center',
     paddingHorizontal: Spacing[5],

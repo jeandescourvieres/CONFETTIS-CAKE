@@ -50,7 +50,7 @@ export interface Contact {
   avatar_url: string | null;
   imported_from: 'phone' | 'manual' | null;
   personality_tags: string[];    // ex: ['drôle', 'sportif']
-  preferred_channel: 'sms' | 'email' | null;
+  preferred_channel: 'sms' | 'email' | 'whatsapp' | null;
   preferred_send_time: 'morning' | 'afternoon' | 'evening' | 'anytime' | null;
   pet_owner_name: string | null;        // ex: "Michel" — affiché sous le nom du pet
   pet_owner_contact_id: string | null;  // id du contact propriétaire

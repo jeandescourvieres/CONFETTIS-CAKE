@@ -10,7 +10,7 @@ export function useCountry() {
 
   useEffect(() => {
     SecureStore.getItemAsync(COUNTRY_KEY).then((v) => {
-      if (v === 'fr' || v === 'ch' || v === 'be' || v === 'ca') {
+      if (v === 'fr' || v === 'ch' || v === 'be') {
         setCountryState(v as Country);
       }
     });

@@ -10,6 +10,7 @@ import {
   useReminders, useToggleReminder, useDeleteReminder, recurrenceLabel,
   type Reminder,
 } from '../../../src/hooks/useReminders';
+import { useTranslation } from 'react-i18next';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
@@ -20,6 +21,7 @@ const RECURRENCE_EMOJI: Record<string, string> = {
 };
 
 export default function RemindersScreen() {
+  const { t } = useTranslation();
   const router  = useRouter();
   const C       = useColors();
   const styles  = useMemo(() => makeStyles(C), [C]);
@@ -50,11 +52,11 @@ export default function RemindersScreen() {
 
   const handleDelete = (id: string, title: string) => {
     Alert.alert(
-      'Supprimer ce rappel ?',
-      `"${title}" ne sera plus envoyé.`,
+      t('reminders.deleteTitle'),
+      t('reminders.deleteMsg', { title }),
       [
-        { text: 'Annuler', style: 'cancel' },
-        { text: 'Supprimer', style: 'destructive', onPress: () => remove(id) },
+        { text: t('reminders.deleteCancel'), style: 'cancel' },
+        { text: t('reminders.deleteConfirm'), style: 'destructive', onPress: () => remove(id) },
       ],
     );
   };
@@ -68,26 +70,18 @@ export default function RemindersScreen() {
         {/* Hero */}
         <View style={styles.hero}>
           <Text style={styles.heroEmoji}>⏰</Text>
-          <Text style={styles.heroTitle}>Rappels personnalisés</Text>
+          <Text style={styles.heroTitle}>{t('reminders.heroTitle')}</Text>
           <Text style={styles.heroSub}>
             {reminders.length === 0
-              ? 'Crée ton premier rappel'
-              : `${reminders.length} rappel${reminders.length > 1 ? 's' : ''} · ${activeCount} actif${activeCount > 1 ? 's' : ''}`}
+              ? t('reminders.heroSubFirst')
+              : t('reminders.heroSubCount', { total: reminders.length, active: activeCount })}
           </Text>
         </View>
 
         {/* Intro explicative */}
         <FeatureIntroCard
-          introText={"Parce que les petites attentions régulières sont souvent celles qui comptent le plus 💛 Les rappels personnalisés te permettent de programmer toi-même les moments où tu veux penser à tes proches — en dehors des anniversaires et fêtes automatiques. Hebdomadaire, mensuel, annuel ou ponctuel : tu choisis quand et à quelle fréquence être alerté, pour ne jamais laisser passer ce qui compte vraiment ⏰✨"}
-          modeEmploiLines={[
-            "⏰ Appuie sur « + Nouveau rappel » pour créer ton premier rappel en quelques secondes",
-            "✏️ Donne-lui un titre parlant — ex : « Appeler papa », « Fleurs pour maman »",
-            "📅 Choisis la date de départ et la fréquence : une seule fois, chaque semaine, chaque mois ou chaque année",
-            "🔔 Tu reçois une notification le jour J pour ne jamais oublier",
-            "✅ Active ou désactive chaque rappel d'un simple tap sur le bouton — sans le supprimer",
-            "🗑️ Supprime un rappel définitivement en appuyant sur la corbeille",
-            "💡 Exemples : appeler un proche chaque dimanche · envoyer des fleurs en mai · écrire à un ami chaque mois · une date unique à ne pas rater 💛✨",
-          ]}
+          introText={t('reminders.introText')}
+          modeEmploiLines={t('reminders.modeEmploiLines', { returnObjects: true }) as string[]}
         />
 
         {/* Bouton créer */}
@@ -96,21 +90,19 @@ export default function RemindersScreen() {
           onPress={() => router.push('/(app)/reminders/new' as never)}
           activeOpacity={0.85}
         >
-          <Text style={styles.createBtnText}>＋ Nouveau rappel</Text>
+          <Text style={styles.createBtnText}>{t('reminders.createBtn')}</Text>
         </TouchableOpacity>
 
         {/* Loading */}
         {isLoading && (
-          <Text style={styles.empty}>Chargement...</Text>
+          <Text style={styles.empty}>{t('reminders.loading')}</Text>
         )}
 
         {/* Empty */}
         {!isLoading && reminders.length === 0 && (
           <View style={styles.emptyBlock}>
-            <Text style={styles.emptyTitle}>Aucun rappel</Text>
-            <Text style={styles.emptyDesc}>
-              "Appelle papa le dimanche", "Envoie des fleurs en mai"… Crée des rappels personnalisés et reçois une notification au bon moment.
-            </Text>
+            <Text style={styles.emptyTitle}>{t('reminders.emptyTitle')}</Text>
+            <Text style={styles.emptyDesc}>{t('reminders.emptyDesc')}</Text>
           </View>
         )}
 
@@ -173,7 +165,7 @@ export default function RemindersScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
     content:   { paddingHorizontal: Spacing[4], paddingBottom: 24 },
 
     hero: { alignItems: 'center', paddingVertical: 20, gap: 4 },

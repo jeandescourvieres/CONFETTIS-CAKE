@@ -20,8 +20,10 @@ import { useAuthStore } from '../../../src/stores/authStore';
 import { supabase } from '../../../src/services/supabase';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { useTranslation } from 'react-i18next';
 
 export default function ImportContactsScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
   const C = useColors();
   const userId = useAuthStore((s) => s.user?.id);
@@ -88,12 +90,12 @@ export default function ImportContactsScreen() {
       if (dbError) throw dbError;
       await queryClient.invalidateQueries({ queryKey: ['contacts', userId] });
       Alert.alert(
-        'Importé !',
-        `${toImport.length} contact${toImport.length > 1 ? 's' : ''} ajouté${toImport.length > 1 ? 's' : ''}.`,
-        [{ text: 'OK', onPress: () => router.back() }],
+        t('contactsImport.alertSuccess'),
+        t('contactsImport.alertSuccessMsg', { count: toImport.length }),
+        [{ text: t('common.ok'), onPress: () => router.back() }],
       );
     } catch (err: unknown) {
-      Alert.alert('Erreur', err instanceof Error ? err.message : 'Erreur lors de l\'import.');
+      Alert.alert(t('common.error'), err instanceof Error ? err.message : t('contactsImport.errImport'));
     } finally {
       setImporting(false);
     }
@@ -109,19 +111,19 @@ export default function ImportContactsScreen() {
     if (duplicates.length > 0) {
       const names = duplicates.map((c) => `• ${c.name}`).join('\n');
       Alert.alert(
-        '⚠️ Contacts déjà importés',
-        `Ces contacts existent déjà :\n\n${names}\n\nVoulez-vous quand même les importer en double ?`,
+        t('contactsImport.alertDupTitle'),
+        t('contactsImport.alertDupMsg', { names }),
         [
-          { text: 'Ignorer les doublons', style: 'default', onPress: () => {
+          { text: t('contactsImport.btnSkipDup'), style: 'default', onPress: () => {
             const fresh = toImport.filter((c) => !existingNames.has(c.name.toLowerCase().trim()));
             if (fresh.length === 0) {
-              Alert.alert('Rien à importer', 'Tous les contacts sélectionnés existent déjà.');
+              Alert.alert(t('contactsImport.alertNothingTitle'), t('contactsImport.alertNothingMsg'));
             } else {
               doImport(fresh);
             }
           }},
-          { text: 'Importer quand même', style: 'destructive', onPress: () => doImport(toImport) },
-          { text: 'Annuler', style: 'cancel' },
+          { text: t('contactsImport.btnImportAnyway'), style: 'destructive', onPress: () => doImport(toImport) },
+          { text: t('common.cancel'), style: 'cancel' },
         ],
       );
       return;
@@ -137,7 +139,7 @@ export default function ImportContactsScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.center}>
           <ActivityIndicator color={C.primary} size="large" />
-          <Text style={styles.loadingText}>Chargement des contacts…</Text>
+          <Text style={styles.loadingText}>{t('contactsImport.loading')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -150,7 +152,7 @@ export default function ImportContactsScreen() {
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
             <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Importer des contacts</Text>
+          <Text style={styles.topbarTitle}>{t('contactsImport.title')}</Text>
           <View style={{ minWidth: 70 }} />
         </View>
         <View style={styles.center}>
@@ -169,20 +171,20 @@ export default function ImportContactsScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>Importer des contacts</Text>
+        <Text style={styles.topbarTitle}>{t('contactsImport.title')}</Text>
         <TouchableOpacity onPress={toggleAll} style={styles.selectAllBtn}>
-          <Text style={styles.selectAllText}>{allSelected ? 'Tout désélectionner' : 'Tout sélectionner'}</Text>
+          <Text style={styles.selectAllText}>{allSelected ? t('contactsImport.deselectAll') : t('contactsImport.selectAll')}</Text>
         </TouchableOpacity>
       </View>
 
       {/* Sous-titre */}
       <View style={styles.subHeader}>
-        <Text style={styles.subHint}>Sélectionnez les contacts à importer</Text>
+        <Text style={styles.subHint}>{t('contactsImport.subHint')}</Text>
         <Text style={styles.subText}>
-          {candidates.length} contact{candidates.length !== 1 ? 's' : ''} trouvé{candidates.length !== 1 ? 's' : ''}
-          {selected.size > 0 ? ` · ${selected.size} sélectionné${selected.size !== 1 ? 's' : ''}` : ''}
+          {t('contactsImport.found', { count: candidates.length })}
+          {selected.size > 0 ? ` · ${t('contactsImport.selected', { count: selected.size })}` : ''}
         </Text>
-        <Text style={styles.subNote}>Seuls le prénom, le nom et le téléphone seront importés.</Text>
+        <Text style={styles.subNote}>{t('contactsImport.subNote')}</Text>
       </View>
 
       <FlatList
@@ -225,7 +227,7 @@ export default function ImportContactsScreen() {
             <ActivityIndicator color={Colors.white} size="small" />
           ) : (
             <Text style={styles.importBtnText}>
-              Importer {selected.size > 0 ? `${selected.size} contact${selected.size > 1 ? 's' : ''}` : ''}
+              {selected.size > 0 ? t('contactsImport.importBtnWithCount', { count: selected.size }) : t('contactsImport.importBtn')}
             </Text>
           )}
         </TouchableOpacity>
@@ -236,7 +238,7 @@ export default function ImportContactsScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundColor: C.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
 
   topbar: {

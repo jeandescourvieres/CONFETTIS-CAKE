@@ -58,7 +58,7 @@ export default function ContactNumerologieScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/index' as never)}
+          onPress={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/list' as never)}
           style={styles.backLink}
         >
           <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>

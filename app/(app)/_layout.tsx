@@ -7,27 +7,29 @@ import { Colors, Typography, Radii, Spacing } from '@constants/theme';
 import { useThemeStore } from '../../src/stores/themeStore';
 import { scrollToTopRegistry } from '../../src/utils/scrollRegistry';
 import { useTablet } from '../../src/hooks/useTablet';
+import { useTranslation } from 'react-i18next';
 
 // ── Tabs visibles (13 items dans l'ordre demandé) ─────────────────────────────
-const VISIBLE_TABS: { routeName: string; emoji: string; label: string }[] = [
-  { routeName: 'index',           emoji: '🏠', label: 'Accueil'        },
-  { routeName: 'dashboard',       emoji: '📊', label: 'Tableau de bord'},
-  { routeName: 'contacts/index',  emoji: '👥', label: 'Contacts'       },
-  { routeName: 'create/index',    emoji: '✨', label: 'Créer message'  },
-  { routeName: 'cards/index',     emoji: '✨', label: 'Animation'     },
-  { routeName: 'profile',         emoji: '👤', label: 'Mon profil'     },
-  { routeName: 'notes',           emoji: '📝', label: 'Notes'          },
-  { routeName: 'creations',       emoji: '💬', label: 'Messages'       },
-  { routeName: 'agenda',          emoji: '📅', label: 'Agenda'         },
-  { routeName: 'search/index',    emoji: '🔍', label: 'Recherche'      },
-  { routeName: 'compat/index',    emoji: '💑', label: 'Compatibilité'  },
-  { routeName: 'explore',         emoji: '🔭', label: 'Explorer'       },
-  { routeName: 'numerologie',     emoji: '🔢', label: 'Numérologie'    },
-  { routeName: 'zodiac-season',   emoji: '⭐', label: 'Zodiaque'       },
-  { routeName: 'animaux',         emoji: '🐾', label: 'Animaux'        },
-  { routeName: 'pot/index',       emoji: '🎁', label: 'Cagnotte'       },
-  { routeName: 'help',            emoji: '📖', label: 'Aide'           },
-  { routeName: 'settings',        emoji: '⚙️', label: 'Paramètres'    },
+const VISIBLE_TABS: { routeName: string; emoji: string; labelKey: string }[] = [
+  { routeName: 'index',           emoji: '🏠', labelKey: 'tabBar.home'       },
+  { routeName: 'dashboard',       emoji: '📊', labelKey: 'tabBar.dashboard'  },
+  { routeName: 'contacts/index',  emoji: '👥', labelKey: 'tabBar.contacts'   },
+  { routeName: 'create/index',    emoji: '✨', labelKey: 'tabBar.create'     },
+  { routeName: 'cards/index',     emoji: '✨', labelKey: 'tabBar.animation'  },
+  { routeName: 'profile',         emoji: '👤', labelKey: 'tabBar.profile'    },
+  { routeName: 'notes',           emoji: '📝', labelKey: 'tabBar.notes'      },
+  { routeName: 'creations',       emoji: '💬', labelKey: 'tabBar.messages'   },
+  { routeName: 'agenda',          emoji: '📅', labelKey: 'tabBar.agenda'     },
+  { routeName: 'search/index',    emoji: '🔍', labelKey: 'tabBar.search'     },
+  { routeName: 'compat/index',    emoji: '💑', labelKey: 'tabBar.compat'     },
+  { routeName: 'explore',         emoji: '🔭', labelKey: 'tabBar.explore'    },
+  { routeName: 'numerologie',     emoji: '🔢', labelKey: 'tabBar.numerology' },
+  { routeName: 'zodiac-season',   emoji: '⭐', labelKey: 'tabBar.zodiac'     },
+  { routeName: 'animaux',         emoji: '🐾', labelKey: 'tabBar.animals'    },
+  { routeName: 'pot/index',       emoji: '🎁', labelKey: 'tabBar.pot'        },
+  { routeName: 'help',            emoji: '📖', labelKey: 'tabBar.help'       },
+  { routeName: 'language',        emoji: '🌐', labelKey: 'tabBar.language'   },
+  { routeName: 'settings',        emoji: '⚙️', labelKey: 'tabBar.settings'   },
 ];
 
 // ── Tab bar persistante (toujours visible) ────────────────────────────────────
@@ -38,6 +40,7 @@ function PersistentTabBar() {
   const router = useRouter();
   const segments = useSegments();
   const { isTablet } = useTablet();
+  const { t } = useTranslation();
 
   // segments = ['(app)', 'dashboard'] ou ['(app)', 'contacts', 'new'] etc.
   const seg1 = (segments[1] ?? '') as string;
@@ -83,7 +86,7 @@ function PersistentTabBar() {
             >
               <Text style={[tabStyles.emoji, isTablet && tabStyles.emojiTablet]}>{tab.emoji}</Text>
               <Text style={[tabStyles.label, isTablet && tabStyles.labelTablet, isFocused && { color: primary }]}>
-                {tab.label}
+                {t(tab.labelKey)}
               </Text>
               {isFocused && (
                 <View style={[tabStyles.activeDot, { backgroundColor: primary }]} />
@@ -164,9 +167,10 @@ export const TAB_BAR_CONTENT_HEIGHT = 48;
 export default function AppLayout() {
   const insets = useSafeAreaInsets();
   const tabBarTotalHeight = TAB_BAR_CONTENT_HEIGHT + insets.bottom;
+  const appTheme = useThemeStore((s) => s.theme);
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.background }}>
+    <View style={{ flex: 1, backgroundColor: appTheme.primary }}>
       <TabsAny
         tabBar={() => null}
         screenOptions={{ headerShown: false }}
@@ -188,6 +192,7 @@ export default function AppLayout() {
         <Tabs.Screen name="zodiac-season" />
         <Tabs.Screen name="animaux" />
         <Tabs.Screen name="help" />
+        <Tabs.Screen name="language" />
         <Tabs.Screen name="profile" />
         <Tabs.Screen name="settings" />
 
@@ -247,6 +252,7 @@ export default function AppLayout() {
         <Tabs.Screen name="timide-library"         options={{ href: null }} />
         <Tabs.Screen name="preview/index"          options={{ href: null }} />
         <Tabs.Screen name="sent/index"             options={{ href: null }} />
+        <Tabs.Screen name="unbirthday/index"       options={{ href: null }} />
       </TabsAny>
       <PersistentTabBar />
     </View>

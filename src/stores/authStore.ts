@@ -25,6 +25,13 @@ interface AuthState {
   updateProfile: (data: Partial<Profile>) => Promise<void>;
 }
 
+// Garantit que l'initialisation (getSession + écouteur onAuthStateChange) ne s'exécute
+// qu'une seule fois par processus JS — un Fast Refresh qui remonte RootLayout rappelle
+// initialize(), et un second getSession() concurrent peut bloquer indéfiniment sur le
+// verrou interne du client Supabase laissé par l'appel précédent abandonné, ce qui
+// empêchait isInitialized de jamais passer à true (splash coincé).
+let initPromise: Promise<void> | null = null;
+
 export const useAuthStore = create<AuthState>((set, get) => ({
   session: null,
   user: null,
@@ -33,29 +40,39 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   isInitialized: false,
 
   initialize: async () => {
+    if (get().isInitialized) return;
+    if (initPromise) return initPromise;
+
     set({ isLoading: true });
-    try {
-      const { data } = await supabase.auth.getSession();
-      set({
-        session: data.session,
-        user: data.session?.user ?? null,
-      });
-      if (data.session) {
-        // Ne bloque pas le démarrage : le profil arrive en arrière-plan une fois l'app affichée
-        get().fetchProfile().catch(() => {});
-      }
-      // Écoute les changements de session
+
+    // getSession() peut se bloquer indéfiniment sur le verrou interne Supabase si le client
+    // est déjà en train de lire la session depuis SecureStore au démarrage.
+    // onAuthStateChange déclenche INITIAL_SESSION sans verrou dès que la lecture est finie.
+    initPromise = new Promise<void>((resolve) => {
+      const safetyTimer = setTimeout(() => {
+        if (!get().isInitialized) {
+          set({ isLoading: false, isInitialized: true });
+          initPromise = null;
+          resolve();
+        }
+      }, 5000);
+
       supabase.auth.onAuthStateChange(async (_event, session) => {
-        set({ session, user: session?.user ?? null });
-        if (session) {
-          await get().fetchProfile();
+        if (!get().isInitialized) {
+          clearTimeout(safetyTimer);
+          set({ session, user: session?.user ?? null, isLoading: false, isInitialized: true });
+          if (session) get().fetchProfile().catch(() => {});
+          initPromise = null;
+          resolve();
         } else {
-          set({ profile: null });
+          set({ session, user: session?.user ?? null });
+          if (session) await get().fetchProfile();
+          else set({ profile: null });
         }
       });
-    } finally {
-      set({ isLoading: false, isInitialized: true });
-    }
+    });
+
+    return initPromise;
   },
 
   signInWithEmail: async (email: string) => {

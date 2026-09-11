@@ -22,6 +22,7 @@ import { useAuthStore } from '../../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
+import { useTranslation } from 'react-i18next';
 
 const supabase = createClient(Config.supabaseUrl, Config.supabaseAnonKey);
 
@@ -55,21 +56,22 @@ async function fetchMyReactions(userId: string): Promise<Reaction[]> {
 
 const FORMAT_EMOJI: Record<string, string> = { song: '🎵', poem: '✍️', message: '💬', joke: '✨' };
 
-function timeAgo(dateStr: string): string {
+function timeAgo(dateStr: string, t: (key: string, opts?: Record<string, unknown>) => string, lang: string): string {
   const diff = Date.now() - new Date(dateStr).getTime();
   const mins  = Math.floor(diff / 60000);
   const hours = Math.floor(diff / 3600000);
   const days  = Math.floor(diff / 86400000);
-  if (mins  <  1) return 'à l\'instant';
-  if (mins  < 60) return `il y a ${mins} min`;
-  if (hours < 24) return `il y a ${hours}h`;
-  if (days  <  7) return `il y a ${days}j`;
-  return new Date(dateStr).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  if (mins  <  1) return t('reactions.timeJustNow');
+  if (mins  < 60) return t('reactions.timeMins', { count: mins });
+  if (hours < 24) return t('reactions.timeHours', { count: hours });
+  if (days  <  7) return t('reactions.timeDays', { count: days });
+  return new Date(dateStr).toLocaleDateString(lang, { day: 'numeric', month: 'short' });
 }
 
 export default function ReactionsScreen() {
   const router = useRouter();
   const C = useColors();
+  const { t, i18n } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
   const user = useAuthStore((s) => s.user);
 
@@ -102,16 +104,16 @@ export default function ReactionsScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('reactions.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>Réactions reçues</Text>
+        <Text style={styles.topbarTitle}>{t('reactions.title')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
       {isLoading ? (
         <View style={styles.loadingCenter}>
           <ActivityIndicator color={C.primary} size="large" />
-          <Text style={styles.loadingText}>Chargement...</Text>
+          <Text style={styles.loadingText}>{t('reactions.loading')}</Text>
         </View>
       ) : (
         <ScrollView
@@ -126,35 +128,25 @@ export default function ReactionsScreen() {
             <Text style={styles.heroEmoji}>🎉</Text>
             <Text style={styles.heroCount}>{totalCount}</Text>
             <Text style={styles.heroLabel}>
-              {totalCount === 0 ? 'Aucune réaction pour l\'instant' : totalCount === 1 ? 'réaction reçue' : 'réactions reçues'}
+              {totalCount === 0 ? t('reactions.heroLabelNone') : t('reactions.heroLabel', { count: totalCount })}
             </Text>
             {totalCount > 0 && (
-              <Text style={styles.heroSub}>
-                Tes proches ont réagi à tes messages ! 💛
-              </Text>
+              <Text style={styles.heroSub}>{t('reactions.heroSub')}</Text>
             )}
           </View>
 
           {/* Intro feature */}
           <FeatureIntroCard
-            introText={"Envoyer un beau message c'est bien... savoir qu'il a fait sourire c'est encore mieux ! 😊 Un message envoyé avec le cœur mérite une réponse avec le cœur 💛 Avec les Réactions, tes proches peuvent te faire savoir en quelques secondes que ton message les a touchés — un emoji, quelques mots — et toi tu es notifié instantanément 🌟✨"}
-            modeEmploiLines={[
-              "💌 Un lien de réaction unique est inclus automatiquement dans chaque message envoyé",
-              "😊 Ton proche appuie sur le lien et choisit sa réaction — ❤️ 😂 😍 🙏 😭 🎉 + message optionnel",
-              "🔔 Tu es notifié instantanément dès qu'il réagit",
-              "🌟 Chaque réaction est sauvegardée ici comme un souvenir précieux 💛✨",
-            ]}
+            introText={t('reactions.introText')}
+            modeEmploiLines={t('reactions.modeEmploiLines', { returnObjects: true }) as string[]}
             containerStyle={{ marginHorizontal: Spacing[4] }}
           />
 
           {/* Intro si vide */}
           {totalCount === 0 && (
             <View style={styles.emptyCard}>
-              <Text style={styles.emptyTitle}>Pas encore de réactions</Text>
-              <Text style={styles.emptySub}>
-                Quand tu envoies un message via WhatsApp, SMS ou email, un lien de réaction est inclus.{'\n\n'}
-                Tes proches peuvent cliquer dessus pour t'envoyer un emoji + un mot — tu seras notifié en temps réel !
-              </Text>
+              <Text style={styles.emptyTitle}>{t('reactions.emptyTitle')}</Text>
+              <Text style={styles.emptySub}>{t('reactions.emptySub')}</Text>
             </View>
           )}
 
@@ -172,7 +164,7 @@ export default function ReactionsScreen() {
                 {/* En-tête message */}
                 <View style={styles.messageGroupHeader}>
                   <Text style={styles.messageGroupName}>
-                    {FORMAT_EMOJI[message.format] ?? '💬'} Pour {message.contact_name}
+                    {FORMAT_EMOJI[message.format] ?? '💬'} {t('reactions.forContact', { name: message.contact_name })}
                   </Text>
                   <View style={styles.emojiCountsRow}>
                     {Object.entries(emojiCounts).map(([e, c]) => (
@@ -197,9 +189,9 @@ export default function ReactionsScreen() {
                         {r.note ? (
                           <Text style={styles.reactionNote}>"{r.note}"</Text>
                         ) : (
-                          <Text style={styles.reactionNoNote}>Réaction sans message</Text>
+                          <Text style={styles.reactionNoNote}>{t('reactions.noNote')}</Text>
                         )}
-                        <Text style={styles.reactionTime}>{timeAgo(r.created_at)}</Text>
+                        <Text style={styles.reactionTime}>{timeAgo(r.created_at, t as (key: string, opts?: Record<string, unknown>) => string, i18n.language)}</Text>
                       </View>
                     </View>
                   ))}
@@ -210,11 +202,8 @@ export default function ReactionsScreen() {
 
           {/* Info utilisation */}
           <View style={styles.infoCard}>
-            <Text style={styles.infoTitle}>💡 Comment ça marche ?</Text>
-            <Text style={styles.infoText}>
-              Chaque message envoyé via ConfettiCake inclut automatiquement un lien de réaction.{'\n\n'}
-              Ton proche clique sur le lien, choisit un emoji, ajoute un mot s'il le souhaite — et tu reçois une notification push instantanément !
-            </Text>
+            <Text style={styles.infoTitle}>{t('reactions.infoTitle')}</Text>
+            <Text style={styles.infoText}>{t('reactions.infoText')}</Text>
           </View>
 
           <View style={{ height: 40 }} />
@@ -226,7 +215,7 @@ export default function ReactionsScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+    container: { flex: 1, backgroundColor: C.background },
 
     topbar: {
       flexDirection: 'row',

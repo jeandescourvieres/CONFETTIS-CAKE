@@ -46,12 +46,12 @@ function MessageCard({
   selected: boolean;
   onToggleSelect: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const isDraft = message.status === 'draft';
   const date = new Date(message.created_at);
-  const dateLabel = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  const dateLabel = date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' });
 
   return (
     <View style={[styles.cardWrapper, selected && styles.cardSelected]}>
@@ -95,10 +95,10 @@ function MessageCard({
                 : styles.musicBadgePending,
               ]}>
                 <Text style={styles.musicBadgeText}>
-                  {message.music_status === 'ready' ? '🎵 Audio'
-                  : message.music_status === 'generating' ? '⏳ ...'
-                  : message.music_status === 'queued' ? '⏳ File'
-                  : '⚠️'}
+                  {message.music_status === 'ready' ? t('creations.musicReady')
+                  : message.music_status === 'generating' ? t('creations.musicGenerating')
+                  : message.music_status === 'queued' ? t('creations.musicQueued')
+                  : t('creations.musicFailed')}
                 </Text>
               </View>
             )}
