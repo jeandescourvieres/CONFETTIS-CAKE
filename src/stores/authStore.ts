@@ -169,7 +169,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   signOut: async () => {
-    await supabase.auth.signOut();
+    try {
+      await supabase.auth.signOut();
+    } catch {
+      // Le state local doit se reinitialiser meme si l'appel serveur echoue
+      // (session deja invalide, reseau coupe, etc.)
+    }
     set({ session: null, user: null, profile: null });
   },
 
