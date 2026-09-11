@@ -68,9 +68,11 @@ export function UnbirthdayResultCard({
 
       {!isEditing && (
         <View style={styles.actionsBlock}>
-          <Text style={styles.nextStepHint}>
-            {t('unbirthday.action.hint', 'Ce message te plaît ? Envoie-le directement avec 📤, ou touche 🖼️ juste en dessous pour le transformer en jolie carte à partager.')}
-          </Text>
+          <View style={styles.nextStepBanner}>
+            <Text style={styles.nextStepBannerText}>
+              {t('unbirthday.action.hint', '👉 Ce message te plaît ? Envoie-le directement avec 📤 Partager, ou touche 🖼️ Personnaliser juste en dessous pour ajouter une photo, une version vocale ou un fond festif avant de l\'envoyer.')}
+            </Text>
+          </View>
           <TouchableOpacity style={styles.anotherBtn} onPress={onAnother} activeOpacity={0.85}>
             <Text style={styles.anotherBtnEmoji}>🔄</Text>
             <Text style={styles.anotherBtnText}>{t('unbirthday.action.another')}</Text>
@@ -136,11 +138,18 @@ const styles = StyleSheet.create({
     marginTop: Spacing[3],
     gap: Spacing[3],
   },
-  nextStepHint: {
-    fontFamily: 'BeVietnamPro_400Regular',
-    fontSize: Typography.xs,
-    lineHeight: 16,
-    color: Colors.onSurfaceVariant,
+  nextStepBanner: {
+    backgroundColor: '#FCE7F3',
+    borderWidth: 1.5,
+    borderColor: '#DB2777',
+    borderRadius: Radii.lg,
+    padding: Spacing[3],
+  },
+  nextStepBannerText: {
+    fontFamily: 'BeVietnamPro_600SemiBold',
+    fontSize: Typography.sm,
+    lineHeight: 19,
+    color: '#831843',
     textAlign: 'center',
   },
   anotherBtn: {
