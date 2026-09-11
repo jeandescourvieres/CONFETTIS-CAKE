@@ -15,6 +15,7 @@ import { Audio } from 'expo-av';
 import * as SecureStore from '../src/utils/storage';
 import { Radii, Typography } from '../src/constants/theme';
 import { useTablet } from '../src/hooks/useTablet';
+import { useAuthStore } from '../src/stores/authStore';
 
 const { width: W, height: H } = Dimensions.get('window');
 const IMG_W = Math.round(W * 0.70);
@@ -95,6 +96,9 @@ export default function WelcomeScreen() {
   const soundRef   = useRef<Audio.Sound | null>(null);
   const mountedRef = useRef(true);
   const [heroImage] = useState(() => HERO_IMAGES[Math.floor(Math.random() * HERO_IMAGES.length)]);
+  const profile = useAuthStore((s) => s.profile);
+  const firstName = profile?.full_name?.trim().split(' ')[0] ?? '';
+  const ctaLabel = firstName ? `C'est parti ${firstName} ! 🎉` : "C'est parti ! 🎉";
 
   // Musique aléatoire locale à chaque lancement
   useEffect(() => {
@@ -165,7 +169,7 @@ export default function WelcomeScreen() {
         <Animated.View style={[styles.bottomGroup, { opacity: fadeOpacity, transform: [{ translateY: fadeY }] }]}>
           <View style={[styles.btnWrap, isTablet && styles.btnWrapTablet]}>
             <TouchableOpacity style={styles.btn} onPress={stopAndEnter} activeOpacity={0.85}>
-              <Text style={styles.btnText}>C'est parti ! 🎉</Text>
+              <Text style={styles.btnText}>{ctaLabel}</Text>
             </TouchableOpacity>
           </View>
         </Animated.View>
@@ -328,7 +332,8 @@ const styles = StyleSheet.create({
   },
 
   btnWrap: {
-    width: '50%',
+    minWidth: '50%',
+    maxWidth: '85%',
     alignSelf: 'center',
   },
   btnWrapTablet: {
