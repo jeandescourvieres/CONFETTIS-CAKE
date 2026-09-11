@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, ActivityIndicator, Modal, Alert } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -50,6 +50,11 @@ export default function UnbirthdayScreen() {
   const cameWithContact = !!contactIdParam;
 
   const [step, setStep] = useState<Step>(cameWithContact ? 'inspiration' : 'contact');
+  const scrollRef = useRef<ScrollView>(null);
+  // Repart du haut a chaque etape : sinon le scroll herite de l'etape
+  // precedente (ex: liste faite defiler) laisse la nouvelle vue dans une
+  // position incoherente et des boutons du bas semblent inaccessibles.
+  useEffect(() => { scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [step]);
   const [search, setSearch] = useState('');
   const [contactId, setContactId] = useState<string | null>(contactIdParam ?? null);
   const [inspiration, setInspiration] = useState<UnbirthdayInspiration | null>(null);
@@ -195,7 +200,7 @@ export default function UnbirthdayScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <BackHeader title={headerTitle} onBack={handleBack} />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
         {step === 'contact' && (
           <>
             <FeatureIntroCard
