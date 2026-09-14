@@ -965,7 +965,7 @@ const fr = {
     familyLinkSonInLaw: 'Gendre',
     familyLinkGrandson: 'Petit-fils',
     familyLinkGranddaughter: 'Petite-fille',
-    familyLinkCustomPlaceholder: 'Ou saisissez (ex: beau-frère, marraine...)',
+    familyLinkCustomPlaceholder: 'Ou saisissez (ex: marraine...)',
     childGenderLabel: 'Fille ou garçon ?',
     girl: '👧 Fille',
     boy: '👦 Garçon',
