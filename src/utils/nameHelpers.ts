@@ -17,5 +17,7 @@ export function extractLastName(fullName: string): string {
   if (!fullName.trim()) return fullName;
   const parts = fullName.trim().split(/\s+/);
   const lastParts = parts.filter((w) => w === w.toUpperCase() && /[A-Z]/.test(w));
-  return lastParts.join(' ') || parts[0] || fullName;
+  if (lastParts.length > 0) return lastParts.join(' ');
+  // Nom composé d'un seul mot (ex: enfant créé avec juste un prénom) : pas de nom de famille
+  return parts.length > 1 ? parts[0] : '';
 }

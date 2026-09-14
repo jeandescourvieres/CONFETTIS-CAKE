@@ -88,7 +88,6 @@ export default function NewContactScreen() {
     { value: 'family', label: t('contacts.relations.family'), emoji: '👨‍👩‍👧' },
     { value: 'partner', label: t('contacts.relations.partner'), emoji: '💑' },
     { value: 'colleague', label: t('contacts.relations.colleague'), emoji: '💼' },
-    { value: 'child_of', label: t('contacts.relations.child_of'), emoji: '👶' },
     { value: 'pet', label: t('contacts.relations.pet'), emoji: '🐾' },
     { value: 'other', label: t('contacts.relations.other'), emoji: '👤' },
   ];
@@ -709,7 +708,7 @@ export default function NewContactScreen() {
 
         {/* Relation — masqué pour les animaux */}
         {relation !== 'pet' && <>
-        <View style={styles.labelWrap}><Text style={styles.label}>{t('contactNew.relationLabel')}</Text></View>
+        <View style={styles.labelWrap}><Text style={styles.label}>{t('contactNew.relationLabel', { name: firstName.trim() || t('contactNew.defaultContact') })}</Text></View>
         <View style={styles.relationGrid}>
           {RELATIONS.map((r) => (
             <TouchableOpacity
@@ -726,11 +725,11 @@ export default function NewContactScreen() {
         </View>
 
         {/* Précisez le lien — famille */}
-        {relation === 'family' && (
-          <View style={[styles.familyLinkBox, !familyLink.trim() && styles.familyLinkBoxRequired]}>
+        {(relation === 'family' || relation === 'child_of') && (
+          <View style={[styles.familyLinkBox, relation === 'family' && !familyLink.trim() && styles.familyLinkBoxRequired]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Text style={styles.familyLinkTitle}>{t('contactNew.familyLinkTitle')}</Text>
-              <Text style={styles.familyLinkRequired}>{t('contactNew.required')}</Text>
+              {relation === 'family' && <Text style={styles.familyLinkRequired}>{t('contactNew.required')}</Text>}
             </View>
             <View style={styles.familyLinkChips}>
               {[
@@ -756,22 +755,32 @@ export default function NewContactScreen() {
                 <TouchableOpacity
                   key={sub.value}
                   style={[styles.tagBtn, familyLink === sub.value && styles.tagBtnActive]}
-                  onPress={() => setFamilyLink(familyLink === sub.value ? '' : sub.value)}
+                  onPress={() => { setRelation('family'); setFamilyLink(familyLink === sub.value ? '' : sub.value); }}
                 >
                   <Text style={[styles.tagLabel, familyLink === sub.value && styles.tagLabelActive]}>
                     {sub.label}
                   </Text>
                 </TouchableOpacity>
               ))}
+              <TouchableOpacity
+                style={[styles.tagBtn, relation === 'child_of' && styles.tagBtnActive]}
+                onPress={() => { setRelation('child_of'); setFamilyLink(''); }}
+              >
+                <Text style={[styles.tagLabel, relation === 'child_of' && styles.tagLabelActive]}>
+                  {`👶 ${t('contacts.relations.child_of')}`}
+                </Text>
+              </TouchableOpacity>
             </View>
-            <TextInput
-              style={[styles.input, { marginTop: 8 }]}
-              value={familyLink}
-              onChangeText={setFamilyLink}
-              placeholder={t('contactNew.familyLinkCustomPlaceholder')}
-              placeholderTextColor={Colors.outlineVariant}
-              autoCapitalize="none"
-            />
+            {relation === 'family' && (
+              <TextInput
+                style={[styles.input, { marginTop: 8 }]}
+                value={familyLink}
+                onChangeText={setFamilyLink}
+                placeholder={t('contactNew.familyLinkCustomPlaceholder')}
+                placeholderTextColor={Colors.outlineVariant}
+                autoCapitalize="none"
+              />
+            )}
           </View>
         )}
         </>}
