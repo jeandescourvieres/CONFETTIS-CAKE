@@ -490,7 +490,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     stepLine: { flex: 1, height: 2, backgroundColor: Colors.surfaceContainer },
     stepLabel: {
       textAlign: 'center', fontFamily: 'BeVietnamPro_700Bold',
-      fontSize: Typography.xs, color: C.primary,
+      fontSize: Typography.xs, color: C.onBackground,
       textTransform: 'uppercase', letterSpacing: 1, marginBottom: 4,
     },
 

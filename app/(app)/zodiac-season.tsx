@@ -197,7 +197,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     headerEyebrow: {
       fontFamily: 'BeVietnamPro_600SemiBold',
       fontSize: Typography.base,
-      color: C.primary,
+      color: C.onBackground,
       letterSpacing: 0.5,
       marginBottom: 8,
     },

@@ -11,7 +11,7 @@ export default function StudioScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: C.background }}>
       <BackHeader title={t('studio.title')} />
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 22, color: C.primary }}>
+        <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 22, color: C.onBackground }}>
           {t('studio.placeholder')}
         </Text>
       </View>

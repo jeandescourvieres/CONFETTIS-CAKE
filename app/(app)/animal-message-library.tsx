@@ -172,7 +172,7 @@ export default function AnimalMessageLibraryScreen() {
       <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
+            <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>{t('animalMsgLib.topbarUnavailable')}</Text>
           <View style={{ width: 60 }} />
@@ -193,7 +193,7 @@ export default function AnimalMessageLibraryScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{petEmoji} {headerTitle}</Text>
         <View style={{ width: 60 }} />

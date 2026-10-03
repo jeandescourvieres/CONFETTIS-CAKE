@@ -1014,7 +1014,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
   container: { flex: 1, backgroundColor: C.background },
   backBtn: { justifyContent: 'center', minWidth: 70, margin: Spacing[4], marginBottom: 0 },
-  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.onBackground },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   content: { padding: Spacing[5], paddingBottom: 100 },
 

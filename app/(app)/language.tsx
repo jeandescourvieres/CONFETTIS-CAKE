@@ -26,7 +26,7 @@ export default function LanguageScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: C.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[styles.title, { color: C.primary }]}>🌐 {t('settings.sections.language')}</Text>
+        <Text style={[styles.title, { color: C.onBackground }]}>🌐 {t('settings.sections.language')}</Text>
         <Text style={[styles.sub, { color: C.onSurfaceVariant }]}>
           {t('settings.language.explainText')}
         </Text>

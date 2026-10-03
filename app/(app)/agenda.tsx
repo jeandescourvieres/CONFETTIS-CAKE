@@ -282,7 +282,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       gap: 8,
     },
     backBtn: { justifyContent: 'center', minWidth: 70 },
-    backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
+    backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.onBackground },
     headerTitle: {
       flex: 1,
       fontFamily: 'PlusJakartaSans_800ExtraBold',

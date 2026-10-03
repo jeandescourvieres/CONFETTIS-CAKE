@@ -478,7 +478,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   pageSub: {
     fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md,
-    color: C.primary, marginTop: 4,
+    color: C.onBackgroundVariant, marginTop: 4,
   },
 
   stepsCard: {

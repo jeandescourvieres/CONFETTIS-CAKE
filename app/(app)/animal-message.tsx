@@ -305,7 +305,7 @@ export default function AnimalMessageScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{petEmoji} {headerTitle}</Text>
         <View style={{ minWidth: 70 }} />
@@ -641,7 +641,7 @@ export default function AnimalMessageScreen() {
           <>
             {isFrom && (
               <TouchableOpacity onPress={() => setFromStep('recipient')} style={styles.backLink}>
-                <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Changer de destinataire</Text>
+                <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Changer de destinataire</Text>
               </TouchableOpacity>
             )}
             {/* Intro contextuelle */}
@@ -743,7 +743,7 @@ export default function AnimalMessageScreen() {
         {mode === 'ai' && (
           <>
             <TouchableOpacity onPress={() => { setMode(null); setGenerated(null); setAiError(null); }} style={styles.backLink}>
-              <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+              <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
             </TouchableOpacity>
 
             <Text style={[styles.sectionTitle, { color: C.onSurface }]}>Pour quelle occasion ?</Text>
@@ -833,7 +833,7 @@ export default function AnimalMessageScreen() {
         {mode === 'template' && (
           <>
             <TouchableOpacity onPress={() => { setMode(null); setOccasion(null); setTemplates([]); }} style={styles.backLink}>
-              <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+              <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
             </TouchableOpacity>
 
             {canHaveImage && isFromToThird && occasion && getImageUrl(occasion) && (
@@ -933,7 +933,7 @@ export default function AnimalMessageScreen() {
         {mode === 'manual' && (
           <>
             <TouchableOpacity onPress={() => { setMode(null); setManualText(''); setManualOccasionOpen(false); }} style={styles.backLink}>
-              <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+              <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
             </TouchableOpacity>
 
             <TextInput

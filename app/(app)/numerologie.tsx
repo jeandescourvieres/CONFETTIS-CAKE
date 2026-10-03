@@ -548,7 +548,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     container:    { flex: 1, backgroundColor: C.background },
     header:       { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: 8 },
     backBtn:      { justifyContent: 'center', minWidth: 70 },
-    backBtnText:  { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
+    backBtnText:  { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.onBackground },
     headerTitle:  { flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center' },
     helpBtn:      { padding: 4 },
     helpBtnText:  { fontSize: 20 },

@@ -114,7 +114,7 @@ export default function YouthMessageLibraryScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>😎 {headerTitle}</Text>
         <View style={{ minWidth: 70 }} />

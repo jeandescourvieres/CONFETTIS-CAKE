@@ -61,7 +61,7 @@ export default function ContactNumerologieScreen() {
           onPress={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/list' as never)}
           style={styles.backLink}
         >
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1}>La numérologie de {contactFirstName} :</Text>
         <View style={{ width: 60 }} />

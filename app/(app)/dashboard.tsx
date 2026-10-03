@@ -257,13 +257,13 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   // Section title
   sectionTitle: {
     borderLeftWidth: 3,
-    borderLeftColor: C.primary,
+    borderLeftColor: C.onBackground,
     paddingLeft: 8,
     paddingVertical: 4,    fontFamily: 'BeVietnamPro_700Bold',
     fontSize: Typography.md,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    color: C.primary,
+    color: C.onBackground,
     marginTop: Spacing[4],
     marginBottom: Spacing[2],
     marginHorizontal: Spacing[4],

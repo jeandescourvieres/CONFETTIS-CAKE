@@ -268,7 +268,7 @@ export default function ModeJeuneScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{'‹ '}{t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.onBackground }]}>{'‹ '}{t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{t('modeJeune.title')}</Text>
         <View style={{ minWidth: 70 }} />

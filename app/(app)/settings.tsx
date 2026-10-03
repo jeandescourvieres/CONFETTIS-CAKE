@@ -646,7 +646,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: 8,
     },
     backBtn: { justifyContent: 'center', minWidth: 70 },
-    backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
+    backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.onBackground },
     headerTitle: {
       flex: 1, fontFamily: 'BeVietnamPro_700Bold',
       fontSize: Typography.xl, color: C.onBackground, textAlign: 'center',

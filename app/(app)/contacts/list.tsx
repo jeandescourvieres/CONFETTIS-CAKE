@@ -506,7 +506,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     paddingBottom: Spacing[3],
   },
   backBtn: { justifyContent: 'center', minWidth: 70 },
-  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.onBackground },
   headerCenter: { flex: 1, alignItems: 'center' },
   title: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',

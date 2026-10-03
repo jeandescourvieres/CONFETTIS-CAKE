@@ -77,7 +77,7 @@ export default function DestesteMessageLibraryScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{t('destesteMsgLib.topbarTitle')}</Text>
         <View style={{ minWidth: 70 }} />
