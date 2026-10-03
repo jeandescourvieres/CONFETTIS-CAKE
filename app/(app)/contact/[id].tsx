@@ -103,6 +103,7 @@ export default function ContactDetailScreen() {
   const [linkChildSearch, setLinkChildSearch] = useState('');
   const [addChildModalVisible, setAddChildModalVisible] = useState(false);
   const [newChildName, setNewChildName] = useState('');
+  const [newChildLastName, setNewChildLastName] = useState('');
   const [newChildBirthday, setNewChildBirthday] = useState('');
   const [newChildBirthdayDate, setNewChildBirthdayDate] = useState<Date | null>(null);
   const [showChildBirthdayPicker, setShowChildBirthdayPicker] = useState(false);
@@ -369,6 +370,8 @@ export default function ContactDetailScreen() {
   const openAddChild = () => {
     setEditingChildId(null);
     setNewChildName('');
+    // Pré-rempli avec le nom du parent, modifiable (l'enfant peut porter l'autre nom)
+    setNewChildLastName(contact ? extractLastName(contact.name) : '');
     setNewChildBirthday('');
     setNewChildBirthdayDate(null);
     setNewChildNameDay('');
@@ -378,7 +381,8 @@ export default function ContactDetailScreen() {
 
   const openEditChild = (child: typeof children[0]) => {
     setEditingChildId(child.id);
-    setNewChildName(child.name);
+    setNewChildName(extractFirstName(child.name));
+    setNewChildLastName(extractLastName(child.name));
     setNewChildGender((child as any).child_gender ?? null);
     const bday = child.birthday ?? '';
     setNewChildBirthday(bday ? bday.replace(/^0000-/, '').split('-').reverse().join('/') : '');
@@ -393,7 +397,9 @@ export default function ContactDetailScreen() {
   };
 
   const handleSaveChild = async () => {
-    if (!newChildName.trim() || !newChildGender) return;
+    if (!newChildName.trim() || !newChildLastName.trim() || !newChildGender) return;
+    // Format "NOM Prénom", comme pour les autres contacts
+    const childFullName = `${newChildLastName.trim().toUpperCase()} ${newChildName.trim()}`;
     setIsSavingChild(true);
     const parseDate = (raw: string): string | null => {
       const parts = raw.trim().split('/');
@@ -410,10 +416,10 @@ export default function ContactDetailScreen() {
     const name_day = newChildNameDay.trim() ? parseNameDay(newChildNameDay) : null;
     try {
       if (editingChildId) {
-        await updateContact({ id: editingChildId, updates: { name: newChildName.trim(), child_gender: newChildGender, birthday, name_day } as any });
+        await updateContact({ id: editingChildId, updates: { name: childFullName, child_gender: newChildGender, birthday, name_day } as any });
       } else {
         await createContact({
-          name: newChildName.trim(),
+          name: childFullName,
           relation: 'child_of',
           child_parent_name: contact!.name,
           child_parent_contact_id: contact!.id,
@@ -1415,8 +1421,9 @@ export default function ContactDetailScreen() {
               <TouchableOpacity style={styles.addPetBtn} onPress={openAddChild} activeOpacity={0.85}>
                 <Text style={styles.addPetBtnText}>{t('contacts.detail.addChildBtn')}</Text>
               </TouchableOpacity>
+              <Text style={styles.linkExistingIntro}>{t('contacts.detail.linkExistingIntro', { name: contactFirstName })}</Text>
               <TouchableOpacity style={styles.addPetBtnSmall} onPress={() => { setLinkChildSearch(''); setLinkChildPickerVisible(true); }} activeOpacity={0.85}>
-                <Text style={styles.addPetBtnSmallText}>🔗 Lier un contact existant</Text>
+                <Text style={styles.addPetBtnSmallText}>{t('contacts.detail.linkExistingBtn')}</Text>
               </TouchableOpacity>
             </View>
           ) : (
@@ -1444,7 +1451,7 @@ export default function ContactDetailScreen() {
                         })() : null;
                         return (
                           <TouchableOpacity
-                            onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: contact.id, occasion: 'birthday', childName: child.name, ...(age !== null ? { childAge: String(age) } : {}) } } as never)}
+                            onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: contact.id, occasion: 'birthday', childName: extractFirstName(child.name), ...(age !== null ? { childAge: String(age) } : {}) } } as never)}
                             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                             activeOpacity={0.75}
                           >
@@ -1454,7 +1461,7 @@ export default function ContactDetailScreen() {
                       })()}
                       {child.name_day && (
                         <TouchableOpacity
-                          onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: contact.id, occasion: 'nameday', childName: child.name } } as never)}
+                          onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: contact.id, occasion: 'nameday', childName: extractFirstName(child.name) } } as never)}
                           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                           activeOpacity={0.75}
                         >
@@ -1474,7 +1481,7 @@ export default function ContactDetailScreen() {
                         onPress={() => {
                           Alert.alert(
                             'Délier cet enfant ?',
-                            `${child.name} ne sera plus lié à ${contactFirstName} — le contact n'est pas supprimé, juste délié.`,
+                            `${extractFirstName(child.name)} ne sera plus lié à ${contactFirstName} — le contact n'est pas supprimé, juste délié.`,
                             [
                               { text: 'Annuler', style: 'cancel' },
                               {
@@ -1509,13 +1516,13 @@ export default function ContactDetailScreen() {
                           {/* → maman/papa (contact courant) */}
                           <TouchableOpacity
                             style={{ backgroundColor: '#FDF4FF', borderRadius: 10, borderWidth: 1.5, borderColor: '#9333EA40', padding: 10, flexDirection: 'row', alignItems: 'center', gap: 8 }}
-                            onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: contact.id, childFromName: child.name, ...ageParams } } as never)}
+                            onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: contact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never)}
                             activeOpacity={0.85}
                           >
                             <Text style={{ fontSize: 18 }}>💌</Text>
                             <View style={{ flex: 1 }}>
                               <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 12, color: '#7C3AED' }}>
-                                {t('contacts.detail.childFromTitle', { child: child.name, parent: contactFirstName })}{contact.civilite === 'Mme' ? t('contacts.detail.childMother') : contact.civilite === 'M.' ? t('contacts.detail.childFather') : ''}
+                                {t('contacts.detail.childFromTitle', { child: extractFirstName(child.name), parent: contactFirstName })}{contact.civilite === 'Mme' ? t('contacts.detail.childMother') : contact.civilite === 'M.' ? t('contacts.detail.childFather') : ''}
                               </Text>
                               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#7C3AED', opacity: 0.8 }}>
                                 Pour son anniversaire ou sa fête
@@ -1527,13 +1534,13 @@ export default function ContactDetailScreen() {
                           {partnerContact && (
                             <TouchableOpacity
                               style={{ backgroundColor: '#FFF7ED', borderRadius: 10, borderWidth: 1.5, borderColor: '#D9770640', padding: 10, flexDirection: 'row', alignItems: 'center', gap: 8 }}
-                              onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: partnerContact.id, childFromName: child.name, ...ageParams } } as never)}
+                              onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: partnerContact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never)}
                               activeOpacity={0.85}
                             >
                               <Text style={{ fontSize: 18 }}>💌</Text>
                               <View style={{ flex: 1 }}>
                                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 12, color: '#92400E' }}>
-                                  {(() => { const pFirst = partnerContact.name.split(' ').slice(1).join(' ') || partnerContact.name.split(' ')[0]; const pRole = partnerContact.civilite === 'Mme' ? t('contacts.detail.childMother') : partnerContact.civilite === 'M.' ? t('contacts.detail.childFather') : ''; return `${t('contacts.detail.childFromTitle', { child: child.name, parent: pFirst })}${pRole}`; })()}
+                                  {(() => { const pFirst = partnerContact.name.split(' ').slice(1).join(' ') || partnerContact.name.split(' ')[0]; const pRole = partnerContact.civilite === 'Mme' ? t('contacts.detail.childMother') : partnerContact.civilite === 'M.' ? t('contacts.detail.childFather') : ''; return `${t('contacts.detail.childFromTitle', { child: extractFirstName(child.name), parent: pFirst })}${pRole}`; })()}
                                 </Text>
                                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#92400E', opacity: 0.8 }}>
                                   {t('contacts.detail.childBirthdayOrNameday')}
@@ -1551,8 +1558,9 @@ export default function ContactDetailScreen() {
               <TouchableOpacity style={styles.addPetBtnSmall} onPress={openAddChild} activeOpacity={0.85}>
                 <Text style={styles.addPetBtnSmallText}>{t('contacts.detail.addAnotherChildBtn')}</Text>
               </TouchableOpacity>
+              <Text style={styles.linkExistingIntro}>{t('contacts.detail.linkExistingIntro', { name: contactFirstName })}</Text>
               <TouchableOpacity style={styles.addPetBtnSmall} onPress={() => { setLinkChildSearch(''); setLinkChildPickerVisible(true); }} activeOpacity={0.85}>
-                <Text style={styles.addPetBtnSmallText}>🔗 Lier un contact existant</Text>
+                <Text style={styles.addPetBtnSmallText}>{t('contacts.detail.linkExistingBtn')}</Text>
               </TouchableOpacity>
             </>
           )}
@@ -3308,6 +3316,7 @@ export default function ContactDetailScreen() {
               </TouchableOpacity>
             </View>
             <View style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }}>
+              <Text style={[styles.linkExistingIntro, { marginBottom: 10 }]}>{t('contacts.detail.linkChildModalIntro', { name: contactFirstName })}</Text>
               <TextInput
                 style={styles.addPetInput}
                 placeholder="Rechercher un contact…"
@@ -3390,6 +3399,17 @@ export default function ContactDetailScreen() {
                   </TouchableOpacity>
                 ))}
               </View>
+
+              <Text style={styles.addPetSectionLabel}>Nom</Text>
+              <TextInput
+                style={styles.addPetInput}
+                placeholder="Ex : DUPONT"
+                placeholderTextColor="#aaa"
+                value={newChildLastName}
+                onChangeText={(v) => setNewChildLastName(v.toUpperCase())}
+                autoCapitalize="characters"
+                returnKeyType="next"
+              />
 
               <Text style={styles.addPetSectionLabel}>Prénom</Text>
               <TextInput
@@ -3475,9 +3495,9 @@ export default function ContactDetailScreen() {
               <Text style={styles.addPetHint}>Pour recevoir un rappel le jour J et envoyer un message à {contactFirstName}.</Text>
 
               <TouchableOpacity
-                style={[styles.addPetSaveBtn, (!newChildName.trim() || !newChildGender) && { opacity: 0.4 }]}
+                style={[styles.addPetSaveBtn, (!newChildName.trim() || !newChildLastName.trim() || !newChildGender) && { opacity: 0.4 }]}
                 onPress={handleSaveChild}
-                disabled={!newChildName.trim() || !newChildGender || isSavingChild}
+                disabled={!newChildName.trim() || !newChildLastName.trim() || !newChildGender || isSavingChild}
                 activeOpacity={0.85}
               >
                 {isSavingChild
@@ -4751,6 +4771,13 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     justifyContent: 'center',
   },
   petEditBtnText: { fontSize: 18 },
+  linkExistingIntro: {
+    fontFamily: 'BeVietnamPro_400Regular',
+    fontSize: Typography.md,
+    color: Colors.onSurfaceVariant,
+    lineHeight: 20,
+    marginTop: 4,
+  },
   addPetBtnSmall: {
     marginTop: 4,
     paddingVertical: 10,

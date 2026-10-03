@@ -265,6 +265,25 @@ function QuickAction({ emoji, label, onPress, accent }: {
   );
 }
 
+// ── Boutons d'accès rapide triés par ordre alphabétique (hors « Créer un message », épinglé en tête) ──
+type QuickItem = { emoji: string; label: string; onPress: () => void };
+
+function SortedQuickActions({ items }: { items: QuickItem[] }) {
+  const { i18n } = useTranslation();
+  const sorted = useMemo(() => {
+    // Clé de tri : sans retour à la ligne ni article d'introduction (« Le Non-Anniversaire » → N, « Mes contacts » → C)
+    const sortKey = (label: string) =>
+      label.replace(/\n/g, ' ').replace(/^(le|la|les|l'|ton|tes|mon|mes|un|une)\s+/i, '');
+    return [...items].sort((a, b) => sortKey(a.label).localeCompare(sortKey(b.label), i18n.language, { sensitivity: 'base' }));
+  }, [items, i18n.language]);
+  return (
+    <>
+      {sorted.map((item) => (
+        <QuickAction key={item.label + item.emoji} emoji={item.emoji} label={item.label} onPress={item.onPress} />
+      ))}
+    </>
+  );
+}
 // ── Carte message récent ───────────────────────────────────────────────────────
 function RecentMessageCard({ contactName, format, status, date, onPress }: {
   contactName: string;
@@ -1019,15 +1038,17 @@ export default function HomeScreen() {
             <Text style={styles.quickSectionSub}>{t('home.quickSectionSub')}</Text>
             <View style={styles.quickGrid}>
               <QuickAction emoji="💬✨" label={t('home.quickCreateMessage')}   onPress={() => router.push('/(app)/create' as never)} accent />
-              <QuickAction emoji="😎"  label={t('home.quickModeJeune')}          onPress={() => router.push('/(app)/mode-jeune' as never)} />
-              <QuickAction emoji="📅"  label={t('home.quickAgenda')}          onPress={() => router.push('/(app)/calendar' as never)} />
-              <QuickAction emoji="🗓️" label={t('home.quickNewEvent')}  onPress={() => router.push('/(app)/calendar/new-event' as never)} />
-              <QuickAction emoji="🎊"  label={t('home.quickAnimatedMsg')}        onPress={() => router.push('/(app)/cards/' as never)} />
-              <QuickAction emoji="👥"  label={t('home.quickMyContacts')}        onPress={() => router.push('/(app)/contacts' as never)} />
-              <QuickAction emoji="🐾"  label={t('home.quickAnimalsWrite')}      onPress={() => setAnimalInfoVisible(true)} />
-              <QuickAction emoji="🐷"  label={t('home.quickCagnotte')}          onPress={() => router.push('/(app)/cagnotte-guide' as never)} />
-              <QuickAction emoji="🔔"  label={t('home.quickShareReminder')}     onPress={() => setReminderInfoVisible(true)} />
-              <QuickAction emoji="🎉"  label={t('home.quickUnbirthday')}   onPress={() => router.push('/(app)/unbirthday' as never)} />
+              <SortedQuickActions items={[
+                { emoji: '😎',  label: t('home.quickModeJeune'),      onPress: () => router.push('/(app)/mode-jeune' as never) },
+                { emoji: '📅',  label: t('home.quickAgenda'),         onPress: () => router.push('/(app)/calendar' as never) },
+                { emoji: '🗓️', label: t('home.quickNewEvent'),       onPress: () => router.push('/(app)/calendar/new-event' as never) },
+                { emoji: '🎊',  label: t('home.quickAnimatedMsg'),    onPress: () => router.push('/(app)/cards/' as never) },
+                { emoji: '👥',  label: t('home.quickMyContacts'),     onPress: () => router.push('/(app)/contacts' as never) },
+                { emoji: '🐾',  label: t('home.quickAnimalsWrite'),   onPress: () => setAnimalInfoVisible(true) },
+                { emoji: '🐷',  label: t('home.quickCagnotte'),       onPress: () => router.push('/(app)/cagnotte-guide' as never) },
+                { emoji: '🔔',  label: t('home.quickShareReminder'),  onPress: () => setReminderInfoVisible(true) },
+                { emoji: '🎉',  label: t('home.quickUnbirthday'),     onPress: () => router.push('/(app)/unbirthday' as never) },
+              ]} />
             </View>
 
             {/* Info strip */}
@@ -1399,28 +1420,30 @@ export default function HomeScreen() {
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, marginHorizontal: Spacing[4], marginBottom: Spacing[4], textAlign: 'center' }}>{t('home.quickNavTitle')}</Text>
             <View style={styles.quickGrid}>
               <QuickAction emoji="💬✨" label={t('home.quickCreateMessage')}    onPress={() => router.push('/(app)/create' as never)} accent />
-              <QuickAction emoji="😎"   label={t('home.quickModeJeune')}           onPress={() => router.push('/(app)/mode-jeune' as never)} />
-              <QuickAction emoji="👥"   label={t('home.quickMyContacts')}         onPress={() => router.push('/(app)/contacts' as never)} />
-              <QuickAction emoji="📅"   label={t('home.quickAgenda')}             onPress={() => router.push('/(app)/calendar' as never)} />
-              <QuickAction emoji="📊"   label={t('home.quickDashboard')}          onPress={() => router.push('/(app)/dashboard' as never)} />
-              <QuickAction emoji="🎊"   label={t('home.quickAnimatedMsg')}         onPress={() => router.push('/(app)/cards/' as never)} />
-              <QuickAction emoji="🎁"   label={t('home.quickNewPot')}   onPress={() => router.push('/(app)/pot/new' as never)} />
-              <QuickAction emoji="📋"   label={t('home.quickMyPots')}        onPress={() => router.push('/(app)/pot' as never)} />
-              <QuickAction emoji="🌟"   label={t('home.navReferral')}           onPress={() => router.push('/(app)/referral/' as never)} />
-              <QuickAction emoji="🤖"   label={t('home.quickAutoSends')}  onPress={() => router.push('/(app)/auto-sends/' as never)} />
-              <QuickAction emoji="📢"   label={t('home.quickBroadcast')}    onPress={() => router.push('/(app)/broadcast/new' as never)} />
-              <QuickAction emoji="🔔"   label={t('home.quickGroupReminders')}   onPress={() => router.push('/(app)/group-reminders/' as never)} />
-              <QuickAction emoji="⏰"   label={t('home.quickReminders')} onPress={() => router.push('/(app)/reminders/' as never)} />
-              <QuickAction emoji="🔢"   label={t('home.quickNumerologie')}          onPress={() => router.push('/(app)/numerologie' as never)} />
-              <QuickAction emoji="⭐"   label={t('home.quickZodiaque')}              onPress={() => router.push('/(app)/zodiac-season' as never)} />
-              <QuickAction emoji="💞"   label={t('home.quickCompat')}        onPress={() => router.push('/(app)/compat' as never)} />
-              <QuickAction emoji="🗓️"  label={t('home.quickNewEvent')}   onPress={() => router.push('/(app)/calendar/new-event' as never)} />
-              <QuickAction emoji="🐾"   label={t('home.quickAnimalsWrite')} onPress={() => setAnimalInfoVisible(true)} />
-              <QuickAction emoji="📡"   label={t('home.quickMorseSecret')}       onPress={() => setMorseInfoVisible(true)} />
-              <QuickAction emoji="🎉"   label={t('home.quickUnbirthday')}   onPress={() => router.push('/(app)/unbirthday' as never)} />
-              <QuickAction emoji="⬛"   label={t('home.quickQR')}   onPress={() => router.push('/(app)/qr/' as never)} />
-              <QuickAction emoji="🔔"   label={t('home.quickShareReminder')}   onPress={() => setReminderInfoVisible(true)} />
-              <QuickAction emoji="📒"   label={t('home.quickGuestbook')} onPress={() => router.push('/(app)/guestbook/' as never)} />
+              <SortedQuickActions items={[
+                { emoji: '😎',  label: t('home.quickModeJeune'),       onPress: () => router.push('/(app)/mode-jeune' as never) },
+                { emoji: '👥',  label: t('home.quickMyContacts'),      onPress: () => router.push('/(app)/contacts' as never) },
+                { emoji: '📅',  label: t('home.quickAgenda'),          onPress: () => router.push('/(app)/calendar' as never) },
+                { emoji: '📊',  label: t('home.quickDashboard'),       onPress: () => router.push('/(app)/dashboard' as never) },
+                { emoji: '🎊',  label: t('home.quickAnimatedMsg'),     onPress: () => router.push('/(app)/cards/' as never) },
+                { emoji: '🎁',  label: t('home.quickNewPot'),          onPress: () => router.push('/(app)/pot/new' as never) },
+                { emoji: '📋',  label: t('home.quickMyPots'),          onPress: () => router.push('/(app)/pot' as never) },
+                { emoji: '🌟',  label: t('home.navReferral'),          onPress: () => router.push('/(app)/referral/' as never) },
+                { emoji: '🤖',  label: t('home.quickAutoSends'),       onPress: () => router.push('/(app)/auto-sends/' as never) },
+                { emoji: '📢',  label: t('home.quickBroadcast'),       onPress: () => router.push('/(app)/broadcast/new' as never) },
+                { emoji: '🔔',  label: t('home.quickGroupReminders'),  onPress: () => router.push('/(app)/group-reminders/' as never) },
+                { emoji: '⏰',  label: t('home.quickReminders'),       onPress: () => router.push('/(app)/reminders/' as never) },
+                { emoji: '🔢',  label: t('home.quickNumerologie'),     onPress: () => router.push('/(app)/numerologie' as never) },
+                { emoji: '⭐',  label: t('home.quickZodiaque'),        onPress: () => router.push('/(app)/zodiac-season' as never) },
+                { emoji: '💞',  label: t('home.quickCompat'),          onPress: () => router.push('/(app)/compat' as never) },
+                { emoji: '🗓️', label: t('home.quickNewEvent'),        onPress: () => router.push('/(app)/calendar/new-event' as never) },
+                { emoji: '🐾',  label: t('home.quickAnimalsWrite'),    onPress: () => setAnimalInfoVisible(true) },
+                { emoji: '📡',  label: t('home.quickMorseSecret'),     onPress: () => setMorseInfoVisible(true) },
+                { emoji: '🎉',  label: t('home.quickUnbirthday'),      onPress: () => router.push('/(app)/unbirthday' as never) },
+                { emoji: '⬛',  label: t('home.quickQR'),              onPress: () => router.push('/(app)/qr/' as never) },
+                { emoji: '🔔',  label: t('home.quickShareReminder'),   onPress: () => setReminderInfoVisible(true) },
+                { emoji: '📒',  label: t('home.quickGuestbook'),       onPress: () => router.push('/(app)/guestbook/' as never) },
+              ]} />
             </View>
 
             {/* Derniers messages — carte accordéon */}
