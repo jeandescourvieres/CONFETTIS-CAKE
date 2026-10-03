@@ -1010,20 +1010,23 @@ export default function HomeScreen() {
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff' }}>{t('home.unbirthdayCardBody')}</Text>
             </TouchableOpacity>
 
+            <View style={{ alignSelf: 'center', marginTop: Spacing[4] }}>
+              <Button3D label={t('home.goToAdvancedMode')} onPress={toggleHomeMode} color="#7C3AED" shadowColor="#5B21B6" />
+            </View>
+
             {/* Grille accès rapide */}
             <Text style={styles.quickSectionLabel}>{t('home.quickSectionLabel')}</Text>
             <Text style={styles.quickSectionSub}>{t('home.quickSectionSub')}</Text>
             <View style={styles.quickGrid}>
+              <QuickAction emoji="💬✨" label={t('home.quickCreateMessage')}   onPress={() => router.push('/(app)/create' as never)} accent />
               <QuickAction emoji="😎"  label={t('home.quickModeJeune')}          onPress={() => router.push('/(app)/mode-jeune' as never)} />
               <QuickAction emoji="📅"  label={t('home.quickAgenda')}          onPress={() => router.push('/(app)/calendar' as never)} />
               <QuickAction emoji="🗓️" label={t('home.quickNewEvent')}  onPress={() => router.push('/(app)/calendar/new-event' as never)} />
               <QuickAction emoji="🎊"  label={t('home.quickAnimatedMsg')}        onPress={() => router.push('/(app)/cards/' as never)} />
               <QuickAction emoji="👥"  label={t('home.quickMyContacts')}        onPress={() => router.push('/(app)/contacts' as never)} />
-              <QuickAction emoji="🐷"  label={t('home.quickCagnotte')}            onPress={() => router.push('/(app)/cagnotte-guide' as never)} />
-              <QuickAction emoji="📊"  label={t('home.quickDashboard')}     onPress={() => router.push('/(app)/dashboard' as never)} />
-              <QuickAction emoji="🔢"  label={t('home.quickNumerologie')}         onPress={() => router.push('/(app)/numerologie' as never)} />
-              <QuickAction emoji="⭐"  label={t('home.quickZodiaque')}             onPress={() => router.push('/(app)/zodiac-season' as never)} />
-              <QuickAction emoji="💫"  label={t('home.quickCompat')}       onPress={() => router.push('/(app)/compat' as never)} />
+              <QuickAction emoji="🐾"  label={t('home.quickAnimalsWrite')}      onPress={() => setAnimalInfoVisible(true)} />
+              <QuickAction emoji="🐷"  label={t('home.quickCagnotte')}          onPress={() => router.push('/(app)/cagnotte-guide' as never)} />
+              <QuickAction emoji="🔔"  label={t('home.quickShareReminder')}     onPress={() => setReminderInfoVisible(true)} />
               <QuickAction emoji="🎉"  label={t('home.quickUnbirthday')}   onPress={() => router.push('/(app)/unbirthday' as never)} />
             </View>
 
@@ -1034,15 +1037,6 @@ export default function HomeScreen() {
                 <Text style={styles.infoChipText}>{t('home.helpLabel')}</Text>
               </TouchableOpacity>
             </View>
-
-            {/* Bannière bas */}
-            <TouchableOpacity style={styles.bottomBanner} onPress={toggleHomeMode} activeOpacity={0.9}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.bottomBannerTitle}>{t('home.bottomBannerTitle')}</Text>
-                <Text style={styles.bottomBannerSub}>{t('home.bottomBannerSub')}</Text>
-              </View>
-              <Text style={styles.bottomBannerEmoji}>🎉</Text>
-            </TouchableOpacity>
           </>
         )}
 
@@ -1407,6 +1401,8 @@ export default function HomeScreen() {
               <QuickAction emoji="💬✨" label={t('home.quickCreateMessage')}    onPress={() => router.push('/(app)/create' as never)} accent />
               <QuickAction emoji="😎"   label={t('home.quickModeJeune')}           onPress={() => router.push('/(app)/mode-jeune' as never)} />
               <QuickAction emoji="👥"   label={t('home.quickMyContacts')}         onPress={() => router.push('/(app)/contacts' as never)} />
+              <QuickAction emoji="📅"   label={t('home.quickAgenda')}             onPress={() => router.push('/(app)/calendar' as never)} />
+              <QuickAction emoji="📊"   label={t('home.quickDashboard')}          onPress={() => router.push('/(app)/dashboard' as never)} />
               <QuickAction emoji="🎊"   label={t('home.quickAnimatedMsg')}         onPress={() => router.push('/(app)/cards/' as never)} />
               <QuickAction emoji="🎁"   label={t('home.quickNewPot')}   onPress={() => router.push('/(app)/pot/new' as never)} />
               <QuickAction emoji="📋"   label={t('home.quickMyPots')}        onPress={() => router.push('/(app)/pot' as never)} />
@@ -1423,7 +1419,6 @@ export default function HomeScreen() {
               <QuickAction emoji="📡"   label={t('home.quickMorseSecret')}       onPress={() => setMorseInfoVisible(true)} />
               <QuickAction emoji="🎉"   label={t('home.quickUnbirthday')}   onPress={() => router.push('/(app)/unbirthday' as never)} />
               <QuickAction emoji="⬛"   label={t('home.quickQR')}   onPress={() => router.push('/(app)/qr/' as never)} />
-              <QuickAction emoji="📞"   label={t('home.quickCallContacts')}         onPress={() => router.push('/(app)/contacts' as never)} />
               <QuickAction emoji="🔔"   label={t('home.quickShareReminder')}   onPress={() => setReminderInfoVisible(true)} />
               <QuickAction emoji="📒"   label={t('home.quickGuestbook')} onPress={() => router.push('/(app)/guestbook/' as never)} />
             </View>
@@ -1824,6 +1819,9 @@ export default function HomeScreen() {
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>{t('home.animalCardIntro')}</Text>
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>{t('home.animalCardBody')}</Text>
               <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#6EE7B7' }}>{t('home.animalModalCta')}</Text>
+              {homeMode === 'simple' && (
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FDE047', marginTop: 4 }}>{t('home.animalModalPremium')}</Text>
+              )}
             </View>
           </View>
         </TouchableOpacity>

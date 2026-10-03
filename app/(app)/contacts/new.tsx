@@ -20,7 +20,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useCreateContact, useContact, useUpdateContact, useContacts } from '../../../src/hooks/useContacts';
 import { getNameDayForName, getCompoundNameDays, type CompoundNameDay } from '../../../src/utils/namedays';
-import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { Button3D } from '../../../src/components/ui/Button3D';
@@ -467,7 +467,7 @@ export default function NewContactScreen() {
           <Text style={{ fontSize: 22 }}>🖼️</Text>
           <View style={{ flex: 1, gap: 4 }}>
             <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#0369A1' }}>{t('contactNew.photoIntroTitle')}</Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#0284C7', lineHeight: 18 }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: '#0284C7', lineHeight: 20 }}>
               {t('contactNew.photoIntroBefore')}
               <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{t('contactNew.photoIntroBold')}</Text>
               {t('contactNew.photoIntroAfter')}
@@ -549,7 +549,7 @@ export default function NewContactScreen() {
               ))}
             </View>
             {!civilite && lastName.trim() && (
-              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: Colors.error, marginTop: 2 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base, color: Colors.error, marginTop: 2 }}>
                 {t('contactNew.civiliteWarning')}
               </Text>
             )}
@@ -569,7 +569,7 @@ export default function NewContactScreen() {
           </Text>
         </TouchableOpacity>
         {!birthday && (relation === 'child_of' || lastName.trim()) && relation !== 'pet' && (
-          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: Colors.error, marginTop: 2 }}>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base, color: Colors.error, marginTop: 2 }}>
             {t('contactNew.birthdayWarning')}
           </Text>
         )}
@@ -631,7 +631,7 @@ export default function NewContactScreen() {
             onPress={() => setNameDay(null)}
             style={{ alignSelf: 'flex-end', marginTop: 4 }}
           >
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: Colors.onSurfaceVariant }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: C.onBackgroundVariant }}>
               {t('contactNew.removeNameday')}
             </Text>
           </TouchableOpacity>
@@ -680,9 +680,9 @@ export default function NewContactScreen() {
         {/* Téléphone — masqué pour les animaux */}
         {relation !== 'pet' && <>
         {relation !== 'child_of' && (
-          <Text style={styles.sublabel}>{t('contactNew.phoneOrEmailHint')}</Text>
+          <Text style={[styles.sublabel, { marginTop: Spacing[4], marginBottom: 0 }]}>{t('contactNew.phoneOrEmailHint')}</Text>
         )}
-        <View style={styles.labelWrap}><Text style={styles.label}>{t('contacts.phone')}</Text></View>
+        <View style={styles.labelWrap}><Text style={styles.label}>{t('contactNew.phoneLabel')}</Text></View>
         <TextInput
           style={styles.input}
           value={phone}
@@ -695,7 +695,7 @@ export default function NewContactScreen() {
 
         {/* Email — masqué pour les animaux */}
         {relation !== 'pet' && <>
-        <View style={styles.labelWrap}><Text style={styles.label}>{t('contacts.email')}</Text></View>
+        <View style={styles.labelWrap}><Text style={styles.label}>{t('contactNew.emailLabel')}</Text></View>
         <TextInput
           style={styles.input}
           value={email}
@@ -1024,20 +1024,20 @@ export default function NewContactScreen() {
               <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: 13, color: '#92400E' }}>
                 {t('contactNew.petInfoTitle')}
               </Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#92400E', lineHeight: 18 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: '#92400E', lineHeight: 20 }}>
                 {t('contactNew.petInfoIntro')}
               </Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#92400E', lineHeight: 18 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: '#92400E', lineHeight: 20 }}>
                 {'📬 '}
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{t('contactNew.petInfoWriteBold')}</Text>
                 {t('contactNew.petInfoWriteRest')}
               </Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#92400E', lineHeight: 18 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: '#92400E', lineHeight: 20 }}>
                 {'🐾 '}
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{t('contactNew.petInfoFromPetBold')}</Text>
                 {t('contactNew.petInfoFromPetRest')}
               </Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#92400E', lineHeight: 18 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: '#92400E', lineHeight: 20 }}>
                 {'✍️ '}
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{t('contactNew.petInfoToOtherBold')}</Text>
                 {t('contactNew.petInfoToOtherRest')}
@@ -1064,11 +1064,11 @@ export default function NewContactScreen() {
               </View>
             )}
             <TouchableOpacity
-              style={[styles.addPetBtn, { borderColor: C.primary }]}
+              style={[styles.addPetBtn, { borderColor: C.onBackground }]}
               onPress={handleSaveAndAddPet}
               activeOpacity={0.8}
             >
-              <Text style={[styles.addPetBtnText, { color: C.primary }]}>
+              <Text style={[styles.addPetBtnText, { color: C.onBackground }]}>
                 {isEditing && linkedPets.length > 0 ? t('contactNew.addAnotherPet') : t('contactNew.addPet')}
               </Text>
             </TouchableOpacity>
@@ -1083,7 +1083,7 @@ export default function NewContactScreen() {
       </ScrollView>
 
       {/* Bouton enregistrer — fixé en bas */}
-      <View style={[styles.submitBar, { paddingBottom: Spacing[5] + insets.bottom }]}>
+      <View style={[styles.submitBar, { paddingBottom: Spacing[3] + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
         <Button3D
           label={isPending ? t('contactNew.saving') : isEditing ? t('contactNew.saveEditBtn') : t('contactNew.saveNewBtn')}
           onPress={handleSave}
@@ -1216,7 +1216,7 @@ export default function NewContactScreen() {
                         <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: Colors.primary }}>
                           {t('contactNew.createParentContact')}
                         </Text>
-                        <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 2 }}>
+                        <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, marginTop: 2 }}>
                           {t('contactNew.createParentContactHint')}
                         </Text>
                       </View>
@@ -1240,14 +1240,14 @@ export default function NewContactScreen() {
               <Text style={{ fontSize: 28 }}>📸</Text>
               <View>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: Colors.onSurface }}>{t('contactNew.takePhotoTitle')}</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant }}>{t('contactNew.takePhotoSub')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant }}>{t('contactNew.takePhotoSub')}</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity onPress={pickFromGallery} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: Colors.surfaceContainerHighest, borderRadius: 16, padding: 16 }}>
               <Text style={{ fontSize: 28 }}>🖼️</Text>
               <View>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: Colors.onSurface }}>{t('contactNew.pickGalleryTitle')}</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant }}>{t('contactNew.pickGallerySub')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant }}>{t('contactNew.pickGallerySub')}</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setShowAvatarPicker(false)} activeOpacity={0.8} style={{ alignItems: 'center', paddingVertical: 12, borderRadius: 16, borderWidth: 1.5, borderColor: Colors.outlineVariant }}>
@@ -1355,20 +1355,20 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   avatarHint: {
     fontFamily: 'BeVietnamPro_700Bold',
     fontSize: Typography.md,
-    color: C.primary,
+    color: C.onBackground,
   },
 
   labelWrap: {
     borderLeftWidth: 2,
-    borderLeftColor: C.primary,
+    borderLeftColor: C.onBackground,
     paddingLeft: 8,
     marginTop: Spacing[4],
     marginBottom: Spacing[2],
   },
   label: {
-    fontFamily: 'BeVietnamPro_600SemiBold',
-    fontSize: Typography.sm,
-    color: C.primary,
+    fontFamily: 'BeVietnamPro_700Bold',
+    fontSize: Typography.lg,
+    color: C.onBackground,
   },
   input: {
     backgroundColor: Colors.white,
@@ -1450,22 +1450,23 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   relationEmoji: { fontSize: 16 },
   relationLabel: {
     fontFamily: 'BeVietnamPro_600SemiBold',
-    fontSize: Typography.sm,
+    fontSize: Typography.md,
     color: Colors.onSurfaceVariant,
   },
   relationLabelActive: { color: Colors.white },
 
   petHint: {
     fontFamily: 'BeVietnamPro_400Regular',
-    fontSize: Typography.sm,
-    color: Colors.onSurfaceVariant,
+    fontSize: Typography.md,
+    color: C.onBackgroundVariant,
     marginTop: 4,
     fontStyle: 'italic',
   },
   sublabel: {
     fontFamily: 'BeVietnamPro_400Regular',
-    fontSize: Typography.sm,
-    color: Colors.onSurfaceVariant,
+    fontSize: Typography.md,
+    lineHeight: 20,
+    color: C.onBackgroundVariant,
     marginBottom: Spacing[3],
     marginTop: -Spacing[2],
   },
@@ -1485,7 +1486,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   channelEmoji: { fontSize: 16 },
   channelLabel: {
     fontFamily: 'BeVietnamPro_600SemiBold',
-    fontSize: Typography.sm,
+    fontSize: Typography.md,
     color: Colors.onSurfaceVariant,
   },
   channelLabelActive: { color: Colors.white },
@@ -1510,7 +1511,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   familyLinkRequired: {
     fontFamily: 'BeVietnamPro_600SemiBold',
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.primary,
     backgroundColor: C.primaryContainer,
     paddingHorizontal: 7,
@@ -1525,7 +1526,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   tagBtnActive: { backgroundColor: C.primary, borderColor: C.primary },
   tagLabel: {
-    fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurfaceVariant,
+    fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.md, color: Colors.onSurfaceVariant,
   },
   tagLabelActive: { color: Colors.white },
 
@@ -1569,8 +1570,9 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   petHintText: {
     fontFamily: 'BeVietnamPro_400Regular',
-    fontSize: Typography.xs,
-    color: Colors.onSurfaceVariant,
+    fontSize: Typography.md,
+    lineHeight: 20,
+    color: C.onBackgroundVariant,
     fontStyle: 'italic',
     marginTop: 4,
     textAlign: 'center',
