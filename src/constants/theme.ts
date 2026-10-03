@@ -146,6 +146,9 @@ export const Shadows = {
   },
 } as const;
 
+// Hauteur fixe de la tab bar persistante (emoji + label + padding, hors safe area)
+export const TAB_BAR_CONTENT_HEIGHT = 48;
+
 export const Gradients = {
   primary: ['#FF6B9D', '#FF8C42'] as const,
   primaryLight: ['#FF6B9D', '#FFD6E8'] as const,

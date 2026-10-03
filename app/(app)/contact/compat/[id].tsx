@@ -12,12 +12,12 @@ import {
   StyleSheet,
   Modal,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useContact } from '../../../../src/hooks/useContacts';
 import { useAuthStore } from '../../../../src/stores/authStore';
-import { Colors, Typography, Spacing, Radii } from '../../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../../src/constants/theme';
 import { useColors } from '../../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import { FeatureIntroCard } from '../../../../src/components/ui/FeatureIntroCard';
@@ -41,6 +41,7 @@ export default function CompatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
 
   const { data: contact, isLoading } = useContact(id);
@@ -130,7 +131,7 @@ export default function CompatScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
 
         {/* ── Intro ──────────────────────────────────────── */}
         <LinearGradient colors={C.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.heroBanner}>

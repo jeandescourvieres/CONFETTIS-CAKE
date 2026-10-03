@@ -8,6 +8,7 @@ import {
   Dimensions,
   Image,
   Modal,
+  Linking,
 } from 'react-native';
 import * as SecureStore from '../../src/utils/storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,11 +24,13 @@ import { useUpcomingEvents } from '../../src/hooks/useContacts';
 import { useMessages } from '../../src/hooks/useAIGenerate';
 import { usePartnerUpcomingEvents, usePartnerName } from '../../src/hooks/useCouple';
 import { useUpcomingCustomEvents } from '../../src/hooks/useCustomEvents';
+import { useUpcomingReminders } from '../../src/hooks/useReminders';
 import { useCreateStore } from '../../src/hooks/../stores/createStore';
 import { humanDaysUntil, isUrgent, formatDate } from '../../src/utils/dateHelpers';
 import { getUpcomingHolidays } from '../../src/utils/generalHolidays';
 import { getCurrentZodiacSign, getContactsInZodiacSeason } from '../../src/utils/zodiac';
 import { getNamesForDate } from '../../src/utils/namedays';
+import { extractFirstName } from '../../src/utils/nameHelpers';
 import { updateWidget } from '../../src/utils/widget';
 import { useContacts } from '../../src/hooks/useContacts';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
@@ -35,6 +38,7 @@ import { useThemeStore } from '../../src/stores/themeStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTablet } from '../../src/hooks/useTablet';
 import { useWeather } from '../../src/hooks/useWeather';
+import { useVoiceCommandStore } from '../../src/stores/voiceCommandStore';
 import type { UpcomingEvent } from '../../src/types/models';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -368,8 +372,8 @@ export default function HomeScreen() {
   const { t } = useTranslation();
   const profile = useAuthStore((s) => s.profile);
   const appTheme = useThemeStore((s) => s.theme);
-  const events = useUpcomingEvents(30);
-  const partnerEvents = usePartnerUpcomingEvents(30);
+  const events = useUpcomingEvents(15);
+  const partnerEvents = usePartnerUpcomingEvents(15);
   const partnerName = usePartnerName();
   const { data: contacts = [] } = useContacts();
   const { data: messages = [] } = useMessages();
@@ -496,8 +500,10 @@ export default function HomeScreen() {
   // Tous les événements — pour le tagline hero (résumé global)
   const allBirthdayEvents = events.filter((e) => e.eventType === 'birthday');
   const allNameDayEvents  = events.filter((e) => e.eventType === 'name_day');
-  const urgentBirthdays = allBirthdayEvents.filter((e) => isUrgent(e.daysUntil)).length;
-  const urgentNameDays  = allNameDayEvents.filter((e) => isUrgent(e.daysUntil)).length;
+  const urgentBirthdayEvents = allBirthdayEvents.filter((e) => isUrgent(e.daysUntil));
+  const urgentNameDayEvents  = allNameDayEvents.filter((e) => isUrgent(e.daysUntil));
+  const urgentBirthdays = urgentBirthdayEvents.length;
+  const urgentNameDays  = urgentNameDayEvents.length;
   // Événements à partir de J+2 — pour le bloc résumé "Dans les jours qui viennent"
   const birthdayEvents = events.filter((e) => e.eventType === 'birthday' && e.daysUntil > 1);
   const nameDayEvents  = events.filter((e) => e.eventType === 'name_day'  && e.daysUntil > 1);
@@ -518,14 +524,34 @@ export default function HomeScreen() {
     });
   }, [customEvents]);
 
-  const { weather, loading: weatherLoading } = useWeather();
+  // Rappels personnels à venir
+  const upcomingReminders = useUpcomingReminders(15);
+  const imminentReminders = upcomingReminders.filter((r) => r.daysUntil <= 1);
+  const urgentReminders = upcomingReminders.filter((r) => isUrgent(r.daysUntil));
+
+  const { weather, loading: weatherLoading, permissionDenied: weatherPermissionDenied } = useWeather();
   const barometerContacts = useRelationBarometer();
 
   const firstName = profile?.full_name?.split(' ')[0] ?? 'toi';
   const greeting = getGreeting(firstName, t);
   const greetingEmojis = getGreetingEmojis();
 
-  const tagline = buildTagline(urgentBirthdays, urgentNameDays, urgentCustomEvents.length, t);
+  const customEventsTodayCount = useMemo(() => {
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    return urgentCustomEvents.filter((e) => e.event_date === todayStr).length;
+  }, [urgentCustomEvents]);
+
+  const countToday = (list: { daysUntil: number }[]) => list.filter((e) => e.daysUntil === 0).length;
+  const tagline = buildTagline(
+    { total: urgentBirthdays, today: countToday(urgentBirthdayEvents) },
+    { total: urgentNameDays, today: countToday(urgentNameDayEvents) },
+    {
+      total: urgentCustomEvents.length + urgentReminders.length,
+      today: customEventsTodayCount + countToday(urgentReminders),
+    },
+    t,
+  );
 
   const handleEventPress = useCallback(
     (event: UpcomingEvent) => router.push(`/(app)/contact/${event.contact.id}` as never),
@@ -560,6 +586,26 @@ export default function HomeScreen() {
     [reset, setContact, setOccasion, router],
   );
 
+  const handleReminder = useCallback(
+    (event: UpcomingEvent) => {
+      const isBirthday = event.eventType === 'birthday';
+      const title = t(isBirthday ? 'agenda.reminderTitleBirthday' : 'agenda.reminderTitleNameday', {
+        name: extractFirstName(event.contact.name),
+      });
+      router.push({
+        pathname: '/(app)/reminders/new',
+        params: {
+          editTitle: title,
+          editContactId: event.contact.id,
+          editRecurrence: 'yearly',
+          editMonth: String(event.date.getMonth() + 1),
+          editDayOfMonth: String(event.date.getDate()),
+        },
+      } as never);
+    },
+    [router, t],
+  );
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView
@@ -587,7 +633,12 @@ export default function HomeScreen() {
               <View style={styles.heroContent}>
                 <Text style={styles.heroGreeting}>{greeting}</Text>
                 <TouchableOpacity onPress={() => router.push('/(app)/upcoming-events' as never)} activeOpacity={0.75}>
-                  <Text style={styles.heroTagline} numberOfLines={2} adjustsFontSizeToFit>{tagline}</Text>
+                  <>
+                    <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
+                    <View style={styles.heroSeeBtn}>
+                      <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                    </View>
+                  </>
                 </TouchableOpacity>
               </View>
             </LinearGradient>
@@ -600,6 +651,15 @@ export default function HomeScreen() {
                   <View style={{ height: 14, backgroundColor: Colors.outlineVariant, borderRadius: 4, width: '60%', opacity: 0.5 }} />
                   <View style={{ height: 10, backgroundColor: Colors.outlineVariant, borderRadius: 4, width: '40%', opacity: 0.3 }} />
                 </View>
+              </View>
+            )}
+            {!weatherLoading && !weather && weatherPermissionDenied && (
+              <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[3], borderRadius: Radii.xl, backgroundColor: Colors.surfaceContainerHighest, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Text style={{ fontSize: 28 }}>📍</Text>
+                <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>{t('home.weatherPermissionInvite')}</Text>
+                <TouchableOpacity onPress={() => Linking.openSettings()} style={{ backgroundColor: Colors.primary, borderRadius: Radii.full, paddingVertical: 6, paddingHorizontal: 12 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onPrimary }}>{t('home.weatherPermissionButton')}</Text>
+                </TouchableOpacity>
               </View>
             )}
             {weather && (() => {
@@ -884,6 +944,24 @@ export default function HomeScreen() {
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#064E3B', textAlign: 'center' }}>{t('home.andMore')}</Text>
             </View>
 
+            {/* Carte pilotage vocal */}
+            <View style={{ borderRadius: Radii.xl, backgroundColor: '#4C1D95', padding: Spacing[4], gap: 8, marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047' }}>
+              <View style={{ alignSelf: 'flex-start', backgroundColor: '#FDE047', borderRadius: Radii.full, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 }}>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#4C1D95' }}>Nouveau</Text>
+              </View>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff' }}>🎙️ Dis-le, on s'occupe du reste</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>
+                Dis une phrase comme « Envoyer un message d'anniversaire à Sophie DURAND » : on identifie le contact et l'occasion, et on t'amène direct à l'écriture du message.
+              </Text>
+              <TouchableOpacity
+                onPress={() => useVoiceCommandStore.getState().open()}
+                activeOpacity={0.85}
+                style={{ alignSelf: 'flex-start', backgroundColor: '#FDE047', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 16, marginTop: 4 }}
+              >
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#4C1D95' }}>Essayer maintenant</Text>
+              </TouchableOpacity>
+            </View>
+
             {/* Carte animaux */}
             <View style={{ borderRadius: Radii.xl, backgroundColor: '#064E3B', padding: Spacing[4], gap: 8, marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047' }}>
               <View style={{ alignSelf: 'flex-start', backgroundColor: '#6EE7B7', borderRadius: Radii.full, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 }}>
@@ -985,7 +1063,12 @@ export default function HomeScreen() {
               <View style={styles.heroContent}>
                 <Text style={styles.heroGreeting}>{greeting}</Text>
                 <TouchableOpacity onPress={() => router.push('/(app)/upcoming-events' as never)} activeOpacity={0.75}>
-                  <Text style={styles.heroTagline} numberOfLines={2} adjustsFontSizeToFit>{tagline}</Text>
+                  <>
+                    <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
+                    <View style={styles.heroSeeBtn}>
+                      <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                    </View>
+                  </>
                 </TouchableOpacity>
               </View>
             </LinearGradient>
@@ -998,6 +1081,15 @@ export default function HomeScreen() {
                   <View style={{ height: 14, backgroundColor: Colors.outlineVariant, borderRadius: 4, width: '60%', opacity: 0.5 }} />
                   <View style={{ height: 10, backgroundColor: Colors.outlineVariant, borderRadius: 4, width: '40%', opacity: 0.3 }} />
                 </View>
+              </View>
+            )}
+            {!weatherLoading && !weather && weatherPermissionDenied && (
+              <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[3], borderRadius: Radii.xl, backgroundColor: Colors.surfaceContainerHighest, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Text style={{ fontSize: 28 }}>📍</Text>
+                <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>{t('home.weatherPermissionInvite')}</Text>
+                <TouchableOpacity onPress={() => Linking.openSettings()} style={{ backgroundColor: Colors.primary, borderRadius: Radii.full, paddingVertical: 6, paddingHorizontal: 12 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onPrimary }}>{t('home.weatherPermissionButton')}</Text>
+                </TouchableOpacity>
               </View>
             )}
             {weather && (() => {
@@ -1180,24 +1272,52 @@ export default function HomeScreen() {
             {/* ── Agenda : Aujourd'hui & Demain ── */}
             <View style={styles.imminentSection}>
               <Text style={styles.imminentTitle}>{t('home.todayAndTomorrow')}</Text>
-              {imminentEvents.length > 0 ? imminentEvents.map((event) => {
-                const dayLabel = event.daysUntil === 0 ? t('home.todayLabel') : t('home.tomorrowLabel');
-                const eventEmoji = event.eventType === 'birthday' ? '🎁' : '🌸';
-                return (
-                  <View key={`${event.contact.id}-${event.eventType}`} style={styles.imminentCard}>
-                    <View style={styles.imminentLeft}>
-                      <Text style={styles.imminentEmoji}>{eventEmoji}</Text>
-                      <View>
-                        <Text style={styles.imminentName}>{event.contact.name}</Text>
-                        <Text style={styles.imminentDay}>{dayLabel} · {event.eventType === 'birthday' ? t('home.eventTypeBirthday') : t('home.eventTypeNameday')}</Text>
+              {(imminentEvents.length > 0 || imminentReminders.length > 0) ? (
+                <>
+                  {imminentEvents.map((event) => {
+                    const dayLabel = event.daysUntil === 0 ? t('home.todayLabel') : t('home.tomorrowLabel');
+                    const eventEmoji = event.eventType === 'birthday' ? '🎁' : '🌸';
+                    return (
+                      <View key={`${event.contact.id}-${event.eventType}`} style={styles.imminentCard}>
+                        <View style={styles.imminentLeft}>
+                          <Text style={styles.imminentEmoji}>{eventEmoji}</Text>
+                          <View>
+                            <Text style={styles.imminentName}>{event.contact.name}</Text>
+                            <Text style={styles.imminentDay}>{dayLabel} · {event.eventType === 'birthday' ? t('home.eventTypeBirthday') : t('home.eventTypeNameday')}</Text>
+                          </View>
+                        </View>
+                        <View style={styles.imminentActions}>
+                          <TouchableOpacity style={styles.imminentBtn} activeOpacity={0.8} onPress={() => handleQuickSend(event)}>
+                            <Text style={styles.imminentBtnText}>{t('home.sendBtn')}</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity style={styles.imminentReminderBtn} activeOpacity={0.8} onPress={() => handleReminder(event)}>
+                            <Text style={styles.imminentReminderBtnText}>⏰</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
-                    </View>
-                    <TouchableOpacity style={styles.imminentBtn} activeOpacity={0.8} onPress={() => handleQuickSend(event)}>
-                      <Text style={styles.imminentBtnText}>{t('home.sendBtn')}</Text>
-                    </TouchableOpacity>
-                  </View>
-                );
-              }) : (
+                    );
+                  })}
+                  {imminentReminders.map(({ reminder, daysUntil }) => {
+                    const dayLabel = daysUntil === 0 ? t('home.todayLabel') : t('home.tomorrowLabel');
+                    return (
+                      <TouchableOpacity
+                        key={reminder.id}
+                        style={styles.imminentCard}
+                        activeOpacity={0.8}
+                        onPress={() => router.push({ pathname: '/(app)/reminders/new', params: { editId: reminder.id, editTitle: reminder.title, editRecurrence: reminder.recurrence, editDayOfWeek: reminder.day_of_week ?? '', editDayOfMonth: reminder.day_of_month ?? '', editMonth: reminder.month ?? '', editOnceDate: reminder.once_date ?? '', editContactId: reminder.contact_id ?? '' } } as never)}
+                      >
+                        <View style={styles.imminentLeft}>
+                          <Text style={styles.imminentEmoji}>⏰</Text>
+                          <View>
+                            <Text style={styles.imminentName}>{reminder.title}</Text>
+                            <Text style={styles.imminentDay}>{dayLabel}</Text>
+                          </View>
+                        </View>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </>
+              ) : (
                 <View style={styles.imminentEmpty}>
                   <Text style={styles.imminentEmptyText}>{t('home.imminentEmpty')}</Text>
                 </View>
@@ -1377,7 +1497,12 @@ export default function HomeScreen() {
               onPress={() => router.push('/(app)/upcoming-events' as never)}
               activeOpacity={0.75}
             >
-              <Text style={styles.heroTagline} numberOfLines={2} adjustsFontSizeToFit>{tagline}</Text>
+              <>
+                    <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
+                    <View style={styles.heroSeeBtn}>
+                      <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                    </View>
+                  </>
             </TouchableOpacity>
           </View>
         </LinearGradient>
@@ -1426,28 +1551,60 @@ export default function HomeScreen() {
         {/* ── Aujourd'hui & Demain ──────────────────────── */}
         <View style={styles.imminentSection}>
           <Text style={styles.imminentTitle}>{t('home.todayAndTomorrow')}</Text>
-          {imminentEvents.length > 0 ? imminentEvents.map((event) => {
-            const dayLabel = event.daysUntil === 0 ? t('home.todayLabel') : t('home.tomorrowLabel');
-            const eventEmoji = event.eventType === 'birthday' ? '🎁' : '🌸';
-            return (
-              <View key={`${event.contact.id}-${event.eventType}`} style={styles.imminentCard}>
-                <View style={styles.imminentLeft}>
-                  <Text style={styles.imminentEmoji}>{eventEmoji}</Text>
-                  <View>
-                    <Text style={styles.imminentName}>{event.contact.name}</Text>
-                    <Text style={styles.imminentDay}>{dayLabel} · {event.eventType === 'birthday' ? t('home.eventTypeBirthday') : t('home.eventTypeNameday')}</Text>
+          {(imminentEvents.length > 0 || imminentReminders.length > 0) ? (
+            <>
+              {imminentEvents.map((event) => {
+                const dayLabel = event.daysUntil === 0 ? t('home.todayLabel') : t('home.tomorrowLabel');
+                const eventEmoji = event.eventType === 'birthday' ? '🎁' : '🌸';
+                return (
+                  <View key={`${event.contact.id}-${event.eventType}`} style={styles.imminentCard}>
+                    <View style={styles.imminentLeft}>
+                      <Text style={styles.imminentEmoji}>{eventEmoji}</Text>
+                      <View>
+                        <Text style={styles.imminentName}>{event.contact.name}</Text>
+                        <Text style={styles.imminentDay}>{dayLabel} · {event.eventType === 'birthday' ? t('home.eventTypeBirthday') : t('home.eventTypeNameday')}</Text>
+                      </View>
+                    </View>
+                    <View style={styles.imminentActions}>
+                      <TouchableOpacity
+                        style={styles.imminentBtn}
+                        activeOpacity={0.8}
+                        onPress={() => handleQuickSend(event)}
+                      >
+                        <Text style={styles.imminentBtnText}>{t('home.sendBtn')}</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.imminentReminderBtn}
+                        activeOpacity={0.8}
+                        onPress={() => handleReminder(event)}
+                      >
+                        <Text style={styles.imminentReminderBtnText}>⏰</Text>
+                      </TouchableOpacity>
+                    </View>
                   </View>
-                </View>
-                <TouchableOpacity
-                  style={styles.imminentBtn}
-                  activeOpacity={0.8}
-                  onPress={() => handleQuickSend(event)}
-                >
-                  <Text style={styles.imminentBtnText}>{t('home.sendBtn')}</Text>
-                </TouchableOpacity>
-              </View>
-            );
-          }) : (
+                );
+              })}
+              {imminentReminders.map(({ reminder, daysUntil }) => {
+                const dayLabel = daysUntil === 0 ? t('home.todayLabel') : t('home.tomorrowLabel');
+                return (
+                  <TouchableOpacity
+                    key={reminder.id}
+                    style={styles.imminentCard}
+                    activeOpacity={0.8}
+                    onPress={() => router.push({ pathname: '/(app)/reminders/new', params: { editId: reminder.id, editTitle: reminder.title, editRecurrence: reminder.recurrence, editDayOfWeek: reminder.day_of_week ?? '', editDayOfMonth: reminder.day_of_month ?? '', editMonth: reminder.month ?? '', editOnceDate: reminder.once_date ?? '', editContactId: reminder.contact_id ?? '' } } as never)}
+                  >
+                    <View style={styles.imminentLeft}>
+                      <Text style={styles.imminentEmoji}>⏰</Text>
+                      <View>
+                        <Text style={styles.imminentName}>{reminder.title}</Text>
+                        <Text style={styles.imminentDay}>{dayLabel}</Text>
+                      </View>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </>
+          ) : (
             <View style={styles.imminentEmpty}>
               <Text style={styles.imminentEmptyText}>{t('home.imminentEmpty')}</Text>
             </View>
@@ -1763,16 +1920,20 @@ export default function HomeScreen() {
   );
 }
 
-function buildTagline(birthdays: number, nameDays: number, others: number, t: (key: string, opts?: Record<string, unknown>) => string): string {
-  if (birthdays === 0 && nameDays === 0 && others === 0) return t('home.taglineCalm');
+type TaglineCount = { total: number; today: number };
+
+function buildTagline(birthdays: TaglineCount, nameDays: TaglineCount, others: TaglineCount, t: (key: string, opts?: Record<string, unknown>) => string): string {
+  if (birthdays.total === 0 && nameDays.total === 0 && others.total === 0) return t('home.taglineCalm');
+  // Précise « aujourd'hui », « à venir » ou un mélange des deux pour chaque catégorie
+  const qualifier = (c: TaglineCount) =>
+    c.today === 0 ? t('home.taglineLater')
+    : c.today === c.total ? t('home.taglineToday')
+    : t('home.taglineMixed', { today: c.today });
   const parts: string[] = [];
-  if (birthdays > 0) parts.push(t('home.taglineBirthday', { count: birthdays }));
-  if (nameDays > 0)  parts.push(t('home.taglineNameday', { count: nameDays }));
-  if (others > 0)    parts.push(t('home.taglineOther', { count: others }));
-  const joined = parts.length === 1
-    ? parts[0]
-    : parts.slice(0, -1).join(', ') + (others > 0 ? ' ' : ', ') + parts[parts.length - 1];
-  return `${joined}\n${t('home.taglineSuffix')}`;
+  if (birthdays.total > 0) parts.push(`${t('home.taglineBirthday', { count: birthdays.total })} ${qualifier(birthdays)}`);
+  if (nameDays.total > 0)  parts.push(`${t('home.taglineNameday', { count: nameDays.total })} ${qualifier(nameDays)}`);
+  if (others.total > 0)    parts.push(`${t('home.taglineOther', { count: others.total })} ${qualifier(others)}`);
+  return parts.join('\n');
 }
 
 function getGreeting(name: string, t: (key: string, opts?: Record<string, unknown>) => string): string {
@@ -1860,6 +2021,19 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     marginBottom: 6,
     textAlign: 'center',
   },
+  heroSeeBtn: {
+    alignSelf: 'center',
+    marginTop: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.9)',
+  },
+  heroSeeBtnText: {
+    fontSize: 13,
+    fontFamily: 'BeVietnamPro_700Bold',
+    color: '#FF6B9D',
+  },
   heroTagline: {
     fontFamily: 'BeVietnamPro_600SemiBold',
     fontSize: Typography.lg,
@@ -1929,6 +2103,11 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     fontSize: Typography.xl,
     color: C.primary,
   },
+  imminentActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   imminentBtn: {
     backgroundColor: C.primary,
     borderRadius: Radii.full,
@@ -1940,6 +2119,15 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     fontSize: Typography.sm,
     color: Colors.white,
   },
+  imminentReminderBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: Radii.full,
+    backgroundColor: Colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  imminentReminderBtnText: { fontSize: 14 },
 
   sectionHeader: {
     flexDirection: 'row',

@@ -3,7 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
   StyleSheet, Alert, Platform, Keyboard,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useAuthStore } from '../../../src/stores/authStore';
@@ -11,7 +11,7 @@ import { useContacts } from '../../../src/hooks/useContacts';
 import { DOG_BREEDS, CAT_BREEDS } from '../../../src/constants/petData';
 import { createContact } from '../../../src/services/contacts.service';
 import { useQueryClient } from '@tanstack/react-query';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Avatar } from '../../../src/components/ui/Avatar';
 import type { Contact } from '../../../src/types/models';
@@ -60,6 +60,7 @@ function tagsForSpecies(species: string | null): string[] {
 export default function NewPetScreen() {
   const { t, i18n } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const styles = useMemo(() => makeStyles(C), [C]);
   const queryClient = useQueryClient();
@@ -173,7 +174,7 @@ export default function NewPetScreen() {
 
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: 14 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >

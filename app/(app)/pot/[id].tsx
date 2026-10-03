@@ -442,7 +442,7 @@ export default function PotDetailScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1}>{pot.title}</Text>
         <HelpModal

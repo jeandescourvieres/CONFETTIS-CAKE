@@ -171,7 +171,7 @@ export default function NumerologieScreen() {
       {/* ── Header ── */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('numerologie.title')}</Text>
         <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
@@ -547,8 +547,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
     container:    { flex: 1, backgroundColor: C.background },
     header:       { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: 8 },
-    backBtn:      { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
-    backBtnText:  { fontSize: 34, color: C.primary, lineHeight: 38 },
+    backBtn:      { justifyContent: 'center', minWidth: 70 },
+    backBtnText:  { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
     headerTitle:  { flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center' },
     helpBtn:      { padding: 4 },
     helpBtnText:  { fontSize: 20 },

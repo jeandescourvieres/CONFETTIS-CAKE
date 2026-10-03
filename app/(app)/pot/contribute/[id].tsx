@@ -10,14 +10,14 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useStripeGate } from '../../../../src/hooks/useStripeGate';
 import { LinearGradient } from 'expo-linear-gradient';
 import { usePot } from '../../../../src/hooks/usePot';
 import { createPaymentIntent } from '../../../../src/services/pot.service';
 import { useAuthStore } from '../../../../src/stores/authStore';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../../src/constants/theme';
 import { useColors } from '../../../../src/hooks/useColors';
 import { HelpModal } from '../../../../src/components/ui/HelpModal';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +37,7 @@ function SuccessView({ contributorName, amount, email, onClose }: {
   const styles = useMemo(() => makeStyles(C), [C]);
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <ScrollView contentContainerStyle={styles.successScroll}>
+      <ScrollView contentContainerStyle={[styles.successScroll, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT }]}>
         <LinearGradient
           colors={['#4CAF50', '#2E7D32']}
           start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
@@ -81,6 +81,7 @@ export default function ContributeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { initPaymentSheet, presentPaymentSheet } = useStripeGate();
+  const insets = useSafeAreaInsets();
 
   const { data: pot } = usePot(id ?? null);
   const { profile } = useAuthStore();
@@ -195,7 +196,7 @@ export default function ContributeScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >

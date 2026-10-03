@@ -3,7 +3,7 @@ import {
   View, Text, TextInput, ScrollView,
   TouchableOpacity, StyleSheet, Alert,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {
@@ -13,7 +13,7 @@ import {
 } from '../../../src/hooks/useReminders';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
-import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import { useTranslation } from 'react-i18next';
@@ -40,11 +40,12 @@ export default function NewReminderScreen() {
   const { t, i18n } = useTranslation();
   const router  = useRouter();
   const C       = useColors();
+  const insets  = useSafeAreaInsets();
   const styles  = useMemo(() => makeStyles(C), [C]);
   const params  = useLocalSearchParams<{
     editId?: string; editTitle?: string; editRecurrence?: string;
     editDayOfWeek?: string; editDayOfMonth?: string; editMonth?: string;
-    editOnceDate?: string; editContactId?: string;
+    editOnceDate?: string; editContactId?: string; editDaysBefore?: string;
   }>();
 
   const isEditing = !!params.editId;
@@ -65,6 +66,7 @@ export default function NewReminderScreen() {
     if (params.editOnceDate) { try { return new Date(params.editOnceDate); } catch { /* */ } }
     return new Date();
   });
+  const [daysBefore,  setDaysBefore]  = useState(params.editDaysBefore ? Number(params.editDaysBefore) : 0);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showContactPicker, setShowContactPicker] = useState(false);
 
@@ -82,6 +84,7 @@ export default function NewReminderScreen() {
       day_of_month: recurrence === 'monthly' || recurrence === 'yearly' ? dayOfMonth : null,
       month:        recurrence === 'yearly'  ? month      : null,
       once_date:    recurrence === 'once'    ? toISO(onceDate) : null,
+      days_before:  daysBefore,
     };
     try {
       if (isEditing) {
@@ -285,6 +288,25 @@ export default function NewReminderScreen() {
           </View>
         )}
 
+        {/* ── Prévenance (jours avant) ─────────────────────── */}
+        <Text style={[styles.label, { marginTop: 20 }]}>{t('reminderNew.daysBeforeLabel')}</Text>
+        <View style={styles.chipRow}>
+          {[0, 1, 2, 3, 5, 7].map((d) => (
+            <TouchableOpacity
+              key={d}
+              style={[styles.chip, daysBefore === d && { backgroundColor: C.primary }]}
+              onPress={() => setDaysBefore(d)}
+            >
+              <Text style={[styles.chipText, daysBefore === d && { color: '#fff' }]}>
+                {d === 0 ? t('reminderNew.daysBeforeNone') : `J-${d}`}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+        {daysBefore > 0 && (
+          <Text style={styles.previewText}>{t('reminderNew.daysBeforePreview', { count: daysBefore })}</Text>
+        )}
+
         {/* ── Bouton sauvegarder ──────────────────────────── */}
         <Button3D
           label={isPending ? t('reminderNew.savingBtn') : isEditing ? t('reminderNew.saveBtnEdit') : t('reminderNew.saveBtn')}
@@ -294,7 +316,7 @@ export default function NewReminderScreen() {
           disabled={!canSave || isPending}
         />
 
-        <View style={{ height: 40 }} />
+        <View style={{ height: 40 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }} />
       </ScrollView>
     </SafeAreaView>
   );

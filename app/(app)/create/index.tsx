@@ -14,7 +14,7 @@ import {
   Modal,
   Image,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import { useRouter, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -363,7 +363,7 @@ function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: 
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{t('create.createMessageTitle')}</Text>
         <View style={{ width: 36 }} />
@@ -414,7 +414,7 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={onBack} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{t('create.chooseContact')}</Text>
         <View style={{ width: 32 }} />
@@ -500,6 +500,7 @@ function CardPickerForChild({ occasion, contactId, contactName, senderName }: {
 export default function CreateScreen() {
   const router = useRouter();
   const { isTablet } = useTablet();
+  const insets = useSafeAreaInsets();
   const C = useColors();
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
@@ -890,7 +891,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>{ttsMode ? t('create.vocalModeTitle') : t('create.aiGuideTitle')}</Text>
           <View style={{ width: 36 }} />
@@ -1102,7 +1103,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle} numberOfLines={1}>
             {t('create.fromChildTitle', { name: childFromName })}
@@ -1192,7 +1193,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>{t('create.templateOccasionTitle')}</Text>
           <View style={{ width: 36 }} />
@@ -1334,7 +1335,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>🎁 Anniversaire</Text>
           <View style={{ width: 36 }} />
@@ -1485,7 +1486,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-birthday-category')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>{meta.emoji} {meta.label}</Text>
           <View style={{ width: 36 }} />
@@ -1577,7 +1578,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-birthday-subgroup')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle} numberOfLines={1}>{group.title}</Text>
           <View style={{ width: 36 }} />
@@ -1652,7 +1653,7 @@ export default function CreateScreen() {
           onRequestClose={() => setTemplatePreview(null)}
         >
           <TouchableOpacity style={styles.templateModalOverlay} activeOpacity={1} onPress={() => setTemplatePreview(null)}>
-            <TouchableOpacity activeOpacity={1} style={styles.templateModalCard}>
+            <TouchableOpacity activeOpacity={1} style={[styles.templateModalCard, { paddingBottom: Spacing[5] + insets.bottom }]}>
               <Text style={styles.templateModalTitle}>{t('create.messagePreviewTitle')}</Text>
               <ScrollView style={styles.templateModalScroll} showsVerticalScrollIndicator={false}>
                 <Text style={styles.templateModalText}>{templatePreview?.display ?? ''}</Text>
@@ -1684,7 +1685,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>🌸 Bonne Fête</Text>
           <View style={{ width: 36 }} />
@@ -1821,7 +1822,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-fete-subgroup')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle} numberOfLines={1}>{group.title.replace(/\s+\S*$/, '').trim()}</Text>
           <View style={{ width: 36 }} />
@@ -1874,7 +1875,7 @@ export default function CreateScreen() {
         </ScrollView>
         <Modal visible={!!templatePreview} transparent animationType="slide" onRequestClose={() => setTemplatePreview(null)}>
           <TouchableOpacity style={styles.templateModalOverlay} activeOpacity={1} onPress={() => setTemplatePreview(null)}>
-            <TouchableOpacity activeOpacity={1} style={styles.templateModalCard}>
+            <TouchableOpacity activeOpacity={1} style={[styles.templateModalCard, { paddingBottom: Spacing[5] + insets.bottom }]}>
               <Text style={styles.templateModalTitle}>{t('create.messagePreviewTitle')}</Text>
               <ScrollView style={styles.templateModalScroll} showsVerticalScrollIndicator={false}>
                 <Text style={styles.templateModalText}>{templatePreview?.display ?? ''}</Text>
@@ -1909,7 +1910,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>🤍 Soutien</Text>
           <View style={{ width: 36 }} />
@@ -1947,7 +1948,7 @@ export default function CreateScreen() {
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep(templateOccasion === 'support' ? 'template-support-subtype' : 'template-occasion')} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹</Text>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>
             {selectedOccasionData?.emoji} {selectedOccasionData ? t(`create.occasions.${selectedOccasionData.value}`, selectedOccasionData.label) : ''}
@@ -2494,7 +2495,7 @@ export default function CreateScreen() {
             activeOpacity={1}
             onPress={() => setTemplatePreview(null)}
           >
-            <TouchableOpacity activeOpacity={1} style={styles.templateModalCard}>
+            <TouchableOpacity activeOpacity={1} style={[styles.templateModalCard, { paddingBottom: Spacing[5] + insets.bottom }]}>
               <Text style={styles.templateModalTitle}>{t('create.templatePreviewTitle')}</Text>
               <ScrollView style={styles.templateModalScroll} showsVerticalScrollIndicator={false}>
                 <Text style={styles.templateModalText}>{templatePreview?.display ?? ''}</Text>
@@ -2532,7 +2533,7 @@ export default function CreateScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{t('create.topbarTitle')}</Text>
         <HelpModal
@@ -3587,8 +3588,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     borderBottomWidth: 0.5, borderBottomColor: C.primaryContainer,
     backgroundColor: Colors.surfaceContainerLow,
   },
-  backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
-  backBtnText: { fontSize: 34, color: C.primary, lineHeight: 38 },
+  backBtn: { justifyContent: 'center', minWidth: 70 },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
   topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface },
 
   content: { padding: Spacing[4], paddingBottom: 80 },

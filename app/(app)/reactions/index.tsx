@@ -13,13 +13,13 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { createClient } from '@supabase/supabase-js';
 import { Config } from '../../../src/constants/config';
 import { useAuthStore } from '../../../src/stores/authStore';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
 import { useTranslation } from 'react-i18next';
@@ -71,6 +71,7 @@ function timeAgo(dateStr: string, t: (key: string, opts?: Record<string, unknown
 export default function ReactionsScreen() {
   const router = useRouter();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const { t, i18n } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
   const user = useAuthStore((s) => s.user);
@@ -117,7 +118,7 @@ export default function ReactionsScreen() {
         </View>
       ) : (
         <ScrollView
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, { paddingBottom: 40 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={C.primary} />

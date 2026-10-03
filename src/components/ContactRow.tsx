@@ -55,57 +55,57 @@ export function ContactRow({ contact, upcomingEvent, onPress, onCreateMessage, i
       activeOpacity={0.82}
       style={[styles.row, isHighlighted && styles.rowHighlighted]}
     >
-      <View style={styles.avatarWrap}>
-        <Avatar
-          uri={contact.avatar_url}
-          name={contact.name}
-          size="md"
-          badge={upcomingEvent?.eventType === 'birthday' && isHighlighted ? '🔥' : undefined}
-        />
-      </View>
-
-      <View style={styles.info}>
-        <View style={styles.nameRow}>
-          <Text style={styles.name} numberOfLines={1}>{contact.name}</Text>
-          {age !== null && age >= 0 && (
-            <Text style={styles.ageBadge}>{age} ans</Text>
-          )}
-          {isPartnerContact && <Text style={styles.partnerBadge}>💑</Text>}
+      <View style={styles.topLine}>
+        <View style={styles.avatarWrap}>
+          <Avatar
+            uri={contact.avatar_url}
+            name={contact.name}
+            size="md"
+            badge={upcomingEvent?.eventType === 'birthday' && isHighlighted ? '🔥' : undefined}
+          />
         </View>
-        <Text style={[styles.sub, isHighlighted && styles.subHighlighted]}>
-          {contact.relation === 'pet' && contact.pet_owner_name
-            ? `🐾 Animal de ${contact.pet_owner_name}`
-            : contact.relation === 'child_of'
-            ? `👶 ${buildChildLabel(contact, allContacts)}`
-            : contact.relation === 'family'
-            ? (extractFamilyLink(contact.notes) ?? 'Famille')
-            : RELATION_LABELS[contact.relation]}
-          {upcomingEvent
-            ? ` · ${formatEventLabel(upcomingEvent)}`
-            : contact.birthday
-            ? ` · ${formatBirthday(contact.birthday)}`
-            : ''}
-        </Text>
+
+        <View style={styles.info}>
+          <View style={styles.nameRow}>
+            <Text style={styles.name} numberOfLines={1}>{contact.name}</Text>
+            {age !== null && age >= 0 && (
+              <Text style={styles.ageBadge}>{age} ans</Text>
+            )}
+            {isPartnerContact && <Text style={styles.partnerBadge}>💑</Text>}
+          </View>
+          <Text style={[styles.sub, isHighlighted && styles.subHighlighted]}>
+            {contact.relation === 'pet' && contact.pet_owner_name
+              ? `🐾 Animal de ${contact.pet_owner_name}`
+              : contact.relation === 'child_of'
+              ? `👶 ${buildChildLabel(contact, allContacts)}`
+              : contact.relation === 'family'
+              ? (extractFamilyLink(contact.notes) ?? 'Famille')
+              : RELATION_LABELS[contact.relation]}
+            {upcomingEvent
+              ? ` · ${formatEventLabel(upcomingEvent)}`
+              : contact.birthday
+              ? ` · ${formatBirthday(contact.birthday)}`
+              : ''}
+          </Text>
+        </View>
+
+        <Text style={styles.chevron}>›</Text>
       </View>
 
-      <View style={styles.right}>
-        {upcomingEvent && isUrgent(upcomingEvent.daysUntil) && onCreateMessage ? (
-          <TouchableOpacity
-            onPress={(e) => { e.stopPropagation(); onCreateMessage(); }}
-            style={styles.createBtn}
-          >
-            <Text style={styles.createBtnText}>
-              {upcomingEvent.eventType === 'birthday'
-                ? '✦ Créer un message'
-                : upcomingEvent.daysUntil === 0 ? '🌸 Fête · aujourd\'hui'
-                : upcomingEvent.daysUntil === 1 ? '🌸 Fête · demain'
-                : `🌸 Fête · dans ${upcomingEvent.daysUntil}j`}
-            </Text>
-          </TouchableOpacity>
-        ) : (
-          <Text style={styles.chevron}>›</Text>
-        )}
-      </View>
+      {upcomingEvent && isUrgent(upcomingEvent.daysUntil) && onCreateMessage && (
+        <TouchableOpacity
+          onPress={(e) => { e.stopPropagation(); onCreateMessage(); }}
+          style={styles.createBtn}
+        >
+          <Text style={styles.createBtnText}>
+            {upcomingEvent.eventType === 'birthday'
+              ? '✦ Créer un message'
+              : upcomingEvent.daysUntil === 0 ? '🌸 Fête · aujourd\'hui'
+              : upcomingEvent.daysUntil === 1 ? '🌸 Fête · demain'
+              : `🌸 Fête · dans ${upcomingEvent.daysUntil}j`}
+          </Text>
+        </TouchableOpacity>
+      )}
     </TouchableOpacity>
   );
 }
@@ -149,15 +149,19 @@ function extractFamilyLink(notes: string | null | undefined): string | null {
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing[3],
+    flexDirection: 'column',
+    gap: 8,
     paddingVertical: 11,
     paddingHorizontal: Spacing[4],
     marginHorizontal: Spacing[4],
     marginBottom: Spacing[2],
     borderRadius: Radii.lg,
     backgroundColor: Colors.white,
+  },
+  topLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing[3],
   },
   rowHighlighted: {
     borderWidth: 1.5,
@@ -177,6 +181,7 @@ const styles = StyleSheet.create({
   },
   partnerBadge: {
     fontSize: 13,
+    flexShrink: 0,
   },
   ageBadge: {
     fontFamily: 'BeVietnamPro_500Medium',
@@ -186,12 +191,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: Radii.full,
+    flexShrink: 0,
   },
   name: {
     fontFamily: 'BeVietnamPro_600SemiBold',
     fontSize: Typography.md,
     color: Colors.onSurface,
     marginBottom: 2,
+    flexShrink: 1,
   },
   sub: {
     fontFamily: 'BeVietnamPro_500Medium',
@@ -202,8 +209,8 @@ const styles = StyleSheet.create({
     color: Colors.primary,
     fontFamily: 'BeVietnamPro_600SemiBold',
   },
-  right: { alignItems: 'flex-end' },
   createBtn: {
+    alignSelf: 'flex-end',
     backgroundColor: Colors.primary,
     paddingVertical: 5,
     paddingHorizontal: 8,

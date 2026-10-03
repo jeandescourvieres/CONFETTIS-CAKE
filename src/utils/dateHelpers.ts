@@ -2,6 +2,7 @@ import { format, differenceInDays, differenceInYears, parseISO, setYear } from '
 import { fr } from 'date-fns/locale';
 import type { Contact, UpcomingEvent } from '../types/models';
 import { getNameDayForName } from './namedays';
+import { extractFirstName } from './nameHelpers';
 
 // ── Noms ──────────────────────────────────────
 
@@ -121,7 +122,7 @@ export function getUpcomingEvents(contacts: Contact[], limitDays = 365): Upcomin
     }
 
     // Fête du prénom (auto-détectée si non définie)
-    const nameDayMmdd = contact.name_day ?? getNameDayForName(contact.name.split(' ')[0]);
+    const nameDayMmdd = contact.name_day ?? getNameDayForName(extractFirstName(contact.name));
     if (nameDayMmdd) {
       const days = daysUntilNextOccurrence(nameDayMmdd);
       if (days <= limitDays) {

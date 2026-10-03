@@ -6,11 +6,11 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTabScrollToTop } from '../../src/hooks/useTabScrollToTop';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { BackHeader } from '../../src/components/ui/BackHeader';
 import { useContacts } from '../../src/hooks/useContacts';
@@ -20,6 +20,7 @@ import { getCurrentZodiacSign, getContactsInZodiacSeason, getZodiacPortrait, get
 export default function ZodiacSeasonScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
   const { data: contacts = [] } = useContacts();
@@ -45,7 +46,7 @@ export default function ZodiacSeasonScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <BackHeader title={t('zodiac.season.headerTitle')} />
-      <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
 
         {/* ── Intro ────────────────────────────────── */}
         <View style={styles.introCard}>

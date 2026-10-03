@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useUpcomingEvents } from '../../src/hooks/useContacts';
@@ -14,8 +14,9 @@ import { useUpcomingCustomEvents } from '../../src/hooks/useCustomEvents';
 import { getUpcomingHolidays } from '../../src/utils/generalHolidays';
 import { humanDaysUntil, isUrgent } from '../../src/utils/dateHelpers';
 import { useCreateStore } from '../../src/stores/createStore';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { extractFirstName } from '../../src/utils/nameHelpers';
 import type { Occasion } from '../../src/stores/createStore';
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -44,6 +45,7 @@ export default function AgendaScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
 
   const [filter, setFilter] = useState<FilterType>('all');
@@ -54,6 +56,7 @@ export default function AgendaScreen() {
 
   const setContact  = useCreateStore((s) => s.setContact);
   const setOccasion = useCreateStore((s) => s.setOccasion);
+  const reset       = useCreateStore((s) => s.reset);
 
   // ── Merge & normalize all events ────────────────────────────────────────────
   const allItems: AgendaItem[] = useMemo(() => {
@@ -117,8 +120,33 @@ export default function AgendaScreen() {
     if (item.contactId && item.contactName) {
       setContact(item.contactId, item.contactName, (item.contactRelation ?? 'friend') as any);
       if (item.holidayOccasion) setOccasion(item.holidayOccasion);
+      router.push({
+        pathname: '/(app)/create',
+        params: { contactId: item.contactId },
+      } as never);
+    } else if (item.holidayOccasion) {
+      // Fête générale sans contact précis (ex: "Beaujolais nouveau") → on laisse choisir le destinataire
+      reset();
+      setOccasion(item.holidayOccasion);
       router.push('/(app)/create' as never);
     }
+  };
+
+  const handleReminder = (item: AgendaItem) => {
+    const title =
+      item.type === 'birthday' ? t('agenda.reminderTitleBirthday', { name: extractFirstName(item.contactName ?? item.title) })
+      : item.type === 'nameday' ? t('agenda.reminderTitleNameday', { name: extractFirstName(item.contactName ?? item.title) })
+      : item.title;
+    router.push({
+      pathname: '/(app)/reminders/new',
+      params: {
+        editTitle: title,
+        ...(item.contactId ? { editContactId: item.contactId } : {}),
+        editRecurrence: 'yearly',
+        editMonth: String(item.date.getMonth() + 1),
+        editDayOfMonth: String(item.date.getDate()),
+      },
+    } as never);
   };
 
   const formatDate = (d: Date) =>
@@ -129,7 +157,7 @@ export default function AgendaScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('agenda.headerTitle')}</Text>
         <TouchableOpacity
@@ -215,20 +243,29 @@ export default function AgendaScreen() {
                     {formatDate(item.date)} · {humanDaysUntil(item.daysUntil, t)}
                   </Text>
                 </View>
-                {(item.contactId || item.holidayOccasion) && (
+                <View style={styles.cardActions}>
+                  {(item.contactId || item.holidayOccasion) && (
+                    <TouchableOpacity
+                      style={[styles.sendBtn, { backgroundColor: C.primary }]}
+                      onPress={() => handleSend(item)}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={styles.sendBtnText}>💌</Text>
+                    </TouchableOpacity>
+                  )}
                   <TouchableOpacity
-                    style={[styles.sendBtn, { backgroundColor: C.primary }]}
-                    onPress={() => handleSend(item)}
+                    style={[styles.sendBtn, styles.reminderBtn]}
+                    onPress={() => handleReminder(item)}
                     activeOpacity={0.85}
                   >
-                    <Text style={styles.sendBtnText}>💌</Text>
+                    <Text style={styles.sendBtnText}>⏰</Text>
                   </TouchableOpacity>
-                )}
+                </View>
               </View>
             );
           })
         )}
-        <View style={{ height: 24 }} />
+        <View style={{ height: 24 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -244,8 +281,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       paddingVertical: Spacing[3],
       gap: 8,
     },
-    backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
-    backBtnText: { fontSize: 34, color: C.primary, lineHeight: 38 },
+    backBtn: { justifyContent: 'center', minWidth: 70 },
+    backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
     headerTitle: {
       flex: 1,
       fontFamily: 'PlusJakartaSans_800ExtraBold',
@@ -285,6 +322,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       fontFamily: 'BeVietnamPro_600SemiBold',
       fontSize: Typography.sm,
       color: Colors.onSurfaceVariant,
+      textAlign: 'center',
+      flexShrink: 1,
     },
     filterLabelActive: { color: C.primary },
 
@@ -345,12 +384,21 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     },
     cardDateUrgent: { color: '#d97706', fontFamily: 'BeVietnamPro_600SemiBold' },
 
+    cardActions: {
+      flexDirection: 'column',
+      gap: 6,
+    },
     sendBtn: {
       width: 36,
       height: 36,
       borderRadius: Radii.full,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    reminderBtn: {
+      backgroundColor: Colors.surfaceContainerLow,
+      borderWidth: 1,
+      borderColor: Colors.surfaceContainerHighest,
     },
     sendBtnText: { fontSize: 16 },
 

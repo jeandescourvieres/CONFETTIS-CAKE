@@ -4,7 +4,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
-import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
@@ -200,7 +200,7 @@ export default function UnbirthdayScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <BackHeader title={headerTitle} onBack={handleBack} />
-      <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
+      <ScrollView ref={scrollRef} contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
         {step === 'contact' && (
           <>
             <FeatureIntroCard

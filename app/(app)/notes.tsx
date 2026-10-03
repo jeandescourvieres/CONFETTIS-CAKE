@@ -98,6 +98,9 @@ export default function NotesScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       {/* Header */}
       <View style={styles.header}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backLink} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+        </TouchableOpacity>
         <Text style={[styles.title, { color: C.onSurface }]}>📝 Mes notes</Text>
         <TouchableOpacity style={[styles.addBtn, { backgroundColor: C.primary }]} onPress={openNew} activeOpacity={0.85}>
           <Text style={styles.addBtnText}>+ Nouvelle note</Text>
@@ -188,8 +191,10 @@ export default function NotesScreen() {
 
 const styles = StyleSheet.create({
   container:  { flex: 1 },
-  header:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing[4], paddingVertical: Spacing[3] },
-  title:      { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'] },
+  header:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: Spacing[2] },
+  backLink:   { paddingVertical: 4, paddingRight: 4 },
+  backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.md },
+  title:      { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], flexShrink: 1 },
   addBtn:     { borderRadius: Radii.full, paddingHorizontal: 14, paddingVertical: 8 },
   addBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.white },
   list:       { padding: Spacing[4], gap: 12, paddingBottom: 100 },

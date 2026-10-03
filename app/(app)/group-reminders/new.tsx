@@ -1,17 +1,18 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, TextInput, Alert,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { useCreateGroupReminder } from '../../../src/hooks/useGroupReminders';
+import { extractFirstName } from '../../../src/utils/nameHelpers';
 
 type Step = 1 | 2 | 3;
 type TriggerEvent = 'birthday' | 'nameday';
@@ -32,13 +33,20 @@ function formatMmdd(mmdd: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(date);
 }
 
-function extractFirstName(name: string): string {
-  return name.split(' ').slice(1).join(' ') || name.split(' ')[0];
+// Enveloppe qui force un vrai remontage complet du composant à chaque ouverture de l'écran
+// (une réinitialisation par useState seule ne suffisait pas à effacer un état résiduel).
+export default function NewGroupReminderScreenWrapper() {
+  const [resetKey, setResetKey] = useState(0);
+  useFocusEffect(useCallback(() => {
+    setResetKey((k) => k + 1);
+  }, []));
+  return <NewGroupReminderScreen key={resetKey} />;
 }
 
-export default function NewGroupReminderScreen() {
+function NewGroupReminderScreen() {
   const { t, i18n } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
 
@@ -354,7 +362,7 @@ export default function NewGroupReminderScreen() {
         <View style={{ height: 120 }} />
       </ScrollView>
 
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
         {step < 3 ? (
           <Button3D
             label={t('groupReminders.continueBtn')}

@@ -75,7 +75,7 @@ export default function ContactsScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.title}>{t('contacts.title')}</Text>
@@ -255,8 +255,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     paddingTop: Spacing[5],
     paddingBottom: Spacing[3],
   },
-  backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
-  backBtnText: { fontSize: 34, color: C.primary, lineHeight: 38 },
+  backBtn: { justifyContent: 'center', minWidth: 70 },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
   headerCenter: { flex: 1, alignItems: 'center' },
   title: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',

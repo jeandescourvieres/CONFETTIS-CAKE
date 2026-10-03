@@ -99,6 +99,8 @@ export default function ContactDetailScreen() {
   const [newPetPersonalityTags, setNewPetPersonalityTags] = useState<string[]>([]);
   const [partnerPickerVisible, setPartnerPickerVisible] = useState(false);
   const [partnerSearch, setPartnerSearch] = useState('');
+  const [linkChildPickerVisible, setLinkChildPickerVisible] = useState(false);
+  const [linkChildSearch, setLinkChildSearch] = useState('');
   const [addChildModalVisible, setAddChildModalVisible] = useState(false);
   const [newChildName, setNewChildName] = useState('');
   const [newChildBirthday, setNewChildBirthday] = useState('');
@@ -235,7 +237,7 @@ export default function ContactDetailScreen() {
 
   const handleOpenSharedReminder = () => {
     if (!contact) return;
-    const firstName = contact.name.split(' ')[0];
+    const firstName = extractFirstName(contact.name);
     let eventLabel = '';
     let daysLeft = 0;
     let eventDate = '';
@@ -824,7 +826,7 @@ export default function ContactDetailScreen() {
   const age = hasYear ? getAge(contact.birthday!, false) : null; // âge actuel (inconnu si année absente)
 
   const nameDayMmdd =
-    contact.name_day ?? getNameDayForName(contact.name.split(' ')[0]);
+    contact.name_day ?? getNameDayForName(contactFirstName);
   const nameDayDays = nameDayMmdd ? daysUntilNextOccurrence(nameDayMmdd) : null;
   const nameDayNames = nameDayMmdd ? getNamesForDate(nameDayMmdd) : [];
 
@@ -1409,9 +1411,14 @@ export default function ContactDetailScreen() {
             {t('contacts.detail.childrenDesc', { name: contactFirstName })}
           </Text>
           {children.length === 0 ? (
-            <TouchableOpacity style={styles.addPetBtn} onPress={openAddChild} activeOpacity={0.85}>
-              <Text style={styles.addPetBtnText}>{t('contacts.detail.addChildBtn')}</Text>
-            </TouchableOpacity>
+            <View style={{ gap: 8 }}>
+              <TouchableOpacity style={styles.addPetBtn} onPress={openAddChild} activeOpacity={0.85}>
+                <Text style={styles.addPetBtnText}>{t('contacts.detail.addChildBtn')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.addPetBtnSmall} onPress={() => { setLinkChildSearch(''); setLinkChildPickerVisible(true); }} activeOpacity={0.85}>
+                <Text style={styles.addPetBtnSmallText}>🔗 Lier un contact existant</Text>
+              </TouchableOpacity>
+            </View>
           ) : (
             <>
               {children.map((child) => {
@@ -1461,6 +1468,30 @@ export default function ContactDetailScreen() {
                         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                       >
                         <Text style={styles.petEditBtnText}>✏️</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.petEditBtn}
+                        onPress={() => {
+                          Alert.alert(
+                            'Délier cet enfant ?',
+                            `${child.name} ne sera plus lié à ${contactFirstName} — le contact n'est pas supprimé, juste délié.`,
+                            [
+                              { text: 'Annuler', style: 'cancel' },
+                              {
+                                text: 'Délier',
+                                style: 'destructive',
+                                onPress: () => updateContact({
+                                  id: child.id,
+                                  updates: { relation: 'other', child_parent_contact_id: null, child_parent_name: null, child_gender: null } as any,
+                                }),
+                              },
+                            ],
+                          );
+                        }}
+                        activeOpacity={0.75}
+                        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      >
+                        <Text style={styles.petEditBtnText}>✕</Text>
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -1519,6 +1550,9 @@ export default function ContactDetailScreen() {
               })}
               <TouchableOpacity style={styles.addPetBtnSmall} onPress={openAddChild} activeOpacity={0.85}>
                 <Text style={styles.addPetBtnSmallText}>{t('contacts.detail.addAnotherChildBtn')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.addPetBtnSmall} onPress={() => { setLinkChildSearch(''); setLinkChildPickerVisible(true); }} activeOpacity={0.85}>
+                <Text style={styles.addPetBtnSmallText}>🔗 Lier un contact existant</Text>
               </TouchableOpacity>
             </>
           )}
@@ -1706,7 +1740,7 @@ export default function ContactDetailScreen() {
                     {/* Titre compatibilité */}
                     <View style={styles.compatSectionHeader}>
                       <Text style={styles.compatSectionTitle}>
-                        {t('contacts.detail.compatWith', { name: contact.name.split(' ').slice(1).join(' ') || contact.name.split(' ')[0] })}
+                        {t('contacts.detail.compatWith', { name: extractFirstName(contact.name) })}
                       </Text>
                     </View>
 
@@ -2011,7 +2045,7 @@ export default function ContactDetailScreen() {
               style={[styles.shareAgeFunBtn, { borderColor: C.primary }]}
               activeOpacity={0.8}
               onPress={() => {
-                const prenom = contactFirstName || contact.name.split(' ')[0];
+                const prenom = contactFirstName || extractFirstName(contact.name);
                 const msg =
                   `🤯 ${prenom} en chiffres :\n\n` +
                   `📅 ${ageFun!.jours.toLocaleString('fr-FR')} jours vécus\n` +
@@ -2308,7 +2342,7 @@ export default function ContactDetailScreen() {
             </View>
           </View>
           <FeatureIntroCard
-            introText={`Fini les cadeaux ratés et les doublons ! 🎁 Note ici les envies de ${contact.name.split(' ').slice(1).join(' ') || contact.name.split(' ')[0]} au fil de l'eau — une idée entendue en passant, un livre mentionné, un hobby découvert — et coche quand le cadeau est offert 🎉`}
+            introText={`Fini les cadeaux ratés et les doublons ! 🎁 Note ici les envies de ${extractFirstName(contact.name)} au fil de l'eau — une idée entendue en passant, un livre mentionné, un hobby découvert — et coche quand le cadeau est offert 🎉`}
             modeEmploiLines={[
               '💡 Ajoute une envie dès que tu l\'entends mentionner',
               '🏷️ Catégorie optionnelle : Livre, Tech, Mode, Expérience...',
@@ -2609,7 +2643,7 @@ export default function ContactDetailScreen() {
             </View>
             <View style={styles.giftBtnText}>
               <Text style={styles.giftBtnTitle}>Historique des messages</Text>
-              <Text style={styles.giftBtnSub}>Tous les messages créés pour {contact.name.split(' ')[0]}</Text>
+              <Text style={styles.giftBtnSub}>Tous les messages créés pour {extractFirstName(contact.name)}</Text>
             </View>
             <Text style={styles.giftBtnArrow}>›</Text>
           </TouchableOpacity>
@@ -2654,7 +2688,7 @@ export default function ContactDetailScreen() {
               </View>
               <View style={styles.giftBtnText}>
                 <Text style={styles.giftBtnTitle}>Lancer une cagnotte</Text>
-                <Text style={styles.giftBtnSub}>Organise un cadeau collectif pour {contact.name.split(' ')[0]}</Text>
+                <Text style={styles.giftBtnSub}>Organise un cadeau collectif pour {extractFirstName(contact.name)}</Text>
               </View>
               <Text style={styles.giftBtnArrow}>›</Text>
             </TouchableOpacity>
@@ -3262,6 +3296,58 @@ export default function ContactDetailScreen() {
         </View>
       </Modal>
 
+      {/* Modal lier un enfant existant */}
+      <Modal visible={linkChildPickerVisible} animationType="slide" transparent onRequestClose={() => setLinkChildPickerVisible(false)}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalSheet}>
+            <View style={styles.modalHandle} />
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>🔗 Lier un enfant existant</Text>
+              <TouchableOpacity onPress={() => setLinkChildPickerVisible(false)} style={styles.modalCloseBtn}>
+                <Text style={styles.modalCloseText}>✕</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }}>
+              <TextInput
+                style={styles.addPetInput}
+                placeholder="Rechercher un contact…"
+                placeholderTextColor="#aaa"
+                value={linkChildSearch}
+                onChangeText={setLinkChildSearch}
+                autoCapitalize="words"
+              />
+            </View>
+            <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 60 }}>
+              {allContacts
+                .filter((c) =>
+                  c.id !== contact?.id &&
+                  c.relation !== 'pet' &&
+                  !children.some((child) => child.id === c.id) &&
+                  (!linkChildSearch.trim() || c.name.toLowerCase().includes(linkChildSearch.toLowerCase()))
+                )
+                .map((c) => (
+                  <TouchableOpacity
+                    key={c.id}
+                    style={{ paddingVertical: 14, borderBottomWidth: 0.5, borderBottomColor: Colors.surfaceContainerHighest, flexDirection: 'row', alignItems: 'center', gap: 12 }}
+                    onPress={async () => {
+                      await updateContact({
+                        id: c.id,
+                        updates: { relation: 'child_of', child_parent_contact_id: contact!.id, child_parent_name: contact!.name } as any,
+                      });
+                      setLinkChildPickerVisible(false);
+                    }}
+                    activeOpacity={0.75}
+                  >
+                    <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 15, color: Colors.onSurface, flex: 1 }}>{c.name}</Text>
+                    <Text style={{ color: C.primary, fontSize: 13 }}>Sélectionner</Text>
+                  </TouchableOpacity>
+                ))
+              }
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+
       {/* Modal ajout/édition enfant */}
       <Modal
         visible={addChildModalVisible}
@@ -3790,14 +3876,14 @@ export default function ContactDetailScreen() {
           <View style={styles.modalSheet}>
             <View style={styles.modalHandle} />
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>✨ Avatar IA — {contact.name.split(' ').slice(1).join(' ') || contact.name.split(' ')[0]}</Text>
+              <Text style={styles.modalTitle}>✨ Avatar IA — {extractFirstName(contact.name)}</Text>
               <TouchableOpacity onPress={() => setAiAvatarVisible(false)} style={styles.modalCloseBtn}>
                 <Text style={styles.modalCloseText}>✕</Text>
               </TouchableOpacity>
             </View>
             <ScrollView style={{ paddingHorizontal: 20 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 80 }}>
               <FeatureIntroCard
-                introText={`Génère un avatar illustré unique pour ${contact.name.split(' ').slice(1).join(' ') || contact.name.split(' ')[0]} grâce à l'IA ✨ L'IA s'inspire de son signe astrologique, son animal chinois, sa couleur préférée et sa personnalité pour créer une illustration artistique unique — jamais la même deux fois !`}
+                introText={`Génère un avatar illustré unique pour ${extractFirstName(contact.name)} grâce à l'IA ✨ L'IA s'inspire de son signe astrologique, son animal chinois, sa couleur préférée et sa personnalité pour créer une illustration artistique unique — jamais la même deux fois !`}
                 modeEmploiLines={[
                   '🎨 Choisis un style artistique parmi 6 propositions',
                   '✨ DALL-E 3 génère un portrait unique en ~20 secondes',
@@ -3900,7 +3986,7 @@ export default function ContactDetailScreen() {
             </View>
             <ScrollView style={{ paddingHorizontal: 20 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 40 }}>
               <FeatureIntroCard
-                introText={`Envoie un rappel à tes amis pour qu'ils pensent à ${contact.name.split(' ')[0]} 💛 Parfait pour prévenir la famille ou les proches avant un anniversaire important !`}
+                introText={`Envoie un rappel à tes amis pour qu'ils pensent à ${extractFirstName(contact.name)} 💛 Parfait pour prévenir la famille ou les proches avant un anniversaire important !`}
                 modeEmploiLines={[
                   '🔔 Personnalise le message ci-dessous',
                   '📱 Envoie par SMS, WhatsApp ou copie le texte',

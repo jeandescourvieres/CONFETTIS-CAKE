@@ -11,12 +11,12 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { supabase } from '../../../src/services/supabase';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { useTranslation } from 'react-i18next';
@@ -29,6 +29,7 @@ export default function PostcardScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
   const params = useLocalSearchParams<{ contactId?: string; message?: string }>();
   const { data: contacts = [] } = useContacts();
@@ -183,7 +184,7 @@ export default function PostcardScreen() {
         <Text style={styles.stepLabel}>{step === 1 ? t('postcard.stepLabel1') : step === 2 ? t('postcard.stepLabel2') : t('postcard.stepLabel3')}</Text>
 
         <ScrollView
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, { paddingBottom: 100 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >

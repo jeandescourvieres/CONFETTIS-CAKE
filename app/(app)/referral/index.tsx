@@ -6,12 +6,12 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Clipboard from 'expo-clipboard';
 import { useReferralHistory, useMyReferral, useLatestMonthlyChallenge } from '../../../src/hooks/useReferrals';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { useUIStore } from '../../../src/stores/uiStore';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { useColors } from '../../../src/hooks/useColors';
@@ -19,6 +19,7 @@ import { getSignatureLabels } from '../../../src/utils/signature';
 
 export default function ReferralScreen() {
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const profile = useAuthStore((s) => s.profile);
   const showToast = useUIStore((s) => s.showToast);
@@ -100,7 +101,11 @@ export default function ReferralScreen() {
           />
         }
       />
-      <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        ref={scrollRef}
+        contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
+        showsVerticalScrollIndicator={false}
+      >
 
         {/* ── Hero titre personnalisé ───────────────── */}
         <LinearGradient

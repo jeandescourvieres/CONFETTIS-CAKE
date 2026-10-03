@@ -12,10 +12,10 @@ import {
   StyleSheet,
   ActivityIndicator,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useMessages } from '../../../src/hooks/useAIGenerate';
@@ -29,6 +29,7 @@ export default function QrIndexScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
 
   const { data: messages = [], isLoading } = useMessages();
@@ -95,7 +96,7 @@ export default function QrIndexScreen() {
           data={eligible}
           keyExtractor={(item) => item.id}
           renderItem={renderItem}
-          contentContainerStyle={styles.list}
+          contentContainerStyle={[styles.list, { paddingBottom: 40 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <Text style={styles.listHeader}>{t('qr.index.availableCount', { count: eligible.length })}</Text>

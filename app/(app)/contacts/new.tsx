@@ -15,7 +15,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { Audio } from 'expo-av';
 import { useTranslation } from 'react-i18next';
 import { uploadContactAvatar } from '../../../src/services/contacts.service';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useCreateContact, useContact, useUpdateContact, useContacts } from '../../../src/hooks/useContacts';
@@ -46,6 +46,7 @@ export default function NewContactScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const { editId, ownerName: ownerNameParam, resetKey } = useLocalSearchParams<{ editId?: string; ownerName?: string; resetKey?: string }>();
   const isEditing = !!editId;
 
@@ -1082,7 +1083,7 @@ export default function NewContactScreen() {
       </ScrollView>
 
       {/* Bouton enregistrer — fixé en bas */}
-      <View style={styles.submitBar}>
+      <View style={[styles.submitBar, { paddingBottom: Spacing[5] + insets.bottom }]}>
         <Button3D
           label={isPending ? t('contactNew.saving') : isEditing ? t('contactNew.saveEditBtn') : t('contactNew.saveNewBtn')}
           onPress={handleSave}

@@ -10,19 +10,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useUpcomingEvents } from '../../src/hooks/useContacts';
 import { useUpcomingCustomEvents } from '../../src/hooks/useCustomEvents';
+import { useUpcomingReminders, recurrenceLabel, type UpcomingReminder } from '../../src/hooks/useReminders';
 import { useCreateStore } from '../../src/stores/createStore';
 import { humanDaysUntil, isUrgent } from '../../src/utils/dateHelpers';
 import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { BackHeader } from '../../src/components/ui/BackHeader';
+import { extractFirstName } from '../../src/utils/nameHelpers';
 import type { UpcomingEvent } from '../../src/types/models';
 
 // ── Ligne événement ────────────────────────────────────────────────────────────
-function EventRow({ event, onPress, onCreate }: {
+function EventRow({ event, onPress, onCreate, onReminder }: {
   event: UpcomingEvent;
   onPress: () => void;
   onCreate: () => void;
+  onReminder: () => void;
 }) {
   const { t, i18n } = useTranslation();
   const C = useColors();
@@ -59,16 +62,30 @@ function EventRow({ event, onPress, onCreate }: {
         </Text>
       </View>
 
-      <TouchableOpacity
-        style={styles.createBtn}
-        onPress={(e) => { e.stopPropagation(); onCreate(); }}
-        activeOpacity={0.85}
-      >
-        <Text style={styles.createBtnText}>{t('upcomingEvents.createBtn')}</Text>
-      </TouchableOpacity>
+      <View style={styles.actionsCol}>
+        <TouchableOpacity
+          style={styles.createBtn}
+          onPress={(e) => { e.stopPropagation(); onCreate(); }}
+          activeOpacity={0.85}
+        >
+          <Text style={styles.createBtnText}>{t('upcomingEvents.createBtn')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.reminderBtn}
+          onPress={(e) => { e.stopPropagation(); onReminder(); }}
+          activeOpacity={0.85}
+        >
+          <Text style={styles.reminderBtnText}>⏰</Text>
+        </TouchableOpacity>
+      </View>
     </TouchableOpacity>
   );
 }
+
+type CustomEventItem = ReturnType<typeof useUpcomingCustomEvents>[number] & { daysUntil: number };
+type OtherItem =
+  | { kind: 'custom'; daysUntil: number; event: CustomEventItem }
+  | { kind: 'reminder'; daysUntil: number; reminder: UpcomingReminder['reminder'] };
 
 // ── Section header ─────────────────────────────────────────────────────────────
 function SectionTitle({ label }: { label: string }) {
@@ -85,6 +102,7 @@ export default function UpcomingEventsScreen() {
   const router = useRouter();
   const events = useUpcomingEvents(30);
   const customEvents = useUpcomingCustomEvents(30);
+  const upcomingReminders = useUpcomingReminders(30);
   const { reset, setContact, setOccasion } = useCreateStore();
 
   const birthdayEvents = useMemo(
@@ -127,11 +145,168 @@ export default function UpcomingEventsScreen() {
     [reset, setContact, setOccasion, router],
   );
 
-  const isEmpty = birthdayEvents.length === 0 && nameDayEvents.length === 0 && sortedCustomEvents.length === 0;
+  const handleReminder = useCallback(
+    (event: UpcomingEvent) => {
+      const isBirthday = event.eventType === 'birthday';
+      const title = t(isBirthday ? 'agenda.reminderTitleBirthday' : 'agenda.reminderTitleNameday', {
+        name: extractFirstName(event.contact.name),
+      });
+      router.push({
+        pathname: '/(app)/reminders/new',
+        params: {
+          editTitle: title,
+          editContactId: event.contact.id,
+          editRecurrence: 'yearly',
+          editMonth: String(event.date.getMonth() + 1),
+          editDayOfMonth: String(event.date.getDate()),
+        },
+      } as never);
+    },
+    [router, t],
+  );
+
+  const handleCustomReminder = useCallback(
+    (event: { title: string; event_date: string }) => {
+      const [, mo, d] = event.event_date.split('-').map(Number);
+      router.push({
+        pathname: '/(app)/reminders/new',
+        params: {
+          editTitle: event.title,
+          editRecurrence: 'yearly',
+          editMonth: String(mo),
+          editDayOfMonth: String(d),
+        },
+      } as never);
+    },
+    [router],
+  );
+
+  const handleEditReminder = useCallback(
+    (r: UpcomingReminder['reminder']) => {
+      router.push({
+        pathname: '/(app)/reminders/new',
+        params: {
+          editId:         r.id,
+          editTitle:      r.title,
+          editRecurrence: r.recurrence,
+          editDayOfWeek:  r.day_of_week  ?? '',
+          editDayOfMonth: r.day_of_month ?? '',
+          editMonth:      r.month        ?? '',
+          editOnceDate:   r.once_date    ?? '',
+          editContactId:  r.contact_id   ?? '',
+        },
+      } as never);
+    },
+    [router],
+  );
+
+  // « Autres événements » = événements personnalisés + rappels, triés par date
+  const otherEvents = useMemo<OtherItem[]>(
+    () => [
+      ...sortedCustomEvents.map((event) => ({ kind: 'custom' as const, daysUntil: event.daysUntil, event })),
+      ...upcomingReminders.map(({ reminder, daysUntil }) => ({ kind: 'reminder' as const, daysUntil, reminder })),
+    ].sort((a, b) => a.daysUntil - b.daysUntil),
+    [sortedCustomEvents, upcomingReminders],
+  );
+
+  const isToday = (e: { daysUntil: number }) => e.daysUntil === 0;
+  const isLater = (e: { daysUntil: number }) => e.daysUntil > 0;
+
+  const isEmpty = birthdayEvents.length === 0 && nameDayEvents.length === 0 && otherEvents.length === 0;
+
+  const allEvents = [...birthdayEvents, ...nameDayEvents, ...otherEvents];
+  const hasToday = allEvents.some(isToday);
+  const hasLater = allEvents.some(isLater);
+  const screenTitle = hasToday && hasLater ? t('upcomingEvents.titleBoth')
+    : hasToday ? t('upcomingEvents.titleToday')
+    : hasLater ? t('upcomingEvents.titleLater')
+    : t('upcomingEvents.title');
+
+  const renderContactSection = (label: string, list: UpcomingEvent[], keySuffix: string) => {
+    if (list.length === 0) return null;
+    return (
+      <>
+        <SectionTitle label={label} />
+        <View style={styles.list}>
+          {list.map((event, i) => (
+            <View key={`${event.contact.id}-${keySuffix}`}>
+              <EventRow
+                event={event}
+                onPress={() => handleContactPress(event)}
+                onCreate={() => handleCreate(event)}
+                onReminder={() => handleReminder(event)}
+              />
+              {i < list.length - 1 && <View style={styles.divider} />}
+            </View>
+          ))}
+        </View>
+      </>
+    );
+  };
+
+  const renderOthersSection = (label: string, list: OtherItem[]) => {
+    if (list.length === 0) return null;
+    return (
+      <>
+        <SectionTitle label={label} />
+        <View style={styles.list}>
+          {list.map((item, i) => {
+            const urgent = item.daysUntil <= 15;
+            const divider = i < list.length - 1 && <View style={styles.divider} />;
+            if (item.kind === 'custom') {
+              const { event } = item;
+              return (
+                <View key={`custom-${event.id}`}>
+                  <View style={[styles.row, urgent && styles.rowUrgent]}>
+                    <View style={[styles.avatar, urgent && styles.avatarUrgent]}>
+                      <Text style={styles.avatarText}>📅</Text>
+                    </View>
+                    <View style={styles.info}>
+                      <Text style={styles.name} numberOfLines={1}>{event.title}</Text>
+                      <Text style={[styles.days, urgent && styles.daysUrgent]}>{humanDaysUntil(item.daysUntil, t)}</Text>
+                    </View>
+                    <TouchableOpacity
+                      style={styles.reminderBtn}
+                      onPress={() => handleCustomReminder(event)}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={styles.reminderBtnText}>⏰</Text>
+                    </TouchableOpacity>
+                  </View>
+                  {divider}
+                </View>
+              );
+            }
+            const { reminder } = item;
+            return (
+              <View key={`reminder-${reminder.id}`}>
+                <TouchableOpacity
+                  style={[styles.row, urgent && styles.rowUrgent]}
+                  onPress={() => handleEditReminder(reminder)}
+                  activeOpacity={0.8}
+                >
+                  <View style={[styles.avatar, urgent && styles.avatarUrgent]}>
+                    <Text style={styles.avatarText}>⏰</Text>
+                  </View>
+                  <View style={styles.info}>
+                    <Text style={styles.name} numberOfLines={1}>{reminder.title}</Text>
+                    <Text style={[styles.days, urgent && styles.daysUrgent]}>
+                      {recurrenceLabel(reminder)} · {humanDaysUntil(item.daysUntil, t)}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+                {divider}
+              </View>
+            );
+          })}
+        </View>
+      </>
+    );
+  };
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title={t('upcomingEvents.title')} />
+      <BackHeader title={screenTitle} />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         {/* Bouton créer un événement */}
@@ -151,67 +326,12 @@ export default function UpcomingEventsScreen() {
           </View>
         ) : (
           <>
-            {birthdayEvents.length > 0 && (
-              <>
-                <SectionTitle label={t('upcomingEvents.sectionBirthdays')} />
-                <View style={styles.list}>
-                  {birthdayEvents.map((event, i) => (
-                    <View key={`${event.contact.id}-birthday`}>
-                      <EventRow
-                        event={event}
-                        onPress={() => handleContactPress(event)}
-                        onCreate={() => handleCreate(event)}
-                      />
-                      {i < birthdayEvents.length - 1 && <View style={styles.divider} />}
-                    </View>
-                  ))}
-                </View>
-              </>
-            )}
-
-            {nameDayEvents.length > 0 && (
-              <>
-                <SectionTitle label={t('upcomingEvents.sectionNameDays')} />
-                <View style={styles.list}>
-                  {nameDayEvents.map((event, i) => (
-                    <View key={`${event.contact.id}-name_day`}>
-                      <EventRow
-                        event={event}
-                        onPress={() => handleContactPress(event)}
-                        onCreate={() => handleCreate(event)}
-                      />
-                      {i < nameDayEvents.length - 1 && <View style={styles.divider} />}
-                    </View>
-                  ))}
-                </View>
-              </>
-            )}
-
-            {sortedCustomEvents.length > 0 && (
-              <>
-                <SectionTitle label={t('upcomingEvents.sectionCustom')} />
-                <View style={styles.list}>
-                  {sortedCustomEvents.map((event, i) => {
-                    const urgent = event.daysUntil <= 15;
-                    const daysLabel = humanDaysUntil(event.daysUntil, t);
-                    return (
-                      <View key={event.id}>
-                        <View style={[styles.row, urgent && styles.rowUrgent]}>
-                          <View style={[styles.avatar, urgent && styles.avatarUrgent]}>
-                            <Text style={styles.avatarText}>📅</Text>
-                          </View>
-                          <View style={styles.info}>
-                            <Text style={styles.name} numberOfLines={1}>{event.title}</Text>
-                            <Text style={[styles.days, urgent && styles.daysUrgent]}>{daysLabel}</Text>
-                          </View>
-                        </View>
-                        {i < sortedCustomEvents.length - 1 && <View style={styles.divider} />}
-                      </View>
-                    );
-                  })}
-                </View>
-              </>
-            )}
+            {renderContactSection(t('upcomingEvents.sectionBirthdaysToday'), birthdayEvents.filter(isToday), 'birthday')}
+            {renderContactSection(t('upcomingEvents.sectionBirthdaysLater'), birthdayEvents.filter(isLater), 'birthday')}
+            {renderContactSection(t('upcomingEvents.sectionNameDaysToday'), nameDayEvents.filter(isToday), 'name_day')}
+            {renderContactSection(t('upcomingEvents.sectionNameDaysLater'), nameDayEvents.filter(isLater), 'name_day')}
+            {renderOthersSection(t('upcomingEvents.sectionOthersToday'), otherEvents.filter(isToday))}
+            {renderOthersSection(t('upcomingEvents.sectionOthersLater'), otherEvents.filter(isLater))}
           </>
         )}
 
@@ -318,6 +438,12 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     },
     daysUrgent: { color: C.primary, fontFamily: 'BeVietnamPro_600SemiBold' },
 
+    actionsCol: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      flexShrink: 0,
+    },
     createBtn: {
       backgroundColor: C.primary,
       paddingVertical: 7,
@@ -330,6 +456,18 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       fontSize: Typography.xs,
       color: Colors.white,
     },
+    reminderBtn: {
+      width: 30,
+      height: 30,
+      borderRadius: Radii.full,
+      backgroundColor: Colors.surfaceContainerLow,
+      borderWidth: 1,
+      borderColor: Colors.surfaceContainerHighest,
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexShrink: 0,
+    },
+    reminderBtnText: { fontSize: 14 },
 
     emptyState: {
       marginTop: 80,

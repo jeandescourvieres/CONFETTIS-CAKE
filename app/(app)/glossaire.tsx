@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { View, Text, ScrollView, TextInput, TouchableOpacity, StyleSheet, Modal, Pressable, TouchableWithoutFeedback } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useColors } from '../../src/hooks/useColors';
-import { Colors, Spacing, Typography, Radii } from '../../src/constants/theme';
+import { Colors, Spacing, Typography, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { BackHeader } from '../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -77,6 +77,7 @@ function getEntries(t: TFunction): Entry[] {
 
 export default function GlossaireScreen() {
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { t } = useTranslation();
@@ -120,7 +121,7 @@ export default function GlossaireScreen() {
         )}
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 40 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
         {!search && (
           <Text style={styles.intro}>
             {t('glossaire.intro')}

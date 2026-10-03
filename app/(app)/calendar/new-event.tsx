@@ -3,7 +3,7 @@ import {
   View, Text, TextInput, TouchableOpacity,
   ScrollView, StyleSheet, Alert, Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -11,7 +11,7 @@ import { useCreateCustomEvent, useUpdateCustomEvent } from '../../../src/hooks/u
 import { useAuthStore } from '../../../src/stores/authStore';
 import { scheduleCustomEventReminders } from '../../../src/services/notifications.service';
 import Constants from 'expo-constants';
-import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import { Button3D } from '../../../src/components/ui/Button3D';
@@ -22,6 +22,7 @@ export default function NewEventScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const { editId, editTitle, editDate, editDescription, editRemind } =
     useLocalSearchParams<{
       editId?: string;
@@ -110,7 +111,7 @@ export default function NewEventScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>
           {isEditing ? t('newEvent.titleEdit') : t('newEvent.titleCreate')}
@@ -207,6 +208,7 @@ export default function NewEventScreen() {
         </View>
 
         {/* Bouton */}
+        <View style={{ marginTop: Spacing[6] }} />
         <Button3D
           label={isPending ? t('newEvent.saving') : isEditing ? t('newEvent.saveEdit') : t('newEvent.addEvent')}
           onPress={handleSave}
@@ -214,6 +216,7 @@ export default function NewEventScreen() {
           size="lg"
           disabled={isPending || !title.trim()}
         />
+        <View style={{ height: TAB_BAR_CONTENT_HEIGHT + insets.bottom }} />
       </ScrollView>
     </SafeAreaView>
   );

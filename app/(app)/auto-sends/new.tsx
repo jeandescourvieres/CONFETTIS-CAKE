@@ -1,13 +1,13 @@
-﻿import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, TextInput, ActivityIndicator,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import { useTemplates, useCreateScheduledSend, useCreateCustomTemplate } from '../../../src/hooks/useAutoSends';
@@ -64,6 +64,7 @@ function getStyleOptions(t: TFunction): { value: BirthdayStyle; label: string; e
 export default function NewAutoSendScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
   const { contactId: prefillContactId } = useLocalSearchParams<{ contactId?: string }>();
@@ -126,6 +127,24 @@ export default function NewAutoSendScreen() {
   };
 
   const [contactSearch, setContactSearch] = useState('');
+
+  // Réinitialiser l'assistant à chaque fois que l'écran est affiché (l'écran reste monté en arrière-plan)
+  useFocusEffect(useCallback(() => {
+    setStep(1);
+    setTplSubStep('occasion');
+    setSelectedTemplate(null);
+    setCustomMode(false);
+    setCustomTitle('');
+    setCustomContent('');
+    setSelectedContactIds(new Set(prefillContactId ? [prefillContactId] : []));
+    setTrigger('birthday');
+    setChannel('sms');
+    setTon(null);
+    setLongueur(null);
+    setBirthdayStyle(null);
+    setExpandedTplId(null);
+    setContactSearch('');
+  }, [prefillContactId]));
 
   const filteredContacts = useMemo(() => {
     const q = contactSearch.toLowerCase();
@@ -422,6 +441,14 @@ export default function NewAutoSendScreen() {
               </TouchableOpacity>
             </View>
 
+            {selectedContactIds.size > 0 && (
+              <View style={[styles.tplConfirmBtn, { backgroundColor: C.primaryContainer, marginTop: 0 }]}>
+                <Text style={[styles.tplConfirmBtnText, { color: C.primary }]}>
+                  {t('autoSends.selectedCount', { count: selectedContactIds.size })}
+                </Text>
+              </View>
+            )}
+
             {ctLoading ? (
               <ActivityIndicator color={C.primary} style={{ marginTop: 40 }} />
             ) : (
@@ -453,14 +480,6 @@ export default function NewAutoSendScreen() {
                     </TouchableOpacity>
                   );
                 })}
-              </View>
-            )}
-
-            {selectedContactIds.size > 0 && (
-              <View style={[styles.tplConfirmBtn, { backgroundColor: C.primaryContainer }]}>
-                <Text style={[styles.tplConfirmBtnText, { color: C.primary }]}>
-                  {t('autoSends.selectedCount', { count: selectedContactIds.size })}
-                </Text>
               </View>
             )}
           </>
@@ -499,6 +518,19 @@ export default function NewAutoSendScreen() {
                 👥 <Text style={styles.summaryBold}>{t('autoSends.summaryContacts')}</Text>{' '}
                 {t('autoSends.summarySelectedCount', { count: selectedContactIds.size })}
               </Text>
+              <View style={styles.summaryContactList}>
+                {contacts.filter((c) => selectedContactIds.has(c.id)).map((c) => (
+                  <TouchableOpacity
+                    key={c.id}
+                    style={styles.summaryContactRow}
+                    onPress={() => router.push(`/(app)/contact/${c.id}` as never)}
+                    activeOpacity={0.7}
+                  >
+                    <Text style={styles.summaryContactName} numberOfLines={1}>{c.name}</Text>
+                    <Text style={styles.summaryContactChevron}>›</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
               <Text style={styles.summaryLine}>
                 {trigger === 'birthday' ? '🎁' : '🌸'} <Text style={styles.summaryBold}>{t('autoSends.summaryOccasion')}</Text>{' '}
                 {TRIGGER_OPTIONS.find((o) => o.value === trigger)?.label}
@@ -516,7 +548,7 @@ export default function NewAutoSendScreen() {
 
       {/* Bottom CTA — masquée pendant les sous-étapes de filtre (occasion/ton/longueur/style) */}
       {(step !== 1 || tplSubStep === 'list') && (
-        <View style={styles.bottomBar}>
+        <View style={[styles.bottomBar, { bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
           {step < 3 ? (
             <Button3D
               label={step === 2 && selectedContactIds.size > 0
@@ -564,11 +596,11 @@ function makeStyles(C: ReturnType<typeof useColors>) {
 
     content: { padding: Spacing[4], paddingBottom: 40 },
     stepHint: {
-      fontFamily: 'BeVietnamPro_400Regular',
-      fontSize: Typography.sm,
-      color: Colors.onSurfaceVariant,
+      fontFamily: 'PlusJakartaSans_700Bold',
+      fontSize: Typography.lg,
+      color: Colors.onSurface,
       marginBottom: Spacing[4],
-      lineHeight: 20,
+      lineHeight: 24,
     },
 
     // ── Template grid
@@ -772,6 +804,20 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       lineHeight: 22,
     },
     summaryBold: { fontFamily: 'BeVietnamPro_700Bold' },
+    summaryContactList: { marginLeft: Spacing[5], gap: 2 },
+    summaryContactRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingVertical: 4,
+    },
+    summaryContactName: {
+      fontFamily: 'BeVietnamPro_500Medium',
+      fontSize: Typography.sm,
+      color: C.primary,
+      flex: 1,
+    },
+    summaryContactChevron: { fontSize: 16, color: C.primary },
 
     // ── Bottom bar
     bottomBar: {

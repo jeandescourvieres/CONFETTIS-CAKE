@@ -6,12 +6,12 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useContact } from '../../../src/hooks/useContacts';
 import { useContactMessages } from '../../../src/hooks/useAIGenerate';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
-import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import type { Message, MessageFormat, MessageTone } from '../../../src/types/models';
@@ -53,6 +53,7 @@ export default function ContactTimelineScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router  = useRouter();
   const C       = useColors();
+  const insets  = useSafeAreaInsets();
   const styles  = useMemo(() => makeStyles(C), [C]);
 
   const { data: contact } = useContact(id);
@@ -70,7 +71,7 @@ export default function ContactTimelineScreen() {
       <BackHeader title="" />
 
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: 24 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
         showsVerticalScrollIndicator={false}
       >
         {/* Hero */}

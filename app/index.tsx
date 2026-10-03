@@ -442,7 +442,7 @@ export default function LandingPage() {
             </Animated.View>
 
             <Animated.View entering={FadeInUp.duration(600).delay(150)} style={styles.heroVisual}>
-              <View style={styles.heroPhotoWrap}>
+              <View style={[styles.heroPhotoWrap, !isWide && styles.heroPhotoWrapMobile]}>
                 <Image source={require('../assets/cakes/cake-01.jpg')} style={styles.heroPhoto} resizeMode="cover" />
                 <View style={styles.heroPhonePreview}>
                   <View style={styles.phoneNotch} />
@@ -523,7 +523,7 @@ export default function LandingPage() {
       {/* ── Galerie + Comment ça marche ── */}
       <View style={[styles.section, styles.sectionWarm]} nativeID="comment-ca-marche">
         <View style={[styles.combinedBand, isWide && styles.combinedBandWide]}>
-          <View style={styles.combinedCol}>
+          <View style={[styles.combinedCol, isWide && styles.combinedColWide]}>
             <Animated.View entering={FadeInUp.duration(450)}>
               <Text style={styles.sectionTitle}>{t('landing.cardsTitle')}</Text>
               <Text style={styles.sectionSubtitle}>{t('landing.cardsSub')}</Text>
@@ -540,7 +540,7 @@ export default function LandingPage() {
             </View>
           </View>
 
-          <View style={styles.combinedCol}>
+          <View style={[styles.combinedCol, isWide && styles.combinedColWide]}>
             <Animated.View entering={FadeInUp.duration(450)}>
               <Text style={styles.sectionTitle}>{t('landing.howTitle')}</Text>
               <Text style={styles.sectionSubtitle}>{t('landing.howSub')}</Text>
@@ -715,6 +715,7 @@ const styles = StyleSheet.create({
   heroVisual: { flex: 0.9, alignItems: 'center', justifyContent: 'center' },
   mockupWrap: { position: 'relative' },
   heroPhotoWrap: { position: 'relative', width: 320, maxWidth: '100%' },
+  heroPhotoWrapMobile: { marginTop: 28 },
   heroPhoto: {
     width: '100%', height: 340, borderRadius: 28,
     transform: [{ rotate: '-3deg' }],
@@ -781,7 +782,8 @@ const styles = StyleSheet.create({
   // Galerie + Steps combinés
   combinedBand: { gap: 40 },
   combinedBandWide: { flexDirection: 'row', alignItems: 'flex-start' },
-  combinedCol: { flex: 1, gap: 0 },
+  combinedCol: { gap: 0 },
+  combinedColWide: { flex: 1 },
 
   // Galerie cartes
   galleryRow: { gap: 16 },

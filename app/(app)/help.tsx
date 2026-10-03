@@ -18,7 +18,6 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants
 import { useColors } from '../../src/hooks/useColors';
 import { BackHeader } from '../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
-import { Config } from '../../src/constants/config';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type SubStep = { emoji: string; title: string; desc: string };
@@ -371,18 +370,6 @@ export default function HelpScreen() {
                 </View>
               ))}
             </View>
-            <TouchableOpacity
-              style={styles.notionBtn}
-              onPress={() => Linking.openURL(Config.manualUrl)}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.notionBtnEmoji}>📖</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.notionBtnTitle}>{t('help.guideOnlineTitle')}</Text>
-                <Text style={styles.notionBtnSub}>{t('help.guideOnlineSub')}</Text>
-              </View>
-              <Text style={[styles.notionBtnArrow, { color: C.primary }]}>›</Text>
-            </TouchableOpacity>
           </>
         )}
 
@@ -570,16 +557,5 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     color: Colors.onSurfaceVariant, textAlign: 'center', marginTop: 4,
   },
 
-  // Notion button
-  notionBtn: {
-    flexDirection: 'row', alignItems: 'center', gap: 14,
-    marginHorizontal: Spacing[4], padding: Spacing[4],
-    backgroundColor: Colors.white, borderRadius: Radii.xl,
-    borderWidth: 1.5, borderColor: C.primaryContainer, ...Shadows.sm,
-  },
-  notionBtnEmoji: { fontSize: 28 },
-  notionBtnTitle: { fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: Colors.onSurface },
-  notionBtnSub: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 2 },
-  notionBtnArrow: { fontSize: 22, lineHeight: 26 },
   });
 }

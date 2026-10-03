@@ -10,7 +10,7 @@ import {
   BackHandler,
   Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import {
   YOUTH_MESSAGE_LIBRARY,
@@ -20,7 +20,7 @@ import {
   type YouthMessage,
   type YouthAgeGroup,
 } from '../../src/constants/youthMessages';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 
@@ -32,6 +32,7 @@ const ACCENT_LIGHT = '#F3EFFF';
 export default function YouthMessageLibraryScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
 
   const { contactId, contactName, occasion, contactAge } = useLocalSearchParams<{
@@ -121,7 +122,7 @@ export default function YouthMessageLibraryScreen() {
 
       {/* ── VIEW A : AGE GROUPS ─────────────────────────────────────────── */}
       {view === 'age_groups' && (
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
           <View style={styles.heroBanner}>
             <Text style={styles.heroEmoji}>😎</Text>
             <View style={{ flex: 1 }}>
@@ -164,7 +165,7 @@ export default function YouthMessageLibraryScreen() {
 
       {/* ── VIEW B : SUB-CATEGORIES ─────────────────────────────────────── */}
       {view === 'subcategories' && selectedGroup && (
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
           <View style={[styles.heroBanner, { backgroundColor: ACCENT_LIGHT }]}>
             <Text style={styles.heroEmoji}>😎</Text>
             <View style={{ flex: 1 }}>
@@ -199,7 +200,7 @@ export default function YouthMessageLibraryScreen() {
       {/* ── VIEW C : MESSAGES ───────────────────────────────────────────── */}
       {view === 'messages' && selectedSubCat && (
         <FlatList
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
           data={selectedSubCat.messages}
           keyExtractor={(item) => item.id}
           showsVerticalScrollIndicator={false}

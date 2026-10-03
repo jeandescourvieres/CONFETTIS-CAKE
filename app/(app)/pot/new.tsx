@@ -9,20 +9,22 @@ import {
   Alert,
   Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { useCreatePot } from '../../../src/hooks/usePot';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { PotGuideSection } from '../../../src/components/pot/PotGuideSection';
 
 export default function PotNewScreen() {
   const { t, i18n } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { data: contacts = [] } = useContacts();
   const { mutateAsync: createPot, isPending } = useCreatePot();
@@ -64,7 +66,7 @@ export default function PotNewScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{t('potNew.title')}</Text>
         <View style={styles.topbarRight}>
@@ -94,7 +96,7 @@ export default function PotNewScreen() {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <ScrollView style={styles.scrollFlex} contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 
         {/* ── Accroche ──────────────────────────────── */}
         <View style={styles.catchCard}>
@@ -110,6 +112,8 @@ export default function PotNewScreen() {
           <Text style={styles.introTitle}>{t('potNew.introTitle')}</Text>
           <Text style={styles.introText}>{t('potNew.introText')}</Text>
         </View>
+
+        <PotGuideSection />
 
         {/* ── Titre ─────────────────────────────────── */}
         <View style={styles.labelWrap}><Text style={styles.label}>{t('potNew.labelName')}</Text></View>
@@ -245,6 +249,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   saveBtn: { paddingVertical: 6, paddingHorizontal: 14, borderRadius: Radii.full, backgroundColor: C.primary },
   saveBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.white },
 
+  scrollFlex: { flex: 1 },
   content: { padding: Spacing[4], paddingBottom: 80 },
   catchCard: {
     marginBottom: Spacing[2],
@@ -355,7 +360,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
 
   infoCard: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 12,
-    marginTop: Spacing[5], padding: Spacing[4],
+    marginTop: Spacing[5], marginBottom: Spacing[5], padding: Spacing[4],
     backgroundColor: C.primaryContainer + '50',
     borderRadius: Radii.lg, borderWidth: 0.5, borderColor: C.primaryContainer,
   },

@@ -99,7 +99,14 @@
       "./plugins/withAndroidWidget",
       "./plugins/withIOSWidget",
       "expo-web-browser",
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Confettis & Cake utilise le micro pour la commande vocale (ex : « envoyer un message d'anniversaire à Sophie »).",
+          "speechRecognitionPermission": "Confettis & Cake utilise la reconnaissance vocale pour identifier le contact et l'occasion que vous dictez."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

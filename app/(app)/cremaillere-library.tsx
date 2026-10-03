@@ -3,10 +3,10 @@ import {
   View, Text, TouchableOpacity, ScrollView, StyleSheet,
   FlatList, Modal, BackHandler, Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { CREMAILLERE_GROUPS, type CremaillereSubGroup } from '../../src/constants/cremaillereMessages';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 
@@ -18,6 +18,7 @@ type ViewMode = 'groups' | 'messages';
 export default function CremaillereLibraryScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { contactId, contactName } = useLocalSearchParams<{ contactId: string; contactName: string }>();
 
@@ -64,7 +65,7 @@ export default function CremaillereLibraryScreen() {
       </View>
 
       {view === 'groups' && (
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
           <View style={[styles.heroBanner, { backgroundColor: ACCENT_LIGHT, borderWidth: 1.5, borderColor: ACCENT + '40' }]}>
             <Text style={{ fontSize: 32 }}>🏠</Text>
             <View style={{ flex: 1 }}>
@@ -94,7 +95,7 @@ export default function CremaillereLibraryScreen() {
 
       {view === 'messages' && selectedGroup && (
         <FlatList
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
           data={selectedGroup.messages}
           keyExtractor={(item) => item.id}
           showsVerticalScrollIndicator={false}

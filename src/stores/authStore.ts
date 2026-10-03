@@ -170,7 +170,13 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   signOut: async () => {
     try {
-      await supabase.auth.signOut();
+      // supabase.auth.signOut() peut rester bloqué indéfiniment sur le même verrou
+      // interne que getSession() (cf. initialize() ci-dessus) — filet de sécurité
+      // pour garantir que la déconnexion locale se produit toujours.
+      await Promise.race([
+        supabase.auth.signOut(),
+        new Promise((resolve) => setTimeout(resolve, 4000)),
+      ]);
     } catch {
       // Le state local doit se reinitialiser meme si l'appel serveur echoue
       // (session deja invalide, reseau coupe, etc.)

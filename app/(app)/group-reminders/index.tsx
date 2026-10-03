@@ -56,7 +56,7 @@ export default function GroupRemindersScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle}>{t('groupReminders.headerTitle')}</Text>
         <TouchableOpacity
@@ -170,8 +170,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       borderBottomWidth: 0.5, borderBottomColor: C.primaryContainer,
       backgroundColor: Colors.surfaceContainerLow,
     },
-    backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
-    backBtnText: { fontSize: 34, color: C.primary, lineHeight: 38 },
+    backBtn: { justifyContent: 'center', minWidth: 70 },
+    backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
     topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface },
     addBtn: {
       width: 36, height: 36, borderRadius: 18,

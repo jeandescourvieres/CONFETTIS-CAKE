@@ -23,12 +23,11 @@ async function sendPush(
 
 // ── Correspondance date → rappel ──────────────────────────────────────────────
 
-function matchesToday(reminder: Record<string, unknown>): boolean {
-  const now = new Date();
-  const dow   = now.getDay();               // 0=Sun
-  const dom   = now.getDate();              // 1-31
-  const month = now.getMonth() + 1;        // 1-12
-  const dateStr = now.toISOString().split('T')[0];
+function matchesOn(reminder: Record<string, unknown>, checkDate: Date): boolean {
+  const dow   = checkDate.getDay();               // 0=Sun
+  const dom   = checkDate.getDate();              // 1-31
+  const month = checkDate.getMonth() + 1;        // 1-12
+  const dateStr = checkDate.toISOString().split('T')[0];
 
   switch (reminder.recurrence) {
     case 'weekly':  return reminder.day_of_week  === dow;
@@ -37,6 +36,24 @@ function matchesToday(reminder: Record<string, unknown>): boolean {
     case 'once':    return reminder.once_date === dateStr;
     default:        return false;
   }
+}
+
+/**
+ * Vérifie si le rappel doit se déclencher aujourd'hui, en tenant compte de
+ * `days_before` (notifie chaque jour de J-N jusqu'au jour J inclus).
+ * Retourne le nombre de jours restants avant l'échéance (0 = jour J).
+ */
+function matchesWithinWindow(reminder: Record<string, unknown>): { matched: boolean; daysUntil: number } {
+  const daysBefore = Number(reminder.days_before ?? 0);
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+
+  for (let offset = 0; offset <= daysBefore; offset++) {
+    const checkDate = new Date(now);
+    checkDate.setDate(now.getDate() + offset);
+    if (matchesOn(reminder, checkDate)) return { matched: true, daysUntil: offset };
+  }
+  return { matched: false, daysUntil: -1 };
 }
 
 // ── Labels ────────────────────────────────────────────────────────────────────
@@ -66,10 +83,10 @@ Deno.serve(async (req: Request) => {
   );
 
   try {
-    // Récupère tous les rappels actifs + push token du profil
+    // Récupère tous les rappels actifs
     const { data: reminders, error } = await supabase
       .from('reminders')
-      .select('*, profiles!inner(id, push_token)')
+      .select('*')
       .eq('is_active', true);
 
     if (error) throw error;
@@ -79,15 +96,27 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    // Récupère les push tokens des utilisateurs concernés (pas de FK reminders↔profiles pour un embed PostgREST)
+    const userIds = [...new Set((reminders as any[]).map((r) => r.user_id))];
+    const { data: profilesData, error: profilesError } = await supabase
+      .from('profiles')
+      .select('id, push_token')
+      .in('id', userIds);
+    if (profilesError) throw profilesError;
+    const pushTokenByUserId = new Map((profilesData ?? []).map((p: any) => [p.id, p.push_token]));
+
     let firedCount = 0;
     const toDeactivate: string[] = [];
 
     for (const reminder of reminders as any[]) {
-      if (!matchesToday(reminder)) continue;
+      const { matched, daysUntil } = matchesWithinWindow(reminder);
+      if (!matched) continue;
 
-      const pushToken = reminder.profiles?.push_token;
+      const pushToken = pushTokenByUserId.get(reminder.user_id);
       if (pushToken) {
-        const label = recurrenceLabel(reminder);
+        const label = daysUntil === 0 ? recurrenceLabel(reminder)
+          : daysUntil === 1 ? 'Demain !'
+          : `Dans ${daysUntil} jours`;
         await sendPush(
           pushToken,
           `⏰ ${reminder.title}`,
@@ -95,11 +124,11 @@ Deno.serve(async (req: Request) => {
           { type: 'reminder', reminderId: reminder.id, screen: 'reminders' },
         );
         firedCount++;
-        console.log(`[process-reminders] Notifié user ${reminder.user_id} — "${reminder.title}"`);
+        console.log(`[process-reminders] Notifié user ${reminder.user_id} — "${reminder.title}" (J-${daysUntil})`);
       }
 
-      // Les rappels "une fois" sont désactivés après déclenchement
-      if (reminder.recurrence === 'once') {
+      // Les rappels "une fois" sont désactivés seulement le jour J (pas lors des rappels anticipés)
+      if (reminder.recurrence === 'once' && daysUntil === 0) {
         toDeactivate.push(reminder.id);
       }
     }
@@ -118,8 +147,10 @@ Deno.serve(async (req: Request) => {
     );
 
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Erreur inconnue';
-    console.error('[process-reminders] Error:', message);
+    const message = err instanceof Error ? err.message
+      : (err && typeof err === 'object' && 'message' in err) ? String((err as { message: unknown }).message)
+      : 'Erreur inconnue';
+    console.error('[process-reminders] Error:', message, JSON.stringify(err));
     return new Response(JSON.stringify({ error: message }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });

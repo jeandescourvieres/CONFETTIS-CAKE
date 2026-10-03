@@ -257,7 +257,7 @@ export default function CalendarScreen() {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <ScrollView ref={scrollRef} showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
 
@@ -298,6 +298,15 @@ export default function CalendarScreen() {
             introText={t('calendar.customIntroText')}
             modeEmploiLines={t('calendar.customModeEmploiLines', { returnObjects: true }) as string[]}
           />
+
+          <TouchableOpacity
+            style={styles.addEventBtn}
+            onPress={() => router.push('/(app)/calendar/new-event' as never)}
+            activeOpacity={0.85}
+          >
+            <Text style={styles.addEventIcon}>＋</Text>
+            <Text style={styles.addEventText}>{t('calendar.addEventBtn')}</Text>
+          </TouchableOpacity>
 
           {/* Bannière signe zodiacal */}
           {zodiacBanner && (
@@ -364,15 +373,6 @@ export default function CalendarScreen() {
               <Text style={styles.emptySub}>{t('calendar.customEmptySub')}</Text>
             </View>
           )}
-
-          <TouchableOpacity
-            style={styles.addEventBtn}
-            onPress={() => router.push('/(app)/calendar/new-event' as never)}
-            activeOpacity={0.85}
-          >
-            <Text style={styles.addEventIcon}>＋</Text>
-            <Text style={styles.addEventText}>{t('calendar.addEventBtn')}</Text>
-          </TouchableOpacity>
         </ScrollView>
 
         {/* Modal aide — Autres événements */}
@@ -405,7 +405,7 @@ export default function CalendarScreen() {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
 
         <ScrollView ref={scrollRef} showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
@@ -550,6 +550,15 @@ export default function CalendarScreen() {
           </View>
           </View>
         </View>
+
+        <TouchableOpacity
+          style={styles.addEventBtn}
+          onPress={() => router.push('/(app)/calendar/new-event' as never)}
+          activeOpacity={0.85}
+        >
+          <Text style={styles.addEventIcon}>＋</Text>
+          <Text style={styles.addEventText}>{t('calendar.addEventBtn')}</Text>
+        </TouchableOpacity>
 
         {/* Bannière signe zodiacal */}
         {zodiacBanner && (
@@ -1004,8 +1013,8 @@ function EventCard({
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
   container: { flex: 1, backgroundColor: C.background },
-  backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
-  backBtnText: { fontSize: 34, color: C.primary, lineHeight: 38 },
+  backBtn: { justifyContent: 'center', minWidth: 70, margin: Spacing[4], marginBottom: 0 },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   content: { padding: Spacing[5], paddingBottom: 100 },
 

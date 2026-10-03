@@ -3,7 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
   StyleSheet, ActivityIndicator, Alert,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { useAuthStore } from '../../../src/stores/authStore';
@@ -13,7 +13,7 @@ import type { CardMode } from '../../../src/services/cards.service';
 import { useCreateStore } from '../../../src/stores/createStore';
 import { Avatar } from '../../../src/components/ui/Avatar';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import type { Contact } from '../../../src/types/models';
@@ -237,6 +237,7 @@ type BirthdayDisplayOption = 'name' | 'age' | 'both' | 'none';
 export default function AICardCreateScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const styles = useMemo(() => makeStyles(C), [C]);
 
@@ -379,7 +380,7 @@ export default function AICardCreateScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={goBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.title}>{t('aiCards.title')}</Text>
@@ -404,7 +405,7 @@ export default function AICardCreateScreen() {
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 120 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >

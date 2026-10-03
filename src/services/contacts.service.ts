@@ -1,6 +1,7 @@
 import * as ExpoContacts from 'expo-contacts';
 import { supabase } from './supabase';
 import { getNameDayForName } from '../utils/namedays';
+import { extractFirstName } from '../utils/nameHelpers';
 import type { Contact, Relation } from '../types/models';
 
 // ── CRUD Supabase ─────────────────────────────
@@ -30,8 +31,7 @@ export async function createContact(
   input: Omit<Contact, 'id' | 'user_id' | 'created_at'>,
 ): Promise<Contact> {
   // Auto-détecter la fête du prénom si non fournie
-  const firstName = input.name.split(' ')[0];
-  const name_day = input.name_day ?? getNameDayForName(firstName);
+  const name_day = input.name_day ?? getNameDayForName(extractFirstName(input.name));
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, error } = await (supabase.from('contacts') as any)

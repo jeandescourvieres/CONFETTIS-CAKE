@@ -3,11 +3,13 @@ import type React from 'react';
 const TabsAny = Tabs as React.ComponentType<any>;
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors, Typography, Radii, Spacing } from '@constants/theme';
+import { Colors, Typography, Radii, Spacing, TAB_BAR_CONTENT_HEIGHT } from '@constants/theme';
 import { useThemeStore } from '../../src/stores/themeStore';
 import { scrollToTopRegistry } from '../../src/utils/scrollRegistry';
 import { useTablet } from '../../src/hooks/useTablet';
 import { useTranslation } from 'react-i18next';
+import { VoiceCommandButton } from '../../src/components/VoiceCommandButton';
+import { VoiceCommandModal } from '../../src/components/VoiceCommandModal';
 
 // ── Tabs visibles (13 items dans l'ordre demandé) ─────────────────────────────
 const VISIBLE_TABS: { routeName: string; emoji: string; labelKey: string }[] = [
@@ -160,9 +162,6 @@ const tabStyles = StyleSheet.create({
   },
 });
 
-// Hauteur fixe de la tab bar (emoji + label + padding, hors safe area)
-export const TAB_BAR_CONTENT_HEIGHT = 48;
-
 // ── Layout ────────────────────────────────────────────────────────────────────
 export default function AppLayout() {
   const insets = useSafeAreaInsets();
@@ -255,6 +254,8 @@ export default function AppLayout() {
         <Tabs.Screen name="unbirthday/index"       options={{ href: null }} />
       </TabsAny>
       <PersistentTabBar />
+      <VoiceCommandButton />
+      <VoiceCommandModal />
     </View>
   );
 }

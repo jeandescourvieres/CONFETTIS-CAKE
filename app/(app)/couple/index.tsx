@@ -4,7 +4,7 @@ import {
   StyleSheet, Alert, Share, Clipboard,
   ActivityIndicator, ScrollView,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import {
   useMyCouple,
@@ -16,11 +16,12 @@ import {
 import { useAuthStore } from '../../../src/stores/authStore';
 import { useTranslation } from 'react-i18next';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
-import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 
 export default function CoupleModeScreen() {
   const C       = useColors();
+  const insets  = useSafeAreaInsets();
   const styles  = useMemo(() => makeStyles(C), [C]);
   const { t }   = useTranslation();
   const user    = useAuthStore((s) => s.user);
@@ -96,7 +97,7 @@ export default function CoupleModeScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <BackHeader title="" />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 100 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
 
         {/* Hero */}
         <View style={styles.hero}>

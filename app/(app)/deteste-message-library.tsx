@@ -3,10 +3,10 @@ import {
   View, Text, TouchableOpacity, ScrollView, StyleSheet,
   FlatList, Modal, BackHandler, Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { DETESTE_MESSAGES, type DestesteMessage } from '../../src/constants/destesteMessages';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useContacts } from '../../src/hooks/useContacts';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,7 @@ const ACCENT_LIGHT = '#F9FAFB';
 export default function DestesteMessageLibraryScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { data: contacts = [] } = useContacts();
 
@@ -83,7 +84,7 @@ export default function DestesteMessageLibraryScreen() {
       </View>
 
       <FlatList
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
         data={messages}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}

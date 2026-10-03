@@ -267,7 +267,7 @@ export default function CreationsScreen() {
         ) : (
           <>
             <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-              <Text style={styles.backBtnText}>‹</Text>
+              <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
             </TouchableOpacity>
             <Text style={styles.headerTitle}>{t('creations.title')}</Text>
             <View style={styles.headerRight}>
@@ -365,8 +365,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
 
-  backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
-  backBtnText: { fontSize: 34, color: C.primary, lineHeight: 38 },
+  backBtn: { justifyContent: 'center', minWidth: 70 },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
 
   header: {
     flexDirection: 'row',

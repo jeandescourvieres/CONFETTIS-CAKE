@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Image, Text, StyleSheet, ViewStyle } from 'react-native';
 import { Colors, Typography } from '@constants/theme';
+import { extractFirstName, extractLastName } from '../../utils/nameHelpers';
 
 type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
@@ -24,12 +25,7 @@ export function Avatar({ uri, name, size = 'md', style, badge }: AvatarProps) {
   const dim = sizeMap[size];
   const fontSize = dim * 0.38;
   const initials = name
-    ? name
-        .split(' ')
-        .map((w) => w[0])
-        .join('')
-        .toUpperCase()
-        .slice(0, 2)
+    ? ((extractFirstName(name)[0] ?? '') + (extractLastName(name)[0] ?? '')).toUpperCase().slice(0, 2) || '?'
     : '?';
 
   return (

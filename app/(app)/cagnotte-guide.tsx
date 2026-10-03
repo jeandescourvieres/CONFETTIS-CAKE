@@ -7,8 +7,9 @@ import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { PotGuideSection } from '../../src/components/pot/PotGuideSection';
 
 const STEP_EMOJIS = ['1️⃣', '2️⃣', '3️⃣'] as const;
 
@@ -28,7 +29,7 @@ export default function CagnotteGuideScreen() {
         <View style={{ minWidth: 70 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView style={styles.scrollFlex} contentContainerStyle={[styles.scroll, { paddingBottom: 40 + TAB_BAR_CONTENT_HEIGHT }]} showsVerticalScrollIndicator={false}>
         {/* Carte intro */}
         <View style={styles.introCard}>
           <Text style={styles.introTitle}>{t('cagnotteGuide.introTitle')}</Text>
@@ -62,6 +63,8 @@ export default function CagnotteGuideScreen() {
         >
           <Text style={styles.secondaryBtnText}>{t('cagnotteGuide.secondaryBtn')}</Text>
         </TouchableOpacity>
+
+        <PotGuideSection />
       </ScrollView>
     </SafeAreaView>
   );
@@ -78,6 +81,7 @@ const styles = StyleSheet.create({
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
   headerTitle: { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center' },
 
+  scrollFlex: { flex: 1 },
   scroll: { padding: Spacing[4], gap: 16, paddingBottom: 40 },
 
   introCard: {

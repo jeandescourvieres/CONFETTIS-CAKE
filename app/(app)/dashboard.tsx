@@ -283,15 +283,23 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     borderRadius: Radii.xl,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingBottom: 12,
     gap: 4,
     ...Shadows.sm,
   },
-  gridEmoji: { fontSize: 26 },
+  gridEmoji: {
+    fontSize: 26,
+    lineHeight: 28,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+  },
   gridLabel: {
     fontFamily: 'BeVietnamPro_600SemiBold',
     fontSize: 9,
     color: Colors.onSurfaceVariant,
     textAlign: 'center',
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
   });
 }

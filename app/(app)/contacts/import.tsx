@@ -18,7 +18,7 @@ import {
 } from '../../../src/services/contacts.service';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { supabase } from '../../../src/services/supabase';
-import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 
@@ -217,7 +217,7 @@ export default function ImportContactsScreen() {
       />
 
       {/* Bouton importer */}
-      <View style={[styles.footer, { paddingBottom: insets.bottom + Spacing[4] }]}>
+      <View style={[styles.footer, { bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom, paddingBottom: Spacing[4] }]}>
         <TouchableOpacity
           style={[styles.importBtn, (selected.size === 0 || importing) && { opacity: 0.45 }]}
           onPress={handleImport}

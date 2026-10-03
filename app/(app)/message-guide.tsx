@@ -7,7 +7,7 @@ import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Colors, Typography, Spacing, Radii } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useCreateStore } from '../../src/stores/createStore';
 import { useColors } from '../../src/hooks/useColors';
 
@@ -42,7 +42,7 @@ export default function MessageGuideScreen() {
         <View style={{ minWidth: 70 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: 40 + TAB_BAR_CONTENT_HEIGHT }]} showsVerticalScrollIndicator={false}>
         {/* Les 3 modes */}
         {MODES.map((m) => (
           <TouchableOpacity

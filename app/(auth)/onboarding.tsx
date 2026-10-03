@@ -305,9 +305,12 @@ function ProfileStep({ onNext, onHelp, t }: { onNext: (firstName: string) => voi
           </TouchableOpacity>
         </View>
 
+        <Text style={styles.civiliteLabel}>{t('auth.firstNameLabel')}</Text>
         <TextInput style={styles.emailInput} value={firstName} onChangeText={setFirstName} placeholder={t('auth.firstNamePlaceholder')} placeholderTextColor={Colors.outlineVariant} autoCapitalize="words" autoCorrect={false} />
+        <Text style={styles.civiliteLabel}>{t('auth.lastNameLabel')}</Text>
         <TextInput style={styles.emailInput} value={lastName} onChangeText={setLastName} placeholder={t('auth.lastNamePlaceholder')} placeholderTextColor={Colors.outlineVariant} autoCapitalize="words" autoCorrect={false} />
 
+        <Text style={styles.civiliteLabel}>{t('auth.birthdayLabel')}</Text>
         <TouchableOpacity style={[styles.emailInput, { justifyContent: 'center' }]} onPress={() => setShowPicker(true)} activeOpacity={0.8}>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: birthday ? Colors.onSurface : Colors.outlineVariant }}>
             {birthday ? `🎂 ${format(birthday, 'dd/MM/yyyy')}` : t('auth.birthdayPlaceholder')}
@@ -432,8 +435,10 @@ function FirstContactStep({ onNext, onSkip, onHelp, t }: {
         <Text style={styles.stepTitle}>{t('auth.firstContactTitle')}</Text>
         <Text style={styles.stepSubtitle}>{t('auth.firstContactSubtitle')}</Text>
 
+        <Text style={styles.civiliteLabel}>{t('auth.contactNameLabel')}</Text>
         <TextInput style={styles.emailInput} value={name} onChangeText={setName} placeholder={t('auth.firstContactNamePlaceholder')} placeholderTextColor={Colors.outlineVariant} autoCapitalize="words" autoCorrect={false} />
 
+        <Text style={styles.civiliteLabel}>{t('auth.relationLabel')}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
           {RELATIONS.map((r) => (
             <TouchableOpacity key={r.id} style={[styles.relationChip, relation === r.id && styles.relationChipSelected]} onPress={() => setRelation(r.id)} activeOpacity={0.8}>
@@ -443,6 +448,7 @@ function FirstContactStep({ onNext, onSkip, onHelp, t }: {
           ))}
         </View>
 
+        <Text style={styles.civiliteLabel}>{t('auth.birthdayLabel')}</Text>
         <TouchableOpacity style={[styles.emailInput, { justifyContent: 'center' }]} onPress={() => setShowPicker(true)} activeOpacity={0.8}>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: birthday ? Colors.onSurface : Colors.outlineVariant }}>
             {birthday ? `🎂 ${format(birthday, 'dd/MM/yyyy')}` : t('auth.contactBirthdayPlaceholder')}

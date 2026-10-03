@@ -13,6 +13,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useMyPots } from '../../../src/hooks/usePot';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { PotGuideSection } from '../../../src/components/pot/PotGuideSection';
 import type { Pot } from '../../../src/types/models';
 
 // ── Progress bar ──────────────────────────────────────────────────────────────
@@ -136,7 +137,7 @@ export default function PotListScreen() {
         style={styles.header}
       >
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹</Text>
+          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <View>
           <Text style={styles.headerTitle}>{t('pot.list.title')}</Text>
@@ -153,6 +154,7 @@ export default function PotListScreen() {
 
       <FlatList
         ref={scrollRef}
+        style={styles.flatList}
         data={pots}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
@@ -163,6 +165,7 @@ export default function PotListScreen() {
         )}
         contentContainerStyle={pots.length === 0 ? styles.listEmpty : styles.list}
         showsVerticalScrollIndicator={false}
+        ListHeaderComponent={<PotGuideSection />}
         ListEmptyComponent={!isLoading ? <EmptyState onCreate={() => router.push('/(app)/pot/new' as never)} /> : null}
         ListFooterComponent={
           closedPots.length > 0 ? (
@@ -186,15 +189,16 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     paddingHorizontal: Spacing[4],
     paddingVertical: Spacing[5],
   },
-  backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.25)' },
-  backBtnText: { fontSize: 34, color: Colors.white, lineHeight: 38 },
+  backBtn: { justifyContent: 'center', minWidth: 70 },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.white },
   headerTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.white },
   headerSub: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: 'rgba(255,255,255,0.8)', marginTop: 2 },
   createBtn: { paddingVertical: 10, paddingHorizontal: 18, borderRadius: Radii.full, backgroundColor: Colors.white },
   createBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.primary },
 
+  flatList: { flex: 1 },
   list: { paddingHorizontal: Spacing[4], paddingTop: Spacing[4], paddingBottom: 80, gap: 14 },
-  listEmpty: { flex: 1 },
+  listEmpty: { flexGrow: 1 },
 
   card: { backgroundColor: Colors.white, borderRadius: Radii['2xl'], padding: Spacing[4], gap: 12, ...Shadows.md },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 },

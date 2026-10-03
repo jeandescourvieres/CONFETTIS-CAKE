@@ -3,10 +3,10 @@ import {
   View, Text, TouchableOpacity, ScrollView, StyleSheet,
   FlatList, Modal, BackHandler, Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { TIMIDE_GROUPS, type TimideOccasion } from '../../src/constants/timideMessages';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 
@@ -16,6 +16,7 @@ const ACCENT_LIGHT = '#F3F4F6';
 export default function TimideLibraryScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { contactId, contactName, occasion } = useLocalSearchParams<{
     contactId: string;
@@ -56,7 +57,7 @@ export default function TimideLibraryScreen() {
       </View>
 
       <FlatList
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
         data={group.messages}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}

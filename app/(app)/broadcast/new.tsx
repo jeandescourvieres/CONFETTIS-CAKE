@@ -1,13 +1,13 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, TextInput, ActivityIndicator, Alert,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import { useBroadcastTemplates, useSendBroadcast } from '../../../src/hooks/useBroadcast';
@@ -60,6 +60,7 @@ function getLongueurOptions(t: TFunction): { value: Longueur; label: string; emo
 export default function NewBroadcastScreen() {
   const { t } = useTranslation();
   const C = useColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
 
@@ -91,6 +92,23 @@ export default function NewBroadcastScreen() {
   const [channel, setChannel] = useState<Channel>('sms');
 
   const [contactSearch, setContactSearch] = useState('');
+
+  // Réinitialiser l'assistant à chaque fois que l'écran est affiché (l'écran reste monté en arrière-plan)
+  useFocusEffect(useCallback(() => {
+    setStep(1);
+    setTplSubStep('occasion');
+    setOccasion('newyear');
+    setTon(null);
+    setLongueur(null);
+    setSelectedTemplate(null);
+    setCustomMode(false);
+    setCustomContent('');
+    setExpandedTplId(null);
+    setSelectedContactIds(new Set());
+    setChannel('sms');
+    setContactSearch('');
+  }, []));
+
   const filteredContacts = useMemo(() => {
     const q = contactSearch.toLowerCase();
     return contacts.filter((c) => c.name.toLowerCase().includes(q));
@@ -344,6 +362,14 @@ export default function NewBroadcastScreen() {
               </TouchableOpacity>
             </View>
 
+            {selectedContactIds.size > 0 && (
+              <View style={[styles.tplConfirmBtn, { backgroundColor: C.primaryContainer, marginTop: 0 }]}>
+                <Text style={[styles.tplConfirmBtnText, { color: C.primary }]}>
+                  {t('broadcast.selectedCount', { count: selectedContactIds.size })}
+                </Text>
+              </View>
+            )}
+
             {ctLoading ? (
               <ActivityIndicator color={C.primary} style={{ marginTop: 40 }} />
             ) : (
@@ -369,14 +395,6 @@ export default function NewBroadcastScreen() {
                     </TouchableOpacity>
                   );
                 })}
-              </View>
-            )}
-
-            {selectedContactIds.size > 0 && (
-              <View style={[styles.tplConfirmBtn, { backgroundColor: C.primaryContainer }]}>
-                <Text style={[styles.tplConfirmBtnText, { color: C.primary }]}>
-                  {t('broadcast.selectedCount', { count: selectedContactIds.size })}
-                </Text>
               </View>
             )}
           </>
@@ -419,6 +437,19 @@ export default function NewBroadcastScreen() {
                 👥 <Text style={styles.summaryBold}>{t('broadcast.summaryContacts')}</Text>{' '}
                 {t('broadcast.summarySelectedCount', { count: selectedContactIds.size })}
               </Text>
+              <View style={styles.summaryContactList}>
+                {contacts.filter((c) => selectedContactIds.has(c.id)).map((c) => (
+                  <TouchableOpacity
+                    key={c.id}
+                    style={styles.summaryContactRow}
+                    onPress={() => router.push(`/(app)/contact/${c.id}` as never)}
+                    activeOpacity={0.7}
+                  >
+                    <Text style={styles.summaryContactName} numberOfLines={1}>{c.name}</Text>
+                    <Text style={styles.summaryContactChevron}>›</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
               <Text style={styles.summaryLine}>
                 {channel === 'sms' ? '📱' : '📧'} <Text style={styles.summaryBold}>{t('broadcast.summaryChannel')}</Text>{' '}
                 {CHANNEL_OPTIONS.find((o) => o.value === channel)?.label}
@@ -433,7 +464,7 @@ export default function NewBroadcastScreen() {
 
       {/* Bottom CTA — masquée pendant les sous-étapes de filtre (occasion/ton/longueur) */}
       {(step !== 1 || tplSubStep === 'list') && (
-        <View style={styles.bottomBar}>
+        <View style={[styles.bottomBar, { bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
           {step < 3 ? (
             <Button3D
               label={step === 2 && selectedContactIds.size > 0
@@ -680,6 +711,20 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       lineHeight: 22,
     },
     summaryBold: { fontFamily: 'BeVietnamPro_700Bold' },
+    summaryContactList: { marginLeft: Spacing[5], gap: 2 },
+    summaryContactRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingVertical: 4,
+    },
+    summaryContactName: {
+      fontFamily: 'BeVietnamPro_500Medium',
+      fontSize: Typography.sm,
+      color: C.primary,
+      flex: 1,
+    },
+    summaryContactChevron: { fontSize: 16, color: C.primary },
 
     // ── Bottom bar
     bottomBar: {

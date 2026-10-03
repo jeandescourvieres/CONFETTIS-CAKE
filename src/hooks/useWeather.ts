@@ -41,6 +41,7 @@ export function useWeather() {
   const { t, i18n } = useTranslation();
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [permissionDenied, setPermissionDenied] = useState(false);
   const weatherRef = useRef<WeatherData | null>(null);
   useEffect(() => { weatherRef.current = weather; }, [weather]);
 
@@ -61,10 +62,11 @@ export function useWeather() {
         }
         if (status !== 'granted') {
           deniedOnce = true;
-          if (!cancelled) setLoading(false);
+          if (!cancelled) { setLoading(false); setPermissionDenied(true); }
           return;
         }
         if (cancelled) return;
+        setPermissionDenied(false);
 
         const loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low });
         if (cancelled) return;
@@ -160,5 +162,5 @@ export function useWeather() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i18n.language]);
 
-  return { weather, loading };
+  return { weather, loading, permissionDenied };
 }
