@@ -409,9 +409,21 @@ export default function HomeScreen() {
   const { reset, setContact, setOccasion } = useCreateStore();
   const scrollRef = useRef<ScrollView>(null);
   const scrollYRef = useRef(0);
+  const startCardRef = useRef<View>(null);
+  const pendingStartScroll = useRef(false);
   useTabScrollToTop('index', () => scrollRef.current?.scrollTo({ y: 0, animated: false }));
   useFocusEffect(useCallback(() => {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
+    if (pendingStartScroll.current) {
+      pendingStartScroll.current = false;
+      setTimeout(() => {
+        try {
+          startCardRef.current?.measureLayout(scrollRef.current as any, (_x: number, y: number) => {
+            scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: false });
+          }, () => {});
+        } catch { /* silent */ }
+      }, 150);
+    }
     // Réinitialise tous les accordéons à chaque retour sur la home
     setBriefsOpen(false);
     setWeatherOpen(false);
@@ -904,10 +916,10 @@ export default function HomeScreen() {
             </TouchableOpacity>
 
             {/* Pavé démarrage — 3 étapes */}
-            <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFFFFF', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 3, borderColor: Colors.primary, gap: 4 }}>
+            <View ref={startCardRef} collapsable={false} style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFFFFF', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 3, borderColor: Colors.primary, gap: 4 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.primary, textAlign: 'center', marginBottom: 6 }}>{t('home.startCardTitle')}</Text>
               {([
-                { n: 1, color: '#7C3AED', title: t('home.step1Title'), intro: t('home.step1Intro'), onPress: () => router.push('/(app)/profile-intro' as never) },
+                { n: 1, color: '#7C3AED', title: t('home.step1Title'), intro: t('home.step1Intro'), onPress: () => { pendingStartScroll.current = true; router.push('/(app)/profile-intro' as never); } },
                 { n: 2, color: '#0891B2', title: t('home.step2Title'), intro: t('home.step2Intro'), onPress: () => router.push('/(app)/contacts' as never) },
                 { n: 3, color: '#CC3377', title: t('home.step3Title'), intro: t('home.step3Intro'), onPress: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
               ]).map((st, i) => (
