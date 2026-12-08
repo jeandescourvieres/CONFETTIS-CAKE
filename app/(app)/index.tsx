@@ -476,6 +476,8 @@ export default function HomeScreen() {
   const [dictonOpen, setDictonOpen] = useState(false);
   const [animalCardOpen, setAnimalCardOpen] = useState(false);
   const [childCardOpen, setChildCardOpen] = useState(false);
+  const [modesFreeOpen, setModesFreeOpen] = useState(true);
+  const [modesFullOpen, setModesFullOpen] = useState(false);
   const [morseCardOpen, setMorseCardOpen] = useState(false);
   const [barometerCardOpenFull, setBarometerCardOpenFull] = useState(false);
   const toggleBarometerCardFull = () => {
@@ -964,109 +966,51 @@ export default function HomeScreen() {
               </TouchableOpacity>
             </View>
 
-            {/* Carte animaux */}
-            <View style={{ borderRadius: Radii.xl, backgroundColor: '#064E3B', padding: Spacing[4], gap: 8, marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047' }}>
-              <View style={{ alignSelf: 'flex-start', backgroundColor: '#6EE7B7', borderRadius: Radii.full, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#064E3B' }}>{t('home.animalNewBadge')}</Text>
-              </View>
-              <TouchableOpacity onPress={() => setAnimalCardOpen(v => !v)} activeOpacity={0.85}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', flex: 1 }}>{t('home.animalCardTitle')}</Text>
-                  <Text style={{ color: '#6EE7B7', fontSize: 18, fontWeight: '700' }}>{animalCardOpen ? '▲' : '▼'}</Text>
-                </View>
-              </TouchableOpacity>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>{t('home.animalCardIntro')}</Text>
-              {animalCardOpen && (
-                <View style={{ gap: 8, marginTop: 4 }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>{t('home.animalCardBody')}</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#6EE7B7' }}>{t('home.animalCardCta')}</Text>
-                </View>
-              )}
-            </View>
-
-            {/* Carte enfants */}
-            <View style={{ borderRadius: Radii.xl, backgroundColor: '#7C2D12', padding: Spacing[4], gap: 8, marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047' }}>
-              <View style={{ alignSelf: 'flex-start', backgroundColor: '#FDBA74', borderRadius: Radii.full, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#7C2D12' }}>{t('home.childNewBadge')}</Text>
-              </View>
-              <TouchableOpacity onPress={() => setChildCardOpen(v => !v)} activeOpacity={0.85}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', flex: 1 }}>{t('home.childCardTitle')}</Text>
-                  <Text style={{ color: '#FDBA74', fontSize: 18, fontWeight: '700' }}>{childCardOpen ? '▲' : '▼'}</Text>
-                </View>
-              </TouchableOpacity>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>{t('home.childCardIntro')}</Text>
-              {childCardOpen && (
-                <View style={{ gap: 8, marginTop: 4 }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>{t('home.childCardBody')}</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#FDBA74' }}>{t('home.childCardCta')}</Text>
-                </View>
-              )}
-            </View>
-
-            {/* Carte photo IA (essai) */}
-            <TouchableOpacity
-              style={{ borderRadius: Radii.xl, backgroundColor: '#4C1D95', padding: Spacing[4], marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047', gap: 6 }}
-              onPress={() => router.push('/(app)/photo-card' as never)}
-              activeOpacity={0.85}
-            >
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FDE047' }}>{'🌟 Carte photo IA (essai)'}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>{'Mets ta photo dans une scène folle : tu deviens la star de la carte !'}</Text>
-            </TouchableOpacity>
-
-            {/* Carte morse */}
-            <View style={{ borderRadius: Radii.xl, backgroundColor: '#1E1B4B', padding: Spacing[4], gap: 4, marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#F472B6' }}>
-              <View style={{ alignSelf: 'flex-start', backgroundColor: '#A5B4FC', borderRadius: Radii.full, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#1E1B4B' }}>{t('home.morseBadge')}</Text>
-              </View>
-              <TouchableOpacity onPress={() => setMorseCardOpen(v => !v)} activeOpacity={0.85}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', flex: 1 }}>{t('home.morseCardTitle')}</Text>
-                  <Text style={{ color: '#A5B4FC', fontSize: 18, fontWeight: '700' }}>{morseCardOpen ? '▲' : '▼'}</Text>
-                </View>
-              </TouchableOpacity>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 18, color: '#E0E7FF', letterSpacing: 4, textAlign: 'center' }}>{'... . -.-. .-. . -'}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: 'rgba(165,180,252,0.7)', textAlign: 'center', fontStyle: 'italic' }}>{t('home.morseSubtitle')}</Text>
-              {morseCardOpen && (
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.75)', lineHeight: 20, marginTop: 4 }}>{t('home.morseCardBody')}</Text>
-              )}
-            </View>
-
-            {/* Carte Non-Anniversaire */}
-            <TouchableOpacity
-              style={{ borderRadius: Radii.xl, backgroundColor: '#DB2777', padding: Spacing[4], marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047', gap: 6 }}
-              onPress={() => router.push('/(app)/unbirthday' as never)}
-              activeOpacity={0.85}
-            >
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FDE047' }}>{t('home.unbirthdaySubtitle')}</Text>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff' }}>{t('home.unbirthdayCardBody')}</Text>
-            </TouchableOpacity>
-
-            {/* Autres modes d'envoi */}
+            {/* Modes d'envoi — 2 pavés repliables */}
             {([
-              { emoji: '😎', bg: '#7C3AED', titleKey: 'create.guideYouthMode',    subKey: 'create.guideYouthSub',    btnKey: 'create.guideYouthModeBtn',    route: '/(app)/mode-jeune', params: {} },
-              { emoji: '✏️', bg: '#D97706', titleKey: 'create.guideManualMode',   subKey: 'create.guideManualSub',   btnKey: 'create.guideManualBtn',       route: '/(app)/create', params: { fromGuide: '1' } },
-              { emoji: '📋', bg: '#CC3377', titleKey: 'create.guideTemplateMode', subKey: 'create.guideTemplateSub', btnKey: 'create.guideTemplateModeBtn', route: '/(app)/create', params: { fromGuide: '1' } },
-              { emoji: '🎙️', bg: '#EA580C', titleKey: 'create.guideVoiceMode',    subKey: 'create.guideVoiceSub',    btnKey: 'home.step3Btn',               route: '/(app)/create', params: { fromGuide: '1' } },
-              { emoji: '🎊', bg: '#0891B2', titleKey: 'create.guideFestiveMode',  subKey: 'create.guideFestiveSub',  btnKey: 'create.guideFestiveBtn',      route: '/(app)/cards/', params: {} },
-            ] as const).map((m) => {
-              const title = t(m.titleKey).replace(/\s*:\s*$/, '').replace(/\n/g, ' ');
-              const sub = t(m.subKey).replace(/^./, (c: string) => c.toUpperCase());
-              return (
-                <TouchableOpacity
-                  key={m.titleKey}
-                  style={{ borderRadius: Radii.xl, backgroundColor: m.bg, padding: Spacing[4], marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047', gap: 6 }}
-                  onPress={() => router.push({ pathname: m.route, params: m.params } as never)}
-                  activeOpacity={0.85}
-                >
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff' }}>{m.emoji} {title}</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.92)', lineHeight: 20 }}>{sub}</Text>
-                  <View style={{ alignSelf: 'flex-start', backgroundColor: '#FDE047', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 16, marginTop: 4 }}>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147' }}>{t(m.btnKey)}</Text>
+              { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', full: false, tiles: [
+                { emoji: '✏️', label: t('home.tileManual'),   go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
+                { emoji: '📋', label: t('home.tileTemplate'), go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
+                { emoji: '😎', label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
+              ] },
+              { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), full: true, tiles: [
+                { emoji: '🐾', label: t('home.tileAnimal'),     go: () => setAnimalInfoVisible(true) },
+                { emoji: '🧒', label: t('home.tileChild'),      go: () => router.push('/(app)/create' as never) },
+                { emoji: '🎙️', label: t('home.tileVoice'),      go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
+                { emoji: '🎊', label: t('home.tileFestive'),    go: () => router.push('/(app)/cards/' as never) },
+                { emoji: '📸', label: t('home.tilePhoto'),      go: () => router.push('/(app)/photo-card' as never) },
+                { emoji: '🔐', label: t('home.tileMorse'),      go: () => router.push('/(app)/cards/' as never) },
+                { emoji: '🎈', label: t('home.tileUnbirthday'), go: () => router.push('/(app)/unbirthday' as never) },
+              ] },
+            ]).map((g) => (
+              <View key={g.key} style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
+                <TouchableOpacity onPress={g.toggle} activeOpacity={0.85}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: g.color, flex: 1 }}>{g.title}</Text>
+                    <Text style={{ color: g.color, fontSize: 18, fontWeight: '700' }}>{g.open ? '▲' : '▼'}</Text>
                   </View>
+                  {!g.open && g.hook ? (
+                    <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#374151', marginTop: 6, lineHeight: 20 }}>{g.hook}</Text>
+                  ) : null}
                 </TouchableOpacity>
-              );
-            })}
+                {g.open && (
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
+                    {g.tiles.map((tile) => (
+                      <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
+                        style={{ width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+                        <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
+                        {g.full && (
+                          <View style={{ backgroundColor: g.color, borderRadius: Radii.full, paddingVertical: 1, paddingHorizontal: 8 }}>
+                            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>{t('home.modesBadge')}</Text>
+                          </View>
+                        )}
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+              </View>
+            ))}
 
             <View style={{ alignSelf: 'center', marginTop: Spacing[4] }}>
               <Button3D label={t('home.goToAdvancedMode')} onPress={toggleHomeMode} color="#7C3AED" shadowColor="#5B21B6" />
