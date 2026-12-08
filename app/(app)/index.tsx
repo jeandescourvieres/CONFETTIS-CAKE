@@ -463,6 +463,7 @@ export default function HomeScreen() {
   const [weatherOpen, setWeatherOpen] = useState(false);
   const [dictonOpen, setDictonOpen] = useState(false);
   const [animalCardOpen, setAnimalCardOpen] = useState(false);
+  const [childCardOpen, setChildCardOpen] = useState(false);
   const [morseCardOpen, setMorseCardOpen] = useState(false);
   const [barometerCardOpenFull, setBarometerCardOpenFull] = useState(false);
   const toggleBarometerCardFull = () => {
@@ -997,6 +998,26 @@ export default function HomeScreen() {
                 <View style={{ gap: 8, marginTop: 4 }}>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>{t('home.animalCardBody')}</Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#6EE7B7' }}>{t('home.animalCardCta')}</Text>
+                </View>
+              )}
+            </View>
+
+            {/* Carte enfants */}
+            <View style={{ borderRadius: Radii.xl, backgroundColor: '#7C2D12', padding: Spacing[4], gap: 8, marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047' }}>
+              <View style={{ alignSelf: 'flex-start', backgroundColor: '#FDBA74', borderRadius: Radii.full, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 }}>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#7C2D12' }}>{t('home.childNewBadge')}</Text>
+              </View>
+              <TouchableOpacity onPress={() => setChildCardOpen(v => !v)} activeOpacity={0.85}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', flex: 1 }}>{t('home.childCardTitle')}</Text>
+                  <Text style={{ color: '#FDBA74', fontSize: 18, fontWeight: '700' }}>{childCardOpen ? '▲' : '▼'}</Text>
+                </View>
+              </TouchableOpacity>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>{t('home.childCardIntro')}</Text>
+              {childCardOpen && (
+                <View style={{ gap: 8, marginTop: 4 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>{t('home.childCardBody')}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#FDBA74' }}>{t('home.childCardCta')}</Text>
                 </View>
               )}
             </View>

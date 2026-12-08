@@ -38,6 +38,7 @@ import type { PersonalityTag, PetPersonalityTag, DogPersonalityTag, CatPersonali
 import { BIRTHDAY_GROUPS, BIRTHDAY_CATEGORY_META, type BirthdayCategory } from '../../../src/constants/birthdayMessages';
 import { YOUTH_GRADUATION_LIBRARY, YOUTH_FIRSTJOB_LIBRARY } from '../../../src/constants/youthMessages';
 import { extractFirstName } from '../../../src/utils/nameHelpers';
+import { confirmIsParent } from '../../../src/utils/childParentConsent';
 import { FROM_CHILD_BIRTHDAY, FROM_CHILD_NAMEDAY } from '../../../src/constants/fromChildMessages';
 import { FROM_CHILD_OTHER_BIRTHDAY, FROM_CHILD_OTHER_NAMEDAY } from '../../../src/constants/fromChildOtherMessages';
 import { pickByAge, FROM_CHILD_BIRTHDAY_BY_AGE, FROM_CHILD_NAMEDAY_BY_AGE, FROM_CHILD_OTHER_BIRTHDAY_BY_AGE, FROM_CHILD_OTHER_NAMEDAY_BY_AGE } from '../../../src/constants/fromChildByAge';
@@ -542,7 +543,8 @@ export default function CreateScreen() {
     return contacts.filter((c) => c.relation === 'child_of' && (c as any).child_parent_contact_id === effectiveContactId);
   }, [contacts, effectiveContactId]);
   const childToOther  = childToOtherParam === '1';
-  const goChildMessage = (mode: 'to_parent' | 'to_other', ch: typeof contactChildren[number]) => {
+  const goChildMessage = async (mode: 'to_parent' | 'to_other', ch: typeof contactChildren[number]) => {
+    if (!(await confirmIsParent(ch.id, extractFirstName(ch.name)))) return;
     const b = ch.birthday && !ch.birthday.startsWith('0000-') ? new Date(ch.birthday) : null;
     let age: number | null = null;
     if (b) {

@@ -47,6 +47,7 @@ import { getZodiacSign, getZodiacCompatibility, getChineseZodiac } from '../../.
 import { calcNumerology, calcLifePath, getNumerologyProfile } from '../../../src/utils/numerology';
 import { extractFirstName, extractLastName } from '../../../src/utils/nameHelpers';
 import { feminizePetSpeech, petSexLabels } from '../../../src/utils/petGrammar';
+import { confirmIsParent } from '../../../src/utils/childParentConsent';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { supabase } from '../../../src/services/supabase';
 import type { Relation } from '../../../src/types/models';
@@ -1523,7 +1524,7 @@ export default function ContactDetailScreen() {
                           {/* → maman/papa (contact courant) */}
                           <TouchableOpacity
                             style={{ backgroundColor: '#FDF4FF', borderRadius: 10, borderWidth: 1.5, borderColor: '#9333EA40', padding: 10, flexDirection: 'row', alignItems: 'center', gap: 8 }}
-                            onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: contact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never)}
+                            onPress={async () => { if (await confirmIsParent(child.id, extractFirstName(child.name))) router.push({ pathname: '/(app)/create', params: { contactId: contact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never); }}
                             activeOpacity={0.85}
                           >
                             <Text style={{ fontSize: 18 }}>💌</Text>
@@ -1541,7 +1542,7 @@ export default function ContactDetailScreen() {
                           {partnerContact && (
                             <TouchableOpacity
                               style={{ backgroundColor: '#FFF7ED', borderRadius: 10, borderWidth: 1.5, borderColor: '#D9770640', padding: 10, flexDirection: 'row', alignItems: 'center', gap: 8 }}
-                              onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: partnerContact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never)}
+                              onPress={async () => { if (await confirmIsParent(child.id, extractFirstName(child.name))) router.push({ pathname: '/(app)/create', params: { contactId: partnerContact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never); }}
                               activeOpacity={0.85}
                             >
                               <Text style={{ fontSize: 18 }}>💌</Text>
