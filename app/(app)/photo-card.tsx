@@ -39,7 +39,7 @@ export default function PhotoCardScreen() {
       Alert.alert('Un instant', "Coche d'abord la case de consentement ci-dessus.");
       return;
     }
-    const options: ImagePicker.ImagePickerOptions = { allowsEditing: true, aspect: [3, 4], quality: 0.6, base64: true };
+    const options: ImagePicker.ImagePickerOptions = { allowsEditing: false, quality: 0.4, base64: true };
     if (source === 'camera') {
       const { status } = await ImagePicker.requestCameraPermissionsAsync();
       if (status !== 'granted') {
@@ -152,17 +152,17 @@ export default function PhotoCardScreen() {
 
             <Text style={s.step}>2. Ajoute une photo</Text>
             <View style={{ gap: 10 }}>
-              <TouchableOpacity style={[s.primaryBtn, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('camera')} activeOpacity={0.85}>
-                <Text style={s.primaryBtnText}>📷 Prendre une photo maintenant</Text>
+              <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#7C3AED' }, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('camera')} activeOpacity={0.85}>
+                <Text style={s.bigBtnText}>📷 Prendre une photo maintenant</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={[s.secondaryBtn, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('gallery')} activeOpacity={0.85}>
-                <Text style={s.secondaryBtnText}>🖼️ Choisir dans ma galerie</Text>
+              <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#0891B2' }, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('gallery')} activeOpacity={0.85}>
+                <Text style={s.bigBtnText}>🖼️ Choisir dans ma galerie</Text>
               </TouchableOpacity>
             </View>
             {photoUri && (
               <View style={{ alignItems: 'center', gap: 6 }}>
                 <Image source={{ uri: photoUri }} style={s.pickedPhoto} resizeMode='cover' />
-                <Text style={s.hint}>Photo choisie ✅</Text>
+                <Text style={[s.hint, { fontFamily: 'BeVietnamPro_700Bold', color: '#16A34A' }]}>Photo prête ✅ Passe à l'étape 3 ci-dessous</Text>
               </View>
             )}
 
@@ -189,12 +189,12 @@ export default function PhotoCardScreen() {
             />
 
             <TouchableOpacity
-              style={[s.primaryBtn, (!photoB64 || !consent) && { opacity: 0.4 }]}
+              style={[s.bigBtn, { backgroundColor: '#16A34A' }, (!photoB64 || !consent) && { opacity: 0.4 }]}
               onPress={generate}
               disabled={!photoB64 || !consent}
               activeOpacity={0.85}
             >
-              <Text style={s.primaryBtnText}>✨ Créer ma carte</Text>
+              <Text style={s.bigBtnText}>✨ Créer ma carte</Text>
             </TouchableOpacity>
           </>
         )}
@@ -230,6 +230,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     chipActive: { backgroundColor: C.primary },
     chipText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: C.primary },
     input: { borderWidth: 1, borderColor: C.outlineVariant, borderRadius: Radii.lg, paddingHorizontal: 14, paddingVertical: 10, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: C.onSurface },
+    bigBtn: { borderRadius: Radii.xl, paddingVertical: 22, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#FDE047', minHeight: 70 },
+    bigBtnText: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', textAlign: 'center' },
     primaryBtn: { backgroundColor: C.primary, borderRadius: Radii.full, paddingVertical: 14, alignItems: 'center' },
     primaryBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' },
     secondaryBtn: { borderRadius: Radii.full, paddingVertical: 12, alignItems: 'center', borderWidth: 1.5, borderColor: C.primary },
