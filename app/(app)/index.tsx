@@ -921,7 +921,7 @@ export default function HomeScreen() {
               {([
                 { n: 1, color: '#7C3AED', title: t('home.step1Title'), intro: t('home.step1Intro'), onPress: () => { pendingStartScroll.current = true; router.push('/(app)/profile-intro' as never); } },
                 { n: 2, color: '#0891B2', title: t('home.step2Title'), intro: t('home.step2Intro'), onPress: () => { pendingStartScroll.current = true; router.push('/(app)/contacts' as never); } },
-                { n: 3, color: '#CC3377', title: t('home.step3Title'), intro: t('home.step3Intro'), onPress: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
+                { n: 3, color: '#CC3377', title: t('home.step3Title'), intro: t('home.step3Intro'), onPress: () => { pendingStartScroll.current = true; router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never); } },
               ]).map((st, i) => (
                 <TouchableOpacity
                   key={st.n}
