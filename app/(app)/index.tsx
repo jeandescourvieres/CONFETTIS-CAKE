@@ -37,6 +37,7 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants
 import { useThemeStore } from '../../src/stores/themeStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTablet } from '../../src/hooks/useTablet';
+import { SantaGreeting, SnowOverlay } from '../../src/components/ui/ChristmasHero';
 import { useWeather } from '../../src/hooks/useWeather';
 import { useVoiceCommandStore } from '../../src/stores/voiceCommandStore';
 import type { UpcomingEvent } from '../../src/types/models';
@@ -655,6 +656,7 @@ export default function HomeScreen() {
           <>
             {/* ── Hero ── */}
             <LinearGradient colors={appTheme.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+              <SnowOverlay />
               <ConfettiBar />
               <View style={styles.heroBtnRow}>
                 <TouchableOpacity style={styles.cakeBtn} onPress={() => router.push('/welcome' as never)} activeOpacity={0.75}>
@@ -665,7 +667,7 @@ export default function HomeScreen() {
                 </TouchableOpacity>
               </View>
               <View style={styles.heroContent}>
-                <Text style={styles.heroGreeting}>{greeting}</Text>
+                <SantaGreeting text={greeting} style={styles.heroGreeting} />
                 <TouchableOpacity onPress={() => router.push('/(app)/upcoming-events' as never)} activeOpacity={0.75}>
                   <>
                     <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
@@ -1049,6 +1051,7 @@ export default function HomeScreen() {
           <>
             {/* ── Hero ── */}
             <LinearGradient colors={appTheme.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+              <SnowOverlay />
               <ConfettiBar />
               <View style={styles.heroBtnRow}>
                 <TouchableOpacity style={styles.cakeBtn} onPress={() => router.push('/welcome' as never)} activeOpacity={0.75}>
@@ -1059,7 +1062,7 @@ export default function HomeScreen() {
                 </TouchableOpacity>
               </View>
               <View style={styles.heroContent}>
-                <Text style={styles.heroGreeting}>{greeting}</Text>
+                <SantaGreeting text={greeting} style={styles.heroGreeting} />
                 <TouchableOpacity onPress={() => router.push('/(app)/upcoming-events' as never)} activeOpacity={0.75}>
                   <>
                     <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
@@ -1493,7 +1496,7 @@ export default function HomeScreen() {
           </View>
           <View style={styles.heroContent}>
             <Text style={styles.heroEmojis}>{greetingEmojis}</Text>
-            <Text style={styles.heroGreeting}>{greeting}</Text>
+            <SantaGreeting text={greeting} style={styles.heroGreeting} />
             <TouchableOpacity
               onPress={() => router.push('/(app)/upcoming-events' as never)}
               activeOpacity={0.75}
