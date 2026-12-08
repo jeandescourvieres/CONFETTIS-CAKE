@@ -584,8 +584,6 @@ export default function CreateScreen() {
   const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null } | null>(null);
   const [childOtherSearch, setChildOtherSearch] = useState('');
   const [ttsMode, setTtsMode] = useState(false);
-  const [modesFreeOpen, setModesFreeOpen] = useState(true);
-  const [modesFullOpen, setModesFullOpen] = useState(true);
   // Si on arrive depuis une fiche contact, on va directement au formulaire
   const [step, setStep] = useState<'choose' | 'pick' | 'form' | 'ai-guide' | 'template-occasion' | 'template-birthday-category' | 'template-birthday-subgroup' | 'template-birthday-messages' | 'template-fete-subgroup' | 'template-fete-messages' | 'template-support-subtype' | 'template-list' | 'template-from-child'>(
     () => toTemplates ? 'template-occasion' : contactIdParam ? 'form' : 'choose'
@@ -2856,52 +2854,35 @@ export default function CreateScreen() {
         {/* ── Sélection du mode ──────────────────────────────────────────── */}
         <SectionLabel text={firstNameInput ? `Comment veux-tu écrire à ${firstNameInput} ?` : 'Comment veux-tu envoyer ton message ?'} large />
 
-        {/* Modes d'écriture — 2 pavés repliables (gratuit / mode complet), comme sur l'accueil */}
-        {([
-          { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', full: false, tiles: [
-            { emoji: '✏️', label: t('home.tileManual'), disabled: !firstNameInput.trim() || isCreatingManual, go: handleWriteManually },
-            { emoji: '📋', label: t('home.tileTemplate'), disabled: false, go: () => { setBirthdayCategory(null); setBirthdaySubGroupId(null); setStep(childFromName ? 'template-from-child' : 'template-occasion'); } },
-            ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 && (occasion === 'birthday' || occasion === 'nameday') ? [
-              { emoji: '😎', label: t('home.tileYouth'), disabled: false, go: () => router.push({ pathname: '/(app)/youth-message-library', params: { contactId: effectiveContactId ?? '', contactName: firstNameInput, occasion: occasion ?? 'birthday', contactAge: ageInput } } as never) },
-            ] : []),
-          ] },
-          { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), full: true, tiles: [
-            { emoji: '✨', label: t('home.tileAi'), disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
-            { emoji: '🎙️', label: t('home.tileVoice'), disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
-            { emoji: '🎊', label: t('home.tileFestive'), disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never) },
-            { emoji: '📸', label: t('home.tilePhoto'), disabled: false, go: () => router.push('/(app)/photo-card' as never) },
-            { emoji: '🔐', label: t('home.tileMorse'), disabled: false, go: () => router.push('/(app)/cards/' as never) },
-            { emoji: '🎈', label: t('home.tileUnbirthday'), disabled: false, go: () => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) },
-          ] },
-        ]).map((g) => (
-          <View key={g.key} style={{ marginTop: 12, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
-            <TouchableOpacity onPress={g.toggle} activeOpacity={0.85}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: g.color, flex: 1 }}>{g.title}</Text>
-                <Text style={{ color: g.color, fontSize: 18, fontWeight: '700' }}>{g.open ? '▲' : '▼'}</Text>
-              </View>
-              {!g.open && g.hook ? (
-                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#374151', marginTop: 6, lineHeight: 20 }}>{g.hook}</Text>
-              ) : null}
-            </TouchableOpacity>
-            {g.open && (
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
-                {g.tiles.map((tile) => (
-                  <TouchableOpacity key={tile.label} onPress={tile.go} disabled={tile.disabled} activeOpacity={0.85}
-                    style={{ width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4, opacity: tile.disabled ? 0.5 : 1 }}>
-                    <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
-                    {g.full && (
-                      <View style={{ backgroundColor: g.color, borderRadius: Radii.full, paddingVertical: 1, paddingHorizontal: 8 }}>
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>{t('home.modesBadge')}</Text>
-                      </View>
-                    )}
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
+        {/* Tous les modes d'écriture dans un seul ensemble (les modes complets portent un badge) */}
+        <View style={{ marginTop: 12, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[3] }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
+            {([
+              { emoji: '✏️', label: t('home.tileManual'), full: false, disabled: !firstNameInput.trim() || isCreatingManual, go: handleWriteManually },
+              { emoji: '📋', label: t('home.tileTemplate'), full: false, disabled: false, go: () => { setBirthdayCategory(null); setBirthdaySubGroupId(null); setStep(childFromName ? 'template-from-child' : 'template-occasion'); } },
+              ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 && (occasion === 'birthday' || occasion === 'nameday') ? [
+                { emoji: '😎', label: t('home.tileYouth'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/youth-message-library', params: { contactId: effectiveContactId ?? '', contactName: firstNameInput, occasion: occasion ?? 'birthday', contactAge: ageInput } } as never) },
+              ] : []),
+              { emoji: '✨', label: t('home.tileAi'), full: true, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
+              { emoji: '🎙️', label: t('home.tileVoice'), full: true, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
+              { emoji: '🎊', label: t('home.tileFestive'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never) },
+              { emoji: '📸', label: t('home.tilePhoto'), full: true, disabled: false, go: () => router.push('/(app)/photo-card' as never) },
+              { emoji: '🔐', label: t('home.tileMorse'), full: true, disabled: false, go: () => router.push('/(app)/cards/' as never) },
+              { emoji: '🎈', label: t('home.tileUnbirthday'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) },
+            ]).map((tile) => (
+              <TouchableOpacity key={tile.label} onPress={tile.go} disabled={tile.disabled} activeOpacity={0.85}
+                style={{ width: '48%', minHeight: 84, backgroundColor: tile.full ? '#7C3AED18' : '#05966918', borderRadius: Radii.lg, borderWidth: 2, borderColor: tile.full ? '#7C3AED' : '#059669', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4, opacity: tile.disabled ? 0.5 : 1 }}>
+                <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
+                {tile.full && (
+                  <View style={{ backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 1, paddingHorizontal: 8 }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>{t('home.modesBadge')}</Text>
+                  </View>
+                )}
+              </TouchableOpacity>
+            ))}
           </View>
-        ))}
+        </View>
 
         {/* ── Option animaux — après les modes, séparée clairement ── */}
         {myPets.length > 0 && contactId && relation !== 'pet' && (
