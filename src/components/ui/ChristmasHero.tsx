@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Svg, { Path, Rect, Circle } from 'react-native-svg';
 import { View, Text, Animated, Easing, StyleSheet, type TextStyle, type StyleProp } from 'react-native';
 
 // Saison de Noël : du 1er décembre au 5 janvier inclus
@@ -7,13 +8,22 @@ export function isChristmasSeason(d: Date = new Date()): boolean {
   return m === 11 || (m === 0 && d.getDate() <= 5);
 }
 
-// ── Bonnet de Noël dessiné en Views ───────────────────────────
+// ── Bonnet de Noël (SVG) : corps rouge qui retombe, pompon, bord duveteux ──
 function SantaHat() {
   return (
-    <View style={{ width: 40, height: 34, transform: [{ rotate: '-16deg' }] }}>
-      <View style={{ position: 'absolute', left: 3, top: 6, width: 0, height: 0, borderLeftWidth: 17, borderRightWidth: 17, borderBottomWidth: 24, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderBottomColor: '#DC2626' }} />
-      <View style={{ position: 'absolute', left: 0, top: 26, width: 40, height: 9, borderRadius: 5, backgroundColor: '#FFFFFF' }} />
-      <View style={{ position: 'absolute', left: 17, top: 0, width: 11, height: 11, borderRadius: 6, backgroundColor: '#FFFFFF' }} />
+    <View style={{ width: 56, height: 42, transform: [{ rotate: '-14deg' }] }}>
+      <Svg width={56} height={42} viewBox="0 0 56 42">
+        <Path d="M8 28 C7 12 20 3 33 6 C42 8 48 15 50 24 C46 19 41 18 40 28 Z" fill="#DC2626" />
+        <Path d="M14 26 C14 15 22 9 31 10 C24 13 20 19 20 27 Z" fill="#EF4444" />
+        <Path d="M36 12 C41 14 44 18 46 22" stroke="#B91C1C" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+        <Rect x={2} y={26} width={42} height={12} rx={6} fill="#FFFFFF" stroke="#E5E7EB" strokeWidth={1} />
+        <Circle cx={8} cy={37} r={3.5} fill="#FFFFFF" />
+        <Circle cx={20} cy={38.5} r={3.5} fill="#FFFFFF" />
+        <Circle cx={32} cy={38.5} r={3.5} fill="#FFFFFF" />
+        <Circle cx={41} cy={36} r={3.2} fill="#FFFFFF" />
+        <Circle cx={50} cy={26} r={6.5} fill="#FFFFFF" stroke="#E5E7EB" strokeWidth={1} />
+        <Circle cx={48} cy={24} r={2} fill="#F3F4F6" />
+      </Svg>
     </View>
   );
 }
@@ -23,8 +33,8 @@ export function SantaGreeting({ text, style }: { text: string; style: StyleProp<
   const season = isChristmasSeason();
   const fs = (StyleSheet.flatten(style)?.fontSize as number) ?? 40;
   const [x, setX] = useState<number | null>(null);
-  const hatLeft = (x ?? 0) + fs * 0.36 - 20;
-  const hatTop = fs * 0.2 - 30;
+  const hatLeft = (x ?? 0) + fs * 0.34 - 24;
+  const hatTop = fs * 0.2 - 34;
   if (!season) return <Text style={style}>{text}</Text>;
   return (
     <View style={{ alignSelf: 'center', alignItems: 'center' }}>
