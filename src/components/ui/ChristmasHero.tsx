@@ -125,17 +125,18 @@ export function useChristmasJingle() {
     (async () => {
       try {
         const today = new Date().toISOString().slice(0, 10);
-        if ((await SecureStore.getItemAsync('xmas_jingle_day')) === today) return;
-        await SecureStore.setItemAsync('xmas_jingle_day', today);
+        if ((await SecureStore.getItemAsync('xmas_jingle_day_v2')) === today) return;
         if (cancelled) return;
+        await Audio.setAudioModeAsync({ playsInSilentModeIOS: true, shouldDuckAndroid: true });
         const res = await Audio.Sound.createAsync(
           require('../../../assets/sounds/jingle-bells.wav'),
           { shouldPlay: true, volume: 0.6 },
         );
         sound = res.sound;
+        await SecureStore.setItemAsync('xmas_jingle_day_v2', today);
         if (cancelled) { await sound.unloadAsync(); return; }
         sound.setOnPlaybackStatusUpdate((st) => { if (st.isLoaded && st.didJustFinish) sound?.unloadAsync(); });
-      } catch {}
+      } catch (e) { console.warn('[jingle]', e); }
     })();
     return () => { cancelled = true; sound?.unloadAsync().catch(() => {}); };
   }, []);
