@@ -1244,6 +1244,16 @@ const en = {
     musicFailed: '⚠️',
   },
 
+  profileIntro: {
+    title: 'Your profile, in 1 minute 👤',
+    intro: 'Your profile personalises all your messages: the AI signs in your name and adapts the tone. You can complete it later, but the more complete it is, the more your messages sound like you.',
+    whatTitle: 'What you will fill in',
+    w1: '🙋 Your title, first name and last name — to sign your messages.',
+    w2: '🎂 Your birth date — for your sign, your festive horoscope and your reminders.',
+    w3: '👨‍👩‍👧 Your family (partner, children, pets) — for more accurate messages.',
+    w4: '✍️ Your signature — added at the end of your messages.',
+    cta: 'Complete my profile ›',
+  },
   profile: {
     free: '✦ Free',
     premium: '⭐ Premium',

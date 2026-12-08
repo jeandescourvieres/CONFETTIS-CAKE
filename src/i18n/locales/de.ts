@@ -1244,6 +1244,16 @@ const de = {
     musicFailed: '⚠️',
   },
 
+  profileIntro: {
+    title: 'Dein Profil in 1 Minute 👤',
+    intro: 'Dein Profil personalisiert alle deine Nachrichten: Die KI unterschreibt in deinem Namen und passt den Ton an. Du kannst es später ergänzen, aber je vollständiger es ist, desto mehr klingen deine Nachrichten nach dir.',
+    whatTitle: 'Was du eingibst',
+    w1: '🙋 Anrede, Vorname und Nachname — um deine Nachrichten zu unterschreiben.',
+    w2: '🎂 Dein Geburtsdatum — für dein Sternzeichen, dein festliches Horoskop und deine Erinnerungen.',
+    w3: '👨‍👩‍👧 Deine Familie (Partner, Kinder, Haustiere) — für passendere Nachrichten.',
+    w4: '✍️ Deine Signatur — am Ende deiner Nachrichten eingefügt.',
+    cta: 'Mein Profil vervollständigen ›',
+  },
   profile: {
     free: '✦ Kostenlos',
     premium: '⭐ Premium',

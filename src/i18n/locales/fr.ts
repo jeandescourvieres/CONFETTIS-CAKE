@@ -1168,6 +1168,16 @@ const fr = {
     musicFailed: '⚠️',
   },
 
+  profileIntro: {
+    title: 'Ton profil, en 1 minute 👤',
+    intro: 'Ton profil sert à personnaliser tous tes messages : l\'IA signe en ton nom et adapte le ton. Tu pourras le compléter plus tard, mais plus il est complet, plus tes messages te ressemblent.',
+    whatTitle: 'Ce que tu vas renseigner',
+    w1: '🙋 Ta civilité, ton prénom et ton nom — pour signer tes messages.',
+    w2: '🎂 Ta date de naissance — pour ton signe, ton horoscope festif et tes rappels.',
+    w3: '👨‍👩‍👧 Ta famille (partenaire, enfants, animaux) — pour des messages plus justes.',
+    w4: '✍️ Ta signature — ajoutée à la fin de tes messages.',
+    cta: 'Compléter mon profil ›',
+  },
   profile: {
     free: '✦ Gratuit',
     premium: '⭐ Premium',

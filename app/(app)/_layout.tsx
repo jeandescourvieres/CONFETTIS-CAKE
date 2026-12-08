@@ -221,6 +221,7 @@ export default function AppLayout() {
         <Tabs.Screen name="animaux/new"             options={{ href: null }} />
         <Tabs.Screen name="animal-message"         options={{ href: null }} />
         <Tabs.Screen name="photo-card"             options={{ href: null }} />
+        <Tabs.Screen name="profile-intro"          options={{ href: null }} />
         <Tabs.Screen name="animal-message-library" options={{ href: null }} />
         <Tabs.Screen name="youth-message-library"   options={{ href: null }} />
         <Tabs.Screen name="deteste-message-library" options={{ href: null }} />

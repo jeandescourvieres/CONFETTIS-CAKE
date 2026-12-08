@@ -907,7 +907,7 @@ export default function HomeScreen() {
             <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFFFFF', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 3, borderColor: Colors.primary, gap: 4 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.primary, textAlign: 'center', marginBottom: 6 }}>{t('home.startCardTitle')}</Text>
               {([
-                { n: 1, color: '#7C3AED', title: t('home.step1Title'), intro: t('home.step1Intro'), onPress: () => router.push('/(app)/profile' as never) },
+                { n: 1, color: '#7C3AED', title: t('home.step1Title'), intro: t('home.step1Intro'), onPress: () => router.push('/(app)/profile-intro' as never) },
                 { n: 2, color: '#0891B2', title: t('home.step2Title'), intro: t('home.step2Intro'), onPress: () => router.push('/(app)/contacts' as never) },
                 { n: 3, color: '#CC3377', title: t('home.step3Title'), intro: t('home.step3Intro'), onPress: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
               ]).map((st, i) => (
