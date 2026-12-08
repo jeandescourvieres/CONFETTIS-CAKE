@@ -45,7 +45,7 @@ Deno.serve(async (req: Request) => {
   if (authErr || !userData?.user) return errorResp(401, 'Non authentifié');
   const userId = userData.user.id;
 
-  let body: { image_base64?: string; theme?: string };
+  let body: { image_base64?: string; theme?: string; occasion?: string };
   try {
     body = await req.json();
   } catch {
@@ -53,6 +53,9 @@ Deno.serve(async (req: Request) => {
   }
 
   const { image_base64, theme } = body;
+  const occasionText = body.occasion === 'nameday'
+    ? 'The occasion is a name day: add flowers, ribbons and a cheerful spring-like festive mood, with NO birthday cake and NO candles.'
+    : 'The occasion is a birthday: include festive birthday touches such as balloons, confetti or a cake with candles.';
   if (!image_base64 || !theme) return errorResp(400, 'image_base64 et theme sont requis');
   if (!THEMES[theme]) return errorResp(400, `Thème inconnu : ${theme}`);
 
@@ -81,7 +84,7 @@ Deno.serve(async (req: Request) => {
   if (bytes.length > MAX_IMAGE_BYTES) return errorResp(413, 'Image trop lourde (6 Mo maximum)');
 
   const prompt =
-    `${THEMES[theme]} ` +
+    `${THEMES[theme]} ${occasionText} ` +
     'Keep the face, hair, beard and skin tone clearly recognizable and faithful to the original photo. ' +
     'No text, no letters, no watermark. Vertical portrait composition.';
 
@@ -90,7 +93,7 @@ Deno.serve(async (req: Request) => {
     form.append('model', 'gpt-image-1');
     form.append('prompt', prompt);
     form.append('size', '1024x1536');
-    form.append('quality', 'medium');
+    form.append('quality', 'low');
     form.append('input_fidelity', 'high');
     form.append('image', new Blob([bytes], { type: 'image/jpeg' }), 'photo.jpg');
 

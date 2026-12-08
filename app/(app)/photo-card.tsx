@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, ScrollView, Image,
   ActivityIndicator, TextInput, Share, Alert,
@@ -11,9 +11,14 @@ import { useColors } from '../../src/hooks/useColors';
 import { Typography, Spacing, Radii } from '../../src/constants/theme';
 
 const THEMES = [
-  { value: 'star', emoji: '🌟', label: 'La star', caption: 'Joyeux anniversaire la star !' },
-  { value: 'pirate', emoji: '🏴‍☠️', label: 'Le capitaine', caption: 'Joyeux anniversaire capitaine !' },
+  { value: 'star', emoji: '🌟', label: 'La star', caption: { birthday: 'Joyeux anniversaire la star !', nameday: 'Bonne fête la star !' } },
+  { value: 'pirate', emoji: '🏴‍☠️', label: 'Le capitaine', caption: { birthday: 'Joyeux anniversaire capitaine !', nameday: 'Bonne fête capitaine !' } },
 ];
+const OCCASIONS = [
+  { value: 'birthday', emoji: '🎂', label: 'Anniversaire' },
+  { value: 'nameday', emoji: '🌸', label: 'Fête' },
+] as const;
+type OccasionValue = typeof OCCASIONS[number]['value'];
 
 export default function PhotoCardScreen() {
   const C = useColors();
@@ -23,7 +28,9 @@ export default function PhotoCardScreen() {
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [photoB64, setPhotoB64] = useState<string | null>(null);
   const [theme, setTheme] = useState(THEMES[0]);
-  const [caption, setCaption] = useState(THEMES[0].caption);
+  const [occasion, setOccasion] = useState<OccasionValue>('birthday');
+  const [caption, setCaption] = useState(THEMES[0].caption.birthday);
+  const [elapsed, setElapsed] = useState(0);
   const [loading, setLoading] = useState(false);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
 
@@ -62,7 +69,7 @@ export default function PhotoCardScreen() {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('generate-photo-card', {
-        body: { image_base64: photoB64, theme: theme.value },
+        body: { image_base64: photoB64, theme: theme.value, occasion },
       });
       if (error) {
         let detail = (error as Error).message ?? 'Erreur';
@@ -89,16 +96,24 @@ export default function PhotoCardScreen() {
     await Share.share({ message: `${caption}\n${resultUrl}` });
   };
 
+  useEffect(() => {
+    if (!loading) { setElapsed(0); return; }
+    const id = setInterval(() => setElapsed((e) => e + 1), 1000);
+    return () => clearInterval(id);
+  }, [loading]);
+
   const s = makeStyles(C);
 
   if (loading) {
+    const msg = elapsed < 10 ? "L'IA prépare ta scène…" : elapsed < 25 ? "Elle te met en costume… 🎨" : elapsed < 45 ? 'Dernières retouches… ✨' : "Encore un instant, c'est presque fini ! ⏳";
     return (
       <SafeAreaView style={s.container} edges={['top']}>
         <View style={s.loadingBox}>
           <Text style={s.title}>Création de ta carte…</Text>
           {photoUri && <Image source={{ uri: photoUri }} style={s.loadingPhoto} blurRadius={18} />}
           <ActivityIndicator size="large" color={C.primary} style={{ marginTop: 16 }} />
-          <Text style={s.hint}>Compte entre 15 et 30 secondes ✨</Text>
+          <Text style={[s.hint, { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base }]}>{msg}</Text>
+          <Text style={s.hint}>{`${elapsed} s — compte environ 20 à 40 secondes`}</Text>
         </View>
       </SafeAreaView>
     );
@@ -166,20 +181,34 @@ export default function PhotoCardScreen() {
               </View>
             )}
 
-            <Text style={s.step}>3. Choisis le thème</Text>
+            <Text style={s.step}>3. Pour quelle occasion ?</Text>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              {OCCASIONS.map((o) => (
+                <TouchableOpacity
+                  key={o.value}
+                  style={[s.chip, { flex: 1, alignItems: 'center', paddingVertical: 16 }, occasion === o.value && s.chipActive]}
+                  onPress={() => { setOccasion(o.value); setCaption(theme.caption[o.value]); }}
+                  activeOpacity={0.85}
+                >
+                  <Text style={[s.chipText, { fontSize: Typography.base }, occasion === o.value && { color: '#fff' }]}>{o.emoji} {o.label}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            <Text style={s.step}>4. Choisis le thème</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {THEMES.map((t) => (
                 <TouchableOpacity
                   key={t.value}
                   style={[s.chip, theme.value === t.value && s.chipActive]}
-                  onPress={() => { setTheme(t); setCaption(t.caption); }}
+                  onPress={() => { setTheme(t); setCaption(t.caption[occasion]); }}
                 >
                   <Text style={[s.chipText, theme.value === t.value && { color: '#fff' }]}>{t.emoji} {t.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
 
-            <Text style={s.step}>4. Légende</Text>
+            <Text style={s.step}>5. Légende</Text>
             <TextInput
               value={caption}
               onChangeText={setCaption}
