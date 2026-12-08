@@ -243,6 +243,7 @@ const en = {
     tileTemplate: 'A template',
     tileYouth: 'Youth mode',
     tileAi: "With AI",
+    agendaTitle: "📅 Your agenda",
     tileAnimal: 'Your pet writes',
     tileChild: 'Your child writes',
     tileVoice: 'Voice message',

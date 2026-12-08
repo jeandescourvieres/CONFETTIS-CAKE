@@ -167,6 +167,7 @@ const fr = {
     tileTemplate: 'Un modèle',
     tileYouth: 'Mode jeune',
     tileAi: "Avec l'IA",
+    agendaTitle: "📅 Ton agenda",
     tileAnimal: 'Ton animal écrit',
     tileChild: 'Ton enfant écrit',
     tileVoice: 'Message vocal',

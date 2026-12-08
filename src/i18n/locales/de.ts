@@ -243,6 +243,7 @@ const de = {
     tileTemplate: 'Eine Vorlage',
     tileYouth: 'Jugendmodus',
     tileAi: "Mit KI",
+    agendaTitle: "📅 Dein Kalender",
     tileAnimal: 'Dein Tier schreibt',
     tileChild: 'Dein Kind schreibt',
     tileVoice: 'Sprachnachricht',

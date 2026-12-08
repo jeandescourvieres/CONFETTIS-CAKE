@@ -478,6 +478,7 @@ export default function HomeScreen() {
   const [dictonOpen, setDictonOpen] = useState(false);
   const [animalCardOpen, setAnimalCardOpen] = useState(false);
   const [childCardOpen, setChildCardOpen] = useState(false);
+  const [agendaOpen, setAgendaOpen] = useState(false);
   const [modesFreeOpen, setModesFreeOpen] = useState(true);
   const [modesFullOpen, setModesFullOpen] = useState(false);
   const [morseCardOpen, setMorseCardOpen] = useState(false);
@@ -1272,6 +1273,20 @@ export default function HomeScreen() {
               <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 18, color: '#fff' }}>›</Text>
             </TouchableOpacity>
 
+            {/* ── Pavé repliable « Ton agenda » ── */}
+            <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#2563EB', padding: Spacing[3] }}>
+              <TouchableOpacity onPress={() => setAgendaOpen(v => !v)} activeOpacity={0.85}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#2563EB', flex: 1 }}>{t('home.agendaTitle')}</Text>
+                  {(imminentEvents.length + imminentReminders.length) > 0 && (
+                    <View style={{ backgroundColor: '#2563EB', borderRadius: Radii.full, minWidth: 24, paddingHorizontal: 8, paddingVertical: 2, alignItems: 'center' }}>
+                      <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#fff' }}>{imminentEvents.length + imminentReminders.length}</Text>
+                    </View>
+                  )}
+                  <Text style={{ color: '#2563EB', fontSize: 18, fontWeight: '700' }}>{agendaOpen ? '▲' : '▼'}</Text>
+                </View>
+              </TouchableOpacity>
+              {agendaOpen && (<>
             {/* ── Agenda : Aujourd'hui & Demain ── */}
             <View style={styles.imminentSection}>
               <Text style={styles.imminentTitle}>{t('home.todayAndTomorrow')}</Text>
@@ -1362,6 +1377,8 @@ export default function HomeScreen() {
                   <Text style={styles.eventSummaryChevron}>›</Text>
                 </TouchableOpacity>
               )}
+            </View>
+              </>)}
             </View>
 
             {/* ── Baromètre de relation — carte accordéon spéciale ── */}

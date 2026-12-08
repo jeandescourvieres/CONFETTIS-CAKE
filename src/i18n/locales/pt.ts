@@ -243,6 +243,7 @@ const pt = {
     tileTemplate: 'Um modelo',
     tileYouth: 'Modo jovem',
     tileAi: "Com IA",
+    agendaTitle: "📅 A tua agenda",
     tileAnimal: 'O teu animal escreve',
     tileChild: 'O teu filho escreve',
     tileVoice: 'Mensagem de voz',
