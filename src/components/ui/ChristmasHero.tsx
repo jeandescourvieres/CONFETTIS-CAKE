@@ -12,8 +12,8 @@ export function isChristmasSeason(d: Date = new Date()): boolean {
 // ── Bonnet de Noël (SVG) : corps rouge qui retombe, pompon, bord duveteux ──
 function SantaHat() {
   return (
-    <View style={{ width: 56, height: 42, transform: [{ rotate: '-14deg' }] }}>
-      <Svg width={56} height={42} viewBox="0 0 56 42">
+    <View style={{ width: 42, height: 32, transform: [{ rotate: '-14deg' }] }}>
+      <Svg width={42} height={32} viewBox="0 0 56 42">
         <Path d="M8 28 C7 12 20 3 33 6 C42 8 48 15 50 24 C46 19 41 18 40 28 Z" fill="#DC2626" />
         <Path d="M14 26 C14 15 22 9 31 10 C24 13 20 19 20 27 Z" fill="#EF4444" />
         <Path d="M36 12 C41 14 44 18 46 22" stroke="#B91C1C" strokeWidth={1.6} fill="none" strokeLinecap="round" />
@@ -34,8 +34,8 @@ export function SantaGreeting({ text, style }: { text: string; style: StyleProp<
   const season = isChristmasSeason();
   const fs = (StyleSheet.flatten(style)?.fontSize as number) ?? 40;
   const [x, setX] = useState<number | null>(null);
-  const hatLeft = (x ?? 0) + fs * 0.34 - 24;
-  const hatTop = fs * 0.2 - 34;
+  const hatLeft = (x ?? 0) + fs * 0.34 - 18;
+  const hatTop = fs * 0.2 - 26;
   if (!season) return <Text style={style}>{text}</Text>;
   return (
     <View style={{ alignSelf: 'center', alignItems: 'center' }}>
