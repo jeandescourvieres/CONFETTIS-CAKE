@@ -2861,12 +2861,12 @@ export default function CreateScreen() {
           { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', full: false, tiles: [
             { emoji: '✏️', label: t('home.tileManual'), disabled: !firstNameInput.trim() || isCreatingManual, go: handleWriteManually },
             { emoji: '📋', label: t('home.tileTemplate'), disabled: false, go: () => { setBirthdayCategory(null); setBirthdaySubGroupId(null); setStep(childFromName ? 'template-from-child' : 'template-occasion'); } },
-            { emoji: '✨', label: t('home.tileAi'), disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
             ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 && (occasion === 'birthday' || occasion === 'nameday') ? [
               { emoji: '😎', label: t('home.tileYouth'), disabled: false, go: () => router.push({ pathname: '/(app)/youth-message-library', params: { contactId: effectiveContactId ?? '', contactName: firstNameInput, occasion: occasion ?? 'birthday', contactAge: ageInput } } as never) },
             ] : []),
           ] },
           { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), full: true, tiles: [
+            { emoji: '✨', label: t('home.tileAi'), disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
             { emoji: '🎙️', label: t('home.tileVoice'), disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
             { emoji: '🎊', label: t('home.tileFestive'), disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never) },
             { emoji: '📸', label: t('home.tilePhoto'), disabled: false, go: () => router.push('/(app)/photo-card' as never) },
