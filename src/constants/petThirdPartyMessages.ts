@@ -1,3 +1,4 @@
+import { petSpeciesPhrase } from '../utils/petGrammar';
 // Messages de l'animal vers un tiers (from_to_third)
 // Placeholders :
 //   {prenom}     → prénom du destinataire
@@ -211,31 +212,6 @@ function formatOwnerName(name: string): string {
   const upper = parts.filter(p => p.length > 1 && p === p.toUpperCase());
   const mixed = parts.filter(p => p.length <= 1 || p !== p.toUpperCase());
   return mixed.length && upper.length ? [...mixed, ...upper].join(' ') : name;
-}
-
-const SPECIES_NOUNS: Record<string, { article: string; label: string }> = {
-  chien:         { article: 'le ', label: 'chien' },
-  chat:          { article: 'le ', label: 'chat' },
-  lapin:         { article: 'le ', label: 'lapin' },
-  oiseau:        { article: 'l\'', label: 'oiseau' },
-  cheval:        { article: 'le ', label: 'cheval' },
-  hamster:       { article: 'le ', label: 'hamster' },
-  perroquet:     { article: 'le ', label: 'perroquet' },
-  cochon_d_inde: { article: 'le ', label: 'cochon d\'Inde' },
-  souris:        { article: 'la ', label: 'souris' },
-  poisson:       { article: 'le ', label: 'poisson' },
-  tortue:        { article: 'la ', label: 'tortue' },
-  autre:         { article: 'l\'', label: 'animal' },
-};
-
-export function petSpeciesPhrase(
-  petType: string | null | undefined,
-  breed: string | null | undefined,
-  petGender: string | null | undefined,
-): string {
-  if (breed) return `${petGender === 'female' ? 'la' : 'le'} ${breed}`;
-  const species = SPECIES_NOUNS[petType ?? ''] ?? SPECIES_NOUNS.autre;
-  return `${species.article}${species.label}`;
 }
 
 export function buildPetIdentite(

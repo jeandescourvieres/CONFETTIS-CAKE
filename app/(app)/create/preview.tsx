@@ -51,7 +51,7 @@ import { useColors } from '../../../src/hooks/useColors';
 import { useTablet } from '../../../src/hooks/useTablet';
 import { supabase } from '../../../src/services/supabase';
 import { MANUAL_STARTERS, pickRandom } from '../../../src/constants/manualStarters';
-import { petSpeciesPhrase } from '../../../src/constants/petThirdPartyMessages';
+import { petSpeciesPhrase } from '../../../src/utils/petGrammar';
 import { FESTIVE_IMAGES, FESTIVE_OVERLAY, getFestiveImageUrl, hasFestiveImages, unbirthdaySlugForLang } from '../../../src/utils/festiveImageUrl';
 import { resolveGenderTokens } from '../../../src/utils/genderTokens';
 import { useContacts } from '../../../src/hooks/useContacts';

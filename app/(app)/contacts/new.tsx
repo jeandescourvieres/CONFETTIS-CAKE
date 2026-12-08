@@ -20,6 +20,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useCreateContact, useContact, useUpdateContact, useContacts } from '../../../src/hooks/useContacts';
 import { getNameDayForName, getCompoundNameDays, type CompoundNameDay } from '../../../src/utils/namedays';
+import { petSexLabels } from '../../../src/utils/petGrammar';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
@@ -861,8 +862,8 @@ export default function NewContactScreen() {
             </View>
             <View style={{ flexDirection: 'row', gap: 12 }}>
               {([
-                { value: 'male',   label: t('contactNew.male'),   emoji: '🔵' },
-                { value: 'female', label: t('contactNew.female'), emoji: '🟣' },
+                { value: 'male',   label: petSexLabels(petType, { male: t('contactNew.male'), female: t('contactNew.female') }).male,   emoji: '🔵' },
+                { value: 'female', label: petSexLabels(petType, { male: t('contactNew.male'), female: t('contactNew.female') }).female, emoji: '🟣' },
               ] as const).map((g) => (
                 <TouchableOpacity
                   key={g.value}

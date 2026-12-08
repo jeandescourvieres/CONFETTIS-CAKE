@@ -1,3 +1,4 @@
+import { petSexLabels } from '../../../src/utils/petGrammar';
 ﻿import React, { useState, useMemo, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
@@ -251,7 +252,7 @@ export default function NewPetScreen() {
               >
                 <Text style={styles.genderEmoji}>{g.emoji}</Text>
                 <Text style={[styles.genderLabel, active && { color: C.primary, fontFamily: 'BeVietnamPro_700Bold' }]}>
-                  {g.value === 'male' ? t('animauxNew.genderMale') : t('animauxNew.genderFemale')}
+                  {(() => { const l = petSexLabels(species, { male: t('animauxNew.genderMale'), female: t('animauxNew.genderFemale') }); return g.value === 'male' ? l.male : l.female; })()}
                 </Text>
               </TouchableOpacity>
             );

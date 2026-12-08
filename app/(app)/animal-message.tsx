@@ -16,6 +16,7 @@ import { useAuthStore } from '../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { extractFirstName } from '../../src/utils/nameHelpers';
+import { feminizePetSpeech } from '../../src/utils/petGrammar';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -191,12 +192,13 @@ export default function AnimalMessageScreen() {
             .replace(/\bcontente\b/g, 'content')
             .replace(/\bContente\b/g, 'Content');
         }
-        return filled;
+        return feminizePetSpeech(filled, petType, petGender as "male" | "female" | undefined);
       });
     } else if (isFrom) {
       if (!occasion) { setTemplates([]); return; }
       const occ = (occasion === 'birthday' || occasion === 'nameday') ? occasion : undefined;
-      msgs = getPetMessages(petType as PetType, petName, null, fromRecipientName || ownerName || '', occ);
+      msgs = getPetMessages(petType as PetType, petName, null, fromRecipientName || ownerName || '', occ)
+        .map((m) => feminizePetSpeech(m, petType, petGender as "male" | "female" | undefined));
     } else {
       if (!occasion) { setTemplates([]); return; }
       const occ = (occasion === 'birthday' || occasion === 'nameday') ? occasion : undefined;

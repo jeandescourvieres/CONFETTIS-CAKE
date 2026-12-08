@@ -46,6 +46,7 @@ import { NAME_MEANINGS } from '../../../src/utils/nameMeanings';
 import { getZodiacSign, getZodiacCompatibility, getChineseZodiac } from '../../../src/utils/zodiac';
 import { calcNumerology, calcLifePath, getNumerologyProfile } from '../../../src/utils/numerology';
 import { extractFirstName, extractLastName } from '../../../src/utils/nameHelpers';
+import { feminizePetSpeech, petSexLabels } from '../../../src/utils/petGrammar';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { supabase } from '../../../src/services/supabase';
 import type { Relation } from '../../../src/types/models';
@@ -2923,7 +2924,7 @@ export default function ContactDetailScreen() {
                 <Text style={styles.petMsgModalSub}>
                   Choisis un message — {selectedPet.name} l'envoie à {contact.name} 😄
                 </Text>
-                {getPetMessages(selectedPet.pet_type as PetType, selectedPet.name, contact.civilite, contact.name).map((msg, i) => (
+                {getPetMessages(selectedPet.pet_type as PetType, selectedPet.name, contact.civilite, contact.name).map((m) => feminizePetSpeech(m, selectedPet.pet_type, selectedPet.pet_gender)).map((msg, i) => (
                   <TouchableOpacity
                     key={i}
                     style={styles.petMsgCard}
@@ -3155,8 +3156,8 @@ export default function ContactDetailScreen() {
               <Text style={styles.addPetSectionLabel}>Sexe</Text>
               <View style={{ flexDirection: 'row', gap: 10, marginBottom: 4 }}>
                 {([
-                  { value: 'male',   label: '♂ Mâle' },
-                  { value: 'female', label: '♀ Femelle' },
+                  { value: 'male',   label: '♂ ' + petSexLabels(newPetType, { male: 'Mâle', female: 'Femelle' }).male },
+                  { value: 'female', label: '♀ ' + petSexLabels(newPetType, { male: 'Mâle', female: 'Femelle' }).female },
                 ] as const).map((g) => (
                   <TouchableOpacity
                     key={g.value}
