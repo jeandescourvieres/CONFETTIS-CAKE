@@ -1,6 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, Animated, Easing, StyleSheet, type TextStyle, type StyleProp } from 'react-native';
 
+// Saison de Noël : du 1er décembre au 5 janvier inclus
+export function isChristmasSeason(d: Date = new Date()): boolean {
+  const m = d.getMonth();
+  return m === 11 || (m === 0 && d.getDate() <= 5);
+}
+
 // ── Bonnet de Noël dessiné en Views ───────────────────────────
 function SantaHat() {
   return (
@@ -14,10 +20,12 @@ function SantaHat() {
 
 // ── Salutation avec bonnet posé sur la première lettre ────────
 export function SantaGreeting({ text, style }: { text: string; style: StyleProp<TextStyle> }) {
+  const season = isChristmasSeason();
   const fs = (StyleSheet.flatten(style)?.fontSize as number) ?? 40;
   const [x, setX] = useState<number | null>(null);
   const hatLeft = (x ?? 0) + fs * 0.36 - 20;
   const hatTop = fs * 0.2 - 30;
+  if (!season) return <Text style={style}>{text}</Text>;
   return (
     <View style={{ alignSelf: 'center', alignItems: 'center' }}>
       <Text
@@ -39,7 +47,7 @@ export function SantaGreeting({ text, style }: { text: string; style: StyleProp<
 const GLYPHS = ['❄', '✨', '❅', '⭐', '❄', '❆'];
 const COUNT = 14;
 
-export function SnowOverlay() {
+function SnowInner() {
   const [h, setH] = useState(0);
   const flakes = useMemo(
     () => Array.from({ length: COUNT }, (_, i) => ({
@@ -90,4 +98,8 @@ export function SnowOverlay() {
       ))}
     </View>
   );
+}
+
+export function SnowOverlay() {
+  return isChristmasSeason() ? <SnowInner /> : null;
 }
