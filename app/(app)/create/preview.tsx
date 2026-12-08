@@ -51,6 +51,7 @@ import { useColors } from '../../../src/hooks/useColors';
 import { useTablet } from '../../../src/hooks/useTablet';
 import { supabase } from '../../../src/services/supabase';
 import { MANUAL_STARTERS, pickRandom } from '../../../src/constants/manualStarters';
+import { petSpeciesPhrase } from '../../../src/constants/petThirdPartyMessages';
 import { FESTIVE_IMAGES, FESTIVE_OVERLAY, getFestiveImageUrl, hasFestiveImages, unbirthdaySlugForLang } from '../../../src/utils/festiveImageUrl';
 import { resolveGenderTokens } from '../../../src/utils/genderTokens';
 import { useContacts } from '../../../src/hooks/useContacts';
@@ -1571,13 +1572,12 @@ export default function PreviewScreen() {
 
         {/* ── Accroche animal ──────────────────────────── */}
         {!!petDirection && !!petName && (() => {
-          const article   = petGender === 'female' ? 'la' : 'le';
-          const descriptor = petBreed || petType || 'animal';
+          const speciesPhrase = petSpeciesPhrase(petType, petBreed, petGender);
           const ownerParts = (petOwnerName ?? '').trim().split(/\s+/);
           const ownerUpper = ownerParts.filter(p => p.length > 1 && p === p.toUpperCase());
           const ownerMixed = ownerParts.filter(p => p.length <= 1 || p !== p.toUpperCase());
           const ownerDisplay = ownerMixed.length && ownerUpper.length ? [...ownerMixed, ...ownerUpper].join(' ') : (petOwnerName ?? '');
-          const identite  = `${petName}, ${article} ${descriptor} de ${ownerDisplay}`;
+          const identite  = `${petName}, ${speciesPhrase} de ${ownerDisplay}`;
           let text = '';
           if (petDirection === 'to')
             text = `📬 Ce message est à l'attention de ${identite} 🐾`;

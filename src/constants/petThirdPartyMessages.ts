@@ -213,6 +213,31 @@ function formatOwnerName(name: string): string {
   return mixed.length && upper.length ? [...mixed, ...upper].join(' ') : name;
 }
 
+const SPECIES_NOUNS: Record<string, { article: string; label: string }> = {
+  chien:         { article: 'le ', label: 'chien' },
+  chat:          { article: 'le ', label: 'chat' },
+  lapin:         { article: 'le ', label: 'lapin' },
+  oiseau:        { article: 'l\'', label: 'oiseau' },
+  cheval:        { article: 'le ', label: 'cheval' },
+  hamster:       { article: 'le ', label: 'hamster' },
+  perroquet:     { article: 'le ', label: 'perroquet' },
+  cochon_d_inde: { article: 'le ', label: 'cochon d\'Inde' },
+  souris:        { article: 'la ', label: 'souris' },
+  poisson:       { article: 'le ', label: 'poisson' },
+  tortue:        { article: 'la ', label: 'tortue' },
+  autre:         { article: 'l\'', label: 'animal' },
+};
+
+export function petSpeciesPhrase(
+  petType: string | null | undefined,
+  breed: string | null | undefined,
+  petGender: string | null | undefined,
+): string {
+  if (breed) return `${petGender === 'female' ? 'la' : 'le'} ${breed}`;
+  const species = SPECIES_NOUNS[petType ?? ''] ?? SPECIES_NOUNS.autre;
+  return `${species.article}${species.label}`;
+}
+
 export function buildPetIdentite(
   petName: string,
   petType: string,
@@ -220,9 +245,7 @@ export function buildPetIdentite(
   petGender: string | null | undefined,
   ownerName: string,
 ): string {
-  const article    = petGender === 'female' ? 'la' : 'le';
-  const descriptor = breed || petType || 'animal';
-  return `${petName}, ${article} ${descriptor} de ${formatOwnerName(ownerName)}`;
+  return `${petName}, ${petSpeciesPhrase(petType, breed, petGender)} de ${formatOwnerName(ownerName)}`;
 }
 
 export function fillPetThirdPartyMessage(
