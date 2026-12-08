@@ -54,3 +54,5 @@ metro_dev.log
 # Fichiers de travail locaux
 HANDOFF_CONTEXTE_IA.md
 qr-build.png
+
+.claude/settings.local.json
