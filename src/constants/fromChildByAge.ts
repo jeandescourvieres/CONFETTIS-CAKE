@@ -1,0 +1,38 @@
+// Messages d'enfant selon la tranche d'âge de l'enfant qui écrit.
+// Une tranche vide ([]) = on utilise les modèles par défaut (fromChildMessages / fromChildOtherMessages).
+import type { FromChildMessage } from './fromChildMessages';
+
+export type ChildAgeBand = 'tout_petit' | 'petit' | 'preado' | 'ado';
+
+export const CHILD_AGE_BANDS: { value: ChildAgeBand; label: string; min: number; max: number }[] = [
+  { value: 'tout_petit', label: '3-5 ans',   min: 0,  max: 5 },
+  { value: 'petit',      label: '6-9 ans',   min: 6,  max: 9 },
+  { value: 'preado',     label: '10-12 ans', min: 10, max: 12 },
+  { value: 'ado',        label: '13 ans et +', min: 13, max: 99 },
+];
+
+export function getChildAgeBand(age: number | null | undefined): ChildAgeBand | null {
+  if (age === null || age === undefined || age < 0) return null;
+  return CHILD_AGE_BANDS.find((b) => age >= b.min && age <= b.max)?.value ?? null;
+}
+
+type ByAge = Record<ChildAgeBand, FromChildMessage[]>;
+const EMPTY: ByAge = { tout_petit: [], petit: [], preado: [], ado: [] };
+
+// Enfant → son parent ({role}, {le_la}, {meilleur_e}, {prenom} disponibles)
+export const FROM_CHILD_BIRTHDAY_BY_AGE: ByAge = { ...EMPTY };
+export const FROM_CHILD_NAMEDAY_BY_AGE: ByAge = { ...EMPTY };
+
+// Enfant → quelqu'un d'autre ({prenom} = destinataire)
+export const FROM_CHILD_OTHER_BIRTHDAY_BY_AGE: ByAge = { ...EMPTY };
+export const FROM_CHILD_OTHER_NAMEDAY_BY_AGE: ByAge = { ...EMPTY };
+
+export function pickByAge(
+  byAge: ByAge,
+  fallback: FromChildMessage[],
+  age: number | null | undefined,
+): FromChildMessage[] {
+  const band = getChildAgeBand(age);
+  const list = band ? byAge[band] : [];
+  return list.length > 0 ? list : fallback;
+}

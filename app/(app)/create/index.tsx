@@ -40,6 +40,7 @@ import { YOUTH_GRADUATION_LIBRARY, YOUTH_FIRSTJOB_LIBRARY } from '../../../src/c
 import { extractFirstName } from '../../../src/utils/nameHelpers';
 import { FROM_CHILD_BIRTHDAY, FROM_CHILD_NAMEDAY } from '../../../src/constants/fromChildMessages';
 import { FROM_CHILD_OTHER_BIRTHDAY, FROM_CHILD_OTHER_NAMEDAY } from '../../../src/constants/fromChildOtherMessages';
+import { pickByAge, FROM_CHILD_BIRTHDAY_BY_AGE, FROM_CHILD_NAMEDAY_BY_AGE, FROM_CHILD_OTHER_BIRTHDAY_BY_AGE, FROM_CHILD_OTHER_NAMEDAY_BY_AGE } from '../../../src/constants/fromChildByAge';
 import { useCardTemplates } from '../../../src/hooks/useCards';
 import { CardThumbnail } from '../../../src/components/cards/CardThumbnail';
 import { FETE_GROUPS, type FeteSubGroup } from '../../../src/constants/feteMessages';
@@ -1127,9 +1128,10 @@ export default function CreateScreen() {
   }
 
   if (step === 'template-from-child') {
+    const isNameday = occasion === 'nameday';
     const msgs = childToOther
-      ? (occasion === 'nameday' ? FROM_CHILD_OTHER_NAMEDAY : FROM_CHILD_OTHER_BIRTHDAY)
-      : (occasion === 'nameday' ? FROM_CHILD_NAMEDAY : FROM_CHILD_BIRTHDAY);
+      ? pickByAge(isNameday ? FROM_CHILD_OTHER_NAMEDAY_BY_AGE : FROM_CHILD_OTHER_BIRTHDAY_BY_AGE, isNameday ? FROM_CHILD_OTHER_NAMEDAY : FROM_CHILD_OTHER_BIRTHDAY, childFromAge)
+      : pickByAge(isNameday ? FROM_CHILD_NAMEDAY_BY_AGE : FROM_CHILD_BIRTHDAY_BY_AGE, isNameday ? FROM_CHILD_NAMEDAY : FROM_CHILD_BIRTHDAY, childFromAge);
     const parentFirstName = firstNameInput.trim() || 'ce parent';
     const cardOccasion = occasion === 'nameday' ? 'nameday' : 'birthday';
     return (
