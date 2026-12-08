@@ -37,7 +37,9 @@ import type { MessageFormat, MessageTone } from '../../../src/types/models';
 import type { PersonalityTag, PetPersonalityTag, DogPersonalityTag, CatPersonalityTag, Occasion } from '../../../src/stores/createStore';
 import { BIRTHDAY_GROUPS, BIRTHDAY_CATEGORY_META, type BirthdayCategory } from '../../../src/constants/birthdayMessages';
 import { YOUTH_GRADUATION_LIBRARY, YOUTH_FIRSTJOB_LIBRARY } from '../../../src/constants/youthMessages';
+import { extractFirstName } from '../../../src/utils/nameHelpers';
 import { FROM_CHILD_BIRTHDAY, FROM_CHILD_NAMEDAY } from '../../../src/constants/fromChildMessages';
+import { FROM_CHILD_OTHER_BIRTHDAY, FROM_CHILD_OTHER_NAMEDAY } from '../../../src/constants/fromChildOtherMessages';
 import { useCardTemplates } from '../../../src/hooks/useCards';
 import { CardThumbnail } from '../../../src/components/cards/CardThumbnail';
 import { FETE_GROUPS, type FeteSubGroup } from '../../../src/constants/feteMessages';
@@ -521,7 +523,7 @@ export default function CreateScreen() {
     generationError, generatedContent, reset, bumpSessionKey,
   } = useCreateStore();
 
-  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, toTemplates } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; toTemplates?: string }>();
+  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string }>();
 
   const effectiveContactId = contactId ?? contactIdParam ?? null;
   const contactPets = useMemo(() => {
@@ -534,6 +536,32 @@ export default function CreateScreen() {
       )
     );
   }, [contacts, effectiveContactId]);
+  const contactChildren = useMemo(() => {
+    if (!effectiveContactId) return [];
+    return contacts.filter((c) => c.relation === 'child_of' && (c as any).child_parent_contact_id === effectiveContactId);
+  }, [contacts, effectiveContactId]);
+  const childToOther  = childToOtherParam === '1';
+  const goChildMessage = (mode: 'to_parent' | 'to_other', ch: typeof contactChildren[number]) => {
+    const b = ch.birthday && !ch.birthday.startsWith('0000-') ? new Date(ch.birthday) : null;
+    let age: number | null = null;
+    if (b) {
+      const now = new Date();
+      age = now.getFullYear() - b.getFullYear();
+      if (now < new Date(now.getFullYear(), b.getMonth(), b.getDate())) age--;
+      if (age < 0) age = null;
+    }
+    const name = extractFirstName(ch.name);
+    if (mode === 'to_parent') {
+      router.push({ pathname: '/(app)/create', params: { contactId: effectiveContactId ?? '', childFromName: name, ...(age !== null ? { childFromAge: String(age) } : {}) } } as never);
+    } else {
+      setChildOtherSearch('');
+      setChildOtherSender({ name, age });
+    }
+  };
+  const startChildMessage = (mode: 'to_parent' | 'to_other') => {
+    if (contactChildren.length === 1) goChildMessage(mode, contactChildren[0]);
+    else setChildPickerMode(mode);
+  };
   const childName     = childNameParam ?? null;
   const childAge      = childAgeParam ? parseInt(childAgeParam) : null;
   const childFromName = childFromNameParam ?? null;
@@ -549,6 +577,9 @@ export default function CreateScreen() {
   const [showContactPicker, setShowContactPicker] = useState(false);
   const [petPickerDirection, setPetPickerDirection] = useState<'to' | 'from' | 'from_to_third' | null>(null);
   const [petPickerFreeThird, setPetPickerFreeThird] = useState(false);
+  const [childPickerMode, setChildPickerMode] = useState<'to_parent' | 'to_other' | null>(null);
+  const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null } | null>(null);
+  const [childOtherSearch, setChildOtherSearch] = useState('');
   const [ttsMode, setTtsMode] = useState(false);
   // Si on arrive depuis une fiche contact, on va directement au formulaire
   const [step, setStep] = useState<'choose' | 'pick' | 'form' | 'ai-guide' | 'template-occasion' | 'template-birthday-category' | 'template-birthday-subgroup' | 'template-birthday-messages' | 'template-fete-subgroup' | 'template-fete-messages' | 'template-support-subtype' | 'template-list' | 'template-from-child'>(
@@ -1096,7 +1127,9 @@ export default function CreateScreen() {
   }
 
   if (step === 'template-from-child') {
-    const msgs = occasion === 'nameday' ? FROM_CHILD_NAMEDAY : FROM_CHILD_BIRTHDAY;
+    const msgs = childToOther
+      ? (occasion === 'nameday' ? FROM_CHILD_OTHER_NAMEDAY : FROM_CHILD_OTHER_BIRTHDAY)
+      : (occasion === 'nameday' ? FROM_CHILD_NAMEDAY : FROM_CHILD_BIRTHDAY);
     const parentFirstName = firstNameInput.trim() || 'ce parent';
     const cardOccasion = occasion === 'nameday' ? 'nameday' : 'birthday';
     return (
@@ -3115,6 +3148,44 @@ export default function CreateScreen() {
           </View>
         )}
 
+        {/* ── Carte enfants de Sophie ── */}
+        {effectiveContactId && relation !== 'pet' && relation !== 'child_of' && !childFromName && contactChildren.length > 0 && (
+          <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginTop: Spacing[3], marginBottom: Spacing[3], backgroundColor: '#7C2D12' }}>
+            <View style={{ padding: 20, alignItems: 'center' as const, gap: 8 }}>
+              <Text style={{ fontSize: 52 }}>🧒</Text>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', textAlign: 'center' as const, lineHeight: 24 }}>
+                {contactChildren.length === 1
+                  ? `Et si ${extractFirstName(contactChildren[0].name)}, ${(contactChildren[0] as any).child_gender === 'female' ? 'la fille' : (contactChildren[0] as any).child_gender === 'male' ? 'le fils' : "l'enfant"} de ${firstNameInput || 'ce contact'}, prenait le clavier ?`
+                  : `Et si un des enfants de ${firstNameInput || 'ce contact'} prenait le clavier ?`}
+              </Text>
+              <View style={{ width: 40, height: 2, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 22 }}>
+                {'Un petit mot tendre pour un anniversaire ou une fête — à ' + (firstNameInput || 'ce contact') + ' ou à quelqu\'un d\'autre. Uniquement des messages adaptés aux enfants 💛'}
+              </Text>
+            </View>
+            <View style={{ paddingHorizontal: 16, paddingBottom: 16, gap: 8 }}>
+              <TouchableOpacity
+                style={{ borderRadius: Radii.full, backgroundColor: '#FDBA74', paddingVertical: 12, alignItems: 'center' as const }}
+                activeOpacity={0.85}
+                onPress={() => startChildMessage('to_parent')}
+              >
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#7C2D12' }}>
+                  {contactChildren.length === 1 ? `${extractFirstName(contactChildren[0].name)} écrit à ${firstNameInput || 'ce contact'}` : `Un enfant écrit à ${firstNameInput || 'ce contact'}`}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{ borderRadius: Radii.full, backgroundColor: 'rgba(255,255,255,0.15)', paddingVertical: 12, alignItems: 'center' as const, borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)' }}
+                activeOpacity={0.85}
+                onPress={() => startChildMessage('to_other')}
+              >
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' }}>
+                  {contactChildren.length === 1 ? `${extractFirstName(contactChildren[0].name)} écrit à quelqu'un d'autre` : "Un enfant écrit à quelqu'un d'autre"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
+
         {/* ── Champs IA uniquement ──────────────────────── */}
         {writeMode === 'ai' && <>
 
@@ -3521,6 +3592,76 @@ export default function CreateScreen() {
 
         <View style={{ height: 40 }} />
       </ScrollView>
+
+      {/* ── Modal choix de l'enfant ── */}
+      <Modal visible={childPickerMode !== null} transparent animationType="slide" onRequestClose={() => setChildPickerMode(null)}>
+        <TouchableOpacity style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' }} activeOpacity={1} onPress={() => setChildPickerMode(null)}>
+          <TouchableOpacity activeOpacity={1} style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 36, gap: 12 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.onSurface }}>Quel enfant écrit ?</Text>
+              <TouchableOpacity onPress={() => setChildPickerMode(null)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                <Text style={{ fontSize: 22, color: C.onSurfaceVariant }}>✕</Text>
+              </TouchableOpacity>
+            </View>
+            {contactChildren.map((ch) => (
+              <TouchableOpacity
+                key={ch.id}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: C.primaryContainer, borderRadius: 16, padding: 16 }}
+                activeOpacity={0.8}
+                onPress={() => { const m = childPickerMode; setChildPickerMode(null); if (m) goChildMessage(m, ch); }}
+              >
+                <Text style={{ fontSize: 28 }}>🧒</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.onSurface, flex: 1 }}>{extractFirstName(ch.name)}</Text>
+                <Text style={{ fontSize: 18, color: C.primary }}>›</Text>
+              </TouchableOpacity>
+            ))}
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* ── Modal destinataire (enfant écrit à quelqu'un d'autre) ── */}
+      <Modal visible={childOtherSender !== null} transparent animationType="slide" onRequestClose={() => setChildOtherSender(null)}>
+        <TouchableOpacity style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' }} activeOpacity={1} onPress={() => setChildOtherSender(null)}>
+          <TouchableOpacity activeOpacity={1} style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 36, gap: 12, maxHeight: '80%' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.onSurface, flex: 1 }}>
+                {`À qui ${childOtherSender?.name ?? ''} écrit ?`}
+              </Text>
+              <TouchableOpacity onPress={() => setChildOtherSender(null)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                <Text style={{ fontSize: 22, color: C.onSurfaceVariant }}>✕</Text>
+              </TouchableOpacity>
+            </View>
+            <TextInput
+              value={childOtherSearch}
+              onChangeText={setChildOtherSearch}
+              placeholder="Rechercher un contact…"
+              placeholderTextColor={C.onSurfaceVariant}
+              style={{ backgroundColor: C.surfaceContainerHighest, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: C.onSurface }}
+            />
+            <ScrollView keyboardShouldPersistTaps="handled">
+              {contacts
+                .filter((c) => c.relation !== 'pet' && c.relation !== 'child_of' && c.id !== effectiveContactId && (!childOtherSearch.trim() || c.name.toLowerCase().includes(childOtherSearch.trim().toLowerCase())))
+                .map((c) => (
+                  <TouchableOpacity
+                    key={c.id}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: 0.5, borderBottomColor: C.outlineVariant }}
+                    activeOpacity={0.8}
+                    onPress={() => {
+                      const sender = childOtherSender;
+                      setChildOtherSender(null);
+                      setChildOtherSearch('');
+                      if (sender) router.push({ pathname: '/(app)/create', params: { contactId: c.id, childFromName: sender.name, childToOther: '1', ...(sender.age !== null ? { childFromAge: String(sender.age) } : {}) } } as never);
+                    }}
+                  >
+                    <Text style={{ fontSize: 20 }}>👤</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base, color: C.onSurface, flex: 1 }}>{c.name}</Text>
+                    <Text style={{ fontSize: 18, color: C.primary }}>›</Text>
+                  </TouchableOpacity>
+                ))}
+            </ScrollView>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
 
       {/* ── Modal sélection animal ─────────────────────────────────────── */}
       <Modal
