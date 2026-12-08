@@ -242,6 +242,7 @@ const de = {
     tileManual: 'Auf deine Art',
     tileTemplate: 'Eine Vorlage',
     tileYouth: 'Jugendmodus',
+    tileAi: "Mit KI",
     tileAnimal: 'Dein Tier schreibt',
     tileChild: 'Dein Kind schreibt',
     tileVoice: 'Sprachnachricht',

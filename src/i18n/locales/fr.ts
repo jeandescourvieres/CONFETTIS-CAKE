@@ -166,6 +166,7 @@ const fr = {
     tileManual: 'À ta façon',
     tileTemplate: 'Un modèle',
     tileYouth: 'Mode jeune',
+    tileAi: "Avec l'IA",
     tileAnimal: 'Ton animal écrit',
     tileChild: 'Ton enfant écrit',
     tileVoice: 'Message vocal',

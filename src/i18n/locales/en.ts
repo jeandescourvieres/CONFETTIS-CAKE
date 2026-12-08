@@ -242,6 +242,7 @@ const en = {
     tileManual: 'Your own way',
     tileTemplate: 'A template',
     tileYouth: 'Youth mode',
+    tileAi: "With AI",
     tileAnimal: 'Your pet writes',
     tileChild: 'Your child writes',
     tileVoice: 'Voice message',

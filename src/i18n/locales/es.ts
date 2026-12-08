@@ -242,6 +242,7 @@ const es = {
     tileManual: 'A tu manera',
     tileTemplate: 'Una plantilla',
     tileYouth: 'Modo joven',
+    tileAi: "Con IA",
     tileAnimal: 'Tu mascota escribe',
     tileChild: 'Tu hijo escribe',
     tileVoice: 'Mensaje de voz',

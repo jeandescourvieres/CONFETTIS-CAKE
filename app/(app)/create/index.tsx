@@ -584,6 +584,8 @@ export default function CreateScreen() {
   const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null } | null>(null);
   const [childOtherSearch, setChildOtherSearch] = useState('');
   const [ttsMode, setTtsMode] = useState(false);
+  const [modesFreeOpen, setModesFreeOpen] = useState(true);
+  const [modesFullOpen, setModesFullOpen] = useState(true);
   // Si on arrive depuis une fiche contact, on va directement au formulaire
   const [step, setStep] = useState<'choose' | 'pick' | 'form' | 'ai-guide' | 'template-occasion' | 'template-birthday-category' | 'template-birthday-subgroup' | 'template-birthday-messages' | 'template-fete-subgroup' | 'template-fete-messages' | 'template-support-subtype' | 'template-list' | 'template-from-child'>(
     () => toTemplates ? 'template-occasion' : contactIdParam ? 'form' : 'choose'
@@ -2854,178 +2856,52 @@ export default function CreateScreen() {
         {/* ── Sélection du mode ──────────────────────────────────────────── */}
         <SectionLabel text={firstNameInput ? `Comment veux-tu écrire à ${firstNameInput} ?` : 'Comment veux-tu envoyer ton message ?'} large />
 
-        {/* Mode Jeune — visible si contact 13-25 ans et occasion anniversaire ou fête */}
-        {Number(ageInput) >= 13 && Number(ageInput) <= 25 && (occasion === 'birthday' || occasion === 'nameday') && (
-          <>
-            <TouchableOpacity
-              style={[styles.guideModeCard, { borderColor: '#7C3AED40', backgroundColor: '#1a0a2e', borderWidth: 2 }]}
-              onPress={() => router.push({ pathname: '/(app)/youth-message-library', params: { contactId: effectiveContactId ?? '', contactName: firstNameInput, occasion: occasion ?? 'birthday', contactAge: ageInput } } as never)}
-              activeOpacity={0.85}
-            >
-              <View style={styles.guideModeHeader}>
-                <Text style={styles.guideModeEmoji}>😎</Text>
-                <Text style={[styles.guideModeLabel, { color: '#a78bfa' }]}>{t('create.guideYouthMode')}</Text>
+        {/* Modes d'écriture — 2 pavés repliables (gratuit / mode complet), comme sur l'accueil */}
+        {([
+          { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', full: false, tiles: [
+            { emoji: '✏️', label: t('home.tileManual'), disabled: !firstNameInput.trim() || isCreatingManual, go: handleWriteManually },
+            { emoji: '📋', label: t('home.tileTemplate'), disabled: false, go: () => { setBirthdayCategory(null); setBirthdaySubGroupId(null); setStep(childFromName ? 'template-from-child' : 'template-occasion'); } },
+            { emoji: '✨', label: t('home.tileAi'), disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
+            ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 && (occasion === 'birthday' || occasion === 'nameday') ? [
+              { emoji: '😎', label: t('home.tileYouth'), disabled: false, go: () => router.push({ pathname: '/(app)/youth-message-library', params: { contactId: effectiveContactId ?? '', contactName: firstNameInput, occasion: occasion ?? 'birthday', contactAge: ageInput } } as never) },
+            ] : []),
+          ] },
+          { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), full: true, tiles: [
+            { emoji: '🎙️', label: t('home.tileVoice'), disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
+            { emoji: '🎊', label: t('home.tileFestive'), disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never) },
+            { emoji: '📸', label: t('home.tilePhoto'), disabled: false, go: () => router.push('/(app)/photo-card' as never) },
+            { emoji: '🔐', label: t('home.tileMorse'), disabled: false, go: () => router.push('/(app)/cards/' as never) },
+            { emoji: '🎈', label: t('home.tileUnbirthday'), disabled: false, go: () => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) },
+          ] },
+        ]).map((g) => (
+          <View key={g.key} style={{ marginTop: 12, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
+            <TouchableOpacity onPress={g.toggle} activeOpacity={0.85}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: g.color, flex: 1 }}>{g.title}</Text>
+                <Text style={{ color: g.color, fontSize: 18, fontWeight: '700' }}>{g.open ? '▲' : '▼'}</Text>
               </View>
-              <Text style={[styles.guideModeSub, { color: 'rgba(255,255,255,0.75)' }]}>
-                {(firstNameInput ? t('create.guideYouthAgeNamed', { name: firstNameInput, age: ageInput }) : t('create.guideYouthAgeGeneric', { age: ageInput }))} — {t('create.guideYouthSub')}
-              </Text>
-              <View style={[styles.guideModeBtn, { backgroundColor: '#7C3AED' }]}>
-                <Text style={styles.guideModeBtnText}>{t('create.guideYouthModeBtn')}</Text>
+              {!g.open && g.hook ? (
+                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#374151', marginTop: 6, lineHeight: 20 }}>{g.hook}</Text>
+              ) : null}
+            </TouchableOpacity>
+            {g.open && (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
+                {g.tiles.map((tile) => (
+                  <TouchableOpacity key={tile.label} onPress={tile.go} disabled={tile.disabled} activeOpacity={0.85}
+                    style={{ width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4, opacity: tile.disabled ? 0.5 : 1 }}>
+                    <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
+                    {g.full && (
+                      <View style={{ backgroundColor: g.color, borderRadius: Radii.full, paddingVertical: 1, paddingHorizontal: 8 }}>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>{t('home.modesBadge')}</Text>
+                      </View>
+                    )}
+                  </TouchableOpacity>
+                ))}
               </View>
-            </TouchableOpacity>
-            <Text style={styles.orSeparator}>{t('create.orSeparator')}</Text>
-          </>
-        )}
-
-        {/* Manuel */}
-        <TouchableOpacity
-          style={[styles.guideModeCard, { borderColor: '#D9770640', backgroundColor: '#FFF7ED' }, (!firstNameInput.trim() || isCreatingManual) && { opacity: 0.5 }]}
-          onPress={handleWriteManually}
-          disabled={!firstNameInput.trim() || isCreatingManual}
-          activeOpacity={0.85}
-        >
-          <View style={styles.guideModeHeader}>
-            <Text style={styles.guideModeEmoji}>✏️</Text>
-            <Text style={[styles.guideModeLabel, { color: '#D97706' }]}>{t('create.guideManualMode')}</Text>
+            )}
           </View>
-          <Text style={styles.guideModeSub}>{t('create.guideManualSub')}</Text>
-          <View style={[styles.guideModeBtn, { backgroundColor: '#D97706' }]}>
-            <Text style={styles.guideModeBtnText}>{isCreatingManual ? t('create.opening') : t('create.guideManualBtn')}</Text>
-          </View>
-        </TouchableOpacity>
-
-        <Text style={styles.orSeparator}>{t('create.orSeparator')}</Text>
-
-        {/* Modèle */}
-        <TouchableOpacity
-          style={[styles.guideModeCard, { borderColor: C.primary + '40', backgroundColor: C.primaryContainer }]}
-          onPress={() => { setBirthdayCategory(null); setBirthdaySubGroupId(null); setStep(childFromName ? 'template-from-child' : 'template-occasion'); }}
-          activeOpacity={0.85}
-        >
-          <View style={styles.guideModeHeader}>
-            <Text style={styles.guideModeEmoji}>📋</Text>
-            <Text style={[styles.guideModeLabel, { color: C.primary }]}>{t('create.guideTemplateMode')}</Text>
-          </View>
-          <Text style={styles.guideModeSub}>{t('create.guideTemplateSub')}</Text>
-          <View style={[styles.guideModeBtn, { backgroundColor: C.primary }]}>
-            <Text style={styles.guideModeBtnText}>{t('create.guideTemplateModeBtn')}</Text>
-          </View>
-        </TouchableOpacity>
-
-        <Text style={styles.orSeparator}>{t('create.orSeparator')}</Text>
-
-        {/* IA */}
-        <TouchableOpacity
-          style={[styles.guideModeCard, { borderColor: '#7C3AED40', backgroundColor: '#F3EFFF' }]}
-          onPress={() => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); }}
-          activeOpacity={0.85}
-        >
-          <View style={styles.guideModeHeader}>
-            <Text style={styles.guideModeEmoji}>✨</Text>
-            <Text style={[styles.guideModeLabel, { color: '#7C3AED' }]}>{t('create.guideAiMode')}</Text>
-          </View>
-          <Text style={styles.guideModeSub}>{t('create.guideAiSub')}</Text>
-          <View style={[styles.guideModeBtn, { backgroundColor: '#7C3AED' }]}>
-            <Text style={styles.guideModeBtnText}>{t('create.guideAiModeBtn')}</Text>
-          </View>
-        </TouchableOpacity>
-
-        {/* ── Message vocal ── */}
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 4 }}>
-          <View style={{ flex: 1, height: 1, backgroundColor: Colors.surfaceContainerHighest }} />
-          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: Colors.onSurfaceVariant, letterSpacing: 1 }}>{t('create.andAlso')}</Text>
-          <View style={{ flex: 1, height: 1, backgroundColor: Colors.surfaceContainerHighest }} />
-        </View>
-
-        <View style={{ borderRadius: Radii.xl, backgroundColor: '#FB8C00', padding: 16, gap: 10 }}>
-          <View style={styles.guideModeHeader}>
-            <Text style={styles.guideModeEmoji}>🎙️</Text>
-            <Text style={[styles.guideModeLabel, { color: '#FFFFFF' }]}>{t('create.guideVoiceMode')}</Text>
-          </View>
-          <Text style={[styles.guideModeSub, { color: 'rgba(255,255,255,0.92)' }]}>{t('create.guideVoiceSub')}</Text>
-        </View>
-
-        <View style={styles.softDivider} />
-
-        {/* ── Message festif animé ── */}
-        <TouchableOpacity
-          style={{ padding: 0, backgroundColor: 'transparent', borderColor: '#7C3AED', borderWidth: 1.5, borderRadius: Radii.xl, overflow: 'hidden' }}
-          onPress={() => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never)}
-          activeOpacity={0.9}
-        >
-          <LinearGradient
-            colors={['#7C3AED', '#9b6bb5', '#c084fc']}
-            start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-            style={{ borderRadius: Radii.xl, padding: 16, gap: 10 }}
-          >
-            <View style={styles.guideModeHeader}>
-              <Text style={styles.guideModeEmoji}>🎊</Text>
-              <Text style={[styles.guideModeLabel, { color: '#fff' }]}>{t('create.guideFestiveMode')}</Text>
-            </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>
-              {t('create.guideFestiveSub')}
-            </Text>
-            <View style={{ alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)' }}>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>{t('create.guideFestiveBtn')}</Text>
-            </View>
-          </LinearGradient>
-        </TouchableOpacity>
-
-        <View style={styles.softDivider} />
-
-        {/* ── Mode Morse ── */}
-        <View style={{ borderRadius: Radii.xl, overflow: 'hidden' }}>
-          <LinearGradient
-            colors={['#0d0d1a', '#3b1d5e', '#6D28D9']}
-            start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-            style={{ borderRadius: Radii.xl, padding: 16, gap: 10 }}
-          >
-            <View style={styles.guideModeHeader}>
-              <Text style={styles.guideModeEmoji}>📡</Text>
-              <Text style={[styles.guideModeLabel, { color: '#fff' }]}>{t('create.guideMorseMode')}</Text>
-            </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>
-              {t('create.guideMorseSub')}
-            </Text>
-            <TouchableOpacity
-              onPress={() => {
-                const params = new URLSearchParams({ morse: '1', msg: 'Salut ! Voici un message secret juste pour toi 🤫', anim: 'stars' });
-                if (firstNameInput.trim()) params.set('name', firstNameInput.trim());
-                WebBrowser.openBrowserAsync(`https://cartes.confetticake.fr/card.html?${params.toString()}`);
-              }}
-              activeOpacity={0.85}
-              style={{ alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)' }}
-            >
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>🔊 Écouter un exemple</Text>
-            </TouchableOpacity>
-          </LinearGradient>
-        </View>
-
-        <View style={styles.softDivider} />
-
-        {/* ── Non-Anniversaire ── */}
-        <TouchableOpacity
-          style={{ borderRadius: Radii.xl, overflow: 'hidden' }}
-          onPress={() => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never)}
-          activeOpacity={0.9}
-        >
-          <LinearGradient
-            colors={['#831843', '#DB2777', '#F472B6']}
-            start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-            style={{ borderRadius: Radii.xl, padding: 16, gap: 10 }}
-          >
-            <View style={styles.guideModeHeader}>
-              <Text style={styles.guideModeEmoji}>🎉</Text>
-              <Text style={[styles.guideModeLabel, { color: '#fff' }]}>{t('create.unbirthdayGuideTitle')}</Text>
-            </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>
-              {t('create.unbirthdayGuideBody')}
-            </Text>
-            <View style={{ alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)' }}>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>{t('create.unbirthdayGuideBtn')}</Text>
-            </View>
-          </LinearGradient>
-        </TouchableOpacity>
+        ))}
 
         {/* ── Option animaux — après les modes, séparée clairement ── */}
         {myPets.length > 0 && contactId && relation !== 'pet' && (
