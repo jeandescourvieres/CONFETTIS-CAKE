@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState, useEffect } from 'react';
+﻿import React, { useMemo, useState, useEffect, useRef } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, Alert, Share, Modal, TextInput, ActivityIndicator,
@@ -6,7 +6,7 @@ import {
 import { useCountry } from '../../src/hooks/useCountry';
 import { COUNTRY_LABELS, type Country } from '../../src/constants/publicHolidays';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Linking } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as SecureStore from '../../src/utils/storage';
@@ -110,6 +110,8 @@ function Divider() {
 export default function SettingsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { section } = useLocalSearchParams<{ section?: string }>();
+  const scrollRef = useRef<ScrollView>(null);
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
@@ -249,7 +251,7 @@ export default function SettingsScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         {/* ── Sauvegarde ───────────────────────────────────── */}
         <SectionCard title={t('settings.sections.backup')}>
@@ -399,9 +401,11 @@ export default function SettingsScreen() {
         </SectionCard>
 
         {/* ── Couleur de l'appli ──────────────────────────── */}
-        <SectionCard title="Couleur de l'appli">
-          <AppThemePicker />
-        </SectionCard>
+        <View onLayout={(e) => { if (section === 'colors') scrollRef.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 8), animated: true }); }}>
+          <SectionCard title="Couleur de l'appli">
+            <AppThemePicker />
+          </SectionCard>
+        </View>
 
         {/* ── Parrainage ───────────────────────────────────── */}
         <SectionCard title={t('settings.sections.referral')}>

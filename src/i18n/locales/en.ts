@@ -244,6 +244,7 @@ const en = {
     tileYouth: 'Youth mode',
     tileAi: "With AI",
     agendaTitle: "📅 Your agenda",
+    paintTip: "🎨 Little secret: you can repaint the app your way",
     tileAnimal: 'Your pet writes',
     tileChild: 'Your child writes',
     tileVoice: 'Voice message',

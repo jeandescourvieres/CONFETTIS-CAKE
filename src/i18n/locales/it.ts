@@ -244,6 +244,7 @@ const it = {
     tileYouth: 'Modalità giovane',
     tileAi: "Con l'IA",
     agendaTitle: "📅 La tua agenda",
+    paintTip: "🎨 Piccolo segreto: puoi ridipingere l'app a modo tuo",
     tileAnimal: 'Scrive il tuo animale',
     tileChild: 'Scrive tuo figlio',
     tileVoice: 'Messaggio vocale',

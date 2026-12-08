@@ -168,6 +168,7 @@ const fr = {
     tileYouth: 'Mode jeune',
     tileAi: "Avec l'IA",
     agendaTitle: "📅 Ton agenda",
+    paintTip: "🎨 Petit secret : tu peux repeindre l'appli à ta façon",
     tileAnimal: 'Ton animal écrit',
     tileChild: 'Ton enfant écrit',
     tileVoice: 'Message vocal',

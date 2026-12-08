@@ -244,6 +244,7 @@ const de = {
     tileYouth: 'Jugendmodus',
     tileAi: "Mit KI",
     agendaTitle: "📅 Dein Kalender",
+    paintTip: "🎨 Kleines Geheimnis: Du kannst die App nach deinem Geschmack umfärben",
     tileAnimal: 'Dein Tier schreibt',
     tileChild: 'Dein Kind schreibt',
     tileVoice: 'Sprachnachricht',

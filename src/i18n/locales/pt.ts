@@ -244,6 +244,7 @@ const pt = {
     tileYouth: 'Modo jovem',
     tileAi: "Com IA",
     agendaTitle: "📅 A tua agenda",
+    paintTip: "🎨 Pequeno segredo: podes repintar a app à tua maneira",
     tileAnimal: 'O teu animal escreve',
     tileChild: 'O teu filho escreve',
     tileVoice: 'Mensagem de voz',

@@ -947,6 +947,11 @@ export default function HomeScreen() {
               ))}
             </View>
 
+            {/* Renvoi discret vers les couleurs de l'appli */}
+            <TouchableOpacity onPress={() => router.push({ pathname: '/(app)/settings', params: { section: 'colors' } } as never)} activeOpacity={0.7} style={{ marginTop: Spacing[3], marginHorizontal: Spacing[4], alignItems: 'center' }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurfaceVariant, textAlign: 'center', textDecorationLine: 'underline' }}>{t('home.paintTip')} ›</Text>
+            </TouchableOpacity>
+
             {/* Transition */}
             <View style={{ marginTop: 20, marginBottom: 20, alignSelf: 'center', backgroundColor: '#FFD600', borderRadius: Radii.xl, paddingVertical: 5, paddingHorizontal: 20, borderWidth: 3, borderColor: '#F57F17' }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#064E3B', textAlign: 'center' }}>{t('home.andMore')}</Text>
