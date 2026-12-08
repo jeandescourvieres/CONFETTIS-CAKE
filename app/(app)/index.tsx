@@ -598,7 +598,7 @@ export default function HomeScreen() {
   const handleCreate = useCallback(
     (event: UpcomingEvent) => {
       router.push({
-        pathname: '/(app)/create/index',
+        pathname: '/(app)/create',
         params: { contactId: event.contact.id },
       } as never);
     },
@@ -616,7 +616,7 @@ export default function HomeScreen() {
       setContact(event.contact.id, event.contact.name, event.contact.relation);
       setOccasion(event.eventType === 'birthday' ? 'birthday' : 'nameday');
       router.push({
-        pathname: '/(app)/create/index',
+        pathname: '/(app)/create',
         params: { contactId: event.contact.id },
       } as never);
     },
