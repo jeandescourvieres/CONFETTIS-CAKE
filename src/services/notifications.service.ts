@@ -54,6 +54,7 @@ export async function scheduleEventReminder(
   const isToday = triggerDays === 0; // la notification part immédiatement
   const raw = event.contact.name;
   const firstName = extractFirstName(raw).trim() || raw;
+  const fullName = `${firstName} ${extractLastName(raw)}`.trim() || raw;
   const de = /^[aeiouyéèêàâîïôûh]/i.test(firstName) ? "d'" : 'de ';
   const when =
     daysBefore === 0 ? "aujourd'hui"
@@ -61,8 +62,8 @@ export async function scheduleEventReminder(
     : `dans ${daysBefore} jours`;
 
   const title = event.eventType === 'birthday'
-    ? `🎁 C'est l'anniversaire ${de}${firstName} ${when}.`
-    : `🌸 C'est la fête ${de}${firstName} ${when}.`;
+    ? `🎁 C'est l'anniversaire ${de}${fullName} ${when}.`
+    : `🌸 C'est la fête ${de}${fullName} ${when}.`;
 
   const body = "N'oubliez pas de lui envoyer un message.";
 
