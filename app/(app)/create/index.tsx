@@ -2860,7 +2860,7 @@ export default function CreateScreen() {
             {([
               { emoji: '✏️', label: t('home.tileManual'), full: false, disabled: !firstNameInput.trim() || isCreatingManual, go: handleWriteManually },
               { emoji: '📋', label: t('home.tileTemplate'), full: false, disabled: false, go: () => { setBirthdayCategory(null); setBirthdaySubGroupId(null); setStep(childFromName ? 'template-from-child' : 'template-occasion'); } },
-              ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 && (occasion === 'birthday' || occasion === 'nameday') ? [
+              ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 ? [
                 { emoji: '😎', label: t('home.tileYouth'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/mode-jeune', params: { preselectedContactId: effectiveContactId ?? '' } } as never) },
               ] : []),
               { emoji: '✨', label: t('home.tileAi'), full: true, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
