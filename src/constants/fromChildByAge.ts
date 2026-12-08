@@ -1,6 +1,7 @@
 // Messages d'enfant selon la tranche d'âge de l'enfant qui écrit.
 // Une tranche vide ([]) = on utilise les modèles par défaut (fromChildMessages / fromChildOtherMessages).
 import type { FromChildMessage } from './fromChildMessages';
+import { PARENT_BIRTHDAY_BY_AGE, PARENT_NAMEDAY_BY_AGE } from './fromChildParentByAge';
 
 export type ChildAgeBand = 'tout_petit' | 'petit' | 'preado' | 'ado';
 
@@ -20,8 +21,8 @@ type ByAge = Record<ChildAgeBand, FromChildMessage[]>;
 const EMPTY: ByAge = { tout_petit: [], petit: [], preado: [], ado: [] };
 
 // Enfant → son parent ({role}, {le_la}, {meilleur_e}, {prenom} disponibles)
-export const FROM_CHILD_BIRTHDAY_BY_AGE: ByAge = { ...EMPTY };
-export const FROM_CHILD_NAMEDAY_BY_AGE: ByAge = { ...EMPTY };
+export const FROM_CHILD_BIRTHDAY_BY_AGE: ByAge = PARENT_BIRTHDAY_BY_AGE;
+export const FROM_CHILD_NAMEDAY_BY_AGE: ByAge = PARENT_NAMEDAY_BY_AGE;
 
 // Enfant → quelqu'un d'autre ({prenom} = destinataire)
 export const FROM_CHILD_OTHER_BIRTHDAY_BY_AGE: ByAge = { ...EMPTY };
