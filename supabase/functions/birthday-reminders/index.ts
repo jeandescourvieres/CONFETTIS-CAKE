@@ -22,45 +22,57 @@ function mmddIn(days: number): string {
   return mmdd(d);
 }
 
+const MONTH_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+                  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+/** Retourne "le 15 mars" pour aujourd'hui + N jours */
+function dateLabelIn(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return `le ${d.getDate() === 1 ? '1er' : d.getDate()} ${MONTH_FR[d.getMonth()]}`;
+}
+
 // ── Messages de notification ───────────────────────────────────────────────────
 
 function birthdayNotif(name: string, days: number): { title: string; body: string } {
   const first = name.split(' ').slice(1).join(' ') || name.split(' ')[0];
+  const date = dateLabelIn(days);
   if (days === 0) return {
     title: `🎉 C'est l'anniversaire de ${first} aujourd'hui !`,
     body: `Envoyez-lui un message ou une chanson pour lui faire plaisir 🎂`,
   };
   if (days === 1) return {
     title: `🎂 Demain, c'est l'anniversaire de ${first} !`,
-    body: `Préparez un message maintenant pour ne pas l'oublier 🎁`,
+    body: `C'est ${date}. Préparez un message maintenant pour ne pas l'oublier 🎁`,
   };
   if (days === 3) return {
     title: `🎂 Dans 3 jours — anniversaire de ${first}`,
-    body: `Il est encore temps de créer quelque chose de beau ✨`,
+    body: `C'est ${date}. Il est encore temps de créer quelque chose de beau ✨`,
   };
   return {
     title: `🎂 Dans ${days} jours — anniversaire de ${first}`,
-    body: `Pensez à préparer un message pour ${first} 🎉`,
+    body: `C'est ${date}. Pensez à préparer un message pour ${first} 🎉`,
   };
 }
 
 function nameDayNotif(name: string, days: number): { title: string; body: string } {
   const first = name.split(' ').slice(1).join(' ') || name.split(' ')[0];
+  const date = dateLabelIn(days);
   if (days === 0) return {
     title: `🌸 Bonne fête à ${first} aujourd'hui !`,
     body: `Envoyez-lui un petit message pour marquer l'occasion 💜`,
   };
   if (days === 1) return {
     title: `🌸 Demain, c'est la fête de ${first} !`,
-    body: `Un message de votre part ferait toujours plaisir 😊`,
+    body: `C'est ${date}. Un message de votre part ferait toujours plaisir 😊`,
   };
   if (days === 3) return {
     title: `🌸 Dans 3 jours — fête de ${first}`,
-    body: `Préparez un petit mot pour ${first} 🌸`,
+    body: `C'est ${date}. Préparez un petit mot pour ${first} 🌸`,
   };
   return {
     title: `🌸 Dans ${days} jours — fête de ${first}`,
-    body: `Pensez à ${first} pour sa fête 🌸`,
+    body: `C'est ${date}. Pensez à ${first} pour sa fête 🌸`,
   };
 }
 

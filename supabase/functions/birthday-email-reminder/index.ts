@@ -15,6 +15,15 @@ function toMmdd(date: string): string {
   return `${parts[1]}-${parts[2]}`;
 }
 
+const MONTH_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+                  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+function dateLabelIn(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return `${d.getDate() === 1 ? '1er' : d.getDate()} ${MONTH_FR[d.getMonth()]}`;
+}
+
 function htmlEmail(params: {
   userName: string;
   contactFirstName: string;
@@ -30,8 +39,8 @@ function htmlEmail(params: {
 
   const dayLabel =
     days === 0 ? "C'est aujourd'hui !" :
-    days === 1 ? "c'est demain !" :
-    `c'est dans ${days} jours !`;
+    days === 1 ? `C'est demain ! (${dateLabelIn(days)})` :
+    `C'est dans ${days} jours ! (${dateLabelIn(days)})`;
 
   const subject = days === 0
     ? `${emoji} Aujourd'hui, c'est l'${occasion} de ${contactFirstName} !`
@@ -73,8 +82,8 @@ function htmlEmail(params: {
                 ${days === 0
                   ? `Aujourd'hui c'est le grand jour pour <strong>${contactFirstName}</strong> ! Il est encore temps de lui envoyer un message qui lui fera vraiment plaisir. ✨`
                   : days === 1
-                  ? `Demain c'est l'${occasion} de <strong>${contactFirstName}</strong> ! Prépare ton message maintenant pour ne pas l'oublier. 🎉`
-                  : `<strong>${contactFirstName}</strong> ${verb} dans <strong>${days} jours</strong>. C'est le moment idéal pour préparer un message unique et personnalisé. ✨`
+                  ? `Demain (${dateLabelIn(days)}) c'est l'${occasion} de <strong>${contactFirstName}</strong> ! Prépare ton message maintenant pour ne pas l'oublier. 🎉`
+                  : `<strong>${contactFirstName}</strong> ${verb} dans <strong>${days} jours</strong> (le ${dateLabelIn(days)}). C'est le moment idéal pour préparer un message unique et personnalisé. ✨`
                 }
               </p>
 

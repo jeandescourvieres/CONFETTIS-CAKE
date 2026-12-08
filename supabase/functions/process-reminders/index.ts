@@ -114,9 +114,12 @@ Deno.serve(async (req: Request) => {
 
       const pushToken = pushTokenByUserId.get(reminder.user_id);
       if (pushToken) {
+        const target = new Date();
+        target.setDate(target.getDate() + daysUntil);
+        const dateLabel = `${target.getDate() === 1 ? '1er' : target.getDate()} ${MONTH_FR[target.getMonth() + 1]}`;
         const label = daysUntil === 0 ? recurrenceLabel(reminder)
-          : daysUntil === 1 ? 'Demain !'
-          : `Dans ${daysUntil} jours`;
+          : daysUntil === 1 ? `Demain ! (${dateLabel})`
+          : `Dans ${daysUntil} jours (${dateLabel})`;
         await sendPush(
           pushToken,
           `⏰ ${reminder.title}`,

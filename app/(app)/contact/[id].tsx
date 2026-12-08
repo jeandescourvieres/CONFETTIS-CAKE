@@ -989,6 +989,8 @@ export default function ContactDetailScreen() {
                 <Text style={styles.heroBadgeText}>
                   {contact.relation === 'pet' && (contact as any).pet_type
                     ? ({ chien: '🐶 Chien', chat: '🐱 Chat', lapin: '🐰 Lapin', oiseau: '🐦 Oiseau', cheval: '🐴 Cheval', hamster: '🐹 Hamster', perroquet: '🦜 Perroquet', cochon_d_inde: '🐾 Cochon d\'Inde', souris: '🐭 Souris', poisson: '🐠 Poisson', tortue: '🐢 Tortue', autre: '🐾 Animal' } as Record<string, string>)[(contact as any).pet_type] ?? '🐾 Animal'
+                    : contact.relation === 'family' && contact.notes?.match(/^Lien\s*:\s*(.+?)(\n|$)/)
+                    ? `👨‍👩‍👧 ${(() => { const l = contact.notes!.match(/^Lien\s*:\s*(.+?)(\n|$)/)![1].trim(); return l.charAt(0).toUpperCase() + l.slice(1); })()}`
                     : RELATION_LABELS[contact.relation]}
                 </Text>
               </View>
