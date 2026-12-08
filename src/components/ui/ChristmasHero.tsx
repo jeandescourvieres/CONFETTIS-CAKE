@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Svg, { Path, Rect, Circle } from 'react-native-svg';
+import { Audio } from 'expo-av';
+import * as SecureStore from '../../utils/storage';
 import { View, Text, Animated, Easing, StyleSheet, type TextStyle, type StyleProp } from 'react-native';
 
 // Saison de Noël : du 1er décembre au 5 janvier inclus
@@ -112,4 +114,29 @@ function SnowInner() {
 
 export function SnowOverlay() {
   return isChristmasSeason() ? <SnowInner /> : null;
+}
+
+// ── Jingle de Noël : une fois par jour, en saison, à l'ouverture de l'accueil ──
+export function useChristmasJingle() {
+  useEffect(() => {
+    if (!isChristmasSeason()) return;
+    let sound: Audio.Sound | null = null;
+    let cancelled = false;
+    (async () => {
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        if ((await SecureStore.getItemAsync('xmas_jingle_day')) === today) return;
+        await SecureStore.setItemAsync('xmas_jingle_day', today);
+        if (cancelled) return;
+        const res = await Audio.Sound.createAsync(
+          require('../../../assets/sounds/jingle-bells.wav'),
+          { shouldPlay: true, volume: 0.6 },
+        );
+        sound = res.sound;
+        if (cancelled) { await sound.unloadAsync(); return; }
+        sound.setOnPlaybackStatusUpdate((st) => { if (st.isLoaded && st.didJustFinish) sound?.unloadAsync(); });
+      } catch {}
+    })();
+    return () => { cancelled = true; sound?.unloadAsync().catch(() => {}); };
+  }, []);
 }

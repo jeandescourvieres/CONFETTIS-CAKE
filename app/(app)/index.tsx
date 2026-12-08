@@ -37,7 +37,7 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants
 import { useThemeStore } from '../../src/stores/themeStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTablet } from '../../src/hooks/useTablet';
-import { SantaGreeting, SnowOverlay } from '../../src/components/ui/ChristmasHero';
+import { SantaGreeting, SnowOverlay, useChristmasJingle } from '../../src/components/ui/ChristmasHero';
 import { useWeather } from '../../src/hooks/useWeather';
 import { useVoiceCommandStore } from '../../src/stores/voiceCommandStore';
 import type { UpcomingEvent } from '../../src/types/models';
@@ -385,6 +385,7 @@ function IntroCardHint({ onShow }: { onShow: () => void }) {
 
 // ── Main Screen ───────────────────────────────────────────────────────────────
 export default function HomeScreen() {
+  useChristmasJingle();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { isTablet } = useTablet();
