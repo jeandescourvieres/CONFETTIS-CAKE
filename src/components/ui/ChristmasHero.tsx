@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Svg, { Path, Rect, Circle } from 'react-native-svg';
 import { Audio } from 'expo-av';
-import * as SecureStore from '../../utils/storage';
-import { View, Text, Animated, Easing, StyleSheet, type TextStyle, type StyleProp } from 'react-native';
+import { AppState, View, Text, Animated, Easing, StyleSheet, type TextStyle, type StyleProp } from 'react-native';
 
 // Saison de Noël : du 1er décembre au 5 janvier inclus
 export function isChristmasSeason(d: Date = new Date()): boolean {
@@ -116,28 +115,36 @@ export function SnowOverlay() {
   return isChristmasSeason() ? <SnowInner /> : null;
 }
 
-// ── Jingle de Noël : une fois par jour, en saison, à l'ouverture de l'accueil ──
+// ── Jingle de Noël : à l'ouverture de l'accueil et à chaque retour dans l'appli (en saison) ──
 export function useChristmasJingle() {
   useEffect(() => {
     if (!isChristmasSeason()) return;
     let sound: Audio.Sound | null = null;
-    let cancelled = false;
-    (async () => {
+    let alive = true;
+
+    const stop = async () => {
+      const s = sound; sound = null;
+      try { await s?.unloadAsync(); } catch {}
+    };
+
+    const play = async () => {
+      await stop();
       try {
-        const today = new Date().toISOString().slice(0, 10);
-        if ((await SecureStore.getItemAsync('xmas_jingle_day_v2')) === today) return;
-        if (cancelled) return;
         await Audio.setAudioModeAsync({ playsInSilentModeIOS: true, shouldDuckAndroid: true });
         const res = await Audio.Sound.createAsync(
           require('../../../assets/sounds/jingle-bells.wav'),
           { shouldPlay: true, volume: 0.6 },
         );
+        if (!alive) { await res.sound.unloadAsync(); return; }
         sound = res.sound;
-        await SecureStore.setItemAsync('xmas_jingle_day_v2', today);
-        if (cancelled) { await sound.unloadAsync(); return; }
-        sound.setOnPlaybackStatusUpdate((st) => { if (st.isLoaded && st.didJustFinish) sound?.unloadAsync(); });
+        res.sound.setOnPlaybackStatusUpdate((st) => { if (st.isLoaded && st.didJustFinish) stop(); });
       } catch (e) { console.warn('[jingle]', e); }
-    })();
-    return () => { cancelled = true; sound?.unloadAsync().catch(() => {}); };
+    };
+
+    play();
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') play(); else stop();
+    });
+    return () => { alive = false; sub.remove(); stop(); };
   }, []);
 }
