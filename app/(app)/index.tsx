@@ -903,60 +903,30 @@ export default function HomeScreen() {
               <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 18, color: '#fff' }}>›</Text>
             </TouchableOpacity>
 
-            {/* Étapes */}
-            <Text style={[styles.pageTitle, { textAlign: 'center' }]}>{t('home.whereToStart')}</Text>
-            <Text style={styles.pageSubtitle}>{t('home.whereToStartSub')}</Text>
-
-            {/* Étape 1 — Profil */}
-            <TouchableOpacity style={styles.profileIntroCard} onPress={() => router.push('/(app)/profile' as never)} activeOpacity={0.85}>
-              <View style={styles.profileIntroBadge}><Text style={styles.profileIntroBadgeText}>{t('home.step1Badge')}</Text></View>
-              <View style={{ gap: 6 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Text style={styles.profileIntroTitle}>{t('home.step1Title')}</Text>
-                  <Text style={{ fontSize: 20 }}>📋</Text>
-                  <Text style={{ fontSize: 18 }}>✨</Text>
-                </View>
-                <Text style={styles.profileIntroDesc}>{t('home.step1Desc')}</Text>
-                <Button3D label={t('home.step1Btn')} onPress={() => router.push('/(app)/profile' as never)} color="#7C3AED" shadowColor="#5B21B6" />
-              </View>
-            </TouchableOpacity>
-
-            {/* Étape 2 — Contacts */}
-            <View style={styles.featuredCard}>
-              <View style={styles.contactBadge}><Text style={styles.contactBadgeText}>{t('home.step2Badge')}</Text></View>
-              <View style={{ gap: 6 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Text style={styles.featuredTitle}>{t('home.step2Title')}</Text>
-                  <Text style={{ fontSize: 20 }}>👥</Text>
-                  <Text style={{ fontSize: 20 }}>🎂</Text>
-                </View>
-                <Text style={styles.featuredSub}>{t('home.step2Desc')}</Text>
-                <Button3D label={t('home.step2Btn')} onPress={() => router.push('/(app)/contacts' as never)} color="#0891B2" shadowColor="#0E6A8A" />
-              </View>
-            </View>
-
-            {/* Étape 3 — Message */}
-            <View style={[styles.featuredCard, styles.messageCard]}>
-              <View style={styles.messageBadge}><Text style={styles.messageBadgeText}>{t('home.step3Badge')}</Text></View>
-              <View style={{ gap: 6 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Text style={styles.featuredTitle}>{t('home.step3Title')}</Text>
-                  <Text style={{ fontSize: 20 }}>💬</Text>
-                  <Text style={{ fontSize: 20 }}>✨</Text>
-                </View>
-                <Text style={styles.featuredSub}>{t('home.step3Desc')}</Text>
-                {/* Bouton 3D */}
+            {/* Pavé démarrage — 3 étapes */}
+            <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFFFFF', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 3, borderColor: Colors.primary, gap: 4 }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.primary, textAlign: 'center', marginBottom: 6 }}>{t('home.startCardTitle')}</Text>
+              {([
+                { n: 1, color: '#7C3AED', title: t('home.step1Title'), intro: t('home.step1Intro'), onPress: () => router.push('/(app)/profile' as never) },
+                { n: 2, color: '#0891B2', title: t('home.step2Title'), intro: t('home.step2Intro'), onPress: () => router.push('/(app)/contacts' as never) },
+                { n: 3, color: '#CC3377', title: t('home.step3Title'), intro: t('home.step3Intro'), onPress: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
+              ]).map((st, i) => (
                 <TouchableOpacity
-                  onPress={() => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never)}
-                  activeOpacity={0.85}
-                  style={{ alignSelf: 'flex-start', backgroundColor: '#CC3377', borderRadius: Radii.full, paddingBottom: 5 }}
+                  key={st.n}
+                  onPress={st.onPress}
+                  activeOpacity={0.8}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: '#E5E7EB' }}
                 >
-                  <View style={{ backgroundColor: Colors.primary, borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <Text style={styles.featuredBtnText}>{t('home.step3Btn')}</Text>
-                    <View style={styles.featuredBtnArrow}><Text style={styles.featuredBtnArrowText}>›</Text></View>
+                  <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: st.color, alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff' }}>{st.n}</Text>
                   </View>
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: st.color }}>{st.title}</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 19 }}>{st.intro}</Text>
+                  </View>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 26, color: st.color }}>›</Text>
                 </TouchableOpacity>
-              </View>
+              ))}
             </View>
 
             {/* Transition */}
