@@ -1203,6 +1203,10 @@ export default function ContactDetailScreen() {
         {/* Bouton envoyer un message */}
         {contact.relation === 'pet' ? (
           (() => {
+            const ownerNameNorm = (contact.pet_owner_name ?? '').trim().toLowerCase();
+            const resolvedOwnerId = contact.pet_owner_contact_id
+              ?? (ownerNameNorm ? allContacts.find((c) => c.relation !== 'pet' && c.name.trim().toLowerCase() === ownerNameNorm)?.id : undefined)
+              ?? '';
             const navBase = {
               petId: contact.id,
               petName: contact.name,
@@ -1210,7 +1214,7 @@ export default function ContactDetailScreen() {
               breed: (contact as any).breed ?? '',
               petGender: contact.pet_gender ?? '',
               ownerName: contact.pet_owner_name ?? '',
-              ownerId: contact.pet_owner_contact_id ?? '',
+              ownerId: resolvedOwnerId,
               personalityTags: JSON.stringify((contact as any).personality_tags ?? []),
             };
             const ownerFirst = (contact.pet_owner_name ?? '').trim().split(/\s+/).find((p: string) => p !== p.toUpperCase()) ?? (contact.pet_owner_name ?? '').split(' ')[0] ?? '';
