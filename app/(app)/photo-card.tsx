@@ -27,23 +27,34 @@ export default function PhotoCardScreen() {
   const [loading, setLoading] = useState(false);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
 
-  const pickPhoto = async () => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== 'granted') {
-      Alert.alert('Accès refusé', "Autorise l'accès aux photos pour choisir une image.");
-      return;
-    }
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [3, 4],
-      quality: 0.6,
-      base64: true,
-    });
+  const handlePicked = (result: ImagePicker.ImagePickerResult) => {
     if (result.canceled || !result.assets?.[0]?.base64) return;
     setPhotoUri(result.assets[0].uri);
     setPhotoB64(result.assets[0].base64);
     setResultUrl(null);
+  };
+
+  const pickPhoto = async (source: 'camera' | 'gallery') => {
+    if (!consent) {
+      Alert.alert('Un instant', "Coche d'abord la case de consentement ci-dessus.");
+      return;
+    }
+    const options: ImagePicker.ImagePickerOptions = { allowsEditing: true, aspect: [3, 4], quality: 0.6, base64: true };
+    if (source === 'camera') {
+      const { status } = await ImagePicker.requestCameraPermissionsAsync();
+      if (status !== 'granted') {
+        Alert.alert('Accès refusé', "Autorise l'accès à l'appareil photo pour prendre une photo.");
+        return;
+      }
+      handlePicked(await ImagePicker.launchCameraAsync(options));
+    } else {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (status !== 'granted') {
+        Alert.alert('Accès refusé', "Autorise l'accès aux photos pour choisir une image.");
+        return;
+      }
+      handlePicked(await ImagePicker.launchImageLibraryAsync({ ...options, mediaTypes: ImagePicker.MediaTypeOptions.Images }));
+    }
   };
 
   const generate = async () => {
@@ -132,16 +143,20 @@ export default function PhotoCardScreen() {
               </Text>
             </View>
 
-            <TouchableOpacity
-              style={[s.pickBtn, !consent && { opacity: 0.4 }]}
-              onPress={pickPhoto}
-              disabled={!consent}
-              activeOpacity={0.85}
-            >
-              {photoUri
-                ? <Image source={{ uri: photoUri }} style={s.pickedPhoto} resizeMode="cover" />
-                : <Text style={s.pickBtnText}>📷 Choisir une photo</Text>}
-            </TouchableOpacity>
+            <View style={{ gap: 10 }}>
+              <TouchableOpacity style={[s.primaryBtn, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('camera')} activeOpacity={0.85}>
+                <Text style={s.primaryBtnText}>📷 Prendre une photo maintenant</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[s.secondaryBtn, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('gallery')} activeOpacity={0.85}>
+                <Text style={s.secondaryBtnText}>🖼️ Choisir dans ma galerie</Text>
+              </TouchableOpacity>
+            </View>
+            {photoUri && (
+              <View style={{ alignItems: 'center', gap: 6 }}>
+                <Image source={{ uri: photoUri }} style={s.pickedPhoto} resizeMode='cover' />
+                <Text style={s.hint}>Photo choisie ✅</Text>
+              </View>
+            )}
 
             <Text style={s.label}>Thème</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -197,7 +212,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     consentText: { flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurface, lineHeight: 19 },
     pickBtn: { height: 220, borderRadius: Radii.xl, borderWidth: 2, borderStyle: 'dashed', borderColor: C.primary, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
     pickBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.primary },
-    pickedPhoto: { width: '100%', height: '100%' },
+    pickedPhoto: { width: 150, height: 200, borderRadius: Radii.lg },
     chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: Radii.full, borderWidth: 1.5, borderColor: C.primary },
     chipActive: { backgroundColor: C.primary },
     chipText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: C.primary },
