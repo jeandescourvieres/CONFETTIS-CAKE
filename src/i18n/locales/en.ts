@@ -3578,6 +3578,7 @@ const en = {
     recommended: '✨ Recommended for {{name}}',
     groupSub: '120 messages · 6 vibes',
     chooseVibe: 'Choose the message vibe',
+    modeJeuneReminder: "How does Youth Mode work?",
     occasionAnniversaire: 'Birthday',
     occasionBonneFete: 'Name day',
   },

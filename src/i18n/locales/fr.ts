@@ -3515,6 +3515,7 @@ Télécharge l'app et entre ce code à l'inscription !
     recommended: '✨ Recommandé pour {{name}}',
     groupSub: '120 messages · 6 ambiances',
     chooseVibe: "Choisis l'ambiance du message",
+    modeJeuneReminder: "Comment fonctionne le Mode Jeune ?",
     occasionAnniversaire: 'Anniversaire',
     occasionBonneFete: 'Bonne fête',
   },

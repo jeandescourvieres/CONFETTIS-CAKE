@@ -3578,6 +3578,7 @@ const de = {
     recommended: '✨ Empfohlen für {{name}}',
     groupSub: '120 Nachrichten · 6 Stimmungen',
     chooseVibe: 'Wähle die Nachrichtenstimmung',
+    modeJeuneReminder: "Wie funktioniert der Jugendmodus?",
     occasionAnniversaire: 'Geburtstag',
     occasionBonneFete: 'Namenstag',
   },

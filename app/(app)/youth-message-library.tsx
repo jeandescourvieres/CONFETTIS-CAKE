@@ -120,6 +120,17 @@ export default function YouthMessageLibraryScreen() {
         <View style={{ minWidth: 70 }} />
       </View>
 
+      {/* Rappel vers la page Mode Jeune (toutes les vues) */}
+      <TouchableOpacity
+        style={{ marginHorizontal: Spacing[4], marginBottom: 6, backgroundColor: ACCENT_LIGHT, borderRadius: Radii.lg, borderWidth: 1.5, borderColor: ACCENT + '55', paddingVertical: 10, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 8 }}
+        onPress={() => router.push('/(app)/mode-jeune' as never)}
+        activeOpacity={0.85}
+      >
+        <Text style={{ fontSize: 18 }}>😎</Text>
+        <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: ACCENT }}>{t('youthMsgLib.modeJeuneReminder')}</Text>
+        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 18, color: ACCENT }}>›</Text>
+      </TouchableOpacity>
+
       {/* ── VIEW A : AGE GROUPS ─────────────────────────────────────────── */}
       {view === 'age_groups' && (
         <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>

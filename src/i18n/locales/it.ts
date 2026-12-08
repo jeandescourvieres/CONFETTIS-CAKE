@@ -3578,6 +3578,7 @@ const it = {
     recommended: '✨ Consigliato per {{name}}',
     groupSub: '120 messaggi · 6 atmosfere',
     chooseVibe: "Scegli l'atmosfera del messaggio",
+    modeJeuneReminder: "Come funziona la Modalità giovane?",
     occasionAnniversaire: 'Compleanno',
     occasionBonneFete: 'Onomastico',
   },

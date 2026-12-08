@@ -3576,6 +3576,7 @@ const es = {
     recommended: '✨ Recomendado para {{name}}',
     groupSub: '120 mensajes · 6 ambientes',
     chooseVibe: 'Elige el ambiente del mensaje',
+    modeJeuneReminder: "¿Cómo funciona el Modo joven?",
     occasionAnniversaire: 'Cumpleaños',
     occasionBonneFete: 'Día del nombre',
   },
