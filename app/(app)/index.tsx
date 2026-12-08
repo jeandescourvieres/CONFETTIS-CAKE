@@ -1022,6 +1022,16 @@ export default function HomeScreen() {
               )}
             </View>
 
+            {/* Carte photo IA (essai) */}
+            <TouchableOpacity
+              style={{ borderRadius: Radii.xl, backgroundColor: '#4C1D95', padding: Spacing[4], marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047', gap: 6 }}
+              onPress={() => router.push('/(app)/photo-card' as never)}
+              activeOpacity={0.85}
+            >
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FDE047' }}>{'🌟 Carte photo IA (essai)'}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>{'Mets ta photo dans une scène folle : tu deviens la star de la carte !'}</Text>
+            </TouchableOpacity>
+
             {/* Carte morse */}
             <View style={{ borderRadius: Radii.xl, backgroundColor: '#1E1B4B', padding: Spacing[4], gap: 4, marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#F472B6' }}>
               <View style={{ alignSelf: 'flex-start', backgroundColor: '#A5B4FC', borderRadius: Radii.full, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 }}>

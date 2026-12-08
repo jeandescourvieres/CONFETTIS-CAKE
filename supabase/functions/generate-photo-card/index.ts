@@ -1,0 +1,130 @@
+// ══════════════════════════════════════════════════════════════
+//  generate-photo-card — Place la personne d'une photo dans une scène
+//  thématique (OpenAI gpt-image-1, endpoint images/edits).
+//  Entrée : { image_base64, theme }  — l'utilisateur est identifié par son JWT.
+// ══════════════════════════════════════════════════════════════
+
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+};
+
+const DAILY_LIMIT = 5;
+const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
+
+const THEMES: Record<string, string> = {
+  star:
+    'Transform this photo into a glamorous birthday-card portrait: the same person, wearing a luxurious beige faux-fur coat, ' +
+    'chunky gold chains and gold rings, standing in front of a glittering golden sequin wall with purple stage spotlights and camera flashes. ' +
+    'Confident rock-star pose, cinematic lighting, fun and flattering.',
+  pirate:
+    'Transform this photo into a festive birthday-card portrait: the same person as a weathered but cheerful pirate captain, wearing a worn tricorn hat and an old leather coat, ' +
+    'raising a wooden tankard in a cozy lantern-lit tavern with laughing sailors in the background and festive garlands. Warm cinematic lighting, fun and flattering.',
+};
+
+function errorResp(status: number, message: string) {
+  return new Response(JSON.stringify({ error: message }), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+  const supabase = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  );
+
+  // ── Identifier l'utilisateur via son JWT ──────────────────────
+  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+  const { data: userData, error: authErr } = await supabase.auth.getUser(token);
+  if (authErr || !userData?.user) return errorResp(401, 'Non authentifié');
+  const userId = userData.user.id;
+
+  let body: { image_base64?: string; theme?: string };
+  try {
+    body = await req.json();
+  } catch {
+    return errorResp(400, 'Corps JSON invalide');
+  }
+
+  const { image_base64, theme } = body;
+  if (!image_base64 || !theme) return errorResp(400, 'image_base64 et theme sont requis');
+  if (!THEMES[theme]) return errorResp(400, `Thème inconnu : ${theme}`);
+
+  const apiKey = Deno.env.get('OPENAI_API_KEY');
+  if (!apiKey) return errorResp(503, 'OPENAI_API_KEY non configurée');
+
+  // ── Limite quotidienne (protège le budget) ────────────────────
+  const today = new Date().toISOString().slice(0, 10);
+  const { data: existing } = await supabase.storage
+    .from('contact-avatars')
+    .list(userId, { limit: 200, search: 'photocard_' });
+  const todayCount = (existing ?? []).filter((f) => (f.created_at ?? '').startsWith(today)).length;
+  if (todayCount >= DAILY_LIMIT) {
+    return errorResp(429, `Limite de ${DAILY_LIMIT} cartes photo par jour atteinte. Reviens demain !`);
+  }
+
+  // ── Décoder la photo ──────────────────────────────────────────
+  let bytes: Uint8Array;
+  try {
+    const bin = atob(image_base64.replace(/^data:image\/\w+;base64,/, ''));
+    bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  } catch {
+    return errorResp(400, 'Image invalide');
+  }
+  if (bytes.length > MAX_IMAGE_BYTES) return errorResp(413, 'Image trop lourde (6 Mo maximum)');
+
+  const prompt =
+    `${THEMES[theme]} ` +
+    'Keep the face, hair, beard and skin tone clearly recognizable and faithful to the original photo. ' +
+    'No text, no letters, no watermark. Vertical portrait composition.';
+
+  try {
+    const form = new FormData();
+    form.append('model', 'gpt-image-1');
+    form.append('prompt', prompt);
+    form.append('size', '1024x1536');
+    form.append('quality', 'medium');
+    form.append('input_fidelity', 'high');
+    form.append('image', new Blob([bytes], { type: 'image/jpeg' }), 'photo.jpg');
+
+    const resp = await fetch('https://api.openai.com/v1/images/edits', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}` },
+      body: form,
+    });
+    if (!resp.ok) {
+      const errBody = await resp.text();
+      throw new Error(`OpenAI ${resp.status}: ${errBody.slice(0, 300)}`);
+    }
+
+    const out = await resp.json();
+    const b64 = out?.data?.[0]?.b64_json;
+    if (!b64) throw new Error('Réponse image vide');
+
+    const bin = atob(b64);
+    const imgBytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) imgBytes[i] = bin.charCodeAt(i);
+
+    const fileName = `${userId}/photocard_${theme}_${Date.now()}.png`;
+    const { error: uploadErr } = await supabase.storage
+      .from('contact-avatars')
+      .upload(fileName, imgBytes, { contentType: 'image/png', upsert: true });
+    if (uploadErr) throw new Error(`Storage upload: ${uploadErr.message}`);
+
+    const { data: urlData } = supabase.storage.from('contact-avatars').getPublicUrl(fileName);
+    return new Response(JSON.stringify({ success: true, url: urlData.publicUrl, remaining: DAILY_LIMIT - todayCount - 1 }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  } catch (err) {
+    console.error('generate-photo-card error:', err);
+    return errorResp(500, err instanceof Error ? err.message : 'Erreur interne');
+  }
+});
