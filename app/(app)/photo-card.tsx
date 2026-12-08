@@ -1,38 +1,191 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView, Image,
+  View, Text, TouchableOpacity, StyleSheet, ScrollView, Image, FlatList, Modal,
   ActivityIndicator, TextInput, Share, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
 import { supabase } from '../../src/services/supabase';
 import { useColors } from '../../src/hooks/useColors';
+import { useContacts } from '../../src/hooks/useContacts';
+import { extractFirstName } from '../../src/utils/nameHelpers';
 import { Typography, Spacing, Radii } from '../../src/constants/theme';
+import type { Contact } from '../../src/types/models';
 
-const THEMES = [
-  { value: 'star', emoji: '🌟', label: 'La star', caption: { birthday: 'Joyeux anniversaire la star !', nameday: 'Bonne fête la star !' } },
-  { value: 'pirate', emoji: '🏴‍☠️', label: 'Le capitaine', caption: { birthday: 'Joyeux anniversaire capitaine !', nameday: 'Bonne fête capitaine !' } },
+// ── Catalogue fixe (12 thèmes) — les scènes détaillées sont côté serveur ──
+type Gender = 'male' | 'female' | null;
+const CATALOG: { key: string; emoji: string; fr: { m: string; f: string } }[] = [
+  { key: 'star',      emoji: '🌟', fr: { m: 'la star', f: 'la star' } },
+  { key: 'pirate',    emoji: '🏴‍☠️', fr: { m: 'le capitaine', f: 'la capitaine' } },
+  { key: 'champion',  emoji: '🏆', fr: { m: 'le champion', f: 'la championne' } },
+  { key: 'chef',      emoji: '👨‍🍳', fr: { m: 'le chef pâtissier', f: 'la cheffe pâtissière' } },
+  { key: 'explorer',  emoji: '🧭', fr: { m: "l'aventurier", f: "l'aventurière" } },
+  { key: 'rocker',    emoji: '🎸', fr: { m: 'le rockeur', f: 'la rockeuse' } },
+  { key: 'royal',     emoji: '👑', fr: { m: 'le roi', f: 'la reine' } },
+  { key: 'astronaut', emoji: '🚀', fr: { m: "l'astronaute", f: "l'astronaute" } },
+  { key: 'hero',      emoji: '🦸', fr: { m: 'le super-héros', f: 'la super-héroïne' } },
+  { key: 'vacation',  emoji: '🌴', fr: { m: '', f: '' } },
+  { key: 'wizard',    emoji: '🧙', fr: { m: 'le magicien', f: 'la magicienne' } },
+  { key: 'cinema',    emoji: '🎬', fr: { m: 'la star', f: 'la star' } },
 ];
-const OCCASIONS = [
-  { value: 'birthday', emoji: '🎂', label: 'Anniversaire' },
-  { value: 'nameday', emoji: '🌸', label: 'Fête' },
-] as const;
-type OccasionValue = typeof OCCASIONS[number]['value'];
+
+// Mots-clés (sans accents) → thèmes du catalogue
+const KEYWORDS: [string, string[]][] = [
+  ['champion', ['sport', 'foot', 'tennis', 'course', 'velo', 'running', 'natation', 'rugby', 'basket', 'judo', 'ski']],
+  ['chef', ['gourmand', 'cuisine', 'patisserie', 'gateau', 'cuisiner', 'bouffe', 'chocolat']],
+  ['explorer', ['voyage', 'randonnee', 'montagne', 'aventure', 'nature', 'camping']],
+  ['rocker', ['musique', 'guitare', 'chant', 'concert', 'rock', 'batterie', 'piano']],
+  ['astronaut', ['geek', 'jeux', 'espace', 'science', 'etoile', 'informatique']],
+  ['hero', ['drole', 'courag', 'heros', 'comic', 'marvel']],
+  ['vacation', ['calme', 'detente', 'plage', 'vacances', 'soleil', 'mer']],
+  ['wizard', ['creatif', 'magie', 'harry', 'dessin', 'peinture']],
+  ['cinema', ['passionne', 'cinema', 'film', 'serie']],
+];
+
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+function ageOf(c: Contact): number | null {
+  if (!c.birthday) return null;
+  const d = new Date(c.birthday);
+  if (isNaN(d.getTime())) return null;
+  const now = new Date();
+  let a = now.getFullYear() - d.getFullYear();
+  if (now.getMonth() < d.getMonth() || (now.getMonth() === d.getMonth() && now.getDate() < d.getDate())) a--;
+  return a >= 0 && a < 120 ? a : null;
+}
+
+function genderOf(c: Contact): Gender {
+  if (c.child_gender === 'male' || c.child_gender === 'female') return c.child_gender;
+  if (c.civilite === 'M.') return 'male';
+  if (c.civilite === 'Mme') return 'female';
+  return null;
+}
+
+// Liste fixe de repli : 4 thèmes choisis d'après la fiche (la star toujours présente)
+function pickFallback(c: Contact): string[] {
+  const out: string[] = ['star'];
+  const age = ageOf(c);
+  const hay = norm(`${(c.personality_tags ?? []).join(' ')} ${(c.notes ?? '').replace(/^Lien\s*:.*$/m, '')}`);
+  const add = (k: string) => { if (!out.includes(k)) out.push(k); };
+  if (age !== null && age < 13) ['wizard', 'hero', 'astronaut', 'pirate'].forEach(add);
+  KEYWORDS.forEach(([key, words]) => { if (words.some((w) => hay.includes(w))) add(key); });
+  ['pirate', 'royal', 'vacation', 'cinema'].forEach(add);
+  return out.slice(0, 4);
+}
+
+type Sel =
+  | { kind: 'catalog'; key: string }
+  | { kind: 'scene'; emoji: string; label: string; scene: string; suffix: string }
+  | { kind: 'custom' };
+type Idea = { emoji: string; label: string; scene: string; suffix: string };
+
+const MAX_VERSIONS = 3;
 
 export default function PhotoCardScreen() {
   const C = useColors();
   const router = useRouter();
+  const { t, i18n } = useTranslation();
+  const lang = (i18n.language ?? 'fr').slice(0, 2);
+  const { data: contacts = [] } = useContacts();
 
+  const [contact, setContact] = useState<Contact | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const [occasion, setOccasion] = useState<'birthday' | 'nameday'>('birthday');
   const [consent, setConsent] = useState(false);
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [photoB64, setPhotoB64] = useState<string | null>(null);
-  const [theme, setTheme] = useState(THEMES[0]);
-  const [occasion, setOccasion] = useState<OccasionValue>('birthday');
-  const [caption, setCaption] = useState(THEMES[0].caption.birthday);
-  const [elapsed, setElapsed] = useState(0);
+  const [ideas, setIdeas] = useState<Idea[] | null>(null);
+  const [ideasLoading, setIdeasLoading] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const [customIdea, setCustomIdea] = useState('');
+  const [sel, setSel] = useState<Sel>({ kind: 'catalog', key: 'star' });
+  const [caption, setCaption] = useState('');
   const [loading, setLoading] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
+  const [versionsLeft, setVersionsLeft] = useState(MAX_VERSIONS);
+
+  const s = makeStyles(C);
+  const firstName = contact ? extractFirstName(contact.name) : '';
+  const gender = contact ? genderOf(contact) : null;
+
+  const listedContacts = useMemo(() => {
+    const q = norm(search.trim());
+    return contacts
+      .filter((c) => c.relation !== 'pet')
+      .filter((c) => !q || norm(c.name).includes(q))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [contacts, search]);
+
+  // Tuiles proposées : idées de l'IA, sinon liste fixe de repli (+ la star classique)
+  const tiles: Sel[] = useMemo(() => {
+    if (!contact) return [];
+    if (ideas && ideas.length >= 2) {
+      const list: Sel[] = ideas.map((i) => ({ kind: 'scene', ...i }) as Sel);
+      list.push({ kind: 'catalog', key: 'star' });
+      return list;
+    }
+    return pickFallback(contact).map((key) => ({ kind: 'catalog', key }) as Sel);
+  }, [contact, ideas]);
+
+  // Idées IA à chaque changement de destinataire
+  useEffect(() => {
+    if (!contact) { setIdeas(null); return; }
+    let cancelled = false;
+    setIdeas(null);
+    setIdeasLoading(true);
+    setSel({ kind: 'catalog', key: 'star' });
+    (async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke('suggest-photo-themes', {
+          body: {
+            lang,
+            contact: {
+              first_name: extractFirstName(contact.name),
+              age: ageOf(contact),
+              gender: genderOf(contact),
+              relation: contact.relation,
+              personality_tags: contact.personality_tags ?? [],
+              notes: contact.notes ?? '',
+              favourite_color: contact.favourite_color ?? '',
+            },
+          },
+        });
+        if (cancelled) return;
+        if (error || !data?.themes?.length) throw new Error('no ideas');
+        const list = data.themes as Idea[];
+        setIdeas(list);
+        setSel({ kind: 'scene', ...list[0] });
+      } catch {
+        if (!cancelled) setIdeas(null);
+      } finally {
+        if (!cancelled) setIdeasLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [contact, lang]);
+
+  // Légende préremplie (modifiable) : occasion + prénom + surnom du thème
+  useEffect(() => {
+    if (!firstName) { setCaption(''); return; }
+    let suffix = '';
+    if (sel.kind === 'scene') suffix = sel.suffix;
+    else if (sel.kind === 'catalog' && lang === 'fr' && gender) {
+      const item = CATALOG.find((c) => c.key === sel.key);
+      suffix = item ? (gender === 'male' ? item.fr.m : item.fr.f) : '';
+    }
+    const key = occasion === 'birthday' ? 'photoCard.captionBirthday' : 'photoCard.captionNameday';
+    setCaption(t(key, { name: firstName, suffix: suffix ? ` ${suffix}` : '' }));
+  }, [firstName, occasion, sel, gender, lang, t]);
+
+  useEffect(() => {
+    if (!loading) { setElapsed(0); return; }
+    const id = setInterval(() => setElapsed((e) => e + 1), 1000);
+    return () => clearInterval(id);
+  }, [loading]);
 
   const handlePicked = (result: ImagePicker.ImagePickerResult) => {
     if (result.canceled || !result.assets?.[0]?.base64) return;
@@ -43,36 +196,51 @@ export default function PhotoCardScreen() {
 
   const pickPhoto = async (source: 'camera' | 'gallery') => {
     if (!consent) {
-      Alert.alert('Un instant', "Coche d'abord la case de consentement ci-dessus.");
+      Alert.alert('…', t('photoCard.consentFirst'));
       return;
     }
     const options: ImagePicker.ImagePickerOptions = { allowsEditing: false, quality: 0.4, base64: true };
     if (source === 'camera') {
       const { status } = await ImagePicker.requestCameraPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert('Accès refusé', "Autorise l'accès à l'appareil photo pour prendre une photo.");
+        Alert.alert(t('photoCard.permCameraTitle'), t('photoCard.permCameraMsg'));
         return;
       }
       handlePicked(await ImagePicker.launchCameraAsync(options));
     } else {
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert('Accès refusé', "Autorise l'accès aux photos pour choisir une image.");
+        Alert.alert(t('photoCard.permCameraTitle'), t('photoCard.permGalleryMsg'));
         return;
       }
       handlePicked(await ImagePicker.launchImageLibraryAsync({ ...options, mediaTypes: ImagePicker.MediaTypeOptions.Images }));
     }
   };
 
-  const generate = async () => {
+  const useCustom = customIdea.trim().length > 0;
+
+  const generate = async (isRegen: boolean) => {
     if (!photoB64) return;
+    if (!contact) { Alert.alert('…', t('photoCard.needContact')); return; }
+    if (!caption.trim()) { Alert.alert('…', t('photoCard.captionRequired')); return; }
+    if (isRegen && versionsLeft <= 0) return;
     setLoading(true);
     try {
+      const themeBody: Record<string, string> = {};
+      if (useCustom) themeBody.scene = customIdea.trim();
+      else if (sel.kind === 'scene') themeBody.scene = sel.scene;
+      else if (sel.kind === 'catalog') themeBody.theme = sel.key;
+      else themeBody.theme = 'star';
       const { data, error } = await supabase.functions.invoke('generate-photo-card', {
-        body: { image_base64: photoB64, theme: theme.value, occasion },
+        body: {
+          image_base64: photoB64,
+          occasion,
+          color: contact.favourite_color ?? '',
+          ...themeBody,
+        },
       });
       if (error) {
-        let detail = (error as Error).message ?? 'Erreur';
+        let detail = (error as Error).message ?? t('photoCard.errUnknown');
         try {
           const ctx = (error as unknown as { context?: unknown }).context;
           if (ctx && typeof (ctx as Response).json === 'function') {
@@ -84,8 +252,9 @@ export default function PhotoCardScreen() {
       }
       if (data?.error) throw new Error(data.error);
       setResultUrl(data.url as string);
+      setVersionsLeft(isRegen ? versionsLeft - 1 : MAX_VERSIONS);
     } catch (e) {
-      Alert.alert('Création impossible', e instanceof Error ? e.message : 'Erreur inconnue');
+      Alert.alert(t('photoCard.errTitle'), e instanceof Error ? e.message : t('photoCard.errUnknown'));
     } finally {
       setLoading(false);
     }
@@ -96,24 +265,46 @@ export default function PhotoCardScreen() {
     await Share.share({ message: `${caption}\n${resultUrl}` });
   };
 
-  useEffect(() => {
-    if (!loading) { setElapsed(0); return; }
-    const id = setInterval(() => setElapsed((e) => e + 1), 1000);
-    return () => clearInterval(id);
-  }, [loading]);
+  const tileLabel = (x: Sel): { emoji: string; label: string } => {
+    if (x.kind === 'scene') return { emoji: x.emoji, label: x.label };
+    if (x.kind === 'catalog') {
+      const item = CATALOG.find((c) => c.key === x.key);
+      return { emoji: item?.emoji ?? '🎉', label: t(`photoCard.t_${x.key}`) };
+    }
+    return { emoji: '💡', label: t('photoCard.customLabel') };
+  };
+  const isSelected = (x: Sel) =>
+    !useCustom && (
+      (x.kind === 'catalog' && sel.kind === 'catalog' && x.key === sel.key) ||
+      (x.kind === 'scene' && sel.kind === 'scene' && x.scene === sel.scene)
+    );
 
-  const s = makeStyles(C);
+  const renderTile = (x: Sel, k: string) => {
+    const { emoji, label } = tileLabel(x);
+    const on = isSelected(x);
+    return (
+      <TouchableOpacity
+        key={k}
+        style={[s.themeTile, on && s.themeTileOn]}
+        onPress={() => { setSel(x); setCustomIdea(''); }}
+        activeOpacity={0.85}
+      >
+        <Text style={{ fontSize: 24 }}>{emoji}</Text>
+        <Text style={[s.themeTileText, on && { color: '#fff' }]} numberOfLines={2}>{label}</Text>
+      </TouchableOpacity>
+    );
+  };
 
   if (loading) {
-    const msg = elapsed < 10 ? "L'IA prépare ta scène…" : elapsed < 25 ? "Elle te met en costume… 🎨" : elapsed < 45 ? 'Dernières retouches… ✨' : "Encore un instant, c'est presque fini ! ⏳";
+    const msg = elapsed < 10 ? t('photoCard.wait1') : elapsed < 25 ? t('photoCard.wait2') : elapsed < 45 ? t('photoCard.wait3') : t('photoCard.wait4');
     return (
       <SafeAreaView style={s.container} edges={['top']}>
         <View style={s.loadingBox}>
-          <Text style={s.title}>Création de ta carte…</Text>
+          <Text style={s.title}>{t('photoCard.loadingTitle')}</Text>
           {photoUri && <Image source={{ uri: photoUri }} style={s.loadingPhoto} blurRadius={18} />}
-          <ActivityIndicator size="large" color={C.primary} style={{ marginTop: 16 }} />
+          <ActivityIndicator size="large" color="#7C3AED" style={{ marginTop: 16 }} />
           <Text style={[s.hint, { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base }]}>{msg}</Text>
-          <Text style={s.hint}>{`${elapsed} s — compte environ 20 à 40 secondes`}</Text>
+          <Text style={s.hint}>{t('photoCard.elapsed', { s: elapsed })}</Text>
         </View>
       </SafeAreaView>
     );
@@ -122,36 +313,68 @@ export default function PhotoCardScreen() {
   return (
     <SafeAreaView style={s.container} edges={['top']}>
       <View style={s.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={{ minWidth: 70 }}>
-          <Text style={s.back}>‹ Retour</Text>
+        <TouchableOpacity onPress={() => router.back()} style={s.backBtn} activeOpacity={0.8}>
+          <Text style={s.back}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={s.topTitle}>Carte photo IA</Text>
+        <Text style={s.topTitle}>{t('photoCard.topTitle')}</Text>
         <View style={{ width: 70 }} />
       </View>
 
       <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 80, gap: 14 }}>
         {resultUrl ? (
           <>
-            <Text style={s.title}>Ta carte est prête ! 🎉</Text>
+            <Text style={s.title}>{t('photoCard.readyTitle')}</Text>
             <View style={s.cardWrap}>
               <Image source={{ uri: resultUrl }} style={s.cardImage} resizeMode="cover" />
               <Text style={s.cardCaption}>{caption}</Text>
             </View>
-            <TouchableOpacity style={s.primaryBtn} onPress={share} activeOpacity={0.85}>
-              <Text style={s.primaryBtnText}>Partager la carte</Text>
+            <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#16A34A' }]} onPress={share} activeOpacity={0.85}>
+              <Text style={s.bigBtnText}>{t('photoCard.share')}</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={s.secondaryBtn} onPress={() => setResultUrl(null)} activeOpacity={0.85}>
-              <Text style={s.secondaryBtnText}>Recommencer</Text>
+            <TouchableOpacity
+              style={[s.bigBtn, { backgroundColor: '#7C3AED' }, versionsLeft <= 0 && { opacity: 0.4 }]}
+              onPress={() => generate(true)}
+              disabled={versionsLeft <= 0}
+              activeOpacity={0.85}
+            >
+              <Text style={s.bigBtnText}>{t('photoCard.another')}</Text>
+            </TouchableOpacity>
+            <Text style={s.hint}>
+              {versionsLeft > 0 ? t('photoCard.versionsLeft', { n: versionsLeft }) : t('photoCard.noMoreVersions')}
+            </Text>
+            <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#0891B2' }]} onPress={() => { setResultUrl(null); setVersionsLeft(MAX_VERSIONS); }} activeOpacity={0.85}>
+              <Text style={s.bigBtnText}>{t('photoCard.restart')}</Text>
             </TouchableOpacity>
           </>
         ) : (
           <>
-            <Text style={s.title}>Et si tu étais la star de la carte ? 🌟</Text>
-            <Text style={s.hint}>
-              Choisis une photo de face, bien éclairée : l'IA te place dans une scène et ajoute une légende.
-            </Text>
+            <Text style={s.title}>{t('photoCard.heroTitle')}</Text>
+            <Text style={s.hint}>{t('photoCard.intro')}</Text>
 
-            <Text style={s.step}>1. Confirme</Text>
+            {/* 1. Destinataire */}
+            <Text style={s.step}>{t('photoCard.step1')}</Text>
+            <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#7C3AED' }]} onPress={() => setPickerOpen(true)} activeOpacity={0.85}>
+              <Text style={s.bigBtnText}>{contact ? `👤 ${contact.name} — ${t('photoCard.changeContact')}` : t('photoCard.pickContact')}</Text>
+            </TouchableOpacity>
+
+            {/* 2. Occasion */}
+            <Text style={s.step}>{t('photoCard.step2')}</Text>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              {([['birthday', '🎂', 'occBirthday'], ['nameday', '🌸', 'occNameday']] as const).map(([v, e, k]) => (
+                <TouchableOpacity
+                  key={v}
+                  style={[s.chip, { flex: 1, alignItems: 'center', paddingVertical: 16 }, occasion === v && s.chipActive]}
+                  onPress={() => setOccasion(v)}
+                  activeOpacity={0.85}
+                >
+                  <Text style={[s.chipText, { fontSize: Typography.base }, occasion === v && { color: '#fff' }]}>{e} {t(`photoCard.${k}`)}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            {/* 3. Photo */}
+            <Text style={s.step}>{t('photoCard.step3')}</Text>
+            <Text style={s.hint}>{t('photoCard.photoHint')}</Text>
             <TouchableOpacity
               style={[s.consentRow, consent && s.consentRowOn]}
               onPress={() => setConsent((v) => !v)}
@@ -160,74 +383,118 @@ export default function PhotoCardScreen() {
               <View style={[s.checkbox, consent && s.checkboxOn]}>
                 {consent && <Text style={s.checkMark}>✓</Text>}
               </View>
-              <Text style={s.consentText}>
-                Cette photo est la mienne, ou j'ai l'accord de la personne. Elle est majeure.
-              </Text>
+              <Text style={s.consentText}>{t('photoCard.consent')}</Text>
             </TouchableOpacity>
-
-            <Text style={s.step}>2. Ajoute une photo</Text>
             <View style={{ gap: 10 }}>
               <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#7C3AED' }, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('camera')} activeOpacity={0.85}>
-                <Text style={s.bigBtnText}>📷 Prendre une photo maintenant</Text>
+                <Text style={s.bigBtnText}>{t('photoCard.btnCamera')}</Text>
               </TouchableOpacity>
               <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#0891B2' }, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('gallery')} activeOpacity={0.85}>
-                <Text style={s.bigBtnText}>🖼️ Choisir dans ma galerie</Text>
+                <Text style={s.bigBtnText}>{t('photoCard.btnGallery')}</Text>
               </TouchableOpacity>
             </View>
             {photoUri && (
               <View style={{ alignItems: 'center', gap: 6 }}>
-                <Image source={{ uri: photoUri }} style={s.pickedPhoto} resizeMode='cover' />
-                <Text style={[s.hint, { fontFamily: 'BeVietnamPro_700Bold', color: '#16A34A' }]}>Photo prête ✅ Passe à l'étape 3 ci-dessous</Text>
+                <Image source={{ uri: photoUri }} style={s.pickedPhoto} resizeMode="cover" />
+                <Text style={[s.hint, { fontFamily: 'BeVietnamPro_700Bold', color: '#16A34A' }]}>{t('photoCard.photoReady')}</Text>
               </View>
             )}
 
-            <Text style={s.step}>3. Pour quelle occasion ?</Text>
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-              {OCCASIONS.map((o) => (
-                <TouchableOpacity
-                  key={o.value}
-                  style={[s.chip, { flex: 1, alignItems: 'center', paddingVertical: 16 }, occasion === o.value && s.chipActive]}
-                  onPress={() => { setOccasion(o.value); setCaption(theme.caption[o.value]); }}
-                  activeOpacity={0.85}
-                >
-                  <Text style={[s.chipText, { fontSize: Typography.base }, occasion === o.value && { color: '#fff' }]}>{o.emoji} {o.label}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
+            {/* 4. Thème */}
+            <Text style={s.step}>{t('photoCard.step4')}</Text>
+            {!contact ? (
+              <Text style={s.hint}>{t('photoCard.needContact')}</Text>
+            ) : (
+              <>
+                <Text style={[s.hint, { fontFamily: 'BeVietnamPro_700Bold', textAlign: 'left' }]}>
+                  {t('photoCard.ideasFor', { name: firstName })}
+                </Text>
+                {ideasLoading ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <ActivityIndicator color="#7C3AED" />
+                    <Text style={s.hint}>{t('photoCard.loadingIdeas')}</Text>
+                  </View>
+                ) : (
+                  <View style={s.tileGrid}>{tiles.map((x, i) => renderTile(x, `t${i}`))}</View>
+                )}
 
-            <Text style={s.step}>4. Choisis le thème</Text>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              {THEMES.map((t) => (
-                <TouchableOpacity
-                  key={t.value}
-                  style={[s.chip, theme.value === t.value && s.chipActive]}
-                  onPress={() => { setTheme(t); setCaption(t.caption[occasion]); }}
-                >
-                  <Text style={[s.chipText, theme.value === t.value && { color: '#fff' }]}>{t.emoji} {t.label}</Text>
+                <TouchableOpacity onPress={() => setShowAll((v) => !v)} activeOpacity={0.8} style={s.linkBtn}>
+                  <Text style={s.linkBtnText}>{showAll ? '▲ ' : '▼ '}{showAll ? t('photoCard.hideAll') : t('photoCard.showAll')}</Text>
                 </TouchableOpacity>
-              ))}
-            </View>
+                {showAll && (
+                  <View style={s.tileGrid}>
+                    {CATALOG.map((c) => renderTile({ kind: 'catalog', key: c.key }, `all-${c.key}`))}
+                  </View>
+                )}
 
-            <Text style={s.step}>5. Légende</Text>
+                <Text style={[s.hint, { fontFamily: 'BeVietnamPro_700Bold', textAlign: 'left' }]}>💡 {t('photoCard.customLabel')}</Text>
+                <TextInput
+                  value={customIdea}
+                  onChangeText={setCustomIdea}
+                  maxLength={100}
+                  placeholder={t('photoCard.customPlaceholder')}
+                  placeholderTextColor="#9CA3AF"
+                  style={s.input}
+                />
+                {useCustom && <Text style={[s.hint, { color: '#7C3AED' }]}>{t('photoCard.customUsed')}</Text>}
+              </>
+            )}
+
+            {/* 5. Légende */}
+            <Text style={s.step}>{t('photoCard.step5')}</Text>
             <TextInput
               value={caption}
               onChangeText={setCaption}
-              maxLength={60}
+              maxLength={80}
               style={s.input}
-              placeholderTextColor={C.onSurfaceVariant}
+              placeholderTextColor="#9CA3AF"
             />
 
             <TouchableOpacity
-              style={[s.bigBtn, { backgroundColor: '#16A34A' }, (!photoB64 || !consent) && { opacity: 0.4 }]}
-              onPress={generate}
-              disabled={!photoB64 || !consent}
+              style={[s.bigBtn, { backgroundColor: '#16A34A' }, (!photoB64 || !consent || !contact) && { opacity: 0.4 }]}
+              onPress={() => generate(false)}
+              disabled={!photoB64 || !consent || !contact}
               activeOpacity={0.85}
             >
-              <Text style={s.bigBtnText}>✨ Créer ma carte</Text>
+              <Text style={s.bigBtnText}>{t('photoCard.create')}</Text>
             </TouchableOpacity>
           </>
         )}
       </ScrollView>
+
+      {/* Sélecteur de contact */}
+      <Modal visible={pickerOpen} animationType="slide" onRequestClose={() => setPickerOpen(false)}>
+        <SafeAreaView style={s.container} edges={['top']}>
+          <View style={s.topbar}>
+            <TouchableOpacity onPress={() => setPickerOpen(false)} style={s.backBtn} activeOpacity={0.8}>
+              <Text style={s.back}>‹ {t('common.back')}</Text>
+            </TouchableOpacity>
+            <Text style={s.topTitle}>{t('photoCard.step1').replace(/^1\.\s*/, '')}</Text>
+            <View style={{ width: 70 }} />
+          </View>
+          <TextInput
+            value={search}
+            onChangeText={setSearch}
+            placeholder={t('photoCard.contactSearch')}
+            placeholderTextColor="#9CA3AF"
+            style={[s.input, { margin: Spacing[4] }]}
+          />
+          <FlatList
+            data={listedContacts}
+            keyExtractor={(c) => c.id}
+            ListEmptyComponent={<Text style={[s.hint, { marginTop: 24 }]}>{t('photoCard.noContact')}</Text>}
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                style={s.contactRow}
+                onPress={() => { setContact(item); setPickerOpen(false); setSearch(''); }}
+                activeOpacity={0.8}
+              >
+                <Text style={s.contactRowText}>{item.name}</Text>
+              </TouchableOpacity>
+            )}
+          />
+        </SafeAreaView>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -238,33 +505,35 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     topbar: {
       flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
       paddingHorizontal: Spacing[4], paddingVertical: 12,
-      borderBottomWidth: 0.5, borderBottomColor: C.primaryContainer,
+      borderBottomWidth: 0.5, borderBottomColor: '#DDD6FE',
     },
-    back: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
+    backBtn: { backgroundColor: '#7C3AED', borderRadius: 999, paddingVertical: 10, paddingHorizontal: 16 },
+    back: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' },
     topTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.onSurface },
     title: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: C.onSurface, textAlign: 'center' },
     hint: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurfaceVariant, lineHeight: 20, textAlign: 'center' },
-    label: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: C.onSurface },
-    step: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.primary },
+    step: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#7C3AED' },
     consentRow: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: '#FEF3C7', borderRadius: Radii.lg, padding: 16, borderWidth: 3, borderColor: '#F59E0B' },
     consentRowOn: { backgroundColor: '#DCFCE7', borderColor: '#16A34A' },
     checkbox: { width: 36, height: 36, borderRadius: 8, borderWidth: 3, borderColor: '#B45309', backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
     checkboxOn: { backgroundColor: '#16A34A', borderColor: '#16A34A' },
     checkMark: { color: '#fff', fontSize: 24, fontWeight: '800' },
     consentText: { flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.onSurface, lineHeight: 19 },
-    pickBtn: { height: 220, borderRadius: Radii.xl, borderWidth: 2, borderStyle: 'dashed', borderColor: C.primary, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-    pickBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.primary },
     pickedPhoto: { width: 150, height: 200, borderRadius: Radii.lg },
-    chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: Radii.full, borderWidth: 1.5, borderColor: C.primary },
-    chipActive: { backgroundColor: C.primary },
-    chipText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: C.primary },
-    input: { borderWidth: 1, borderColor: C.outlineVariant, borderRadius: Radii.lg, paddingHorizontal: 14, paddingVertical: 10, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: C.onSurface },
-    bigBtn: { borderRadius: Radii.xl, paddingVertical: 22, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#FDE047', minHeight: 70 },
-    bigBtnText: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', textAlign: 'center' },
-    primaryBtn: { backgroundColor: C.primary, borderRadius: Radii.full, paddingVertical: 14, alignItems: 'center' },
-    primaryBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' },
-    secondaryBtn: { borderRadius: Radii.full, paddingVertical: 12, alignItems: 'center', borderWidth: 1.5, borderColor: C.primary },
-    secondaryBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.primary },
+    chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: Radii.full, borderWidth: 2, borderColor: '#7C3AED' },
+    chipActive: { backgroundColor: '#7C3AED' },
+    chipText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' },
+    tileGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
+    themeTile: { width: '48%', minHeight: 78, borderRadius: Radii.lg, borderWidth: 2, borderColor: '#7C3AED', backgroundColor: '#EDE9FE', padding: 8, alignItems: 'center', justifyContent: 'center', gap: 4 },
+    themeTileOn: { backgroundColor: '#7C3AED' },
+    themeTileText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' },
+    linkBtn: { alignSelf: 'flex-start', paddingVertical: 6 },
+    linkBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' },
+    input: { borderWidth: 2, borderColor: '#C4B5FD', backgroundColor: '#fff', borderRadius: Radii.lg, paddingHorizontal: 14, paddingVertical: 12, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: '#1F1147' },
+    bigBtn: { borderRadius: Radii.xl, paddingVertical: 20, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#FDE047', minHeight: 66 },
+    bigBtnText: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: '#FFFFFF', textAlign: 'center' },
+    contactRow: { paddingVertical: 16, paddingHorizontal: Spacing[4], borderBottomWidth: 0.5, borderBottomColor: '#E5E7EB' },
+    contactRowText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base, color: C.onSurface },
     cardWrap: { borderRadius: Radii.xl, overflow: 'hidden', aspectRatio: 2 / 3, backgroundColor: '#000' },
     cardImage: { width: '100%', height: '100%' },
     cardCaption: {

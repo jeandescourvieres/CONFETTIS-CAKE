@@ -901,6 +901,13 @@ export default function NewContactScreen() {
           </>
         )}
 
+        {/* Encadré : à quoi servent ces champs */}
+        <View style={{ backgroundColor: '#EDE9FE', borderColor: '#7C3AED', borderWidth: 2, borderRadius: 14, padding: 12, marginTop: 4 }}>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: '#4C1D95', lineHeight: 19 }}>
+            ✨ {t('contactNew.aiHint')}
+          </Text>
+        </View>
+
         {/* Personnalité / Caractère */}
         <View style={styles.labelWrap}>
           <Text style={styles.label}>{relation === 'pet' ? t('contactNew.characterLabel') : t('contactNew.personalityLabel')}</Text>
