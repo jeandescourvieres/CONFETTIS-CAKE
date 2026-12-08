@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView, Image, Switch,
+  View, Text, TouchableOpacity, StyleSheet, ScrollView, Image,
   ActivityIndicator, TextInput, Share, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -136,13 +136,21 @@ export default function PhotoCardScreen() {
               Choisis une photo de face, bien éclairée : l'IA te place dans une scène et ajoute une légende.
             </Text>
 
-            <View style={s.consentRow}>
-              <Switch value={consent} onValueChange={setConsent} />
+            <Text style={s.step}>1. Confirme</Text>
+            <TouchableOpacity
+              style={[s.consentRow, consent && s.consentRowOn]}
+              onPress={() => setConsent((v) => !v)}
+              activeOpacity={0.85}
+            >
+              <View style={[s.checkbox, consent && s.checkboxOn]}>
+                {consent && <Text style={s.checkMark}>✓</Text>}
+              </View>
               <Text style={s.consentText}>
                 Cette photo est la mienne, ou j'ai l'accord de la personne. Elle est majeure.
               </Text>
-            </View>
+            </TouchableOpacity>
 
+            <Text style={s.step}>2. Ajoute une photo</Text>
             <View style={{ gap: 10 }}>
               <TouchableOpacity style={[s.primaryBtn, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('camera')} activeOpacity={0.85}>
                 <Text style={s.primaryBtnText}>📷 Prendre une photo maintenant</Text>
@@ -158,7 +166,7 @@ export default function PhotoCardScreen() {
               </View>
             )}
 
-            <Text style={s.label}>Thème</Text>
+            <Text style={s.step}>3. Choisis le thème</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {THEMES.map((t) => (
                 <TouchableOpacity
@@ -171,7 +179,7 @@ export default function PhotoCardScreen() {
               ))}
             </View>
 
-            <Text style={s.label}>Légende</Text>
+            <Text style={s.step}>4. Légende</Text>
             <TextInput
               value={caption}
               onChangeText={setCaption}
@@ -208,8 +216,13 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     title: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: C.onSurface, textAlign: 'center' },
     hint: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurfaceVariant, lineHeight: 20, textAlign: 'center' },
     label: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: C.onSurface },
-    consentRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.primaryContainer, borderRadius: Radii.lg, padding: 12 },
-    consentText: { flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurface, lineHeight: 19 },
+    step: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.primary },
+    consentRow: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: '#FEF3C7', borderRadius: Radii.lg, padding: 16, borderWidth: 3, borderColor: '#F59E0B' },
+    consentRowOn: { backgroundColor: '#DCFCE7', borderColor: '#16A34A' },
+    checkbox: { width: 36, height: 36, borderRadius: 8, borderWidth: 3, borderColor: '#B45309', backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+    checkboxOn: { backgroundColor: '#16A34A', borderColor: '#16A34A' },
+    checkMark: { color: '#fff', fontSize: 24, fontWeight: '800' },
+    consentText: { flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.onSurface, lineHeight: 19 },
     pickBtn: { height: 220, borderRadius: Radii.xl, borderWidth: 2, borderStyle: 'dashed', borderColor: C.primary, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
     pickBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.primary },
     pickedPhoto: { width: 150, height: 200, borderRadius: Radii.lg },
