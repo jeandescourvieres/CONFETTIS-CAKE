@@ -1060,6 +1060,32 @@ export default function HomeScreen() {
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff' }}>{t('home.unbirthdayCardBody')}</Text>
             </TouchableOpacity>
 
+            {/* Autres modes d'envoi */}
+            {([
+              { emoji: '😎', bg: '#7C3AED', titleKey: 'create.guideYouthMode',    subKey: 'create.guideYouthSub',    btnKey: 'create.guideYouthModeBtn',    route: '/(app)/mode-jeune', params: {} },
+              { emoji: '✏️', bg: '#D97706', titleKey: 'create.guideManualMode',   subKey: 'create.guideManualSub',   btnKey: 'create.guideManualBtn',       route: '/(app)/create', params: { fromGuide: '1' } },
+              { emoji: '📋', bg: '#CC3377', titleKey: 'create.guideTemplateMode', subKey: 'create.guideTemplateSub', btnKey: 'create.guideTemplateModeBtn', route: '/(app)/create', params: { fromGuide: '1' } },
+              { emoji: '🎙️', bg: '#EA580C', titleKey: 'create.guideVoiceMode',    subKey: 'create.guideVoiceSub',    btnKey: 'home.step3Btn',               route: '/(app)/create', params: { fromGuide: '1' } },
+              { emoji: '🎊', bg: '#0891B2', titleKey: 'create.guideFestiveMode',  subKey: 'create.guideFestiveSub',  btnKey: 'create.guideFestiveBtn',      route: '/(app)/cards/', params: {} },
+            ] as const).map((m) => {
+              const title = t(m.titleKey).replace(/\s*:\s*$/, '').replace(/\n/g, ' ');
+              const sub = t(m.subKey).replace(/^./, (c: string) => c.toUpperCase());
+              return (
+                <TouchableOpacity
+                  key={m.titleKey}
+                  style={{ borderRadius: Radii.xl, backgroundColor: m.bg, padding: Spacing[4], marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047', gap: 6 }}
+                  onPress={() => router.push({ pathname: m.route, params: m.params } as never)}
+                  activeOpacity={0.85}
+                >
+                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff' }}>{m.emoji} {title}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.92)', lineHeight: 20 }}>{sub}</Text>
+                  <View style={{ alignSelf: 'flex-start', backgroundColor: '#FDE047', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 16, marginTop: 4 }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147' }}>{t(m.btnKey)}</Text>
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+
             <View style={{ alignSelf: 'center', marginTop: Spacing[4] }}>
               <Button3D label={t('home.goToAdvancedMode')} onPress={toggleHomeMode} color="#7C3AED" shadowColor="#5B21B6" />
             </View>
