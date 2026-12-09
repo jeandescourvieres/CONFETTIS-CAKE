@@ -121,10 +121,10 @@ const it = {
   },
 
   greeting: {
-    night: 'Buonanotte, {{name}} 🌙',
-    morning: 'Buongiorno, {{name}} ☀️',
-    afternoon: 'Buon pomeriggio, {{name}} 🌤',
-    evening: 'Buonasera, {{name}} 🌙',
+    night: 'Buonanotte, {{name}}',
+    morning: 'Buongiorno, {{name}}',
+    afternoon: 'Buon pomeriggio, {{name}}',
+    evening: 'Buonasera, {{name}}',
   },
 
   home: {

@@ -605,6 +605,7 @@ export default function HomeScreen() {
   const firstName = profile?.full_name?.split(' ')[0] ?? 'toi';
   const greeting = getGreeting(firstName, t);
   const greetingEmojis = getGreetingEmojis();
+  const greetingSymbol = getGreetingSymbol();
 
   const customEventsTodayCount = useMemo(() => {
     const now = new Date();
@@ -711,8 +712,12 @@ export default function HomeScreen() {
                 <TouchableOpacity onPress={() => router.push('/(app)/upcoming-events' as never)} activeOpacity={0.75}>
                   <>
                     <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
-                    <View style={styles.heroSeeBtn}>
-                      <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                    <View style={styles.heroSeeRow}>
+                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
+                      <View style={[styles.heroSeeBtn, { marginTop: 0 }]}>
+                        <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                      </View>
+                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                     </View>
                   </>
                 </TouchableOpacity>
@@ -1130,8 +1135,12 @@ export default function HomeScreen() {
                 <TouchableOpacity onPress={() => router.push('/(app)/upcoming-events' as never)} activeOpacity={0.75}>
                   <>
                     <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
-                    <View style={styles.heroSeeBtn}>
-                      <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                    <View style={styles.heroSeeRow}>
+                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
+                      <View style={[styles.heroSeeBtn, { marginTop: 0 }]}>
+                        <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                      </View>
+                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                     </View>
                   </>
                 </TouchableOpacity>
@@ -1586,8 +1595,12 @@ export default function HomeScreen() {
             >
               <>
                     <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
-                    <View style={styles.heroSeeBtn}>
-                      <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                    <View style={styles.heroSeeRow}>
+                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
+                      <View style={[styles.heroSeeBtn, { marginTop: 0 }]}>
+                        <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
+                      </View>
+                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                     </View>
                   </>
             </TouchableOpacity>
@@ -2035,6 +2048,16 @@ function getGreeting(name: string, t: (key: string, opts?: Record<string, unknow
   return                 t('greeting.night',     { name });
 }
 
+// Symbole du moment de la journée (affiché de part et d'autre du bouton « Voir »)
+function getGreetingSymbol(): string {
+  const hour = new Date().getHours();
+  if (hour >= 21) return '🌙';
+  if (hour >= 18) return '🌆';
+  if (hour >= 13) return '🌤';
+  if (hour >= 6)  return '☀️';
+  return '🌙';
+}
+
 function getGreetingEmojis(): string {
   const hour = new Date().getHours();
   if (hour >= 21) return '🌙  ⭐  💫';
@@ -2118,6 +2141,16 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     paddingVertical: 4,
     borderRadius: 999,
     backgroundColor: 'rgba(255,255,255,0.9)',
+  },
+  heroSeeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 14,
+    marginTop: 8,
+  },
+  heroSeeSymbol: {
+    fontSize: 26,
   },
   heroSeeBtnText: {
     fontSize: 13,
