@@ -51,6 +51,7 @@ export interface OccasionExtras {
   // wedding
   partner1Name?: string;
   partner2Name?: string;
+  partner2ForContactId?: string; // contact auquel se rapporte partner2Name (évite de garder le prénom d'un autre contact)
   // birth
   babyName?: string;
   parent1Name?: string;

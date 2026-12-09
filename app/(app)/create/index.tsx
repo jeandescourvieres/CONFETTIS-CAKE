@@ -20,7 +20,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useRouter, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
-import { useContacts, useContact, useMyPets } from '../../../src/hooks/useContacts';
+import { useContacts, useContact, useMyPets, useUpdateContact } from '../../../src/hooks/useContacts';
 import { useCreateStore } from '../../../src/stores/createStore';
 import { useAIGenerate } from '../../../src/hooks/useAIGenerate';
 import { saveMessage } from '../../../src/services/messages.service';
@@ -212,8 +212,24 @@ function ExtraFields({ color }: { color: string }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { t } = useTranslation();
-  const { occasion, extras, setExtras, contactName, relation } = useCreateStore();
+  const { occasion, extras, setExtras, contactName, contactId, relation } = useCreateStore();
   const bg = color + '18'; // fond très léger de la couleur de l'occasion
+
+  // Mariage / fiançailles : prénom de l'autre personne du couple, enregistré sur la fiche du contact
+  const { data: allContacts = [] } = useContacts();
+  const currentContact = allContacts.find((c) => c.id === contactId);
+  const linkedPartner = currentContact?.partner_contact_id ? allContacts.find((c) => c.id === currentContact.partner_contact_id) : undefined;
+  const savedSpouse = currentContact?.spouse_name?.trim() || (linkedPartner ? extractFirstName(linkedPartner.name) : '');
+  const isCouple = occasion === 'wedding' || occasion === 'engagement';
+  useEffect(() => {
+    if (!isCouple) return;
+    const key = contactId ?? '';
+    if (extras.partner2ForContactId !== key) {
+      setExtras({ partner2Name: savedSpouse, partner2ForContactId: key });
+    } else if (!extras.partner2Name && savedSpouse) {
+      setExtras({ partner2Name: savedSpouse });
+    }
+  }, [isCouple, contactId, savedSpouse]);
 
   const wrap = (children: React.ReactNode) => (
     <View style={{ backgroundColor: bg, borderRadius: 12, padding: 12, marginTop: 8, marginBottom: 8, borderWidth: 1.5, borderColor: color }}>
@@ -234,7 +250,7 @@ function ExtraFields({ color }: { color: string }) {
             {t(isWedding ? 'create.weddingOtherHint' : 'create.engagementOtherHint', { name: who })}
           </Text>
           <TextInput
-            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
+            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }, !extras.partner2Name?.trim() && { borderWidth: 2, borderColor: '#DC2626' }]}
             value={extras.partner2Name ?? ''}
             onChangeText={(v) => setExtras({ partner2Name: v })}
             placeholder={t(isWedding ? 'create.weddingOtherPh' : 'create.engagementOtherPh')}
@@ -553,6 +569,7 @@ export default function CreateScreen() {
   const myProfile = useAuthStore((s) => s.profile);
   const { data: contacts = [] } = useContacts();
   const myPets = useMyPets();
+  const updateContact = useUpdateContact();
   const { generate, isPending } = useAIGenerate(() => { bumpSessionKey(); router.push('/(app)/create/preview' as never); });
 
   const {
@@ -905,7 +922,25 @@ export default function CreateScreen() {
     setStep('form');
   };
 
-  const handleGenerate = () => { generate(); };
+  const handleGenerate = () => {
+    // Mariage / fiançailles : le prénom de l'autre personne du couple est obligatoire (sauf si le contact est le/la partenaire de l'utilisateur)
+    const needsSpouse = (occasion === 'wedding' || occasion === 'engagement') && relation !== 'partner';
+    const spouse = extras.partner2Name?.trim() ?? '';
+    if (needsSpouse) {
+      if (!spouse) {
+        Alert.alert(
+          t('create.spouseRequiredTitle'),
+          t(occasion === 'wedding' ? 'create.spouseRequiredWedding' : 'create.spouseRequiredEngagement'),
+        );
+        return;
+      }
+      // On l'enregistre sur la fiche du contact pour ne pas avoir à le ressaisir
+      if (contactId && contacts.find((c) => c.id === contactId)?.spouse_name !== spouse) {
+        updateContact.mutate({ id: contactId, updates: { spouse_name: spouse } });
+      }
+    }
+    generate();
+  };
 
   const [isCreatingManual, setIsCreatingManual] = useState(false);
 

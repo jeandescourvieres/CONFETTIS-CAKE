@@ -61,6 +61,7 @@ export interface Contact {
   child_parent_contact_id?: string | null; // id du contact parent
   child_gender?: 'male' | 'female' | null; // genre de l'enfant
   partner_contact_id?: string | null;     // id du contact partenaire/conjoint
+  spouse_name?: string | null;            // prénom du (futur) conjoint — messages de mariage / fiançailles
   preferred_language: AppLanguage | null; // langue du message IA pour ce contact
   favourite_color: string | null;          // couleur préférée (saisie libre)
   civilite?: 'M.' | 'Mme' | null;         // civilité du contact (optionnel)

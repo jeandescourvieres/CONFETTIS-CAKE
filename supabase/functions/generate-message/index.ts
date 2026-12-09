@@ -120,10 +120,14 @@ function extractFirstName(fullName: string): string {
  * l'expéditeur est un ami ou un proche (pas forcément invité) qui envoie un message pour féliciter : il ne se marie pas.
  */
 function coupleSenderRole(relation: string, firstName: string, kind: 'mariage' | 'fiançailles', otherName?: string): string {
+  const noCeremony = ` **INTERDIT ABSOLU — la cérémonie :** ne parle JAMAIS de la cérémonie elle-même (ni ${kind === 'mariage' ? 'église, mairie, « oui », échange des alliances, ' : ''}fête, réception, repas, invités, « jour J », présence de l'expéditeur). Ne dis pas non plus si ${kind === 'mariage' ? 'le mariage' : 'les fiançailles'} a déjà eu lieu ou est à venir (pas de « vous allez vous marier », pas de « vous vous êtes mariés ») : parle uniquement d'eux, de leur amour, de leur union et de leur vie à deux.`;
   if (relation === 'partner') {
-    return ` Ici, ${firstName} est le/la partenaire de l'utilisateur : l'utilisateur est l'un des deux membres du couple, il peut donc dire « nous » et parler de leur amour à tous les deux.`;
+    return ` Ici, ${firstName} est le/la partenaire de l'utilisateur : l'utilisateur est l'un des deux membres du couple, il peut donc dire « nous » et parler de leur amour à tous les deux.${noCeremony}`;
   }
-  return ` **L'UTILISATEUR N'EST PAS L'UN DES ${kind === 'mariage' ? 'MARIÉS' : 'FIANCÉS'} :** il écrit en tant qu'ami ou proche, qui envoie simplement un message pour féliciter ${firstName}${otherName ? ` et ${otherName}` : ''}. ${otherName ? `Le message peut parler des deux (« ${firstName} et ${otherName} », « vous deux »).` : `Le prénom de l'autre personne n'est pas fourni : le message s'adresse à ${firstName} seulement ; ne mentionne pas et n'invente pas le prénom de la personne avec qui ${firstName} s'engage.`} Il n'est PAS forcément invité : ne suppose jamais sa présence à la cérémonie ou à la fête, n'écris pas « je serai là », « à bientôt à la fête », « ce jour-là à tes côtés », sauf si c'est écrit dans les souvenirs fournis. Il ne se marie pas, n'est pas amoureux de ${firstName}. Interdit : « nous », « notre », « nos », « mon cœur et le tien », « mon mari/ma femme », ou toute phrase qui laisse croire que l'expéditeur est l'un des ${kind === 'mariage' ? 'mariés' : 'fiancés'}. Parle de leur amour à eux (« votre amour », « votre union », « vous deux ») et de ce que toi, tu leur souhaites.`;
+  const names = otherName
+    ? ` **OBLIGATOIRE — tu DOIS citer le prénom « ${otherName} » dans le message** (au moins une fois, de façon naturelle) : le message parle à la fois de ${firstName} et de ${otherName}, ou d'eux deux (« ${firstName} et ${otherName} », « vous deux »).`
+    : ` Le prénom de l'autre personne n'est pas fourni : ne l'invente pas et ne mentionne pas son prénom.`;
+  return ` **L'UTILISATEUR N'EST PAS L'UN DES ${kind === 'mariage' ? 'MARIÉS' : 'FIANCÉS'} :** il écrit en tant qu'ami ou proche, qui envoie simplement un message pour féliciter ${firstName}${otherName ? ` et ${otherName}` : ''}. Il ne se marie pas, n'est pas amoureux de ${firstName}. Interdit : « nous », « notre », « nos », « mon cœur et le tien », « mon mari/ma femme », ou toute phrase qui laisse croire que l'expéditeur est l'un des ${kind === 'mariage' ? 'mariés' : 'fiancés'}. Parle de leur amour à eux (« votre amour », « votre union », « vous deux ») et de ce que toi, tu leur souhaites.${names}${noCeremony}`;
 }
 
 function getAgeGroupInstructions(age: number | null | undefined, firstName: string): string {
@@ -364,6 +368,7 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
       return `**Consignes spécifiques mariage :**
 - Félicite le couple pour leur amour et leur engagement.
 - **Point de vue :** si le destinataire n'est pas le/la partenaire de l'utilisateur, l'expéditeur est un ami ou un proche des mariés qui envoie un message pour les féliciter (pas forcément invité : ne suppose pas qu'il assiste à la cérémonie ou à la fête), et surtout PAS un marié. Ne parle jamais de « notre » amour, de « nous », ni de « mon cœur et le tien ». Adresse-toi aux mariés avec « vous » (ou « tu » si tu écris à une seule personne) et parle de leur amour à eux.
+- **OBLIGATOIRE :** si le prénom de l'autre personne du couple est fourni dans le contexte, cite-le dans le message. **INTERDIT :** parler de la cérémonie elle-même (église, mairie, fête, réception, invités, jour J).
 - Si tu as des infos sur leur relation (durée, contexte dans les souvenirs), mentionne-les.
 - Exprime un vœu sincère pour leur avenir commun.
 - Termine sur une note festive et chaleureuse. 💍`;
@@ -372,6 +377,7 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
       return `**Consignes spécifiques fiançailles :**
 - Félicite le couple pour cette étape magnifique dans leur histoire d'amour.
 - **Point de vue :** si le destinataire n'est pas le/la partenaire de l'utilisateur, l'expéditeur est un proche des fiancés, PAS l'un des fiancés : pas de « nous », « notre » ni « mon cœur et le tien ».
+- **OBLIGATOIRE :** si le prénom de l'autre personne du couple est fourni dans le contexte, cite-le dans le message. **INTERDIT :** parler de la cérémonie ou de la fête de fiançailles elle-même.
 - Souligne la beauté de leur décision de s'engager l'un envers l'autre.
 - Si des détails sur le couple sont dans les souvenirs, intègre-les avec chaleur.
 - Exprime enthousiasme et joie pour cette belle nouvelle.
