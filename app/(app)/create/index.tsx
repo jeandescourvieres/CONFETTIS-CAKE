@@ -212,7 +212,7 @@ function ExtraFields({ color }: { color: string }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { t } = useTranslation();
-  const { occasion, extras, setExtras, contactName } = useCreateStore();
+  const { occasion, extras, setExtras, contactName, relation } = useCreateStore();
   const bg = color + '18'; // fond très léger de la couleur de l'occasion
 
   const wrap = (children: React.ReactNode) => (
@@ -223,31 +223,36 @@ function ExtraFields({ color }: { color: string }) {
 
   switch (occasion) {
     case 'wedding':
-      return wrap(
-        <View style={styles.nameRow}>
-          <TextInput
-            style={[styles.input, { flex: 1, backgroundColor: 'rgba(255,255,255,0.7)' }]}
-            value={extras.partner1Name ?? ''}
-            onChangeText={(v) => setExtras({ partner1Name: v })}
-            placeholder={t('create.partner1NamePh')}
-            placeholderTextColor={Colors.outlineVariant}
-            autoCapitalize="words"
-          />
-          <Text style={styles.andSep}>💍</Text>
-          <TextInput
-            style={[styles.input, { flex: 1, backgroundColor: 'rgba(255,255,255,0.7)' }]}
-            value={extras.partner2Name ?? ''}
-            onChangeText={(v) => setExtras({ partner2Name: v })}
-            placeholder={t('create.partner2NamePh')}
-            placeholderTextColor={Colors.outlineVariant}
-            autoCapitalize="words"
-          />
-        </View>
-      );
-
-    case 'birth':
+    case 'engagement': {
+      // Le contact est l'un des deux mariés/fiancés. S'il s'agit du/de la partenaire de l'utilisateur, l'autre membre du couple, c'est l'utilisateur : rien à demander.
+      if (relation === 'partner') return null;
+      const who = contactName ? extractFirstName(contactName) : t('create.thisPerson');
+      const isWedding = occasion === 'wedding';
       return wrap(
         <>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: C.onBackground, lineHeight: 18, marginBottom: 8 }}>
+            {t(isWedding ? 'create.weddingOtherHint' : 'create.engagementOtherHint', { name: who })}
+          </Text>
+          <TextInput
+            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
+            value={extras.partner2Name ?? ''}
+            onChangeText={(v) => setExtras({ partner2Name: v })}
+            placeholder={t(isWedding ? 'create.weddingOtherPh' : 'create.engagementOtherPh')}
+            placeholderTextColor={Colors.outlineVariant}
+            autoCapitalize="words"
+          />
+        </>
+      );
+    }
+
+    case 'birth': {
+      // Le contact est le parent du bébé : le message lui est adressé, on ne lui parle pas comme au nouveau-né.
+      const who = contactName ? extractFirstName(contactName) : t('create.thisPerson');
+      return wrap(
+        <>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: C.onBackground, lineHeight: 18, marginBottom: 8 }}>
+            {t('create.birthParentHint', { name: who })}
+          </Text>
           <TextInput
             style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)', marginBottom: 8 }]}
             value={extras.babyName ?? ''}
@@ -257,29 +262,36 @@ function ExtraFields({ color }: { color: string }) {
             autoCapitalize="words"
           />
           <TextInput
-            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)', marginBottom: 8 }]}
-            value={extras.parent1Name ?? ''}
-            onChangeText={(v) => {
-              const p2 = extras.parent2Name?.trim() ?? '';
-              setExtras({ parent1Name: v, parentNames: [v.trim(), p2].filter(Boolean).join(' et ') });
-            }}
-            placeholder={t('create.parent1NamePh')}
-            placeholderTextColor={Colors.outlineVariant}
-            autoCapitalize="words"
-          />
-          <TextInput
             style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
             value={extras.parent2Name ?? ''}
-            onChangeText={(v) => {
-              const p1 = extras.parent1Name?.trim() ?? '';
-              setExtras({ parent2Name: v, parentNames: [p1, v.trim()].filter(Boolean).join(' et ') });
-            }}
-            placeholder={t('create.parent2NamePh')}
+            onChangeText={(v) => setExtras({ parent2Name: v })}
+            placeholder={t('create.birthOtherParentPh')}
             placeholderTextColor={Colors.outlineVariant}
             autoCapitalize="words"
           />
         </>
       );
+    }
+
+    case 'baptism': {
+      // Le contact est le parent de l'enfant baptisé : le message lui est adressé.
+      const who = contactName ? extractFirstName(contactName) : t('create.thisPerson');
+      return wrap(
+        <>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: C.onBackground, lineHeight: 18, marginBottom: 8 }}>
+            {t('create.baptismParentHint', { name: who })}
+          </Text>
+          <TextInput
+            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
+            value={extras.babyName ?? ''}
+            onChangeText={(v) => setExtras({ babyName: v })}
+            placeholder={t('create.baptismChildPh')}
+            placeholderTextColor={Colors.outlineVariant}
+            autoCapitalize="words"
+          />
+        </>
+      );
+    }
 
     case 'graduation':
       return wrap(
@@ -801,7 +813,7 @@ export default function CreateScreen() {
 
   const firstNamePlaceholder: Record<Occasion, string> = {
     birthday: 'Ex: Marie', nameday: 'Ex: Jean', wedding: 'Ex: Sophie',
-    engagement: 'Ex: Léa', birth: 'Ex: Sophie', baptism: 'Ex: Lucas',
+    engagement: 'Ex: Léa', birth: 'Ex: Sophie', baptism: 'Ex: Sophie',
     communion: 'Ex: Emma', graduation: 'Ex: Lucas', promotion: 'Ex: Camille',
     thanks: 'Ex: Marc', newyear: 'Ex: Famille', christmas: 'Ex: Famille',
     easter: 'Ex: Famille', valentines: 'Ex: Chéri(e)', mothersday: 'Ex: Maman',
@@ -3133,7 +3145,7 @@ export default function CreateScreen() {
         {!childName && !childFromName && <SectionLabel text={t('create.sectionOccasion')} large />}
         {/* Grille 2 colonnes — ExtraFields s'insère inline après la rangée sélectionnée */}
         {!childName && !childFromName && (() => {
-          const OCCASIONS_WITH_EXTRAS = new Set(['wedding','birth','graduation','promotion','thanks','support','custom']);
+          const OCCASIONS_WITH_EXTRAS = new Set(['wedding','engagement','birth','baptism','graduation','promotion','thanks','support','custom']);
           const NON_ANNIVERSAIRE_TILE = { value: '__non_anniversaire__' as const, label: 'Non-Anniversaire', emoji: '🎉', color: '#DB2777' };
           const tiles: (typeof OCCASIONS[number] | typeof NON_ANNIVERSAIRE_TILE)[] = [...OCCASIONS];
           tiles.splice(1, 0, NON_ANNIVERSAIRE_TILE);

@@ -19,6 +19,7 @@ interface OccasionExtras {
   partner2Name?: string;
   babyName?: string;
   parentNames?: string;
+  parent2Name?: string; // naissance : prénom de l'autre parent (le contact est l'un des parents)
   diplomaLabel?: string;
   newJobTitle?: string;
   thankReason?: string;
@@ -118,11 +119,11 @@ function extractFirstName(fullName: string): string {
  * Mariage / fiançailles : précise QUI écrit. Sauf si le destinataire est le/la partenaire amoureux·se de l'utilisateur,
  * l'expéditeur est un ami ou un proche (pas forcément invité) qui envoie un message pour féliciter : il ne se marie pas.
  */
-function coupleSenderRole(relation: string, firstName: string, kind: 'mariage' | 'fiançailles'): string {
+function coupleSenderRole(relation: string, firstName: string, kind: 'mariage' | 'fiançailles', otherName?: string): string {
   if (relation === 'partner') {
     return ` Ici, ${firstName} est le/la partenaire de l'utilisateur : l'utilisateur est l'un des deux membres du couple, il peut donc dire « nous » et parler de leur amour à tous les deux.`;
   }
-  return ` **L'UTILISATEUR N'EST PAS L'UN DES ${kind === 'mariage' ? 'MARIÉS' : 'FIANCÉS'} :** il écrit en tant qu'ami ou proche, qui envoie simplement un message pour féliciter ${firstName} et la personne avec qui ${firstName} s'engage. Il n'est PAS forcément invité : ne suppose jamais sa présence à la cérémonie ou à la fête, n'écris pas « je serai là », « à bientôt à la fête », « ce jour-là à tes côtés », sauf si c'est écrit dans les souvenirs fournis. Il ne se marie pas, n'est pas amoureux de ${firstName}. Interdit : « nous », « notre », « nos », « mon cœur et le tien », « mon mari/ma femme », ou toute phrase qui laisse croire que l'expéditeur est l'un des ${kind === 'mariage' ? 'mariés' : 'fiancés'}. Parle de leur amour à eux (« votre amour », « votre union », « vous deux ») et de ce que toi, tu leur souhaites.`;
+  return ` **L'UTILISATEUR N'EST PAS L'UN DES ${kind === 'mariage' ? 'MARIÉS' : 'FIANCÉS'} :** il écrit en tant qu'ami ou proche, qui envoie simplement un message pour féliciter ${firstName}${otherName ? ` et ${otherName}` : ''}. ${otherName ? `Le message peut parler des deux (« ${firstName} et ${otherName} », « vous deux »).` : `Le prénom de l'autre personne n'est pas fourni : le message s'adresse à ${firstName} seulement ; ne mentionne pas et n'invente pas le prénom de la personne avec qui ${firstName} s'engage.`} Il n'est PAS forcément invité : ne suppose jamais sa présence à la cérémonie ou à la fête, n'écris pas « je serai là », « à bientôt à la fête », « ce jour-là à tes côtés », sauf si c'est écrit dans les souvenirs fournis. Il ne se marie pas, n'est pas amoureux de ${firstName}. Interdit : « nous », « notre », « nos », « mon cœur et le tien », « mon mari/ma femme », ou toute phrase qui laisse croire que l'expéditeur est l'un des ${kind === 'mariage' ? 'mariés' : 'fiancés'}. Parle de leur amour à eux (« votre amour », « votre union », « vous deux ») et de ce que toi, tu leur souhaites.`;
 }
 
 function getAgeGroupInstructions(age: number | null | undefined, firstName: string): string {
@@ -222,17 +223,26 @@ function buildOccasionContext(req: GenerateRequest): string {
       }
       return `la fête (saint prénom) de ${firstName}. C'est ${relation} de l'utilisateur.${lateMention}`;
 
-    case 'wedding':
-      return `le mariage${extras.partner1Name ? ` de ${extras.partner1Name}` : ''}${extras.partner2Name ? ` et ${extras.partner2Name}` : ` de ${firstName}`}. C'est ${relation} de l'utilisateur.${coupleSenderRole(req.relation, firstName, 'mariage')}`;
+    case 'wedding': {
+      const p1 = extras.partner1Name || firstName;
+      const p2 = extras.partner2Name?.trim();
+      return `le mariage de ${p1}${p2 ? ` et ${p2}` : ''}. C'est ${relation} de l'utilisateur.${coupleSenderRole(req.relation, firstName, 'mariage', p2)}`;
+    }
 
-    case 'engagement':
-      return `les fiançailles${extras.partner1Name ? ` de ${extras.partner1Name}` : ''}${extras.partner2Name ? ` et ${extras.partner2Name}` : ` de ${firstName}`}. C'est ${relation} de l'utilisateur.${coupleSenderRole(req.relation, firstName, 'fiançailles')}`;
+    case 'engagement': {
+      const p1 = extras.partner1Name || firstName;
+      const p2 = extras.partner2Name?.trim();
+      return `les fiançailles de ${p1}${p2 ? ` et ${p2}` : ''}. C'est ${relation} de l'utilisateur.${coupleSenderRole(req.relation, firstName, 'fiançailles', p2)}`;
+    }
 
-    case 'birth':
-      return `la naissance de ${extras.babyName ? `bébé ${extras.babyName}` : 'leur bébé'}${extras.parentNames ? `, enfant de ${extras.parentNames}` : ''}. C'est ${relation} de l'utilisateur.`;
+    case 'birth': {
+      const otherParent = extras.parent2Name?.trim();
+      return `la naissance de ${extras.babyName ? `bébé ${extras.babyName}` : 'son bébé'}. ${firstName} est le parent du nouveau-né${otherParent ? ` (avec ${otherParent})` : ''}. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent, que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était le bébé ou venait de naître.** ${extras.babyName ? `Le bébé ${extras.babyName} est évoqué à la troisième personne.` : `Le prénom du bébé n'est pas connu : ne l'invente pas, dis « ton bébé » ou « votre bébé ».`}`;
+    }
 
-    case 'baptism':
-      return `le baptême de ${extras.babyName ? extras.babyName : firstName}. C'est ${relation} de l'utilisateur.`;
+    case 'baptism': {
+      return `le baptême de ${extras.babyName ? extras.babyName : 'son enfant'}. ${firstName} est le parent de l'enfant baptisé. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent, que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était la personne baptisée.** ${extras.babyName ? `L'enfant ${extras.babyName} est évoqué à la troisième personne.` : `Le prénom de l'enfant n'est pas connu : ne l'invente pas, dis « ton enfant » ou « votre enfant ».`}`;
+    }
 
     case 'communion':
       return `la communion de ${firstName}. C'est ${relation} de l'utilisateur.`;
@@ -371,6 +381,7 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
       return `**Consignes spécifiques naissance :**
 - Félicite les parents avec chaleur et émotion ("Quel bonheur de savoir que [bébé] a rejoint votre vie !").
 - Exprime des vœux tendres pour l'enfant et des encouragements pour les parents.
+- **Destinataire :** le message s'adresse au parent (${firstName}), jamais à un adulte qui viendrait de naître. Parle du bébé à la troisième personne.
 - Si une cagnotte ou un cadeau est mentionné dans les souvenirs, intègre-le naturellement. 👶`;
 
     case 'baptism':
@@ -378,7 +389,7 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
 - Adopte un registre doux, spirituel et bienveillant. Ce message célèbre un moment solennel et intime.
 - Félicite la famille pour ce beau jour de grâce et de lumière.
 - Exprime des vœux tendres pour l'enfant : qu'il/elle grandisse entouré·e d'amour et de bienveillance.
-- Si le prénom du bébé est connu, adresse-lui un vœu direct ("Bienvenue dans cette grande famille, [prénom]").
+- **Destinataire :** le message s'adresse au parent de l'enfant baptisé (${firstName}), jamais à l'enfant ni à un adulte baptisé. Parle de l'enfant à la troisième personne (par son prénom s'il est connu), sans lui adresser de vœu direct.
 - Termine par une note de paix et de lumière, sans tomber dans le cliché religieux formel.
 - **INTERDIT absolument** : tout humour, toute légèreté déplacée, tout ton festif bruyant.
 - Émojis conseillés : 🕊️ 🌿 💛 ✨`;
