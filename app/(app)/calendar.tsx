@@ -1162,11 +1162,11 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     borderRadius: 2,
     backgroundColor: '#D97706',
   },
+  // Le picto s'empile sous le chiffre (plus de chevauchement) : le chiffre remonte légèrement les jours avec événement
   calEventEmoji: {
-    position: 'absolute',
-    bottom: -2,
-    fontSize: 18,
-    lineHeight: 20,
+    fontSize: 16,
+    lineHeight: 18,
+    marginTop: -1,
   },
   publicHolSection: {
     backgroundColor: '#FFFBEB',
