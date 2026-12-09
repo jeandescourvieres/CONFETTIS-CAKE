@@ -658,7 +658,7 @@ const en = {
     vocalModeTitle: '🎙️ Voice message',
     aiGuideTitle: '✨ With AI',
     vocalModeActive: 'Voice mode activated',
-    vocalModeDesc: 'AI will draft your message. In the preview, you can listen to it read by an AI voice 🎧',
+    vocalModeDesc: 'In a voice message, the AI writes your message for you. In the preview, you can listen to it read by an AI voice 🎧',
     aiIntroTitle: 'AI writes for you',
     aiIntroSub: 'A unique message, just for this moment',
     aiIntroText: "Finding the right words isn't always easy. AI analyses the occasion, the relationship and the tone you choose — and drafts a personalised, sincere message ready to send. You approve, tweak if you want, and send. 🚀",

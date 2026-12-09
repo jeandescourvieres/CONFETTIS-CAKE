@@ -658,7 +658,7 @@ const de = {
     vocalModeTitle: '🎙️ Sprachnachricht',
     aiGuideTitle: '✨ Mit KI',
     vocalModeActive: 'Sprachmodus aktiviert',
-    vocalModeDesc: 'KI verfasst deine Nachricht. In der Vorschau kannst du sie von einer KI-Stimme vorlesen lassen 🎧',
+    vocalModeDesc: 'Bei der Sprachnachricht verfasst die KI deine Nachricht. In der Vorschau kannst du sie von einer KI-Stimme vorlesen lassen 🎧',
     aiIntroTitle: 'KI schreibt für dich',
     aiIntroSub: 'Eine einzigartige Nachricht, nur für diesen Moment',
     aiIntroText: 'Die richtigen Worte zu finden ist nicht immer einfach. KI analysiert den Anlass, die Beziehung und den Ton, den du wählst — und verfasst eine personalisierte, aufrichtige Nachricht, die versandbereit ist. Du prüfst, retouchierst wenn du willst, und sendest. 🚀',

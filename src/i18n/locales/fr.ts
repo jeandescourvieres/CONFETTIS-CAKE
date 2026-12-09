@@ -540,7 +540,7 @@ const fr = {
     vocalModeTitle: '🎙️ Message vocal',
     aiGuideTitle: '✨ Avec l\'IA',
     vocalModeActive: 'Mode vocal activé',
-    vocalModeDesc: "L'IA rédigera ton message. Dans l'aperçu, tu pourras l'écouter lu par une voix IA 🎧",
+    vocalModeDesc: "Dans le message vocal, c'est l'IA qui va rédiger ton message. Dans l'aperçu, tu pourras l'écouter lu par une voix IA 🎧",
     aiIntroTitle: "L'IA écrit pour toi",
     aiIntroSub: 'Un message unique, rien que pour ce moment',
     aiIntroText: "Trouver les bons mots n'est pas toujours facile. L'IA analyse l'occasion, la relation et le ton que tu choisis — et rédige un message personnalisé, sincère et prêt à être envoyé. Tu valides, tu retouches si tu veux, et tu envoies. 🚀",

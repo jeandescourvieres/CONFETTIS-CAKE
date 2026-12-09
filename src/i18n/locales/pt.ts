@@ -658,7 +658,7 @@ const pt = {
     vocalModeTitle: '🎙️ Mensagem de voz',
     aiGuideTitle: '✨ Com IA',
     vocalModeActive: 'Modo de voz ativado',
-    vocalModeDesc: 'A IA vai redigir a tua mensagem. Na pré-visualização, poderás ouvi-la lida por uma voz IA 🎧',
+    vocalModeDesc: 'Na mensagem de voz, é a IA que vai redigir a tua mensagem. Na pré-visualização, poderás ouvi-la lida por uma voz IA 🎧',
     aiIntroTitle: 'A IA escreve por ti',
     aiIntroSub: 'Uma mensagem única, só para este momento',
     aiIntroText: 'Encontrar as palavras certas nem sempre é fácil. A IA analisa a ocasião, a relação e o tom que escolhes — e redige uma mensagem personalizada, sincera e pronta a enviar. Tu approvas, retoças se quiseres, e envias. 🚀',

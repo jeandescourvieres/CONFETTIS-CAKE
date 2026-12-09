@@ -1040,11 +1040,13 @@ export default function CreateScreen() {
 
           {/* ── Bandeau mode vocal ── */}
           {ttsMode && (
-            <View style={{ backgroundColor: '#FFF1F7', borderRadius: 14, borderWidth: 1.5, borderColor: '#FBCFE8', padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <Text style={{ fontSize: 28 }}>🎙️</Text>
+            <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
+              <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 34 }}>🎙️</Text>
+              </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: '#BE185D' }}>{t('create.vocalModeActive')}</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#9D174D', lineHeight: 18, marginTop: 2 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF' }}>{t('create.vocalModeActive')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>
                   {t('create.vocalModeDesc')}
                 </Text>
               </View>
