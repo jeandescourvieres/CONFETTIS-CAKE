@@ -1042,7 +1042,7 @@ export default function HomeScreen() {
                 { emoji: '✨', label: t('home.tileAi'),         go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '🐾', label: t('home.tileAnimal'),     go: () => setAnimalInfoVisible(true) },
                 { emoji: '🧒', label: t('home.tileChild'),      go: () => router.push('/(app)/create' as never) },
-                { emoji: '🎙️', label: t('home.tileVoice'),      go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
+                { emoji: '🎙️', label: t('home.tileVoice'),      go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', vocal: '1' } } as never) },
                 { emoji: '🎊', label: t('home.tileFestive'),    go: () => router.push('/(app)/cards/' as never) },
                 { emoji: '📸', label: t('home.tilePhoto'),      go: () => router.push('/(app)/photo-card' as never) },
                 { emoji: '🔐', label: t('home.tileMorse'),      go: () => router.push('/(app)/cards/' as never) },

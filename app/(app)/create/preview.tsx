@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import { vocalIntent } from '../../../src/utils/scrollRegistry';
 import {
   View,
   Text,
@@ -493,6 +494,7 @@ export default function PreviewScreen() {
   const sigSectionY                                    = useRef<number>(0);
   const readySectionY                                  = useRef<number>(0); // bloc « Ton message est prêt ? / valider »
   const sendSectionY                                   = useRef<number>(0); // bloc « choisir comment l'envoyer »
+  const ttsSectionY                                    = useRef<number>(0); // bloc « Message vocal »
   const editInputRef                                   = useRef<import('react-native').TextInput>(null);
   const messageCardRef                                 = useRef<View>(null);
   const shareWrapperRef                                = useRef<View>(null);
@@ -532,6 +534,17 @@ export default function PreviewScreen() {
       // Panneau idées
       setIdeasStep('closed');
     }
+  }, [sessionKey]);
+
+  // Parcours « Message vocal » (bouton de l'accueil) : on ouvre directement la section voix
+  useEffect(() => {
+    if (!vocalIntent.pending) return;
+    vocalIntent.pending = false;
+    setTtsOpen(true);
+    const timer = setTimeout(() => {
+      scrollRef.current?.scrollTo({ y: Math.max(0, ttsSectionY.current - 12), animated: true });
+    }, 700);
+    return () => clearTimeout(timer);
   }, [sessionKey]);
 
   const [showMicHint, setShowMicHint]                  = useState(false);
@@ -3113,7 +3126,7 @@ export default function PreviewScreen() {
 
         {/* ── Message vocal (TTS ElevenLabs) ───────────── */}
         {!isNoEdit && (
-          <View style={styles.ttsSection}>
+          <View style={styles.ttsSection} onLayout={(e) => { ttsSectionY.current = e.nativeEvent.layout.y; }}>
 
             {/* ── Intro TTS — toujours visible ─────────── */}
             {!tts.isReady && (

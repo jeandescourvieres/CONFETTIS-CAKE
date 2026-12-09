@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   View,
   Text,
@@ -18,6 +18,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import { useRouter, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { vocalIntent } from '../../../src/utils/scrollRegistry';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
 import { useContacts, useContact, useMyPets, useUpdateContact } from '../../../src/hooks/useContacts';
@@ -579,7 +580,7 @@ export default function CreateScreen() {
   const { data: contacts = [] } = useContacts();
   const myPets = useMyPets();
   const updateContact = useUpdateContact();
-  const { generate, isPending } = useAIGenerate(() => { bumpSessionKey(); router.push('/(app)/create/preview' as never); });
+  const { generate, isPending } = useAIGenerate(() => { vocalIntent.pending = ttsModeRef.current; bumpSessionKey(); router.push('/(app)/create/preview' as never); });
 
   const {
     contactId, contactName, relation, familySubRelation, petSubRelation, occasion, age,
@@ -593,7 +594,7 @@ export default function CreateScreen() {
     generationError, generatedContent, reset, bumpSessionKey,
   } = useCreateStore();
 
-  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string }>();
+  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, vocal, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; vocal?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string }>();
 
   const effectiveContactId = contactId ?? contactIdParam ?? null;
   const contactPets = useMemo(() => {
@@ -652,6 +653,8 @@ export default function CreateScreen() {
   const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null } | null>(null);
   const [childOtherSearch, setChildOtherSearch] = useState('');
   const [ttsMode, setTtsMode] = useState(false);
+  const ttsModeRef = useRef(false);
+  ttsModeRef.current = ttsMode;
   // Si on arrive depuis une fiche contact, on va directement au formulaire
   const [step, setStep] = useState<'choose' | 'pick' | 'form' | 'ai-guide' | 'template-occasion' | 'template-birthday-category' | 'template-birthday-subgroup' | 'template-birthday-messages' | 'template-fete-subgroup' | 'template-fete-messages' | 'template-support-subtype' | 'template-list' | 'template-from-child'>(
     () => toTemplates ? 'template-occasion' : contactIdParam ? 'form' : 'choose'
@@ -689,6 +692,8 @@ export default function CreateScreen() {
     setFontStyle('standard');
     setFontSize('md');
     setIsItalic(false);
+    // Bouton « Message vocal » de l'accueil : mode vocal actif dès l'arrivée
+    setTtsMode(vocal === '1');
     // Arrivée depuis une fiche contact : laisser useEffect gérer l'initialisation
     if (contactIdParam) return;
     reset();
@@ -702,7 +707,7 @@ export default function CreateScreen() {
     setTemplates([]);
     setTemplateSupportType(null);
     setStep('choose');
-  }, [reset, setFontStyle, setFontSize, setIsItalic, contactIdParam]));
+  }, [reset, setFontStyle, setFontSize, setIsItalic, contactIdParam, vocal]));
 
   // Pré-remplir le formulaire dès que le contact est disponible (cache ou réseau)
   useEffect(() => {
@@ -928,7 +933,14 @@ export default function CreateScreen() {
     // Couleur préférée
     setFavouriteColor(contact?.favourite_color ?? null);
     setShowContactPicker(false);
-    setStep('form');
+    if (vocal === '1') {
+      // Parcours « Message vocal » : on va directement à la rédaction par l'IA
+      setTtsMode(true);
+      setWriteMode('ai');
+      setStep('ai-guide');
+    } else {
+      setStep('form');
+    }
   };
 
   const handleGenerate = () => {
@@ -1232,7 +1244,7 @@ export default function CreateScreen() {
               </View>
               <TouchableOpacity
                 style={{ borderRadius: Radii.full, paddingVertical: 13, alignItems: 'center' as const, backgroundColor: '#7C3AED' }}
-                onPress={() => { bumpSessionKey(); router.push('/(app)/create/preview' as never); }}
+                onPress={() => { vocalIntent.pending = ttsMode; bumpSessionKey(); router.push('/(app)/create/preview' as never); }}
                 activeOpacity={0.85}
               >
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: '#fff' }}>{t('create.useThisMessage')}</Text>
@@ -2983,7 +2995,7 @@ export default function CreateScreen() {
                 { emoji: '😎', label: t('home.tileYouth'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/mode-jeune', params: { preselectedContactId: effectiveContactId ?? '' } } as never) },
               ] : []),
               { emoji: '✨', label: t('home.tileAi'), full: true, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
-              { emoji: '🎙️', label: t('home.tileVoice'), full: true, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
+              { emoji: '🎙️', label: t('home.tileVoice'), full: true, disabled: false, go: () => { setTtsMode(true); setWriteMode('ai'); setStep('ai-guide'); } },
               { emoji: '🎊', label: t('home.tileFestive'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never) },
               { emoji: '📸', label: t('home.tilePhoto'), full: true, disabled: false, go: () => router.push('/(app)/photo-card' as never) },
               { emoji: '🔐', label: t('home.tileMorse'), full: true, disabled: false, go: () => router.push('/(app)/cards/' as never) },
