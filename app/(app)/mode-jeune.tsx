@@ -193,6 +193,7 @@ export default function ModeJeuneScreen() {
   const { preselectedContactId } = useLocalSearchParams<{ preselectedContactId?: string }>();
   const { data: contacts = [] } = useContacts();
 
+  const [introOpen, setIntroOpen] = useState(true);
   const [pickerVisible, setPickerVisible] = useState(false);
   const [pendingAction, setPendingAction] = useState<null | ((c: Contact) => void)>(null);
 
@@ -290,9 +291,12 @@ export default function ModeJeuneScreen() {
 
         {/* Intro : comment ça marche + présentation des thèmes */}
         <View style={[styles.introCard, { backgroundColor: C.surface }]}>
-          <Text style={[styles.introTitle, { color: '#7C3AED' }]}>{t('modeJeune.introTitle')}</Text>
-          <Text style={[styles.introBody, { color: C.onSurfaceVariant }]}>{t('modeJeune.introBody')}</Text>
-          {([
+          <TouchableOpacity onPress={() => setIntroOpen((v) => !v)} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Text style={[styles.introTitle, { color: '#7C3AED' }]}>{t('modeJeune.introTitle')}</Text>
+            <Text style={{ color: '#7C3AED', fontSize: 18, fontWeight: '700' }}>{introOpen ? '▲' : '▼'}</Text>
+          </TouchableOpacity>
+          {introOpen && <Text style={[styles.introBody, { color: C.onSurfaceVariant }]}>{t('modeJeune.introBody')}</Text>}
+          {introOpen && ([
             { emoji: '🎂', key: 'introAnniv' },
             { emoji: '🌸', key: 'introFete' },
             { emoji: '🎓', key: 'introEtapes' },
