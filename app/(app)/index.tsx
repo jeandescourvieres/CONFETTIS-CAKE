@@ -1043,9 +1043,9 @@ export default function HomeScreen() {
             </View>
 
             {/* Grille accès rapide */}
-            <TouchableOpacity onPress={() => { const next = !quickOpen; setQuickOpen(next); SecureStore.setItemAsync('cc_quick_open', next ? 'open' : 'closed'); }} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginRight: Spacing[4] }}>
-              <Text style={[styles.quickSectionLabel, { flex: 1 }]}>{t('home.quickSectionLabel')}</Text>
-              <Text style={{ color: Colors.primary, fontSize: 18, fontWeight: '700' }}>{quickOpen ? '▲' : '▼'}</Text>
+            <TouchableOpacity onPress={() => { const next = !quickOpen; setQuickOpen(next); SecureStore.setItemAsync('cc_quick_open', next ? 'open' : 'closed'); }} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#ECFEFF', borderWidth: 3, borderColor: '#0891B2', borderRadius: Radii.xl, paddingVertical: Spacing[3], paddingHorizontal: Spacing[4], marginHorizontal: Spacing[4], marginTop: Spacing[5], marginBottom: Spacing[2] }}>
+              <Text style={[styles.quickSectionLabel, { flex: 1, marginHorizontal: 0, marginTop: 0, marginBottom: 0, color: '#164E63' }]}>{t('home.quickSectionLabel')}</Text>
+              <Text style={{ color: '#0891B2', fontSize: 20, fontWeight: '700' }}>{quickOpen ? '▲' : '▼'}</Text>
             </TouchableOpacity>
             {quickOpen && <Text style={styles.quickSectionSub}>{t('home.quickSectionSub')}</Text>}
             {quickOpen && <View style={styles.quickGrid}>
@@ -1446,9 +1446,9 @@ export default function HomeScreen() {
             <View style={{ alignSelf: 'center', marginTop: Spacing[5], marginBottom: Spacing[2] }}>
               <Button3D label={t('home.backToLearningMode')} onPress={toggleHomeMode} color="#FFD600" shadowColor="#F57F17" textColor="#4A2000" />
             </View>
-            <TouchableOpacity onPress={() => { const next = !quickNavOpen; setQuickNavOpen(next); SecureStore.setItemAsync('cc_quicknav_open', next ? 'open' : 'closed'); }} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginHorizontal: Spacing[4], marginBottom: Spacing[4] }}>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, flex: 1, textAlign: 'center' }}>{t('home.quickNavTitle')}</Text>
-              <Text style={{ color: Colors.primary, fontSize: 18, fontWeight: '700' }}>{quickNavOpen ? '▲' : '▼'}</Text>
+            <TouchableOpacity onPress={() => { const next = !quickNavOpen; setQuickNavOpen(next); SecureStore.setItemAsync('cc_quicknav_open', next ? 'open' : 'closed'); }} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#ECFEFF', borderWidth: 3, borderColor: '#0891B2', borderRadius: Radii.xl, paddingVertical: Spacing[3], paddingHorizontal: Spacing[4], marginHorizontal: Spacing[4], marginBottom: Spacing[4] }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#164E63', flex: 1, textAlign: 'center' }}>{t('home.quickNavTitle')}</Text>
+              <Text style={{ color: '#0891B2', fontSize: 20, fontWeight: '700' }}>{quickNavOpen ? '▲' : '▼'}</Text>
             </TouchableOpacity>
             {quickNavOpen && <View style={styles.quickGrid}>
               <QuickAction emoji="💬✨" label={t('home.quickCreateMessage')}    onPress={() => router.push('/(app)/create' as never)} accent />
