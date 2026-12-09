@@ -256,7 +256,7 @@ function buildOccasionContext(req: GenerateRequest): string {
       return `la communion de ${firstName}. C'est ${relation} de l'utilisateur.`;
 
     case 'graduation':
-      return `la réussite de ${firstName} à son diplôme${extras.diplomaLabel?.trim() ? ` : « ${extras.diplomaLabel.trim()} »` : ' (intitulé non précisé)'}. C'est ${relation} de l'utilisateur. ${extras.diplomaLabel?.trim() ? `**OBLIGATOIRE — le message DOIT parler explicitement de ce diplôme : cite « ${extras.diplomaLabel.trim()} » dans le message** (au moins une fois, de façon naturelle).` : `Le message doit parler explicitement de la réussite au diplôme, sans inventer son intitulé.`}`;
+      return `la réussite de ${firstName} à son diplôme. C'est ${relation} de l'utilisateur. **OBLIGATOIRE — le message DOIT contenir le mot « diplôme »** (ou son équivalent exact dans la langue du message : diploma, Diplom, diploma, diploma, diploma). **INTERDIT — ne précise JAMAIS de quel diplôme il s'agit** : n'écris ni l'intitulé, ni le niveau, ni la filière, ni la mention, ni l'école (ni « licence », « bac », « master », « doctorat », etc.), car l'utilisateur peut se tromper. Parle simplement de « ton diplôme », « ce diplôme », « l'obtention de ton diplôme ».`;
 
     case 'promotion':
       return `la promotion professionnelle de ${firstName}${extras.newJobTitle ? ` (nouveau poste : ${extras.newJobTitle})` : ''}. C'est ${relation} de l'utilisateur.`;
@@ -418,8 +418,8 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
 
     case 'graduation':
       return `**Consignes spécifiques diplôme :**
-- **OBLIGATOIRE :** le message parle explicitement du diplôme obtenu (cite son intitulé s'il est fourni dans le contexte) et de la réussite à ce diplôme. Un message qui ne mentionne pas le diplôme est un message raté.
-- **INTERDIT :** inventer l'intitulé du diplôme, la mention, la note, l'école ou la filière s'ils ne sont pas fournis.
+- **OBLIGATOIRE :** le message contient explicitement le mot « diplôme » (ou son équivalent exact dans la langue du message) et parle de la réussite à ce diplôme. Un message qui ne contient pas ce mot est un message raté.
+- **INTERDIT :** préciser de quel diplôme il s'agit (intitulé, niveau, filière, mention, note, école). Reste volontairement général : « ton diplôme ».
 - Souligne le travail, la persévérance et les efforts qui ont mené à cette réussite, avec fierté sincère.
 - Encourage pour la suite (nouveau chapitre, projets) avec optimisme.
 - Émojis conseillés : 🎓 🎉 🌟 👏`;

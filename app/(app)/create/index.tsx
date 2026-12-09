@@ -326,24 +326,6 @@ function ExtraFields({ color }: { color: string }) {
       );
     }
 
-    case 'graduation': {
-      const who = contactName ? extractFirstName(contactName) : t('create.thisPerson');
-      return wrap(
-        <>
-          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: Colors.onSurface, lineHeight: 18, marginBottom: 8 }}>
-            {t('create.diplomaHint', { name: who })}
-          </Text>
-          <TextInput
-            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }, !extras.diplomaLabel?.trim() && { borderWidth: 2, borderColor: '#DC2626' }]}
-            value={extras.diplomaLabel ?? ''}
-            onChangeText={(v) => setExtras({ diplomaLabel: v })}
-            placeholder={t('create.diplomaLabelPh')}
-            placeholderTextColor={Colors.outlineVariant}
-          />
-        </>
-      );
-    }
-
     case 'promotion':
       return wrap(
         <TextInput
@@ -409,7 +391,7 @@ function ExtraFields({ color }: { color: string }) {
 }
 
 // Occasions qui demandent des informations supplémentaires (prénom de l'autre marié·e, de l'enfant…)
-const OCCASIONS_WITH_EXTRAS = new Set(['wedding', 'engagement', 'birth', 'baptism', 'graduation', 'promotion', 'thanks', 'support', 'custom']);
+const OCCASIONS_WITH_EXTRAS = new Set(['wedding', 'engagement', 'birth', 'baptism', 'promotion', 'thanks', 'support', 'custom']);
 
 // ── Contact chooser (étape initiale) ─────────────────────────────────────────
 function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: () => void }) {
@@ -965,11 +947,6 @@ export default function CreateScreen() {
       if (contactId && contacts.find((c) => c.id === contactId)?.spouse_name !== spouse) {
         updateContact.mutate({ id: contactId, updates: { spouse_name: spouse } });
       }
-    }
-    // Diplôme : l'intitulé est obligatoire (le message en parle)
-    if (occasion === 'graduation' && !extras.diplomaLabel?.trim()) {
-      Alert.alert(t('create.fieldRequiredTitle'), t('create.diplomaRequired'));
-      return;
     }
     // Naissance / baptême : le prénom de l'enfant est obligatoire (le message le cite)
     if ((occasion === 'birth' || occasion === 'baptism') && !extras.babyName?.trim()) {
