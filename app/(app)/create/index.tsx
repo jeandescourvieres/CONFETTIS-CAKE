@@ -1059,29 +1059,39 @@ export default function CreateScreen() {
               <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ fontSize: 34 }}>✨</Text>
               </View>
-              <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>
-                {t('create.aiGuideTitle')}
-              </Text>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>
+                  {t('create.aiIntroTitle')}
+                </Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>
+                  {t('create.aiIntroSub')}
+                </Text>
+              </View>
             </View>
           )}
 
           {/* ── Intro IA ── */}
           <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: '#F3EFFF', alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ fontSize: 24 }}>✨</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, lineHeight: 24 }}>
-                  {t('create.aiIntroTitle')}
-                </Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 2 }}>
-                  {t('create.aiIntroSub')}
-                </Text>
-              </View>
-            </View>
+            {/* En-tête : en mode vocal seulement (sinon il est remonté dans le pavé rose) */}
+            {ttsMode && (
+              <>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                  <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: '#F3EFFF', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 24 }}>✨</Text>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, lineHeight: 24 }}>
+                      {t('create.aiIntroTitle')}
+                    </Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 2 }}>
+                      {t('create.aiIntroSub')}
+                    </Text>
+                  </View>
+                </View>
 
-            <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
+                <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
+              </>
+            )}
 
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
               {t('create.aiIntroText')}
