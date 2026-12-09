@@ -4317,7 +4317,7 @@ const en = {
 
   cardsIndex: {
     title: 'Animated Festive Message 🎴',
-    introTitle: '🎉 Surprise your loved ones with an animated message!',
+    introTitle: 'Surprise your loved ones with an animated message!',
     introText: "Imagine: you send a link to someone. They click. On their phone, a colorful page opens with their name in large text, a festive animation, music, and your personal message.\n\nNo need for the recipient to have the app. Just a link, and the party begins.\n\nThat's the Animated Festive Message — much better than an SMS or email, and an attention they won't forget.",
     howTitle: '✨ How does it work?',
     step1: 'Choose the occasion below',

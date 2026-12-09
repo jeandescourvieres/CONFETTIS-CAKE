@@ -4317,7 +4317,7 @@ const de = {
 
   cardsIndex: {
     title: 'Animierte Festnachricht 🎴',
-    introTitle: '🎉 Überrasche deine Lieben mit einer animierten Nachricht!',
+    introTitle: 'Überrasche deine Lieben mit einer animierten Nachricht!',
     introText: "Stell dir vor: Du schickst jemandem einen Link. Er klickt. Auf seinem Telefon öffnet sich eine bunte Seite mit seinem Namen in groß, einer festlichen Animation, Musik und deiner persönlichen Nachricht.\n\nDer Empfänger braucht keine App. Ein einfacher Link, und das Fest beginnt.\n\nDas ist die Animierte Festnachricht — viel besser als eine SMS oder E-Mail, und eine Aufmerksamkeit, die man nicht vergisst.",
     howTitle: '✨ Wie funktioniert es?',
     step1: 'Wähle unten den Anlass aus',

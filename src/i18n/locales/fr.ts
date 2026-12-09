@@ -4254,7 +4254,7 @@ Télécharge l'app et entre ce code à l'inscription !
 
   cardsIndex: {
     title: 'Message festif animé 🎴',
-    introTitle: "🎉 Surprends tes proches avec un message qui s'anime !",
+    introTitle: "Surprends tes proches avec un message qui s'anime !",
     introText: "Imagine : tu envoies un lien à quelqu'un. Il clique. Sur son téléphone s'ouvre une page toute colorée, avec son prénom en grand, une animation festive, une musique, et ton message personnel.\n\nPas besoin que le destinataire ait l'appli. Un simple lien, et c'est la fête.\n\nC'est ça, le Message Festif Animé — bien plus sympa qu'un SMS ou un mail, et une attention dont on se souvient.",
     howTitle: '✨ Comment ça marche ?',
     step1: "Choisis l'occasion ci-dessous",
