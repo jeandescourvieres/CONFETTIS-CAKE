@@ -3365,6 +3365,14 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   modeJeune: {
+    introTitle: "Comment ça marche ?",
+    introBody: "Des messages écrits dans le vrai langage des 13-25 ans. Choisis un thème, puis une ambiance, puis le message qui te plaît : il est personnalisé avec le prénom et tu peux le modifier avant de l'envoyer.",
+    introAnniv: "Anniversaire : pour les 13-17 ans ou les 18-25 ans, dans l'ambiance de ton choix",
+    introFete: "Fête : deux mots qui changent une journée",
+    introEtapes: "Grandes étapes de la vie : diplôme, premier job, un ado qui écrit à son parent",
+    introTournants: "Tournants qu'on n'oublie pas : crémaillère, départ à l'étranger, 18 ans",
+    introDeteste: "Je déteste les messages : court, sincère, sans fioriture",
+    introTimide: "Le timide qui ose : des mots simples et un peu maladroits, comme dans la vraie vie",
     title: '😎 Mode Jeune',
     heroSub: '{{count}} messages dans le vrai style ado et jeune adulte',
     sectionDeteste: '🙄 Je déteste les messages',

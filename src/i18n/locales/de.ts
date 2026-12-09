@@ -3428,6 +3428,14 @@ const de = {
   },
 
   modeJeune: {
+    introTitle: "Wie funktioniert das?",
+    introBody: "Nachrichten in der echten Sprache der 13- bis 25-Jährigen. Wähle ein Thema, dann eine Stimmung, dann die Nachricht, die dir gefällt: Sie wird mit dem Vornamen personalisiert und du kannst sie vor dem Senden ändern.",
+    introAnniv: "Geburtstag: für 13- bis 17-Jährige oder 18- bis 25-Jährige, in der Stimmung deiner Wahl",
+    introFete: "Namenstag: zwei Worte, die einen Tag verändern",
+    introEtapes: "Große Lebensabschnitte: Abschluss, erster Job, ein Teenager schreibt an sein Elternteil",
+    introTournants: "Wendepunkte, die man nie vergisst: Einweihungsparty, Auslandsaufenthalt, 18. Geburtstag",
+    introDeteste: "Ich hasse Nachrichten: kurz, ehrlich, ohne Schnörkel",
+    introTimide: "Der Schüchterne, der sich traut: einfache, etwas unbeholfene Worte, wie im echten Leben",
     title: '😎 Jugend-Modus',
     heroSub: '{{count}} Nachrichten im echten Jugendstil',
     sectionDeteste: '🙄 Ich hasse Nachrichten schreiben',

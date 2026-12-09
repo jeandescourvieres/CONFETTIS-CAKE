@@ -288,6 +288,31 @@ export default function ModeJeuneScreen() {
           </Text>
         </LinearGradient>
 
+        {/* Intro : comment ça marche + présentation des thèmes */}
+        <View style={[styles.introCard, { backgroundColor: C.surface }]}>
+          <Text style={[styles.introTitle, { color: '#7C3AED' }]}>{t('modeJeune.introTitle')}</Text>
+          <Text style={[styles.introBody, { color: C.onSurfaceVariant }]}>{t('modeJeune.introBody')}</Text>
+          {([
+            { emoji: '🎂', key: 'introAnniv' },
+            { emoji: '🌸', key: 'introFete' },
+            { emoji: '🎓', key: 'introEtapes' },
+            { emoji: '🏠', key: 'introTournants' },
+            { emoji: '🙄', key: 'introDeteste' },
+            { emoji: '🫣', key: 'introTimide' },
+          ] as const).map((row) => {
+            const txt = t(`modeJeune.${row.key}`);
+            const i = txt.indexOf(':');
+            return (
+              <View key={row.key} style={styles.introRow}>
+                <Text style={styles.introEmoji}>{row.emoji}</Text>
+                <Text style={[styles.introText, { color: C.onSurface }]}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{txt.slice(0, i + 1)}</Text>{txt.slice(i + 1)}
+                </Text>
+              </View>
+            );
+          })}
+        </View>
+
         {/* Sections catégories */}
         {sections.map(([sectionId, cats]) => (
           <View key={sectionId} style={styles.section}>
@@ -390,6 +415,13 @@ const styles = StyleSheet.create({
   heroTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 22, color: '#fff', textAlign: 'center' },
   heroSub: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#E9D5FF', textAlign: 'center' },
   heroTagline: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#EDE9FE', textAlign: 'center', lineHeight: 20 },
+
+  introCard: { borderRadius: 16, padding: 16, gap: 10, borderWidth: 2, borderColor: '#7C3AED40' },
+  introTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 18 },
+  introBody: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, lineHeight: 20 },
+  introRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  introEmoji: { fontSize: 20, width: 28, textAlign: 'center' },
+  introText: { flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, lineHeight: 20 },
 
   section: { gap: 10 },
   sectionTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 17, marginBottom: 2 },

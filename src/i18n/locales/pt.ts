@@ -3428,6 +3428,14 @@ const pt = {
   },
 
   modeJeune: {
+    introTitle: "Como funciona?",
+    introBody: "Mensagens escritas na linguagem real dos jovens de 13 a 25 anos. Escolhe um tema, depois uma atmosfera e depois a mensagem de que gostas: é personalizada com o nome e podes alterá-la antes de enviar.",
+    introAnniv: "Aniversário: para jovens de 13-17 ou 18-25 anos, na atmosfera que preferires",
+    introFete: "Dia do nome: duas palavras que mudam um dia",
+    introEtapes: "Grandes etapas da vida: diploma, primeiro emprego, um adolescente que escreve ao pai ou à mãe",
+    introTournants: "Momentos que não se esquecem: inauguração da casa, partida para o estrangeiro, os 18 anos",
+    introDeteste: "Odeio mensagens: curtas, sinceras, sem floreados",
+    introTimide: "O tímido que se atreve: palavras simples e um pouco desajeitadas, como na vida real",
     title: '😎 Modo Jovem',
     heroSub: '{{count}} mensagens no verdadeiro estilo adolescente e jovem adulto',
     sectionDeteste: '🙄 Odeio escrever mensagens',

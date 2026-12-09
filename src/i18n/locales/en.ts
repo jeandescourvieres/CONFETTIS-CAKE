@@ -3428,6 +3428,14 @@ const en = {
   },
 
   modeJeune: {
+    introTitle: "How does it work?",
+    introBody: "Messages written in the real language of 13-25 year-olds. Pick a theme, then a mood, then the message you like: it is personalised with the first name and you can edit it before sending.",
+    introAnniv: "Birthday: for 13-17 or 18-25 year-olds, in the mood of your choice",
+    introFete: "Name day: two words that change a day",
+    introEtapes: "Big life milestones: diploma, first job, a teen writing to their parent",
+    introTournants: "Turning points you never forget: housewarming, moving abroad, turning 18",
+    introDeteste: "I hate messages: short, sincere, no frills",
+    introTimide: "The shy one who dares: simple, slightly clumsy words, like in real life",
     title: '😎 Youth Mode',
     heroSub: '{{count}} messages in the real teen and young adult style',
     sectionDeteste: '🙄 I hate writing messages',
