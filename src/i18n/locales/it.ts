@@ -244,6 +244,9 @@ const it = {
     tileYouth: 'Modalità giovane',
     tileAi: "Con l'IA",
     agendaTitle: "📅 La tua agenda",
+    notifTipTitle: "🔔 Sei avvisato per tempo",
+    notifTipBody: "Appena aggiungi un contatto, l'app ti avvisa prima del suo compleanno e onomastico: una settimana prima, 3 giorni prima, la vigilia e il giorno stesso. Non lo dimenticherai più!",
+    notifTipCta: "Imposta le mie notifiche",
     miniIntro: "Confettis & Cake ti aiuta a non dimenticare mai più un compleanno o una festa, e a trovare le parole giuste per ogni occasione. Aggiungi i tuoi cari, l'app ti avvisa in tempo e tu invii un messaggio che fa piacere. Prenditi il tuo tempo: andiamo passo dopo passo. 💛",
     paintTip: "🎨 Piccolo segreto: puoi ridipingere l'app a modo tuo",
     tileAnimal: 'Scrive il tuo animale',
@@ -327,7 +330,7 @@ const it = {
     introNoFauteWrong: 'erore',
     introNoFauteRight: 'errore ✓',
     introNoFautePost: " — l'IA cura ogni parola!",
-    introFeat0: 'Avvisi 7 giorni prima di ogni compleanno e onomastico',
+    introFeat0: "Notifiche prima di ogni compleanno e onomastico: 7 giorni, 3 giorni, 1 giorno prima e il giorno stesso",
     introFeat1: 'Messaggi IA unici: poesia, canzone, umorismo…',
     introFeat3: 'Cassa comune per un regalo condiviso',
     introFeat4: 'Cartoline animate per un invio ancora più festoso',
@@ -1001,6 +1004,9 @@ const it = {
   },
 
   contactNew: {
+    notifySetTitle: "🔔 Annotato!",
+    notifySetMsg: "Sarai avvisato prima del compleanno e dell'onomastico di {{name}}: una settimana prima, 3 giorni prima, la vigilia e il giorno stesso.",
+    notifySetSettings: "Imposta le notifiche",
     sendMorning: 'Mattina',
     sendAfternoon: 'Pomeriggio',
     sendEvening: 'Sera',

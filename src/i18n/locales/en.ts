@@ -244,6 +244,9 @@ const en = {
     tileYouth: 'Youth mode',
     tileAi: "With AI",
     agendaTitle: "📅 Your agenda",
+    notifTipTitle: "🔔 You get notified in time",
+    notifTipBody: "As soon as you add a contact, the app notifies you before their birthday and name day: a week before, 3 days before, the day before and on the day. You will never forget again!",
+    notifTipCta: "Set my notifications",
     miniIntro: "Confettis & Cake helps you never forget a birthday or a celebration again, and find the right words for every occasion. You add your loved ones, the app reminds you in time, and you send a message that brightens their day. Take your time: we go step by step. 💛",
     paintTip: "🎨 Little secret: you can repaint the app your way",
     tileAnimal: 'Your pet writes',
@@ -327,7 +330,7 @@ const en = {
     introNoFauteWrong: 'mistke',
     introNoFauteRight: 'mistake ✓',
     introNoFautePost: ' — the AI polishes every word!',
-    introFeat0: 'Alerts 7 days before every birthday & name day',
+    introFeat0: "Notifications before every birthday & name day: 7 days, 3 days, 1 day before and on the day",
     introFeat1: 'Unique AI messages: poem, song, humour…',
     introFeat3: 'Group pot for a shared gift',
     introFeat4: 'Animated cards for an even more festive send',
@@ -1001,6 +1004,9 @@ const en = {
   },
 
   contactNew: {
+    notifySetTitle: "🔔 Got it!",
+    notifySetMsg: "You will be notified before {{name}}'s birthday and name day: a week before, 3 days before, the day before and on the day.",
+    notifySetSettings: "Set notifications",
     sendMorning: 'Morning',
     sendAfternoon: 'Afternoon',
     sendEvening: 'Evening',

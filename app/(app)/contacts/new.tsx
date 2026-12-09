@@ -436,6 +436,16 @@ export default function NewContactScreen() {
           child_parent_name: relation === 'child_of' ? (childParentName || null) : undefined,
           child_parent_contact_id: relation === 'child_of' ? (childParentContactId ?? null) : undefined,
         } as any);
+        if (birthdayStr || nameDayStr) {
+          Alert.alert(
+            t('contactNew.notifySetTitle'),
+            t('contactNew.notifySetMsg', { name: firstName.trim() || fullName }),
+            [
+              { text: t('contactNew.ok') },
+              { text: t('contactNew.notifySetSettings'), onPress: () => router.push('/(app)/notifications' as never) },
+            ],
+          );
+        }
         return created.id;
       }
     } catch (err: unknown) {

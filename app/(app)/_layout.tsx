@@ -10,6 +10,7 @@ import { useTablet } from '../../src/hooks/useTablet';
 import { useTranslation } from 'react-i18next';
 import { VoiceCommandButton } from '../../src/components/VoiceCommandButton';
 import { VoiceCommandModal } from '../../src/components/VoiceCommandModal';
+import { ReminderScheduler } from '../../src/components/ReminderScheduler';
 
 // ── Tabs visibles (13 items dans l'ordre demandé) ─────────────────────────────
 const VISIBLE_TABS: { routeName: string; emoji: string; labelKey: string }[] = [
@@ -170,6 +171,7 @@ export default function AppLayout() {
 
   return (
     <View style={{ flex: 1, backgroundColor: appTheme.primary }}>
+      <ReminderScheduler />
       <TabsAny
         tabBar={() => null}
         screenOptions={{ headerShown: false }}

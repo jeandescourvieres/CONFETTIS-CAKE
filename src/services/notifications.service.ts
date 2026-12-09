@@ -89,9 +89,20 @@ export async function scheduleEventReminder(
  * daysBeforeList : tableau des jours avant l'événement où envoyer un rappel
  * Ex : [7, 3, 1, 0] = J-7, J-3, J-1 et Jour J
  */
-export async function scheduleAllReminders(
+// Les appels sont mis en file : chaque programmation annule puis recrée tout, il ne faut pas qu'elles se chevauchent.
+let scheduleQueue: Promise<unknown> = Promise.resolve();
+export function scheduleAllReminders(
   events: UpcomingEvent[],
   daysBeforeList: number[] = [Config.defaultReminderDaysBefore],
+): Promise<void> {
+  const next = scheduleQueue.then(() => scheduleAllRemindersNow(events, daysBeforeList));
+  scheduleQueue = next.catch(() => {});
+  return next;
+}
+
+async function scheduleAllRemindersNow(
+  events: UpcomingEvent[],
+  daysBeforeList: number[],
 ): Promise<void> {
   const hasPermission = await requestNotificationPermissions();
   if (!hasPermission) return;

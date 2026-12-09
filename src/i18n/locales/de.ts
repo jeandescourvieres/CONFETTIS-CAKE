@@ -244,6 +244,9 @@ const de = {
     tileYouth: 'Jugendmodus',
     tileAi: "Mit KI",
     agendaTitle: "📅 Dein Kalender",
+    notifTipTitle: "🔔 Du wirst rechtzeitig erinnert",
+    notifTipBody: "Sobald du einen Kontakt hinzufügst, benachrichtigt dich die App vor dessen Geburtstag und Namenstag: eine Woche vorher, 3 Tage vorher, am Vortag und am Tag selbst. Du vergisst nichts mehr!",
+    notifTipCta: "Meine Benachrichtigungen einstellen",
     miniIntro: "Confettis & Cake hilft dir, nie wieder einen Geburtstag oder Feiertag zu vergessen, und die richtigen Worte für jeden Anlass zu finden. Du fügst deine Liebsten hinzu, die App erinnert dich rechtzeitig, und du schickst eine Nachricht, die Freude macht. Lass dir Zeit: Wir gehen Schritt für Schritt vor. 💛",
     paintTip: "🎨 Kleines Geheimnis: Du kannst die App nach deinem Geschmack umfärben",
     tileAnimal: 'Dein Tier schreibt',
@@ -327,7 +330,7 @@ const de = {
     introNoFauteWrong: 'Feler',
     introNoFauteRight: 'Fehler ✓',
     introNoFautePost: ' — die KI feilt an jedem Wort!',
-    introFeat0: 'Hinweise 7 Tage vor jedem Geburtstag & Namenstag',
+    introFeat0: "Benachrichtigungen vor jedem Geburtstag & Namenstag: 7 Tage, 3 Tage, 1 Tag vorher und am Tag selbst",
     introFeat1: 'Einzigartige KI-Nachrichten: Gedicht, Lied, Humor…',
     introFeat3: 'Gemeinsame Kasse für ein gemeinsames Geschenk',
     introFeat4: 'Animierte Karten für einen noch festlicheren Versand',
@@ -1001,6 +1004,9 @@ const de = {
   },
 
   contactNew: {
+    notifySetTitle: "🔔 Notiert!",
+    notifySetMsg: "Du wirst vor dem Geburtstag und Namenstag von {{name}} benachrichtigt: eine Woche vorher, 3 Tage vorher, am Vortag und am Tag selbst.",
+    notifySetSettings: "Benachrichtigungen einstellen",
     sendMorning: 'Morgen',
     sendAfternoon: 'Nachmittag',
     sendEvening: 'Abend',
