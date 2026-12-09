@@ -21,7 +21,7 @@ import {
   Platform,
   InteractionManager,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Audio } from 'expo-av';
@@ -47,7 +47,7 @@ import type { TTSVoiceKey } from '../../../src/types/models';
 import { Config } from '../../../src/constants/config';
 import * as SecureStore from '../../../src/utils/storage';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTablet } from '../../../src/hooks/useTablet';
 import { supabase } from '../../../src/services/supabase';
@@ -406,6 +406,7 @@ function FloatingParticle({ emoji, delay, x }: { emoji: string; delay: number; x
 }
 
 export default function PreviewScreen() {
+  const bottomInsets = useSafeAreaInsets();
   const router = useRouter();
   const C = useColors();
   const { isTablet } = useTablet();
@@ -3631,7 +3632,7 @@ export default function PreviewScreen() {
 
       {/* ── Barre fixe en bas : toujours visible, indique l'étape en cours ── */}
       {!isEditing && (
-        <View style={styles.stickyBar}>
+        <View style={[styles.stickyBar, { paddingBottom: 10 + TAB_BAR_CONTENT_HEIGHT + bottomInsets.bottom }]}>
           {!messageValidated ? (
             <>
               <Text style={styles.stickyCaption}>{t('createPreview.stickyValidateCaption')}</Text>
