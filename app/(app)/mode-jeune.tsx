@@ -148,10 +148,12 @@ function ContactPicker({
   useEffect(() => { if (visible) setShowAll(false); }, [visible]);
   const rangeActive = !!ageRange && !showAll;
   // Avec une tranche d'âge : seuls les contacts dont l'âge est connu et dans la tranche
+  // Les animaux n'ont rien à faire dans le Mode Jeune : ils sont toujours écartés
+  const people = useMemo(() => contacts.filter((c) => c.relation !== 'pet'), [contacts]);
   const rangeList = useMemo(() => {
-    if (!rangeActive || !ageRange) return contacts;
-    return contacts.filter((c) => { const a = ageOf(c); return a !== null && a >= ageRange[0] && a <= ageRange[1]; });
-  }, [contacts, rangeActive, ageRange]);
+    if (!rangeActive || !ageRange) return people;
+    return people.filter((c) => { const a = ageOf(c); return a !== null && a >= ageRange[0] && a <= ageRange[1]; });
+  }, [people, rangeActive, ageRange]);
   const filtered = useMemo(
     () => rangeList.filter((c) => c.name.toLowerCase().includes(search.toLowerCase())),
     [rangeList, search],
