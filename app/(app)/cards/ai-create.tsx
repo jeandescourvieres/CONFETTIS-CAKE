@@ -382,7 +382,7 @@ export default function AICardCreateScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={goBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ {t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.title}>{t('aiCards.title')}</Text>
@@ -795,7 +795,7 @@ export default function AICardCreateScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.background },
+  container: { flex: 1, backgroundColor: Colors.background },
 
   header: {
     flexDirection: 'row',

@@ -146,6 +146,26 @@ export default function CardsOccasionScreen() {
           </View>
         </LinearGradient>
 
+        {/* Carte IA personnalisée (assistant en 5 étapes) */}
+        {!isMorse && (
+          <TouchableOpacity
+            onPress={() => router.push('/(app)/cards/ai-create' as never)}
+            activeOpacity={0.85}
+            style={{ backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[4], gap: 10 }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Text style={{ fontSize: 28 }}>🎨</Text>
+              <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#7C3AED' }}>{t('aiCards.title')}</Text>
+            </View>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 20 }}>
+              {t('cardsIndex.aiCardSub')}
+            </Text>
+            <View style={{ alignSelf: 'flex-start', backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: 18 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FFFFFF' }}>{t('cardsIndex.aiCardBtn')}</Text>
+            </View>
+          </TouchableOpacity>
+        )}
+
         <Text style={styles.sectionTitle}>{t('cardsIndex.sectionOccasion')}</Text>
 
         <View style={styles.grid}>

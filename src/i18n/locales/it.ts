@@ -4317,6 +4317,8 @@ const it = {
   },
 
   cardsIndex: {
+    aiCardSub: "L'IA seleziona un biglietto adatto e scrive il messaggio per il tuo caro: tu scegli solo lo stile.",
+    aiCardBtn: "Crea il mio biglietto IA",
     morseIntro: "Il tuo messaggio sarà inviato in codice segreto: il tuo caro sente i bip, vede il codice e può rivelare il messaggio con un clic 🤫 Scegli prima l'occasione qui sotto: la modalità Morse sarà già attiva.",
     title: 'Messaggio Festivo Animato 🎴',
     introTitle: 'Sorprendi i tuoi cari con un messaggio animato!',

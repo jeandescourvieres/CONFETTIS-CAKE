@@ -4254,6 +4254,8 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   cardsIndex: {
+    aiCardSub: "L'IA sélectionne une carte adaptée et rédige le message pour ton proche : tu choisis juste le style.",
+    aiCardBtn: "Créer ma carte IA",
     morseIntro: "Ton message sera envoyé en code secret : ton proche entend des bips, voit le code, et peut révéler le message d'un clic 🤫 Choisis d'abord l'occasion ci-dessous : le mode Morse sera déjà activé.",
     title: 'Message festif animé 🎴',
     introTitle: "Surprends tes proches avec un message qui s'anime !",

@@ -4315,6 +4315,8 @@ const es = {
   },
 
   cardsIndex: {
+    aiCardSub: "La IA selecciona una tarjeta adecuada y redacta el mensaje para tu ser querido: tú solo eliges el estilo.",
+    aiCardBtn: "Crear mi tarjeta IA",
     morseIntro: "Tu mensaje se enviará en código secreto: tu ser querido oye los pitidos, ve el código y puede revelar el mensaje con un clic 🤫 Elige primero la ocasión abajo: el modo Morse ya estará activado.",
     title: 'Mensaje Festivo Animado 🎴',
     introTitle: '¡Sorprende a tus seres queridos con un mensaje animado!',
