@@ -3438,6 +3438,14 @@ const de = {
   },
 
   modeJeune: {
+    ageRange: "{{min}}-{{max}} Jahre",
+    pickerFilteredHint: "Kontakte im Alter von {{range}}:",
+    pickerAllHint: "Alle Kontakte",
+    pickerEmpty: "Kein Kontakt in dieser Altersgruppe ({{range}}).",
+    pickerShowAll: "Alle Kontakte anzeigen",
+    ageWarnTitle: "Andere Altersgruppe",
+    ageWarnMsg: "{{name}} ist {{age}} Jahre alt, aber diese Nachrichten sind für {{range}} geschrieben. Du kannst trotzdem weitermachen und diese Nachricht schreiben.",
+    ageWarnContinue: "Trotzdem fortfahren",
     introTitle: "Wie funktioniert das?",
     introBody: "Nachrichten in der echten Sprache der 13- bis 25-Jährigen. Wähle ein Thema, dann eine Stimmung, dann die Nachricht, die dir gefällt: Sie wird mit dem Vornamen personalisiert und du kannst sie vor dem Senden ändern.",
     introAnniv: "Geburtstag: für 13- bis 17-Jährige oder 18- bis 25-Jährige, in der Stimmung deiner Wahl",

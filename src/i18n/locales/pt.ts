@@ -3438,6 +3438,14 @@ const pt = {
   },
 
   modeJeune: {
+    ageRange: "{{min}}-{{max}} anos",
+    pickerFilteredHint: "Contactos de {{range}}:",
+    pickerAllHint: "Todos os contactos",
+    pickerEmpty: "Nenhum contacto nesta faixa etária ({{range}}).",
+    pickerShowAll: "Ver todos os contactos",
+    ageWarnTitle: "Faixa etária diferente",
+    ageWarnMsg: "{{name}} tem {{age}} anos, mas estas mensagens são escritas para {{range}}. Podes continuar na mesma e escrever esta mensagem.",
+    ageWarnContinue: "Continuar mesmo assim",
     introTitle: "Como funciona?",
     introBody: "Mensagens escritas na linguagem real dos jovens de 13 a 25 anos. Escolhe um tema, depois uma atmosfera e depois a mensagem de que gostas: é personalizada com o nome e podes alterá-la antes de enviar.",
     introAnniv: "Aniversário: para jovens de 13-17 ou 18-25 anos, na atmosfera que preferires",

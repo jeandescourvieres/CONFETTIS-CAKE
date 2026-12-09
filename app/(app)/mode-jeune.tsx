@@ -1,7 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   View, Text, TouchableOpacity, ScrollView, StyleSheet,
-  Modal, TextInput, FlatList,
+  Modal, TextInput, FlatList, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -96,6 +96,18 @@ const CATEGORIES: CategoryConfig[] = [
   },
 ];
 
+// Tranches d'âge des catégories (min, max inclus). Absent = pas de tranche (liste complète).
+const AGE_RANGES: Record<string, [number, number]> = {
+  b_ado: [13, 17], b_young: [18, 25],
+  n_ado: [13, 17], n_young: [18, 25],
+  grad: [13, 17], job: [18, 25],
+  '18ans': [17, 18],
+};
+
+function ageOf(c: Contact): number | null {
+  return c.birthday ? getAge(c.birthday, false) : null;
+}
+
 const DETESTE_ITEMS = [
   { id: 'dt_b', emoji: '🎂', labelKey: 'birthday', occasion: 'birthday' },
   { id: 'dt_n', emoji: '🌸', labelKey: 'nameday', occasion: 'nameday' },
@@ -121,20 +133,30 @@ function firstName(c: Contact) {
 // ── Contact Picker Modal ──────────────────────────────────────────────────────
 
 function ContactPicker({
-  visible, onSelect, onClose,
+  visible, onSelect, onClose, ageRange,
 }: {
   visible: boolean;
   onSelect: (c: Contact) => void;
   onClose: () => void;
+  ageRange?: [number, number] | null;
 }) {
   const { t } = useTranslation();
   const C = useColors();
   const { data: contacts = [] } = useContacts();
   const [search, setSearch] = useState('');
+  const [showAll, setShowAll] = useState(false);
+  useEffect(() => { if (visible) setShowAll(false); }, [visible]);
+  const rangeActive = !!ageRange && !showAll;
+  // Avec une tranche d'âge : seuls les contacts dont l'âge est connu et dans la tranche
+  const rangeList = useMemo(() => {
+    if (!rangeActive || !ageRange) return contacts;
+    return contacts.filter((c) => { const a = ageOf(c); return a !== null && a >= ageRange[0] && a <= ageRange[1]; });
+  }, [contacts, rangeActive, ageRange]);
   const filtered = useMemo(
-    () => contacts.filter((c) => c.name.toLowerCase().includes(search.toLowerCase())),
-    [contacts, search],
+    () => rangeList.filter((c) => c.name.toLowerCase().includes(search.toLowerCase())),
+    [rangeList, search],
   );
+  const rangeLabel = ageRange ? t('modeJeune.ageRange', { min: ageRange[0], max: ageRange[1] }) : '';
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -142,6 +164,11 @@ function ContactPicker({
         <TouchableOpacity activeOpacity={1} style={[pickerStyles.sheet, { backgroundColor: C.background }]}>
           <View style={pickerStyles.handle} />
           <Text style={[pickerStyles.title, { color: C.onSurface }]}>{t('modeJeune.pickerTitle')}</Text>
+          {ageRange && (
+            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#7C3AED', marginBottom: 8 }}>
+              {rangeActive ? t('modeJeune.pickerFilteredHint', { range: rangeLabel }) : t('modeJeune.pickerAllHint')}
+            </Text>
+          )}
           <TextInput
             style={[pickerStyles.input, { backgroundColor: C.surface, color: C.onSurface }]}
             value={search}
@@ -155,6 +182,14 @@ function ContactPicker({
             keyExtractor={(c) => c.id}
             style={{ maxHeight: 360 }}
             keyboardShouldPersistTaps="handled"
+            ListEmptyComponent={rangeActive && rangeList.length === 0 ? (
+              <View style={{ alignItems: 'center', gap: 12, paddingVertical: 20 }}>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: C.onSurfaceVariant, textAlign: 'center' }}>{t('modeJeune.pickerEmpty', { range: rangeLabel })}</Text>
+                <TouchableOpacity onPress={() => setShowAll(true)} activeOpacity={0.85} style={{ backgroundColor: '#7C3AED', borderRadius: 999, paddingVertical: 10, paddingHorizontal: 18 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' }}>{t('modeJeune.pickerShowAll')}</Text>
+                </TouchableOpacity>
+              </View>
+            ) : null}
             renderItem={({ item: c }) => (
               <TouchableOpacity
                 style={[pickerStyles.row, { borderBottomColor: C.surfaceContainerHighest }]}
@@ -196,6 +231,7 @@ export default function ModeJeuneScreen() {
   const [introOpen, setIntroOpen] = useState(true);
   const [pickerVisible, setPickerVisible] = useState(false);
   const [pendingAction, setPendingAction] = useState<null | ((c: Contact) => void)>(null);
+  const [pendingRange, setPendingRange] = useState<[number, number] | null>(null);
 
   const preselected = preselectedContactId ? contacts.find((c) => c.id === preselectedContactId) : null;
 
@@ -210,12 +246,31 @@ export default function ModeJeuneScreen() {
     } as never);
   };
 
-  const handleCategoryPress = (cat: CategoryConfig) => {
-    if (preselected) {
-      navigate(cat, preselected);
+  // Avertit si l'âge du contact ne correspond pas à la tranche des messages, tout en laissant continuer
+  const guardAge = (range: [number, number] | null, c: Contact, go: () => void) => {
+    const age = ageOf(c);
+    if (range && age !== null && (age < range[0] || age > range[1])) {
+      Alert.alert(
+        t('modeJeune.ageWarnTitle'),
+        t('modeJeune.ageWarnMsg', { name: firstName(c), age, range: t('modeJeune.ageRange', { min: range[0], max: range[1] }) }),
+        [
+          { text: t('common.cancel'), style: 'cancel' },
+          { text: t('modeJeune.ageWarnContinue'), onPress: go },
+        ],
+      );
       return;
     }
-    setPendingAction(() => (c: Contact) => navigate(cat, c));
+    go();
+  };
+
+  const handleCategoryPress = (cat: CategoryConfig) => {
+    const range = AGE_RANGES[cat.id] ?? null;
+    if (preselected) {
+      guardAge(range, preselected, () => navigate(cat, preselected));
+      return;
+    }
+    setPendingRange(range);
+    setPendingAction(() => (c: Contact) => guardAge(range, c, () => navigate(cat, c)));
     setPickerVisible(true);
   };
 
@@ -224,6 +279,7 @@ export default function ModeJeuneScreen() {
       navigateDeteste(occasion, preselected);
       return;
     }
+    setPendingRange(null);
     setPendingAction(() => (c: Contact) => navigateDeteste(occasion, c));
     setPickerVisible(true);
   };
@@ -240,6 +296,7 @@ export default function ModeJeuneScreen() {
       navigateTimide(occasion, preselected);
       return;
     }
+    setPendingRange(null);
     setPendingAction(() => (c: Contact) => navigateTimide(occasion, c));
     setPickerVisible(true);
   };
@@ -399,6 +456,7 @@ export default function ModeJeuneScreen() {
       {/* Contact Picker */}
       <ContactPicker
         visible={pickerVisible}
+        ageRange={pendingRange}
         onSelect={handleContactSelect}
         onClose={() => { setPickerVisible(false); setPendingAction(null); }}
       />

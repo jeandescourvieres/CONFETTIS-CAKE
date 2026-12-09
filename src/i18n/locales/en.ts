@@ -3438,6 +3438,14 @@ const en = {
   },
 
   modeJeune: {
+    ageRange: "{{min}}-{{max}} years old",
+    pickerFilteredHint: "Contacts aged {{range}}:",
+    pickerAllHint: "All contacts",
+    pickerEmpty: "No contact in this age range ({{range}}).",
+    pickerShowAll: "Show all contacts",
+    ageWarnTitle: "Different age range",
+    ageWarnMsg: "{{name}} is {{age}}, while these messages are written for {{range}}. You can still continue and write this message.",
+    ageWarnContinue: "Continue anyway",
     introTitle: "How does it work?",
     introBody: "Messages written in the real language of 13-25 year-olds. Pick a theme, then a mood, then the message you like: it is personalised with the first name and you can edit it before sending.",
     introAnniv: "Birthday: for 13-17 or 18-25 year-olds, in the mood of your choice",

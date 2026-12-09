@@ -3375,6 +3375,14 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   modeJeune: {
+    ageRange: "{{min}}-{{max}} ans",
+    pickerFilteredHint: "Contacts de {{range}} :",
+    pickerAllHint: "Tous les contacts",
+    pickerEmpty: "Aucun contact dans cette tranche d'âge ({{range}}).",
+    pickerShowAll: "Voir tous les contacts",
+    ageWarnTitle: "Tranche d'âge différente",
+    ageWarnMsg: "{{name}} a {{age}} ans, alors que ces messages sont écrits pour les {{range}}. Tu peux quand même continuer et écrire ce message.",
+    ageWarnContinue: "Continuer quand même",
     introTitle: "Comment ça marche ?",
     introBody: "Des messages écrits dans le vrai langage des 13-25 ans. Choisis un thème, puis une ambiance, puis le message qui te plaît : il est personnalisé avec le prénom et tu peux le modifier avant de l'envoyer.",
     introAnniv: "Anniversaire : pour les 13-17 ans ou les 18-25 ans, dans l'ambiance de ton choix",
