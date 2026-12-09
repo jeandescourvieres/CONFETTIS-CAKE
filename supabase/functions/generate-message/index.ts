@@ -114,6 +114,17 @@ function extractFirstName(fullName: string): string {
   return fullName;
 }
 
+/**
+ * Mariage / fiançailles : précise QUI écrit. Sauf si le destinataire est le/la partenaire amoureux·se de l'utilisateur,
+ * l'expéditeur est un invité ou un proche : il félicite le couple, il ne se marie pas.
+ */
+function coupleSenderRole(relation: string, firstName: string, kind: 'mariage' | 'fiançailles'): string {
+  if (relation === 'partner') {
+    return ` Ici, ${firstName} est le/la partenaire de l'utilisateur : l'utilisateur est l'un des deux membres du couple, il peut donc dire « nous » et parler de leur amour à tous les deux.`;
+  }
+  return ` **L'UTILISATEUR N'EST PAS L'UN DES ${kind === 'mariage' ? 'MARIÉS' : 'FIANCÉS'} :** il écrit en tant qu'invité ou proche pour féliciter ${firstName} et la personne avec qui ${firstName} s'engage. Il ne se marie pas, n'est pas amoureux de ${firstName}. Interdit : « nous », « notre », « nos », « mon cœur et le tien », « mon mari/ma femme », ou toute phrase qui laisse croire que l'expéditeur est l'un des ${kind === 'mariage' ? 'mariés' : 'fiancés'}. Parle de leur amour à eux (« votre amour », « votre union », « vous deux ») et de ce que toi, invité(e), tu leur souhaites.`;
+}
+
 function getAgeGroupInstructions(age: number | null | undefined, firstName: string): string {
   if (!age || age >= 18) return '';
   if (age <= 2) {
@@ -212,10 +223,10 @@ function buildOccasionContext(req: GenerateRequest): string {
       return `la fête (saint prénom) de ${firstName}. C'est ${relation} de l'utilisateur.${lateMention}`;
 
     case 'wedding':
-      return `le mariage${extras.partner1Name ? ` de ${extras.partner1Name}` : ''}${extras.partner2Name ? ` et ${extras.partner2Name}` : ` de ${firstName}`}. C'est ${relation} de l'utilisateur.`;
+      return `le mariage${extras.partner1Name ? ` de ${extras.partner1Name}` : ''}${extras.partner2Name ? ` et ${extras.partner2Name}` : ` de ${firstName}`}. C'est ${relation} de l'utilisateur.${coupleSenderRole(req.relation, firstName, 'mariage')}`;
 
     case 'engagement':
-      return `les fiançailles${extras.partner1Name ? ` de ${extras.partner1Name}` : ''}${extras.partner2Name ? ` et ${extras.partner2Name}` : ` de ${firstName}`}. C'est ${relation} de l'utilisateur.`;
+      return `les fiançailles${extras.partner1Name ? ` de ${extras.partner1Name}` : ''}${extras.partner2Name ? ` et ${extras.partner2Name}` : ` de ${firstName}`}. C'est ${relation} de l'utilisateur.${coupleSenderRole(req.relation, firstName, 'fiançailles')}`;
 
     case 'birth':
       return `la naissance de ${extras.babyName ? `bébé ${extras.babyName}` : 'leur bébé'}${extras.parentNames ? `, enfant de ${extras.parentNames}` : ''}. C'est ${relation} de l'utilisateur.`;
@@ -342,6 +353,7 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
     case 'wedding':
       return `**Consignes spécifiques mariage :**
 - Félicite le couple pour leur amour et leur engagement.
+- **Point de vue :** si le destinataire n'est pas le/la partenaire de l'utilisateur, l'expéditeur est un invité ou un proche des mariés, PAS un marié. Ne parle jamais de « notre » amour, de « nous », ni de « mon cœur et le tien ». Adresse-toi aux mariés avec « vous » (ou « tu » si tu écris à une seule personne) et parle de leur amour à eux.
 - Si tu as des infos sur leur relation (durée, contexte dans les souvenirs), mentionne-les.
 - Exprime un vœu sincère pour leur avenir commun.
 - Termine sur une note festive et chaleureuse. 💍`;
@@ -349,6 +361,7 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
     case 'engagement':
       return `**Consignes spécifiques fiançailles :**
 - Félicite le couple pour cette étape magnifique dans leur histoire d'amour.
+- **Point de vue :** si le destinataire n'est pas le/la partenaire de l'utilisateur, l'expéditeur est un proche des fiancés, PAS l'un des fiancés : pas de « nous », « notre » ni « mon cœur et le tien ».
 - Souligne la beauté de leur décision de s'engager l'un envers l'autre.
 - Si des détails sur le couple sont dans les souvenirs, intègre-les avec chaleur.
 - Exprime enthousiasme et joie pour cette belle nouvelle.
@@ -537,7 +550,7 @@ Génère ${format} pour ${occasionContext}
 **Ton :** ${tone}
 **LANGUE DE GÉNÉRATION OBLIGATOIRE :** Génère le message UNIQUEMENT en ${langName}. Ne mélange pas les langues.
 **IMPORTANT — Relation :** Utilise uniquement la relation indiquée ci-dessus. N'invente pas de lien de parenté ou d'affection non spécifié (ne suppose pas que c'est une cousine, sœur, etc. si ce n'est pas précisé).
-**IMPORTANT — Point de vue :** Le message est écrit par UNE SEULE personne, à la première personne du singulier ("je", "mon", "ma", "mes"). N'utilise jamais "nous", "notre", "nos" sauf si le contexte l'impose explicitement (ex: mariage).
+**IMPORTANT — Point de vue :** Le message est écrit par UNE SEULE personne, à la première personne du singulier ("je", "mon", "ma", "mes"). N'utilise jamais "nous", "notre", "nos" sauf si le contexte l'impose explicitement (ex: message à son/sa partenaire amoureux·se). Pour un mariage ou des fiançailles, l'expéditeur est un invité ou un proche : il ne dit jamais "nous" pour parler du couple.
 **RÈGLE ABSOLUE — Pas de formule d'ouverture :** Ne commence JAMAIS le message par une formule d'appel ou une salutation directe ("Bonjour [prénom]", "Salut [prénom]", "Cher [prénom]", "Hey [prénom]", "Coucou [prénom]", etc.). La formule d'ouverture est gérée séparément. Commence directement par le contenu du message.
 **RÈGLE ABSOLUE — Accords de genre :** N'utilise JAMAIS les formes épicènes avec tiret ("heureux-se", "content-e", "ému-e", "ravi-e", etc.) NI avec parenthèses ("fort(e)", "déterminé(e)", "fier(ère)", etc.). Accorde toujours au genre de l'expéditeur.`;
 
@@ -562,8 +575,8 @@ Génère ${format} pour ${occasionContext}
     birth:       'Émerveillé, tendre, chaleureux',
     baptism:     'Doux, spirituel, bienveillant',
     communion:   'Recueilli, bienveillant, solennel',
-    engagement:  'Romantique, joyeux, chaleureux',
-    wedding:     'Romantique, solennel, émouvant',
+    engagement:  "Joyeux, chaleureux, ému (célèbre l'amour du couple, pas celui de l'expéditeur)",
+    wedding:     "Chaleureux, solennel, émouvant (célèbre l'amour des mariés, pas celui de l'expéditeur)",
     graduation:  'Fier, encourageant, joyeux',
     promotion:   'Fier, encourageant, joyeux',
     retirement:  'Chaleureux, nostalgique, joyeux',
