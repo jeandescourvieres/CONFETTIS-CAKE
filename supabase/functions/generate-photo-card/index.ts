@@ -136,6 +136,7 @@ Deno.serve(async (req: Request) => {
   const prompt =
     `${scene ? `Transform this photo into a festive greeting-card portrait: the same person ${scene}. Fun and flattering.` : THEMES[theme!]} ${occasionText} ` +
     (color ? `Use ${color} as the dominant color of the outfit and decor. ` : '') +
+    'The person has a warm, natural, joyful smile and a happy, cheerful expression. ' +
     'Keep the face, hair, beard and skin tone clearly recognizable and faithful to the original photo. ' +
     'No text, no letters, no watermark. Vertical portrait composition.';
 

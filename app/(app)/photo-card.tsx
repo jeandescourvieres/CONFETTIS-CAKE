@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
 import { supabase } from '../../src/services/supabase';
@@ -326,6 +327,7 @@ export default function PhotoCardScreen() {
             <Text style={s.title}>{t('photoCard.readyTitle')}</Text>
             <View style={s.cardWrap}>
               <Image source={{ uri: resultUrl }} style={s.cardImage} resizeMode="cover" />
+              <LinearGradient colors={['transparent', 'rgba(20,8,50,0.75)']} style={s.cardScrim} pointerEvents="none" />
               <Text style={s.cardCaption}>{caption}</Text>
             </View>
             <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#16A34A' }]} onPress={share} activeOpacity={0.85}>
@@ -536,10 +538,11 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     contactRowText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base, color: C.onSurface },
     cardWrap: { borderRadius: Radii.xl, overflow: 'hidden', aspectRatio: 2 / 3, backgroundColor: '#000' },
     cardImage: { width: '100%', height: '100%' },
+    cardScrim: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '32%' },
     cardCaption: {
-      position: 'absolute', left: 16, right: 16, bottom: 22, textAlign: 'center',
-      fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 26, color: '#fff',
-      textShadowColor: 'rgba(0,0,0,0.85)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 6,
+      position: 'absolute', left: 14, right: 14, bottom: 18, textAlign: 'center',
+      fontFamily: 'Pacifico_400Regular', fontSize: 31, lineHeight: 44, color: '#FFE27A',
+      textShadowColor: 'rgba(60,20,0,0.9)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 8,
     },
     loadingBox: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing[4], gap: 12 },
     loadingPhoto: { width: 200, height: 260, borderRadius: Radii.xl, marginTop: 8 },
