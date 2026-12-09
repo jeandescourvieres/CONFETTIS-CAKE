@@ -873,9 +873,10 @@ export default function HomeScreen() {
             {/* Carte Bienvenue */}
             <LinearGradient colors={['#7C3AED', '#9b6bb5', '#c084fc']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.welcomeCard}>
               <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: showSimpleWelcome ? 10 : 0 }} onPress={() => { const next = !showSimpleWelcome; setShowSimpleWelcome(next); SecureStore.setItemAsync(WELCOME_SIMPLE_KEY, next ? 'open' : 'closed'); }} activeOpacity={0.75}>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 11, color: 'rgba(255,255,255,0.75)', letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 4 }}>🎂 Confettis & Cake</Text>
-                  <Text style={styles.welcomeCardTitle}>{t('home.welcomeTitle')}</Text>
+                <View style={{ width: 24 }} />
+                <View style={{ flex: 1, alignItems: 'center' }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 11, color: 'rgba(255,255,255,0.75)', letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 4, textAlign: 'center' }}>🎂 Confettis & Cake</Text>
+                  <Text style={[styles.welcomeCardTitle, { textAlign: 'center' }]}>{t('home.welcomeTitle')}</Text>
                 </View>
                 <Text style={{ fontSize: 20, color: 'rgba(255,255,255,0.9)' }}>{showSimpleWelcome ? '▲' : '▼'}</Text>
               </TouchableOpacity>
@@ -898,6 +899,9 @@ export default function HomeScreen() {
                 </>
               )}
             </LinearGradient>
+
+            {/* Mini-introduction : à quoi sert l'appli */}
+            <Text style={{ marginHorizontal: Spacing[5], marginTop: Spacing[4], fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: Colors.onSurface, lineHeight: 22, textAlign: 'center' }}>{t('home.miniIntro')}</Text>
 
             {/* Note onboarding */}
             <View style={styles.onboardingNote}>

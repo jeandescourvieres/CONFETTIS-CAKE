@@ -244,6 +244,7 @@ const it = {
     tileYouth: 'Modalità giovane',
     tileAi: "Con l'IA",
     agendaTitle: "📅 La tua agenda",
+    miniIntro: "Confettis & Cake ti aiuta a non dimenticare mai più un compleanno o una festa, e a trovare le parole giuste per ogni occasione. Aggiungi i tuoi cari, l'app ti avvisa in tempo e tu invii un messaggio che fa piacere. Prenditi il tuo tempo: andiamo passo dopo passo. 💛",
     paintTip: "🎨 Piccolo segreto: puoi ridipingere l'app a modo tuo",
     tileAnimal: 'Scrive il tuo animale',
     tileChild: 'Scrive tuo figlio',

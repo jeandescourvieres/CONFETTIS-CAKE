@@ -244,6 +244,7 @@ const de = {
     tileYouth: 'Jugendmodus',
     tileAi: "Mit KI",
     agendaTitle: "📅 Dein Kalender",
+    miniIntro: "Confettis & Cake hilft dir, nie wieder einen Geburtstag oder Feiertag zu vergessen, und die richtigen Worte für jeden Anlass zu finden. Du fügst deine Liebsten hinzu, die App erinnert dich rechtzeitig, und du schickst eine Nachricht, die Freude macht. Lass dir Zeit: Wir gehen Schritt für Schritt vor. 💛",
     paintTip: "🎨 Kleines Geheimnis: Du kannst die App nach deinem Geschmack umfärben",
     tileAnimal: 'Dein Tier schreibt',
     tileChild: 'Dein Kind schreibt',
