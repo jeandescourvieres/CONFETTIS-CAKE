@@ -196,7 +196,7 @@ const fr = {
     unbirthdayCardBody: "Surprends quelqu'un, sans raison : souhaite-lui un joyeux non-anniversaire !",
     unbirthdayCardCta: '👉 Célébrer un Non-Anniversaire',
     quickSectionLabel: '🗺️ Accès rapide. Toutes les fonctions :',
-    quickSectionSub: "Ces boutons te donnent accès en un tap à toutes les fonctions de l'app : agenda, contacts, cartes, cagnotte, numérologie et bien plus.",
+    quickSectionSub: "Ces boutons te donnent accès en un clic à toutes les fonctions de l'app : agenda, contacts, cartes, cagnotte, numérologie et bien plus.",
     quickModeJeune: 'Mode Jeunes',
     quickAgenda: 'Ton agenda',
     quickNewEvent: 'Créer un événement',
