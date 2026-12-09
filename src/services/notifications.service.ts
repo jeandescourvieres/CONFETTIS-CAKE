@@ -65,7 +65,7 @@ export async function scheduleEventReminder(
     ? `🎁 C'est l'anniversaire ${de}${fullName} ${when}.`
     : `🌸 C'est la fête ${de}${fullName} ${when}.`;
 
-  const body = "N'oubliez pas de lui envoyer un message.";
+  const body = "N'oubliez pas de lui envoyer un message. ❤️";
 
   const id = await Notifications.scheduleNotificationAsync({
     content: {
