@@ -491,6 +491,8 @@ export default function PreviewScreen() {
   const originalSelectedPSIdxRef                      = useRef<number>(0);
   const scrollRef                                      = useRef<ScrollView>(null);
   const sigSectionY                                    = useRef<number>(0);
+  const readySectionY                                  = useRef<number>(0); // bloc « Ton message est prêt ? / valider »
+  const sendSectionY                                   = useRef<number>(0); // bloc « choisir comment l'envoyer »
   const editInputRef                                   = useRef<import('react-native').TextInput>(null);
   const messageCardRef                                 = useRef<View>(null);
   const shareWrapperRef                                = useRef<View>(null);
@@ -1415,6 +1417,12 @@ export default function PreviewScreen() {
       Alert.alert(t('common.error'), t('createPreview.shareError'));
     }
   };
+
+  // ── Validation / envoi : repères clairs pour l'utilisateur ───────────────
+  const scrollToSend     = () => scrollRef.current?.scrollTo({ y: Math.max(0, sendSectionY.current - 12), animated: true });
+  const scrollToValidate = () => scrollRef.current?.scrollTo({ y: Math.max(0, readySectionY.current - 12), animated: true });
+  const handleValidateMessage = () => { setMessageValidated(true); setValidatedPopupVisible(true); };
+  const closeValidatedPopup = () => { setValidatedPopupVisible(false); setTimeout(scrollToSend, 250); };
 
   const handleOpenAccordion = async (section: 'bg' | 'sig') => {
     const trimmed = localContent.trim();
@@ -2422,6 +2430,25 @@ export default function PreviewScreen() {
           )}
 
         </View>
+
+        {/* ── Comment envoyer ton message (étapes) ──────── */}
+        {!isEditing && (
+          <View style={styles.stepsCard}>
+            <Text style={styles.stepsTitle}>{t('createPreview.stepsTitle')}</Text>
+            <Text style={styles.stepsLine}>{t('createPreview.steps1')}</Text>
+            {!isNoEdit && <Text style={styles.stepsLine}>{t('createPreview.steps2')}</Text>}
+            <Text style={styles.stepsLine}>{t('createPreview.steps3')}</Text>
+            <Text style={styles.stepsLine}>{t('createPreview.steps4')}</Text>
+            {!messageValidated && (
+              <TouchableOpacity style={[styles.stepsGoBtn, { borderColor: C.primary }]} onPress={scrollToValidate} activeOpacity={0.8}>
+                <Text style={[styles.stepsGoBtnText, { color: C.primary }]}>{t('createPreview.stepsGoValidate')}</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
+        {!isEditing && !isNoEdit && (
+          <Text style={styles.optionsHeading}>{t('createPreview.optionsHeading')}</Text>
+        )}
 
         {/* ── Badge no-fautes ──────────────────────────── */}
         {!isEditing && generatedContent.trim().length > 0 && (
@@ -3442,10 +3469,12 @@ export default function PreviewScreen() {
         {/* ── Prêt + Boutons action ────────────────────── */}
         {!isEditing && (
           <>
-            <Text style={styles.readyTitle}>{t('createPreview.readyTitle')}</Text>
-            {!messageValidated && (
-              <Text style={styles.readySub}>{t('createPreview.readyValidateSub')}</Text>
-            )}
+            <View onLayout={(e) => { readySectionY.current = e.nativeEvent.layout.y; }}>
+              <Text style={styles.readyTitle}>{t('createPreview.readyTitle')}</Text>
+              {!messageValidated && (
+                <Text style={styles.readySub}>{t('createPreview.readyValidateSub')}</Text>
+              )}
+            </View>
 
             {/* Régénérer avec l'IA */}
             {!isManualMode.current && !messageValidated && (
@@ -3466,7 +3495,7 @@ export default function PreviewScreen() {
               <View style={{ alignItems: 'center', marginTop: Spacing[4] }}>
                 <TouchableOpacity
                   style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
-                  onPress={() => { setMessageValidated(true); setValidatedPopupVisible(true); }}
+                  onPress={handleValidateMessage}
                   activeOpacity={0.85}
                 >
                   <Text style={styles.editValidateBtnText}>{t('createPreview.readyValidateBtn')}</Text>
@@ -3485,7 +3514,10 @@ export default function PreviewScreen() {
 
         {/* ── Bandeau "comment envoyer" ─────────────────── */}
         {!isEditing && messageValidated && (
-          <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[6] }}>
+          <View
+            style={{ marginHorizontal: Spacing[4], marginTop: Spacing[6] }}
+            onLayout={(e) => { sendSectionY.current = e.nativeEvent.layout.y; }}
+          >
             <View style={{ borderRadius: 18, backgroundColor: '#E53935', paddingVertical: 16, paddingHorizontal: 20, alignItems: 'center', gap: 5 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <Text style={{ fontSize: 22 }}>📲</Text>
@@ -3581,6 +3613,26 @@ export default function PreviewScreen() {
         <View style={{ height: 40 }} />
       </ScrollView>
 
+      {/* ── Barre fixe en bas : toujours visible, indique l'étape en cours ── */}
+      {!isEditing && (
+        <View style={styles.stickyBar}>
+          {!messageValidated ? (
+            <>
+              <Text style={styles.stickyCaption}>{t('createPreview.stickyValidateCaption')}</Text>
+              <TouchableOpacity style={[styles.editValidateBtn, { alignSelf: 'stretch' }]} onPress={handleValidateMessage} activeOpacity={0.85}>
+                <Text style={styles.editValidateBtnText}>{t('createPreview.readyValidateBtn')}</Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <Text style={[styles.stickyCaption, { color: '#15803D' }]}>{t('createPreview.messageValidatedBadge')}</Text>
+              <TouchableOpacity style={[styles.editValidateBtn, { alignSelf: 'stretch', backgroundColor: '#E53935' }]} onPress={scrollToSend} activeOpacity={0.85}>
+                <Text style={[styles.editValidateBtnText, { color: '#fff' }]}>{t('createPreview.stickySendBtn')}</Text>
+              </TouchableOpacity>
+            </>
+          )}
+        </View>
+      )}
 
       {/* Modal — Voir en entier (suggestions "À ma façon") */}
       <Modal visible={!!ideasFullPreview} transparent animationType="slide" onRequestClose={() => setIdeasFullPreview(null)}>
@@ -3650,18 +3702,25 @@ export default function PreviewScreen() {
       </Modal>
 
       {/* Modal — Message validé */}
-      <Modal visible={validatedPopupVisible} transparent animationType="fade" onRequestClose={() => setValidatedPopupVisible(false)}>
-        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setValidatedPopupVisible(false)}>
+      <Modal visible={validatedPopupVisible} transparent animationType="fade" onRequestClose={() => closeValidatedPopup()}>
+        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => closeValidatedPopup()}>
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
               <Text style={styles.helpModalTitle}>{t('createPreview.messageValidatedPopupTitle')}</Text>
-              <TouchableOpacity onPress={() => setValidatedPopupVisible(false)}>
+              <TouchableOpacity onPress={() => closeValidatedPopup()}>
                 <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurface, lineHeight: 20, textAlign: 'center' }}>
               {t('createPreview.messageValidatedPopupBody')}
             </Text>
+            <TouchableOpacity
+              style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6], marginTop: Spacing[4] }]}
+              onPress={closeValidatedPopup}
+              activeOpacity={0.85}
+            >
+              <Text style={styles.editValidateBtnText}>{t('createPreview.messageValidatedPopupBtn')}</Text>
+            </TouchableOpacity>
           </View>
         </TouchableOpacity>
       </Modal>
@@ -4589,6 +4648,63 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     textAlign: 'center',
     marginTop: Spacing[5],
     marginHorizontal: Spacing[4],
+  },
+  stickyBar: {
+    backgroundColor: Colors.white,
+    paddingHorizontal: Spacing[4],
+    paddingTop: 8,
+    paddingBottom: 10,
+    gap: 6,
+    borderTopWidth: 1,
+    borderTopColor: Colors.outlineVariant,
+  },
+  stickyCaption: {
+    fontFamily: 'BeVietnamPro_600SemiBold',
+    fontSize: Typography.sm,
+    color: Colors.onSurface,
+    textAlign: 'center',
+  },
+  stepsCard: {
+    marginHorizontal: Spacing[4],
+    marginTop: Spacing[4],
+    backgroundColor: Colors.white,
+    borderRadius: Radii.xl,
+    borderLeftWidth: 5,
+    borderLeftColor: C.primary,
+    padding: Spacing[4],
+    gap: 6,
+    ...Shadows.sm,
+  },
+  stepsTitle: {
+    fontFamily: 'PlusJakartaSans_800ExtraBold',
+    fontSize: Typography.lg,
+    color: Colors.onSurface,
+    marginBottom: 2,
+  },
+  stepsLine: {
+    fontFamily: 'BeVietnamPro_500Medium',
+    fontSize: Typography.sm,
+    color: Colors.onSurface,
+    lineHeight: 21,
+  },
+  stepsGoBtn: {
+    alignSelf: 'flex-start',
+    marginTop: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: Radii.full,
+    borderWidth: 2,
+  },
+  stepsGoBtnText: {
+    fontFamily: 'BeVietnamPro_700Bold',
+    fontSize: Typography.sm,
+  },
+  optionsHeading: {
+    fontFamily: 'PlusJakartaSans_800ExtraBold',
+    fontSize: Typography.lg,
+    color: Colors.onSurface,
+    marginHorizontal: Spacing[4],
+    marginTop: Spacing[5],
   },
   readySub: {
     fontFamily: 'BeVietnamPro_600SemiBold',
