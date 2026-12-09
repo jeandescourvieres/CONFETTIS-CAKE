@@ -412,7 +412,14 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
   const { isTablet } = useTablet();
   const { data: contacts = [] } = useContacts();
   const [search, setSearch] = useState('');
+  const [tab, setTab] = useState<'humans' | 'pets' | null>(null);
+  const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
   const filtered = contacts.filter((c) => c.name.toLowerCase().includes(search.toLowerCase()));
+  const humans = filtered.filter((c) => c.relation !== 'pet').sort(byName);
+  const pets = filtered.filter((c) => c.relation === 'pet').sort(byName);
+  // Par défaut : les humains, sauf s'il n'y en a aucun (alors les animaux)
+  const activeTab = tab ?? (humans.length === 0 && pets.length > 0 ? 'pets' : 'humans');
+  const shown = activeTab === 'pets' ? pets : humans;
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -432,9 +439,32 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
           placeholderTextColor={Colors.outlineVariant}
           autoFocus
         />
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+          {([
+            { key: 'humans' as const, label: `👥 ${t('create.pickerHumans')} (${humans.length})` },
+            { key: 'pets' as const, label: `🐾 ${t('create.pickerAnimals')} (${pets.length})` },
+          ]).map((b) => {
+            const active = activeTab === b.key;
+            return (
+              <TouchableOpacity
+                key={b.key}
+                onPress={() => setTab(b.key)}
+                activeOpacity={0.85}
+                style={{ flex: 1, paddingVertical: 12, borderRadius: Radii.xl, borderWidth: 2, borderColor: active ? Colors.white : C.onBackground, backgroundColor: active ? Colors.white : 'transparent', alignItems: 'center' }}
+              >
+                <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: active ? C.primary : C.onBackground }}>{b.label}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={isTablet ? styles.chooserContentTablet : undefined}>
-        {filtered.map((c) => (
+        {shown.length === 0 && (
+          <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.sm, color: C.onBackground, textAlign: 'center', padding: Spacing[4] }}>
+            {activeTab === 'pets' ? t('create.pickerNoAnimals') : t('create.pickerNoHumans')}
+          </Text>
+        )}
+        {shown.map((c) => (
           <TouchableOpacity
             key={c.id}
             style={styles.contactRow}
