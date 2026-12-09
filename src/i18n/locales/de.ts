@@ -684,7 +684,7 @@ const de = {
     seeFullMessage: 'Vollständige Nachricht anzeigen',
     loading: 'Laden...',
     useThisTemplate: '✉️ Diese Vorlage verwenden',
-    templateOccasionTitle: 'Vorlage wählen',
+    templateOccasionTitle: 'Schreib mit einer Vorlage',
     thousandsOfTemplates: 'Tausende von versandfertigen Vorlagen',
     writtenWithCare: 'Sorgfältig geschrieben, für jeden Anlass',
     templateIntroBody: 'Eine Hochzeit, eine Geburt, eine Beförderung, ein Fest… jeder Moment zählt. Wir haben für jeden eine Bibliothek erstellt, weil die richtige Nachricht zur richtigen Zeit den Unterschied macht. 💛',

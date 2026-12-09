@@ -1373,20 +1373,31 @@ export default function CreateScreen() {
           {/* ── Pavé titre ── */}
           <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
             <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: 34 }}>📚</Text>
+              <Text style={{ fontSize: 34 }}>📋</Text>
             </View>
-            <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF', lineHeight: 26 }}>
-                {t('create.thousandsOfTemplates')}
-              </Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>
-                {t('create.writtenWithCare')}
-              </Text>
-            </View>
+            <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>
+              {t('create.templateOccasionTitle')}
+            </Text>
           </View>
 
           {/* ── Intro ── */}
           <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: C.primaryContainer, alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 24 }}>📚</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, lineHeight: 24 }}>
+                  {t('create.thousandsOfTemplates')}
+                </Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, marginTop: 2 }}>
+                  {t('create.writtenWithCare')}
+                </Text>
+              </View>
+            </View>
+
+            <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
+
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
               {t('create.templateIntroBody')}
             </Text>

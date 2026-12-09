@@ -684,7 +684,7 @@ const en = {
     seeFullMessage: 'See full message',
     loading: 'Loading...',
     useThisTemplate: '✉️ Use this template',
-    templateOccasionTitle: 'Choose a template',
+    templateOccasionTitle: 'Write with a template',
     thousandsOfTemplates: 'Thousands of templates ready to send',
     writtenWithCare: 'Written with care, for every occasion',
     templateIntroBody: "A wedding, a birth, a promotion, a celebration… every moment matters. We've created a library for each one, because the right message at the right time makes a difference. 💛",

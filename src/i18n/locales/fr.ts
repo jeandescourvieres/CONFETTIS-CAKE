@@ -566,7 +566,7 @@ const fr = {
     seeFullMessage: 'Voir le message complet',
     loading: 'Chargement...',
     useThisTemplate: '✉️ Utiliser ce modèle',
-    templateOccasionTitle: 'Choisir un modèle',
+    templateOccasionTitle: 'Écris avec un modèle',
     thousandsOfTemplates: 'Des milliers de modèles prêts à l\'envoi',
     writtenWithCare: 'Écrits avec soin, pour chaque occasion',
     templateIntroBody: "Un mariage, une naissance, une promotion, une fête… chaque moment compte. On a créé une bibliothèque pour chacun, parce que le bon message au bon moment fait la différence. 💛",
