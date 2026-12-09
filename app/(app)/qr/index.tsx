@@ -19,6 +19,7 @@ import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } f
 import { useColors } from '../../../src/hooks/useColors';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useMessages } from '../../../src/hooks/useAIGenerate';
+import { QR_FREE_QUOTA } from '../../../src/hooks/useQrQuota';
 import type { Message } from '../../../src/types/models';
 
 const FORMAT_EMOJI: Record<string, string> = {
@@ -68,7 +69,12 @@ export default function QrIndexScreen() {
 
       {/* Intro */}
       <View style={[styles.intro, { backgroundColor: C.primaryContainer }]}>
+        <Text style={styles.introTitle}>{t('qr.index.introTitle')}</Text>
         <Text style={styles.introText}>{t('qr.index.introText')}</Text>
+        <Text style={styles.introStep}>{t('qr.index.introStep1')}</Text>
+        <Text style={styles.introStep}>{t('qr.index.introStep2')}</Text>
+        <Text style={styles.introStep}>{t('qr.index.introStep3')}</Text>
+        <Text style={styles.introQuota}>{t('qr.index.introQuota', { quota: QR_FREE_QUOTA })}</Text>
       </View>
 
       {isLoading && (
@@ -99,7 +105,10 @@ export default function QrIndexScreen() {
           contentContainerStyle={[styles.list, { paddingBottom: 40 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
-            <Text style={styles.listHeader}>{t('qr.index.availableCount', { count: eligible.length })}</Text>
+            <View>
+              <Text style={styles.listExplain}>{t('qr.index.listIntro')}</Text>
+              <Text style={styles.listHeader}>{t('qr.index.availableCount', { count: eligible.length })}</Text>
+            </View>
           }
           ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
         />
@@ -119,11 +128,38 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       borderRadius: Radii.xl,
       padding: Spacing[4],
     },
+    introTitle: {
+      fontFamily: 'PlusJakartaSans_800ExtraBold',
+      fontSize: Typography.lg,
+      color: Colors.onSurface,
+      marginBottom: 6,
+    },
     introText: {
       fontFamily: 'BeVietnamPro_400Regular',
       fontSize: Typography.sm,
       color: Colors.onSurface,
       lineHeight: 20,
+      marginBottom: 8,
+    },
+    introStep: {
+      fontFamily: 'BeVietnamPro_600SemiBold',
+      fontSize: Typography.sm,
+      color: Colors.onSurface,
+      lineHeight: 21,
+    },
+    introQuota: {
+      fontFamily: 'BeVietnamPro_400Regular',
+      fontSize: Typography.xs,
+      color: Colors.onSurfaceVariant,
+      marginTop: 8,
+      fontStyle: 'italic',
+    },
+    listExplain: {
+      fontFamily: 'BeVietnamPro_500Medium',
+      fontSize: Typography.sm,
+      color: C.onBackground,
+      lineHeight: 20,
+      marginBottom: 12,
     },
 
     list:     { padding: Spacing[4], paddingBottom: 40 },

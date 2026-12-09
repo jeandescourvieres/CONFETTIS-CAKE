@@ -246,7 +246,7 @@ const en = {
     tileTemplate: 'A template',
     tileYouth: 'Youth mode',
     tileAi: "With AI",
-    agendaTitle: "📅 Your agenda",
+    agendaTitle: "📅 My agenda",
     notifTipTitle: "🔔 You get notified in time",
     notifTipBody: "As soon as you add a contact, the app notifies you before their birthday and name day: a week before, 3 days before, the day before and on the day. You will never forget again!",
     notifTipCta: "Set my notifications",
@@ -1969,7 +1969,13 @@ const en = {
   qr: {
     index: {
       title: 'QR Codes',
-      introText: '📲 Every message can be shared via QR Code — your loved one just has to scan to read your message, no app required.',
+      introTitle: "📲 What is this page for?",
+      introText: "A QR code is a small square your loved one scans with their phone to read your message, without installing the app. Perfect for slipping a message into a gift, a card or a bouquet of flowers.",
+      introStep1: "1️⃣ Pick one of your messages in the list below.",
+      introStep2: "2️⃣ Its QR code appears: print it, share it or show it.",
+      introStep3: "3️⃣ Your loved one scans it and reads your message. 🎁",
+      introQuota: "The first {{quota}} QR codes are free, the following ones are reserved for Premium.",
+      listIntro: "This list shows the messages you have already written in the app (sent or drafts). Tap one to create its QR code.",
       emptyTitle: 'No messages yet',
       emptySub: 'Generate an AI message and come back here to share it via QR Code 💛',
       availableCount_one: '{{count}} message available',

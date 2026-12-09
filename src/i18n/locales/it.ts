@@ -246,7 +246,7 @@ const it = {
     tileTemplate: 'Un modello',
     tileYouth: 'Modalità giovane',
     tileAi: "Con l'IA",
-    agendaTitle: "📅 La tua agenda",
+    agendaTitle: "📅 La mia agenda",
     notifTipTitle: "🔔 Sei avvisato per tempo",
     notifTipBody: "Appena aggiungi un contatto, l'app ti avvisa prima del suo compleanno e onomastico: una settimana prima, 3 giorni prima, la vigilia e il giorno stesso. Non lo dimenticherai più!",
     notifTipCta: "Imposta le mie notifiche",
@@ -1969,7 +1969,13 @@ const it = {
   qr: {
     index: {
       title: 'Codici QR',
-      introText: "📲 Ogni messaggio può essere condiviso tramite codice QR — la persona cara dovrà solo scansionarlo per leggere il tuo messaggio, senza bisogno di app.",
+      introTitle: "📲 A cosa serve questa pagina?",
+      introText: "Un codice QR è un piccolo quadrato che il tuo caro scansiona con il telefono per leggere il tuo messaggio, senza installare l'app. Ideale per infilare un messaggio in un regalo, un biglietto o un mazzo di fiori.",
+      introStep1: "1️⃣ Scegli uno dei tuoi messaggi nell'elenco qui sotto.",
+      introStep2: "2️⃣ Appare il suo codice QR: stampalo, condividilo o mostralo.",
+      introStep3: "3️⃣ Il tuo caro lo scansiona e legge il tuo messaggio. 🎁",
+      introQuota: "I primi {{quota}} codici QR sono gratuiti, i successivi sono riservati a Premium.",
+      listIntro: "Questo elenco contiene i messaggi che hai già scritto nell'app (inviati o bozze). Clicca su uno per creare il suo codice QR.",
       emptyTitle: 'Nessun messaggio per ora',
       emptySub: 'Genera un messaggio con IA e torna qui per condividerlo tramite codice QR 💛',
       availableCount_one: '{{count}} messaggio disponibile',

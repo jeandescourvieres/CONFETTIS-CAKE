@@ -99,7 +99,7 @@ export default function NotesScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
+          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
         </TouchableOpacity>
         <Text style={[styles.title, { color: C.onSurface }]}>📝 Mes notes</Text>
         <TouchableOpacity style={[styles.addBtn, { backgroundColor: C.primary }]} onPress={openNew} activeOpacity={0.85}>

@@ -170,7 +170,7 @@ const fr = {
     tileTemplate: 'Un modèle',
     tileYouth: 'Mode jeune',
     tileAi: "Avec l'IA",
-    agendaTitle: "📅 Ton agenda",
+    agendaTitle: "📅 Mon agenda",
     notifTipTitle: "🔔 Tu es prévenu à temps",
     notifTipBody: "Dès que tu ajoutes un contact, l'appli te notifie avant son anniversaire et sa fête : une semaine avant, 3 jours avant, la veille et le jour J. Tu ne l'oublieras plus !",
     notifTipCta: "Régler mes notifications",
@@ -1907,7 +1907,13 @@ Télécharge l'app et entre ce code à l'inscription !
   qr: {
     index: {
       title: 'QR Codes',
-      introText: "📲 Chaque message peut être partagé via QR Code — ton proche n'a qu'à scanner pour lire ton message, sans application requise.",
+      introTitle: "📲 À quoi sert cette page ?",
+      introText: "Un QR code est un petit carré que ton proche scanne avec son téléphone pour lire ton message, sans installer l'appli. Idéal pour glisser un message dans un cadeau, une carte ou un bouquet de fleurs.",
+      introStep1: "1️⃣ Choisis un de tes messages dans la liste ci-dessous.",
+      introStep2: "2️⃣ Son QR code s'affiche : imprime-le, partage-le ou montre-le.",
+      introStep3: "3️⃣ Ton proche le scanne et lit ton message. 🎁",
+      introQuota: "Les {{quota}} premiers QR codes sont gratuits, les suivants sont réservés à Premium.",
+      listIntro: "Cette liste, ce sont les messages que tu as déjà écrits dans l'appli (envoyés ou brouillons). Clique sur l'un d'eux pour créer son QR code.",
       emptyTitle: "Aucun message pour l'instant",
       emptySub: 'Génère un message IA et reviens ici pour le partager via QR Code 💛',
       availableCount_one: '{{count}} message disponible',

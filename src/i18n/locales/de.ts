@@ -246,7 +246,7 @@ const de = {
     tileTemplate: 'Eine Vorlage',
     tileYouth: 'Jugendmodus',
     tileAi: "Mit KI",
-    agendaTitle: "📅 Dein Kalender",
+    agendaTitle: "📅 Meine Agenda",
     notifTipTitle: "🔔 Du wirst rechtzeitig erinnert",
     notifTipBody: "Sobald du einen Kontakt hinzufügst, benachrichtigt dich die App vor dessen Geburtstag und Namenstag: eine Woche vorher, 3 Tage vorher, am Vortag und am Tag selbst. Du vergisst nichts mehr!",
     notifTipCta: "Meine Benachrichtigungen einstellen",
@@ -1969,7 +1969,13 @@ const de = {
   qr: {
     index: {
       title: 'QR-Codes',
-      introText: '📲 Jede Nachricht kann per QR-Code geteilt werden — deine Liebsten müssen nur scannen, um sie zu lesen, keine App nötig.',
+      introTitle: "📲 Wofür ist diese Seite?",
+      introText: "Ein QR-Code ist ein kleines Quadrat, das dein Liebling mit dem Handy scannt, um deine Nachricht zu lesen, ohne die App zu installieren. Ideal, um eine Nachricht in ein Geschenk, eine Karte oder einen Blumenstrauß zu legen.",
+      introStep1: "1️⃣ Wähle eine deiner Nachrichten in der Liste unten.",
+      introStep2: "2️⃣ Ihr QR-Code erscheint: Drucke ihn aus, teile ihn oder zeige ihn.",
+      introStep3: "3️⃣ Dein Liebling scannt ihn und liest deine Nachricht. 🎁",
+      introQuota: "Die ersten {{quota}} QR-Codes sind kostenlos, weitere sind Premium vorbehalten.",
+      listIntro: "Diese Liste zeigt die Nachrichten, die du schon in der App geschrieben hast (gesendet oder Entwürfe). Klicke auf eine, um ihren QR-Code zu erstellen.",
       emptyTitle: 'Noch keine Nachricht',
       emptySub: 'Erstelle eine KI-Nachricht und komm zurück, um sie per QR-Code zu teilen 💛',
       availableCount_one: '{{count}} verfügbare Nachricht',
