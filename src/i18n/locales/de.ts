@@ -656,7 +656,7 @@ const de = {
     cardPickerTitle: '🎴 Karte hinzufügen',
     cardPickerDesc: '"Von {{name}}" wird automatisch auf der Karte geschrieben.',
     vocalModeTitle: '🎙️ Sprachnachricht',
-    aiGuideTitle: '✨ Mit KI',
+    aiGuideTitle: "Schreib mit KI",
     vocalModeActive: 'Sprachmodus aktiviert',
     vocalModeDesc: 'Bei der Sprachnachricht verfasst die KI deine Nachricht. In der Vorschau kannst du sie von einer KI-Stimme vorlesen lassen 🎧',
     aiIntroTitle: 'KI schreibt für dich',

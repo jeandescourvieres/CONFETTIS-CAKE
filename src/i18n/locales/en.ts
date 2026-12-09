@@ -656,7 +656,7 @@ const en = {
     cardPickerTitle: '🎴 Add a card',
     cardPickerDesc: '"From {{name}}" will be written automatically on the card.',
     vocalModeTitle: '🎙️ Voice message',
-    aiGuideTitle: '✨ With AI',
+    aiGuideTitle: "Write with AI",
     vocalModeActive: 'Voice mode activated',
     vocalModeDesc: 'In a voice message, the AI writes your message for you. In the preview, you can listen to it read by an AI voice 🎧',
     aiIntroTitle: 'AI writes for you',

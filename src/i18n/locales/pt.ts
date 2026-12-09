@@ -656,7 +656,7 @@ const pt = {
     cardPickerTitle: '🎴 Adicionar um cartão',
     cardPickerDesc: '"Da parte de {{name}}" será escrito automaticamente no cartão.',
     vocalModeTitle: '🎙️ Mensagem de voz',
-    aiGuideTitle: '✨ Com IA',
+    aiGuideTitle: "Escreve com IA",
     vocalModeActive: 'Modo de voz ativado',
     vocalModeDesc: 'Na mensagem de voz, é a IA que vai redigir a tua mensagem. Na pré-visualização, poderás ouvi-la lida por uma voz IA 🎧',
     aiIntroTitle: 'A IA escreve por ti',
