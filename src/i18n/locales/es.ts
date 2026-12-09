@@ -3650,6 +3650,7 @@ const es = {
     back: '‹ Volver',
     titleEdit: 'Editar',
     titlePreview: 'Vista previa',
+    titleManual: "Escribe tu mensaje",
     validateBtn: '✅ Confirmar',
     titleFor: 'Para {{name}}',
     titleDefault: 'Tu mensaje',

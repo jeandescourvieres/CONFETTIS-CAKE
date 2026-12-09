@@ -3652,6 +3652,7 @@ const en = {
     back: '‹ Back',
     titleEdit: 'Edit',
     titlePreview: 'Preview',
+    titleManual: "Write your message",
     validateBtn: '✅ Confirm',
     titleFor: 'For {{name}}',
     titleDefault: 'Your message',

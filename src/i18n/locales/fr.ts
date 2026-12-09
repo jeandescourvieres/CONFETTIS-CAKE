@@ -3589,6 +3589,7 @@ Télécharge l'app et entre ce code à l'inscription !
     back: '‹ Retour',
     titleEdit: 'Modifier',
     titlePreview: 'Aperçu',
+    titleManual: "Écris ton message",
     validateBtn: '✅ Valider',
     titleFor: 'Pour {{name}}',
     titleDefault: 'Votre message',

@@ -3652,6 +3652,7 @@ const pt = {
     back: '‹ Voltar',
     titleEdit: 'Editar',
     titlePreview: 'Pré-visualização',
+    titleManual: "Escreve a tua mensagem",
     validateBtn: '✅ Confirmar',
     titleFor: 'Para {{name}}',
     titleDefault: 'A sua mensagem',

@@ -3652,6 +3652,7 @@ const it = {
     back: '‹ Indietro',
     titleEdit: 'Modifica',
     titlePreview: 'Anteprima',
+    titleManual: "Scrivi il tuo messaggio",
     validateBtn: '✅ Conferma',
     titleFor: 'Per {{name}}',
     titleDefault: 'Il tuo messaggio',

@@ -3652,6 +3652,7 @@ const de = {
     back: '‹ Zurück',
     titleEdit: 'Bearbeiten',
     titlePreview: 'Vorschau',
+    titleManual: "Schreib deine Nachricht",
     validateBtn: '✅ Bestätigen',
     titleFor: 'Für {{name}}',
     titleDefault: 'Deine Nachricht',
