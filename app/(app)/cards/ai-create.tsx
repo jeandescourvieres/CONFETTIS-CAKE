@@ -259,6 +259,7 @@ export default function AICardCreateScreen() {
   // ── Langue du message ────────────────────────────────────────────────────────
   const [language, setLanguage] = useState<'fr' | 'en' | 'es' | 'it' | 'de' | 'pt'>('fr');
   const [langModeEmploiOpen, setLangModeEmploiOpen] = useState(false);
+  const [formality, setFormality] = useState<'tu' | 'vous'>('tu');
   const [langHelpVisible, setLangHelpVisible] = useState(false);
 
   // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -297,6 +298,7 @@ export default function AICardCreateScreen() {
         occasion: occasionForAI,
         style_hint: 'Court',
         language,
+        formality,
       });
       setMessage(content);
     } catch {
@@ -304,7 +306,7 @@ export default function AICardCreateScreen() {
     } finally {
       setIsGenerating(false);
     }
-  }, [selectedContact, selectedOccasion, firstName]);
+  }, [selectedContact, selectedOccasion, firstName, language, formality]);
 
   // ── Génération carte — sélection intelligente de template ───────────────────
   const handleGenerateCard = useCallback(async () => {
@@ -583,6 +585,27 @@ export default function AICardCreateScreen() {
                   >
                     <Text style={styles.langFlag}>{l.flag}</Text>
                     <Text style={[styles.langLabel, language === l.code && { color: C.primary }]}>{t(`aiCards.langLabels.${l.code}`)}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+
+            {/* Tutoiement / vouvoiement */}
+            <View style={[styles.langSection, { borderColor: C.primaryContainer, backgroundColor: C.primaryContainer + '30' }]}>
+              <Text style={styles.langTitle}>{t('create.sectionFormality')}</Text>
+              <View style={styles.langGrid}>
+                {([
+                  { value: 'tu' as const, emoji: '🤝', tKey: 'create.formalityTu' },
+                  { value: 'vous' as const, emoji: '🎩', tKey: 'create.formalityVous' },
+                ]).map((f) => (
+                  <TouchableOpacity
+                    key={f.value}
+                    style={[styles.langBtn, formality === f.value && { borderColor: C.primary, backgroundColor: C.primaryContainer }]}
+                    onPress={() => setFormality(f.value)}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.langFlag}>{f.emoji}</Text>
+                    <Text style={[styles.langLabel, formality === f.value && { color: C.primary }]}>{t(f.tKey)}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
