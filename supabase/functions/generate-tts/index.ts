@@ -16,10 +16,13 @@ const VOICES: Record<string, string> = {
   // Voix fun (réutilisent des voix existantes avec settings et texte adaptés)
   pere_noel:        'TxGEqnHWrfWFTfGW9XjX', // Josh — chaleureux et jovial
   pirate:           'pNInz6obpgDQGcFmaJgB', // Adam — grave et rauque
-  robot:            'pNInz6obpgDQGcFmaJgB', // Adam — très stable, robotique
+  robot:            Deno.env.get('ELEVENLABS_VOICE_ROBOT') ?? 'AZnzlk1XvdvUeBnXmlld', // Domi — voix féminine, totalement différente d'Adam (pirate)
   presentateur:     'TxGEqnHWrfWFTfGW9XjX', // Josh — clair et professionnel
   roi_reine:        '21m00Tcm4TlvDq8ikWAM', // Rachel — posée et solennelle
 };
+
+// Voix de secours pour le robot (jamais Adam, pour ne pas retrouver la voix du pirate)
+const ROBOT_FALLBACK_VOICES = ['ErXwobaYiN019PkySvjV' /* Antoni */, 'VR6AewLTigWG4xSOukaG' /* Arnold */];
 
 // ── Settings et transformations par personnage ────────────────────────────────
 type VoiceSettings = { stability: number; similarity_boost: number; style: number; use_speaker_boost: boolean };
@@ -149,8 +152,8 @@ serve(async (req: Request) => {
   try {
     // ── Appel ElevenLabs TTS ─────────────────────────────────────────────────
     const finalText = transformText(text, voice_key);
-    const callTTS = (outputFormat?: string) => fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}${outputFormat ? `?output_format=${outputFormat}` : ''}`,
+    const callTTS = (outputFormat?: string, vid: string = voiceId) => fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${vid}${outputFormat ? `?output_format=${outputFormat}` : ''}`,
       {
         method: 'POST',
         headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
@@ -171,7 +174,12 @@ serve(async (req: Request) => {
     let robotDone = false;
     if (voice_key === 'robot') {
       try {
-        const pcmResp = await callTTS(`pcm_${ROBOT_SAMPLE_RATE}`);
+        let pcmResp = await callTTS(`pcm_${ROBOT_SAMPLE_RATE}`);
+        for (const fallbackId of ROBOT_FALLBACK_VOICES) {
+          if (pcmResp.ok || pcmResp.status !== 404 && pcmResp.status !== 400 && pcmResp.status !== 422) break;
+          console.error("[generate-tts] voix robot indisponible, essai d'une voix de secours");
+          pcmResp = await callTTS(`pcm_${ROBOT_SAMPLE_RATE}`, fallbackId);
+        }
         if (pcmResp.ok) {
           const raw = await pcmResp.arrayBuffer();
           const pcm = new Int16Array(raw.byteLength >> 1);
