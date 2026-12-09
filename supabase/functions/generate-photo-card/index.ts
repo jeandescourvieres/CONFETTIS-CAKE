@@ -1,6 +1,6 @@
 // ══════════════════════════════════════════════════════════════
 //  generate-photo-card — Place la personne d'une photo dans une scène
-//  thématique (OpenAI gpt-image-1, endpoint images/edits).
+//  thématique (OpenAI gpt-image-2.5-sunburst, endpoint images/edits).
 //  Entrée : { image_base64, theme }  — l'utilisateur est identifié par son JWT.
 // ══════════════════════════════════════════════════════════════
 
@@ -141,7 +141,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const form = new FormData();
-    form.append('model', 'gpt-image-1');
+    form.append('model', 'gpt-image-2.5-sunburst');
     form.append('prompt', prompt);
     form.append('size', '1024x1536');
     form.append('quality', 'low');
