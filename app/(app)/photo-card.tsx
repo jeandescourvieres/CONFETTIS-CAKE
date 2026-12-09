@@ -371,7 +371,14 @@ ${resultUrl}` });
           </>
         ) : (
           <>
-            <Text style={s.title}>{t('photoCard.heroTitle')}</Text>
+            <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
+              <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 34 }}>📸</Text>
+              </View>
+              <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF', lineHeight: 26 }}>
+                {t('photoCard.heroTitle')}
+              </Text>
+            </View>
             <Text style={s.hint}>{t('photoCard.intro')}</Text>
 
             {/* 1. Destinataire */}
