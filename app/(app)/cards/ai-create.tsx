@@ -407,7 +407,7 @@ export default function AICardCreateScreen() {
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: 120 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 24 }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
@@ -723,13 +723,12 @@ export default function AICardCreateScreen() {
           </>
         )}
 
-      </ScrollView>
 
-      {/* Bouton Suivant / Générer la carte */}
-      <View style={styles.footer}>
+        {/* Bouton pour valider et passer à l'étape suivante — juste sous les choix */}
+        <View style={styles.footer}>
         {step === 1 && (
           <TouchableOpacity
-            style={[styles.nextBtn, { backgroundColor: selectedContact ? C.primary : Colors.surfaceContainerHighest }]}
+            style={[styles.nextBtn, { backgroundColor: selectedContact ? '#7C3AED' : Colors.surfaceContainerHighest }]}
             onPress={() => selectedContact && setStep(2)}
             activeOpacity={0.85}
             disabled={!selectedContact}
@@ -741,7 +740,7 @@ export default function AICardCreateScreen() {
         )}
         {step === 2 && (
           <TouchableOpacity
-            style={[styles.nextBtn, { backgroundColor: selectedOccasion ? C.primary : Colors.surfaceContainerHighest }]}
+            style={[styles.nextBtn, { backgroundColor: selectedOccasion ? '#7C3AED' : Colors.surfaceContainerHighest }]}
             onPress={() => selectedOccasion && setStep(3)}
             activeOpacity={0.85}
             disabled={!selectedOccasion}
@@ -753,7 +752,7 @@ export default function AICardCreateScreen() {
         )}
         {step === 3 && (
           <TouchableOpacity
-            style={[styles.nextBtn, { backgroundColor: selectedStyle ? C.primary : Colors.surfaceContainerHighest }]}
+            style={[styles.nextBtn, { backgroundColor: selectedStyle ? '#7C3AED' : Colors.surfaceContainerHighest }]}
             onPress={async () => { if (!selectedStyle) return; await handleGenerateMessage(); setStep(4); }}
             activeOpacity={0.85}
             disabled={!selectedStyle}
@@ -765,7 +764,7 @@ export default function AICardCreateScreen() {
         )}
         {step === 4 && (
           <TouchableOpacity
-            style={[styles.nextBtn, { backgroundColor: message.trim() ? C.primary : Colors.surfaceContainerHighest }]}
+            style={[styles.nextBtn, { backgroundColor: message.trim() ? '#7C3AED' : Colors.surfaceContainerHighest }]}
             onPress={() => message.trim() && setStep(5)}
             activeOpacity={0.85}
             disabled={!message.trim()}
@@ -777,7 +776,7 @@ export default function AICardCreateScreen() {
         )}
         {step === 5 && (
           <TouchableOpacity
-            style={[styles.nextBtn, { backgroundColor: C.primary }, isGeneratingCard && { opacity: 0.6 }]}
+            style={[styles.nextBtn, { backgroundColor: '#7C3AED' }, isGeneratingCard && { opacity: 0.6 }]}
             onPress={handleGenerateCard}
             activeOpacity={0.85}
             disabled={isGeneratingCard}
@@ -788,7 +787,9 @@ export default function AICardCreateScreen() {
             }
           </TouchableOpacity>
         )}
-      </View>
+        </View>
+
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -1184,11 +1185,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
 
   // Footer
   footer: {
-    paddingHorizontal: Spacing[5],
-    paddingVertical: Spacing[4],
-    borderTopWidth: 0.5,
-    borderTopColor: Colors.surfaceContainerHighest,
-    backgroundColor: Colors.background,
+    marginTop: Spacing[3],
   },
   nextBtn: {
     borderRadius: Radii.full,
