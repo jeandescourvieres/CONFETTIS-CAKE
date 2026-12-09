@@ -1283,7 +1283,7 @@ export default function HomeScreen() {
             <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#2563EB', padding: Spacing[3] }}>
               <TouchableOpacity onPress={() => setAgendaOpen(v => !v)} activeOpacity={0.85}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#2563EB', flex: 1 }}>{t('home.agendaTitle')}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 17, color: '#2563EB', flex: 1 }}>{t('home.agendaTitle')}</Text>
                   {(imminentEvents.length + imminentReminders.length) > 0 && (
                     <View style={{ backgroundColor: '#2563EB', borderRadius: Radii.full, minWidth: 24, paddingHorizontal: 8, paddingVertical: 2, alignItems: 'center' }}>
                       <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#fff' }}>{imminentEvents.length + imminentReminders.length}</Text>
@@ -1392,7 +1392,7 @@ export default function HomeScreen() {
               <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], borderRadius: Radii.xl, backgroundColor: '#FFF1F7', borderWidth: 3, borderColor: '#F43F5E', padding: Spacing[4], gap: 4 }}>
                 <TouchableOpacity onPress={toggleBarometerCardFull} activeOpacity={0.85}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, flex: 1 }}>{t('home.barometerTitle', { count: barometerContacts.length })}</Text>
+                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.md, color: Colors.onSurface, flex: 1 }}>{t('home.barometerTitle', { count: barometerContacts.length })}</Text>
                     <Text style={{ color: '#F43F5E', fontSize: 18, fontWeight: '700' }}>{barometerCardOpenFull ? '▲' : '▼'}</Text>
                   </View>
                 </TouchableOpacity>
