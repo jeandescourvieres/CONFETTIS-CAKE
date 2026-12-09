@@ -46,6 +46,54 @@ function transformText(text: string, voice_key: string): string {
   }
 }
 
+// ── Effet « robot » : voix métallique ─────────────────────────────────────────
+// Modulation en anneau (timbre métallique) + résonance de peigne (effet creux/tôle).
+// Travaille sur du PCM 16 bits mono, renvoie un fichier WAV.
+const ROBOT_SAMPLE_RATE = 24000;
+
+function robotizePcm(pcm: Int16Array, sampleRate: number): Int16Array {
+  const carrierHz = 95;                              // fréquence de la modulation en anneau
+  const delay     = Math.round(sampleRate * 0.0045); // ~4,5 ms → résonance métallique
+  const feedback  = 0.5;
+  const wet       = 0.7;                             // part de signal modulé (le reste = voix d'origine, pour rester intelligible)
+  const buf = new Float32Array(pcm.length);
+  let peak = 0;
+  for (let n = 0; n < pcm.length; n++) {
+    const x    = pcm[n] / 32768;
+    const ring = x * Math.sin((2 * Math.PI * carrierHz * n) / sampleRate);
+    let y = wet * ring + (1 - wet) * x;
+    if (n >= delay) y += feedback * buf[n - delay];
+    buf[n] = y;
+    const a = Math.abs(y);
+    if (a > peak) peak = a;
+  }
+  const gain = peak > 0 ? 0.9 / peak : 1;
+  const out = new Int16Array(pcm.length);
+  for (let n = 0; n < pcm.length; n++) {
+    out[n] = Math.max(-32768, Math.min(32767, Math.round(buf[n] * gain * 32767)));
+  }
+  return out;
+}
+
+function pcmToWav(pcm: Int16Array, sampleRate: number): Uint8Array {
+  const dataSize = pcm.length * 2;
+  const wav = new Uint8Array(44 + dataSize);
+  const view = new DataView(wav.buffer);
+  const writeStr = (off: number, str: string) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+  writeStr(0, 'RIFF');  view.setUint32(4, 36 + dataSize, true);
+  writeStr(8, 'WAVE');  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);            // taille du bloc fmt
+  view.setUint16(20, 1, true);             // PCM
+  view.setUint16(22, 1, true);             // mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true); // octets / seconde
+  view.setUint16(32, 2, true);             // octets / échantillon
+  view.setUint16(34, 16, true);            // bits / échantillon
+  writeStr(36, 'data'); view.setUint32(40, dataSize, true);
+  for (let i = 0; i < pcm.length; i++) view.setInt16(44 + i * 2, pcm[i], true);
+  return wav;
+}
+
 interface GenerateTTSRequest {
   message_id: string;
   text:        string;
@@ -101,28 +149,60 @@ serve(async (req: Request) => {
   try {
     // ── Appel ElevenLabs TTS ─────────────────────────────────────────────────
     const finalText = transformText(text, voice_key);
-    const ttsResp = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
-      method: 'POST',
-      headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text: finalText,
-        model_id: 'eleven_multilingual_v2',
-        voice_settings: getVoiceSettings(voice_key),
-      }),
-    });
+    const callTTS = (outputFormat?: string) => fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}${outputFormat ? `?output_format=${outputFormat}` : ''}`,
+      {
+        method: 'POST',
+        headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: finalText,
+          model_id: 'eleven_multilingual_v2',
+          voice_settings: getVoiceSettings(voice_key),
+        }),
+      },
+    );
 
-    if (!ttsResp.ok) {
-      const errBody = await ttsResp.text();
-      throw new Error(`ElevenLabs TTS failed ${ttsResp.status}: ${errBody}`);
+    let audioBuffer: ArrayBuffer | Uint8Array;
+    let extension = 'mp3';
+    let contentType = 'audio/mpeg';
+
+    // Voix robot : on récupère le son brut (PCM) pour lui appliquer l'effet métallique.
+    // Si ce format n'est pas disponible, on retombe sur la voix normale (MP3).
+    let robotDone = false;
+    if (voice_key === 'robot') {
+      try {
+        const pcmResp = await callTTS(`pcm_${ROBOT_SAMPLE_RATE}`);
+        if (pcmResp.ok) {
+          const raw = await pcmResp.arrayBuffer();
+          const pcm = new Int16Array(raw.byteLength >> 1);
+          new Uint8Array(pcm.buffer).set(new Uint8Array(raw, 0, pcm.length * 2));
+          audioBuffer = pcmToWav(robotizePcm(pcm, ROBOT_SAMPLE_RATE), ROBOT_SAMPLE_RATE);
+          extension = 'wav';
+          contentType = 'audio/wav';
+          robotDone = true;
+        } else {
+          console.error('[generate-tts] PCM indisponible, voix robot sans effet:', pcmResp.status);
+        }
+      } catch (e) {
+        console.error('[generate-tts] effet robot en échec, voix sans effet:', e);
+      }
+    }
+
+    if (!robotDone) {
+      const ttsResp = await callTTS();
+      if (!ttsResp.ok) {
+        const errBody = await ttsResp.text();
+        throw new Error(`ElevenLabs TTS failed ${ttsResp.status}: ${errBody}`);
+      }
+      audioBuffer = await ttsResp.arrayBuffer();
     }
 
     // ── Upload vers Supabase Storage (bucket : generated-audio) ─────────────
-    const audioBuffer = await ttsResp.arrayBuffer();
-    const fileName    = `tts/${message_id}_${voice_key}_${Date.now()}.mp3`;
+    const fileName = `tts/${message_id}_${voice_key}_${Date.now()}.${extension}`;
 
     const { error: uploadErr } = await supabase.storage
       .from('generated-audio')
-      .upload(fileName, audioBuffer, { contentType: 'audio/mpeg', upsert: true });
+      .upload(fileName, audioBuffer!, { contentType, upsert: true });
 
     if (uploadErr) throw new Error(`Storage upload failed: ${uploadErr.message}`);
 
