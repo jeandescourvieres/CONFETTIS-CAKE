@@ -160,7 +160,7 @@ const fr = {
     step2Intro: 'Amis, famille, collègues : l\'app suit leurs anniversaires et te prévient à temps.',
     step3Intro: 'Avec ou sans IA, en vocal, animé, ou même en code Morse. Choisis ta façon d’écrire.',
     andMore: "Et ce n'est pas tout… 🐾",
-    modesFreeTitle: '🆓 Gratuit',
+    modesFreeTitle: '🎓 Mode apprentissage',
     modesFullTitle: '⭐ Mode complet',
     modesFullHook: 'Psst… il y a des trésors là-dedans 🎁 Ouvre vite, tu vas être surpris(e) ! 👀',
     modesBadge: 'mode complet',

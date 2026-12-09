@@ -236,7 +236,7 @@ const it = {
     step2Intro: 'Amici, famiglia, colleghi: l\'app tiene traccia dei loro compleanni e ti avvisa in tempo.',
     step3Intro: 'Con o senza IA, in vocale, animato o persino in codice Morse. Scegli il tuo modo di scrivere.',
     andMore: 'E non è tutto… 🐾',
-    modesFreeTitle: '🆓 Gratis',
+    modesFreeTitle: '🎓 Modalità apprendimento',
     modesFullTitle: '⭐ Modalità completa',
     modesFullHook: 'Psst… qui dentro ci sono tesori 🎁 Aprilo, resterai sorpreso/a! 👀',
     modesBadge: 'modalità completa',

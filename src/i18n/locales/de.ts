@@ -236,7 +236,7 @@ const de = {
     step2Intro: 'Freunde, Familie, Kollegen: Die App behält ihre Geburtstage im Blick und erinnert dich rechtzeitig.',
     step3Intro: 'Mit oder ohne KI, per Sprache, animiert oder sogar im Morsecode. Wähle deine Art zu schreiben.',
     andMore: 'Und das ist noch nicht alles… 🐾',
-    modesFreeTitle: '🆓 Kostenlos',
+    modesFreeTitle: '🎓 Lernmodus',
     modesFullTitle: '⭐ Voller Modus',
     modesFullHook: 'Psst… hier warten Schätze 🎁 Öffne es, du wirst staunen! 👀',
     modesBadge: 'voller Modus',

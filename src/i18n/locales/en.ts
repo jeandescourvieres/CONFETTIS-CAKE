@@ -236,7 +236,7 @@ const en = {
     step2Intro: 'Friends, family, colleagues: the app tracks their birthdays and reminds you in time.',
     step3Intro: 'With or without AI, voice, animated, or even Morse code. Pick your way of writing.',
     andMore: "And that's not all… 🐾",
-    modesFreeTitle: '🆓 Free',
+    modesFreeTitle: '🎓 Learning mode',
     modesFullTitle: '⭐ Full mode',
     modesFullHook: 'Psst… there are treasures in here 🎁 Open it, you will be surprised! 👀',
     modesBadge: 'full mode',

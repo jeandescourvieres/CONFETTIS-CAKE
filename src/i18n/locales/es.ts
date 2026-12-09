@@ -236,7 +236,7 @@ const es = {
     step2Intro: 'Amigos, familia, compañeros: la app sigue sus cumpleaños y te avisa a tiempo.',
     step3Intro: 'Con o sin IA, por voz, animado o incluso en código Morse. Elige tu forma de escribir.',
     andMore: 'Y eso no es todo… 🐾',
-    modesFreeTitle: '🆓 Gratis',
+    modesFreeTitle: '🎓 Modo aprendizaje',
     modesFullTitle: '⭐ Modo completo',
     modesFullHook: 'Psst… aquí hay tesoros 🎁 ¡Ábrelo, te vas a sorprender! 👀',
     modesBadge: 'modo completo',
