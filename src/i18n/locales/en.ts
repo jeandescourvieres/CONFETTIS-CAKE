@@ -281,7 +281,7 @@ const en = {
     quickSectionLabel: '🗺️ Quick access. All features:',
     quickSectionSub: 'These buttons give you one-tap access to all app features: agenda, contacts, cards, gift pot, numerology and more.',
     quickModeJeune: 'Youth Mode',
-    quickAgenda: 'Your agenda',
+    quickAgenda: "My agenda",
     quickNewEvent: 'Create an event',
     quickAnimatedMsg: 'Animated festive message',
     quickMyContacts: 'My contacts',

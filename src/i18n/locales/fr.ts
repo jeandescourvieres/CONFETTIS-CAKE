@@ -205,7 +205,7 @@ const fr = {
     quickSectionLabel: '🗺️ Accès rapide. Toutes les fonctions :',
     quickSectionSub: "Ces boutons te donnent accès en un clic à toutes les fonctions de l'app : agenda, contacts, cartes, cagnotte, numérologie et bien plus.",
     quickModeJeune: 'Mode Jeunes',
-    quickAgenda: 'Ton agenda',
+    quickAgenda: "Mon agenda",
     quickNewEvent: 'Créer un événement',
     quickAnimatedMsg: 'Message festif animé',
     quickMyContacts: 'Mes contacts',

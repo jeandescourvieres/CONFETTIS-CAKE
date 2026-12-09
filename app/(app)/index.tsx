@@ -1055,7 +1055,7 @@ export default function HomeScreen() {
               <QuickAction emoji="💬✨" label={t('home.quickCreateMessage')}   onPress={() => router.push('/(app)/create' as never)} accent />
               <SortedQuickActions items={[
                 { emoji: '😎',  label: t('home.quickModeJeune'),      onPress: () => router.push('/(app)/mode-jeune' as never) },
-                { emoji: '📅',  label: t('home.quickAgenda'),         onPress: () => router.push('/(app)/calendar' as never) },
+                { emoji: '📅',  label: t('home.quickAgenda'),         onPress: () => router.push('/(app)/agenda' as never) },
                 { emoji: '🗓️', label: t('home.quickNewEvent'),       onPress: () => router.push('/(app)/calendar/new-event' as never) },
                 { emoji: '🎊',  label: t('home.quickAnimatedMsg'),    onPress: () => router.push('/(app)/cards/' as never) },
                 { emoji: '👥',  label: t('home.quickMyContacts'),     onPress: () => router.push('/(app)/contacts' as never) },
@@ -1458,7 +1458,7 @@ export default function HomeScreen() {
               <SortedQuickActions items={[
                 { emoji: '😎',  label: t('home.quickModeJeune'),       onPress: () => router.push('/(app)/mode-jeune' as never) },
                 { emoji: '👥',  label: t('home.quickMyContacts'),      onPress: () => router.push('/(app)/contacts' as never) },
-                { emoji: '📅',  label: t('home.quickAgenda'),          onPress: () => router.push('/(app)/calendar' as never) },
+                { emoji: '📅',  label: t('home.quickAgenda'),          onPress: () => router.push('/(app)/agenda' as never) },
                 { emoji: '📊',  label: t('home.quickDashboard'),       onPress: () => router.push('/(app)/dashboard' as never) },
                 { emoji: '🎊',  label: t('home.quickAnimatedMsg'),     onPress: () => router.push('/(app)/cards/' as never) },
                 { emoji: '🎁',  label: t('home.quickNewPot'),          onPress: () => router.push('/(app)/pot/new' as never) },

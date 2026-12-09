@@ -281,7 +281,7 @@ const it = {
     quickSectionLabel: '🗺️ Accesso rapido. Tutte le funzioni:',
     quickSectionSub: "Questi pulsanti ti danno accesso con un tocco a tutte le funzioni dell'app: agenda, contatti, biglietti, raccolta, numerologia e molto altro.",
     quickModeJeune: 'Modalità Giovani',
-    quickAgenda: 'La tua agenda',
+    quickAgenda: "La mia agenda",
     quickNewEvent: 'Crea un evento',
     quickAnimatedMsg: 'Messaggio festivo animato',
     quickMyContacts: 'I miei contatti',

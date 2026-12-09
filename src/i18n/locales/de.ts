@@ -281,7 +281,7 @@ const de = {
     quickSectionLabel: '🗺️ Schnellzugriff. Alle Funktionen:',
     quickSectionSub: 'Diese Schaltflächen geben dir per Tipp Zugang zu allen App-Funktionen: Agenda, Kontakte, Karten, Geschenktopf, Numerologie und mehr.',
     quickModeJeune: 'Jugendmodus',
-    quickAgenda: 'Deine Agenda',
+    quickAgenda: "Meine Agenda",
     quickNewEvent: 'Ereignis erstellen',
     quickAnimatedMsg: 'Animierte Festnachricht',
     quickMyContacts: 'Meine Kontakte',
