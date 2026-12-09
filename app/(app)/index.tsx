@@ -424,13 +424,23 @@ export default function HomeScreen() {
   const scrollYRef = useRef(0);
   const startCardRef = useRef<View>(null);
   const pendingStartScroll = useRef(false);
+  // Position à retrouver au retour d'un bouton : la page (surtout en mode complet) met un moment à se remettre en place,
+  // on re-applique donc la position à chaque changement de taille du contenu, jusqu'à ce que Jean refasse défiler.
+  const restoreYRef = useRef<number | null>(null);
+  const restoreTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useTabScrollToTop('index', () => scrollRef.current?.scrollTo({ y: 0, animated: false }));
   useFocusEffect(useCallback(() => {
     const keepPosition = homeReturn.keep;
     homeReturn.keep = false;
     if (keepPosition) {
       const y = homeReturn.y;
-      setTimeout(() => { try { scrollRef.current?.scrollTo({ y, animated: false }); } catch { /* silent */ } }, 0);
+      restoreYRef.current = y;
+      if (restoreTimerRef.current) clearTimeout(restoreTimerRef.current);
+      restoreTimerRef.current = setTimeout(() => { restoreYRef.current = null; }, 2500);
+      [0, 80, 250, 600].forEach((d) => setTimeout(() => {
+        if (restoreYRef.current === null) return;
+        try { scrollRef.current?.scrollTo({ y: restoreYRef.current, animated: false }); } catch { /* silent */ }
+      }, d));
     } else {
       scrollRef.current?.scrollTo({ y: 0, animated: false });
     }
@@ -674,6 +684,11 @@ export default function HomeScreen() {
         contentContainerStyle={[styles.scroll, isTablet && styles.scrollTablet]}
         onScroll={(e) => { scrollYRef.current = e.nativeEvent.contentOffset.y; }}
         scrollEventThrottle={16}
+        onScrollBeginDrag={() => { restoreYRef.current = null; }}
+        onContentSizeChange={() => {
+          if (restoreYRef.current === null) return;
+          try { scrollRef.current?.scrollTo({ y: restoreYRef.current, animated: false }); } catch { /* silent */ }
+        }}
       >
 
         {/* ══════════════════════ MODE SIMPLE ═════════════════════════ */}
