@@ -255,7 +255,7 @@ function ExtraFields({ color }: { color: string }) {
       const isWedding = occasion === 'wedding';
       return wrap(
         <>
-          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: C.onBackground, lineHeight: 18, marginBottom: 8 }}>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: Colors.onSurface, lineHeight: 18, marginBottom: 8 }}>
             {t(isWedding ? 'create.weddingOtherHint' : 'create.engagementOtherHint', { name: who })}
           </Text>
           <TextInput
@@ -275,7 +275,7 @@ function ExtraFields({ color }: { color: string }) {
       const who = contactName ? extractFirstName(contactName) : t('create.thisPerson');
       return wrap(
         <>
-          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: C.onBackground, lineHeight: 18, marginBottom: 8 }}>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: Colors.onSurface, lineHeight: 18, marginBottom: 8 }}>
             {t('create.birthParentHint', { name: who })}
           </Text>
           <TextInput
@@ -303,7 +303,7 @@ function ExtraFields({ color }: { color: string }) {
       const who = contactName ? extractFirstName(contactName) : t('create.thisPerson');
       return wrap(
         <>
-          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: C.onBackground, lineHeight: 18, marginBottom: 8 }}>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: Colors.onSurface, lineHeight: 18, marginBottom: 8 }}>
             {t('create.baptismParentHint', { name: who })}
           </Text>
           <TextInput
@@ -326,16 +326,23 @@ function ExtraFields({ color }: { color: string }) {
       );
     }
 
-    case 'graduation':
+    case 'graduation': {
+      const who = contactName ? extractFirstName(contactName) : t('create.thisPerson');
       return wrap(
-        <TextInput
-          style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
-          value={extras.diplomaLabel ?? ''}
-          onChangeText={(v) => setExtras({ diplomaLabel: v })}
-          placeholder={t('create.diplomaLabelPh')}
-          placeholderTextColor={Colors.outlineVariant}
-        />
+        <>
+          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: Colors.onSurface, lineHeight: 18, marginBottom: 8 }}>
+            {t('create.diplomaHint', { name: who })}
+          </Text>
+          <TextInput
+            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }, !extras.diplomaLabel?.trim() && { borderWidth: 2, borderColor: '#DC2626' }]}
+            value={extras.diplomaLabel ?? ''}
+            onChangeText={(v) => setExtras({ diplomaLabel: v })}
+            placeholder={t('create.diplomaLabelPh')}
+            placeholderTextColor={Colors.outlineVariant}
+          />
+        </>
       );
+    }
 
     case 'promotion':
       return wrap(
@@ -400,6 +407,9 @@ function ExtraFields({ color }: { color: string }) {
       return null;
   }
 }
+
+// Occasions qui demandent des informations supplémentaires (prénom de l'autre marié·e, de l'enfant…)
+const OCCASIONS_WITH_EXTRAS = new Set(['wedding', 'engagement', 'birth', 'baptism', 'graduation', 'promotion', 'thanks', 'support', 'custom']);
 
 // ── Contact chooser (étape initiale) ─────────────────────────────────────────
 function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: () => void }) {
@@ -495,9 +505,9 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
                 key={b.key}
                 onPress={() => setTab(b.key)}
                 activeOpacity={0.85}
-                style={{ flex: 1, paddingVertical: 12, borderRadius: Radii.xl, borderWidth: 2, borderColor: active ? Colors.white : C.onBackground, backgroundColor: active ? Colors.white : 'transparent', alignItems: 'center' }}
+                style={{ flex: 1, paddingVertical: 12, borderRadius: Radii.xl, borderWidth: 2, borderColor: active ? C.primary : Colors.outlineVariant, backgroundColor: active ? C.primary : Colors.white, alignItems: 'center' }}
               >
-                <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: active ? C.primary : C.onBackground }}>{b.label}</Text>
+                <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: active ? C.onPrimary : Colors.onSurface }}>{b.label}</Text>
               </TouchableOpacity>
             );
           })}
@@ -505,7 +515,7 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={isTablet ? styles.chooserContentTablet : undefined}>
         {shown.length === 0 && (
-          <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.sm, color: C.onBackground, textAlign: 'center', padding: Spacing[4] }}>
+          <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.sm, color: Colors.onSurfaceVariant, textAlign: 'center', padding: Spacing[4] }}>
             {activeTab === 'pets' ? t('create.pickerNoAnimals') : t('create.pickerNoHumans')}
           </Text>
         )}
@@ -956,6 +966,11 @@ export default function CreateScreen() {
         updateContact.mutate({ id: contactId, updates: { spouse_name: spouse } });
       }
     }
+    // Diplôme : l'intitulé est obligatoire (le message en parle)
+    if (occasion === 'graduation' && !extras.diplomaLabel?.trim()) {
+      Alert.alert(t('create.fieldRequiredTitle'), t('create.diplomaRequired'));
+      return;
+    }
     // Naissance / baptême : le prénom de l'enfant est obligatoire (le message le cite)
     if ((occasion === 'birth' || occasion === 'baptism') && !extras.babyName?.trim()) {
       Alert.alert(
@@ -1116,6 +1131,9 @@ export default function CreateScreen() {
                 </TouchableOpacity>
               ))}
             </View>
+            {OCCASIONS_WITH_EXTRAS.has(occasion) && (
+              <ExtraFields color={selectedOccasion?.color ?? '#607D8B'} />
+            )}
           </View>
 
           {/* Ton */}
@@ -1134,6 +1152,28 @@ export default function CreateScreen() {
               ))}
             </View>
           </View>
+
+          {/* Tutoiement / vouvoiement */}
+          {relation !== 'pet' && (
+            <View>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 10 }}>{t('create.sectionFormality')}</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {([
+                  { value: 'tu' as const, emoji: '🤝', tKey: 'create.formalityTu' },
+                  { value: 'vous' as const, emoji: '🎩', tKey: 'create.formalityVous' },
+                ]).map((f) => (
+                  <TouchableOpacity
+                    key={f.value}
+                    style={[styles.toneBtn, formality === f.value && styles.toneBtnActive]}
+                    onPress={() => setFormality(f.value)}
+                    activeOpacity={0.7}
+                  >
+                    <Text style={{ fontFamily: formality === f.value ? 'BeVietnamPro_700Bold' : 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: formality === f.value ? C.primary : Colors.onSurface }}>{f.emoji} {t(f.tKey)}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+          )}
 
           {/* Souvenirs / contexte */}
           <View>
@@ -3205,7 +3245,6 @@ export default function CreateScreen() {
         {!childName && !childFromName && <SectionLabel text={t('create.sectionOccasion')} large />}
         {/* Grille 2 colonnes — ExtraFields s'insère inline après la rangée sélectionnée */}
         {!childName && !childFromName && (() => {
-          const OCCASIONS_WITH_EXTRAS = new Set(['wedding','engagement','birth','baptism','graduation','promotion','thanks','support','custom']);
           const NON_ANNIVERSAIRE_TILE = { value: '__non_anniversaire__' as const, label: 'Non-Anniversaire', emoji: '🎉', color: '#DB2777' };
           const tiles: (typeof OCCASIONS[number] | typeof NON_ANNIVERSAIRE_TILE)[] = [...OCCASIONS];
           tiles.splice(1, 0, NON_ANNIVERSAIRE_TILE);

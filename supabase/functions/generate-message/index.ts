@@ -256,7 +256,7 @@ function buildOccasionContext(req: GenerateRequest): string {
       return `la communion de ${firstName}. C'est ${relation} de l'utilisateur.`;
 
     case 'graduation':
-      return `la réussite${extras.diplomaLabel ? ` au ${extras.diplomaLabel}` : ' aux examens'} de ${firstName}. C'est ${relation} de l'utilisateur.`;
+      return `la réussite de ${firstName} à son diplôme${extras.diplomaLabel?.trim() ? ` : « ${extras.diplomaLabel.trim()} »` : ' (intitulé non précisé)'}. C'est ${relation} de l'utilisateur. ${extras.diplomaLabel?.trim() ? `**OBLIGATOIRE — le message DOIT parler explicitement de ce diplôme : cite « ${extras.diplomaLabel.trim()} » dans le message** (au moins une fois, de façon naturelle).` : `Le message doit parler explicitement de la réussite au diplôme, sans inventer son intitulé.`}`;
 
     case 'promotion':
       return `la promotion professionnelle de ${firstName}${extras.newJobTitle ? ` (nouveau poste : ${extras.newJobTitle})` : ''}. C'est ${relation} de l'utilisateur.`;
@@ -415,6 +415,14 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
 - Si des souvenirs ou détails sont fournis, intègre-les avec délicatesse.
 - **INTERDIT absolument** : tout humour, toute légèreté déplacée, tout ton festif bruyant.
 - Émojis conseillés : ✝️ 🌿 💛 🕊️`;
+
+    case 'graduation':
+      return `**Consignes spécifiques diplôme :**
+- **OBLIGATOIRE :** le message parle explicitement du diplôme obtenu (cite son intitulé s'il est fourni dans le contexte) et de la réussite à ce diplôme. Un message qui ne mentionne pas le diplôme est un message raté.
+- **INTERDIT :** inventer l'intitulé du diplôme, la mention, la note, l'école ou la filière s'ils ne sont pas fournis.
+- Souligne le travail, la persévérance et les efforts qui ont mené à cette réussite, avec fierté sincère.
+- Encourage pour la suite (nouveau chapitre, projets) avec optimisme.
+- Émojis conseillés : 🎓 🎉 🌟 👏`;
 
     case 'promotion':
       return `**Consignes spécifiques promotion professionnelle :**
