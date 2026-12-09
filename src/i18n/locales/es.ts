@@ -3740,6 +3740,7 @@ const es = {
     photoSection: '📷 Añadir una foto',
     photoSub: 'Tu foto, o una foto elegida, aparece en el mensaje — un toque personal que marca la diferencia',
     photoAdded: '📸 Foto añadida',
+    photoValidate: "✅ Confirmar esta foto",
     photoModeUnder: '📝 Texto debajo',
     photoModeOverlay: '🖼 Texto sobre la foto',
     photoRemove: '🗑 Eliminar foto',

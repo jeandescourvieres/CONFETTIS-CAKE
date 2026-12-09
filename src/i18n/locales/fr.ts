@@ -3679,6 +3679,7 @@ Télécharge l'app et entre ce code à l'inscription !
     photoSection: '📷 Ajouter une photo',
     photoSub: 'Ta photo, ou une photo de ton choix, apparaît en signature — une touche personnelle qui fait la différence',
     photoAdded: '📸 Photo ajoutée',
+    photoValidate: "✅ Valider cette photo",
     photoModeUnder: '📝 Texte en dessous',
     photoModeOverlay: '🖼 Texte sur la photo',
     photoRemove: '🗑 Supprimer la photo',

@@ -3021,6 +3021,13 @@ export default function PreviewScreen() {
                         <Text style={styles.photoUnderText} numberOfLines={3}>{generatedContent}</Text>
                       </View>
                     )}
+                    <TouchableOpacity
+                      style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6], marginBottom: Spacing[3] }]}
+                      onPress={() => setPhotoOpen(false)}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={styles.editValidateBtnText}>{t('createPreview.photoValidate')}</Text>
+                    </TouchableOpacity>
                     <TouchableOpacity style={styles.photoRemoveBtn} onPress={handleRemovePhoto}>
                       <Text style={styles.photoRemoveBtnText}>{t('createPreview.photoRemove')}</Text>
                     </TouchableOpacity>

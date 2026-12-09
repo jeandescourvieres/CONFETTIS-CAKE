@@ -3742,6 +3742,7 @@ const de = {
     photoSection: '📷 Foto hinzufügen',
     photoSub: 'Dein Foto oder ein beliebiges Foto erscheint in der Nachricht — eine persönliche Note',
     photoAdded: '📸 Foto hinzugefügt',
+    photoValidate: "✅ Dieses Foto bestätigen",
     photoModeUnder: '📝 Text darunter',
     photoModeOverlay: '🖼 Text über Foto',
     photoRemove: '🗑 Foto entfernen',
