@@ -633,7 +633,7 @@ export default function CalendarScreen() {
                       </Text>
                       {hasEvent && (
                         <Text style={styles.calEventEmoji}>
-                          {eventType === 'birthday' ? '🎁' : '🌸'}
+                          {`${cell.events.some((e) => e.eventType === 'birthday') ? '🎁' : ''}${cell.events.some((e) => e.eventType === 'name_day') ? '🌸' : ''}` || '📅'}
                         </Text>
                       )}
                       {isPublicHol && !hasEvent && (
