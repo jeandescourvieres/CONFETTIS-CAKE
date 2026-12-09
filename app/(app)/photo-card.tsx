@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, ScrollView, Image, FlatList, Modal,
   ActivityIndicator, TextInput, Share, Alert,
@@ -12,6 +12,7 @@ import { supabase } from '../../src/services/supabase';
 import { useColors } from '../../src/hooks/useColors';
 import { useContacts } from '../../src/hooks/useContacts';
 import { extractFirstName } from '../../src/utils/nameHelpers';
+import { saveMessage, updateMessagePhoto, markMessageSent } from '../../src/services/messages.service';
 import { Typography, Spacing, Radii } from '../../src/constants/theme';
 import type { Contact } from '../../src/types/models';
 
@@ -261,9 +262,29 @@ export default function PhotoCardScreen() {
     }
   };
 
+  // Dernière carte déjà enregistrée dans l'historique (évite les doublons si on partage plusieurs fois)
+  const savedUrlRef = useRef<string | null>(null);
+
   const share = async () => {
     if (!resultUrl) return;
-    await Share.share({ message: `${caption}\n${resultUrl}` });
+    const res = await Share.share({ message: `${caption}
+${resultUrl}` });
+    if (res.action === Share.dismissedAction || savedUrlRef.current === resultUrl) return;
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || !contact) return;
+      const msg = await saveMessage(user.id, {
+        contact_id: contact.id,
+        contact_name: contact.name,
+        format: 'message',
+        tone: 'playful',
+        content: caption,
+        relation: contact.relation,
+      });
+      await updateMessagePhoto(msg.id, resultUrl);
+      await markMessageSent(msg.id, 'copy');
+      savedUrlRef.current = resultUrl;
+    } catch { /* non bloquant : le partage a déjà eu lieu */ }
   };
 
   const tileLabel = (x: Sel): { emoji: string; label: string } => {
