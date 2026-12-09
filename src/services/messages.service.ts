@@ -22,6 +22,7 @@ export interface GenerateMessageInput {
   is_regeneration?: boolean; // true = pas de déduction de crédit
   sender_civilite?: 'M.' | 'Mme' | null; // Civilité de l'expéditeur → accord grammatical
   contact_civilite?: 'M.' | 'Mme' | null; // Civilité du destinataire → accord des participes
+  formality?: 'tu' | 'vous'; // tutoiement ou vouvoiement du destinataire
 }
 
 // ── Edge Function ────────────────────────────────

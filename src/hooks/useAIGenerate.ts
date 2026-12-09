@@ -35,6 +35,7 @@ export function useAIGenerate(onSuccess?: () => void) {
     tone,
     styleHint,
     messageLanguage,
+    formality,
     savedMessageId,
     setGeneratedContent,
     setSavedMessageId,
@@ -77,6 +78,7 @@ export function useAIGenerate(onSuccess?: () => void) {
         language: messageLanguage,
         is_regeneration: !!savedMessageId,
         sender_civilite: profile?.civilite ?? null,
+        formality,
         contact_civilite: contactCivilite ?? null,
       });
 

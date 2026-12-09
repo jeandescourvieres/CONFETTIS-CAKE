@@ -109,6 +109,7 @@ export interface CreateState {
   styleHint: string; // 'Court' | 'Moyen' | 'Long' | '' (pour messages/poèmes)
   musicVoice: 'female' | 'male' | 'mixed'; // voix pour les chansons
   messageLanguage: AppLanguage; // langue de génération du message
+  formality: 'tu' | 'vous';     // tutoiement ou vouvoiement du destinataire
 
   // Step 3b — Style d'affichage
   fontStyle: string;   // 'standard' | 'caveat_bold' | 'dancing' | 'satisfy' | 'patrick' | 'pacifico' | 'special_elite' | 'bangers'
@@ -138,6 +139,7 @@ export interface CreateState {
   setStyleHint: (hint: string) => void;
   setMusicVoice: (voice: 'female' | 'male' | 'mixed') => void;
   setMessageLanguage: (lang: AppLanguage) => void;
+  setFormality: (f: 'tu' | 'vous') => void;
   setFontStyle: (style: string) => void;
   setFontSize: (size: 'sm' | 'md' | 'lg') => void;
   setIsItalic: (v: boolean) => void;
@@ -157,7 +159,7 @@ type ActionKeys =
   | 'togglePersonalityTag' | 'togglePetPersonalityTag'
   | 'setMemories' | 'setLateMode' | 'setFormat' | 'setTone' | 'setStyleHint' | 'setCardTemplateId'
   | 'setGeneratedContent' | 'setSavedMessageId' | 'setIsGenerating'
-  | 'setGenerationError' | 'setMusicVoice' | 'setMessageLanguage'
+  | 'setGenerationError' | 'setMusicVoice' | 'setMessageLanguage' | 'setFormality'
   | 'setFontStyle' | 'setFontSize' | 'setIsItalic' | 'reset';
 
 const initialState: Omit<CreateState, ActionKeys> = {
@@ -184,6 +186,7 @@ const initialState: Omit<CreateState, ActionKeys> = {
   styleHint: 'Court',
   musicVoice: 'mixed',
   messageLanguage: 'fr' as AppLanguage,
+  formality: 'tu' as 'tu' | 'vous',
   fontStyle: 'standard',
   fontSize: 'md' as const,
   isItalic: false,
@@ -222,6 +225,7 @@ export const useCreateStore = create<CreateState>((set) => ({
   setStyleHint: (styleHint) => set({ styleHint }),
   setMusicVoice: (musicVoice) => set({ musicVoice }),
   setMessageLanguage: (messageLanguage) => set({ messageLanguage }),
+  setFormality: (formality) => set({ formality }),
   setFontStyle: (fontStyle) => set({ fontStyle }),
   setFontSize: (fontSize) => set({ fontSize }),
   setIsItalic: (isItalic) => set({ isItalic }),

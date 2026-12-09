@@ -314,6 +314,14 @@ function ExtraFields({ color }: { color: string }) {
             placeholderTextColor={Colors.outlineVariant}
             autoCapitalize="words"
           />
+          <TextInput
+            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)', marginTop: 8 }]}
+            value={extras.parent2Name ?? ''}
+            onChangeText={(v) => setExtras({ parent2Name: v })}
+            placeholder={t('create.birthOtherParentPh')}
+            placeholderTextColor={Colors.outlineVariant}
+            autoCapitalize="words"
+          />
         </>
       );
     }
@@ -583,11 +591,11 @@ export default function CreateScreen() {
 
   const {
     contactId, contactName, relation, familySubRelation, petSubRelation, occasion, age,
-    personalityTags, petPersonalityTags, memories, lateMode, format, tone, extras, musicVoice, setMusicVoice,
+    personalityTags, petPersonalityTags, memories, lateMode, format, tone, formality, extras, musicVoice, setMusicVoice,
     messageLanguage, setMessageLanguage,
     setContact, setFavouriteColor, setFamilySubRelation, setPetSubRelation, setOccasion, setAge,
     togglePersonalityTag, togglePetPersonalityTag,
-    setMemories, setLateMode, setFormat, setTone, setExtras,
+    setMemories, setLateMode, setFormat, setTone, setFormality, setExtras,
     setGeneratedContent, setSavedMessageId,
     setFontStyle, setFontSize, setIsItalic,
     generationError, generatedContent, reset, bumpSessionKey,
@@ -3400,6 +3408,28 @@ export default function CreateScreen() {
             </TouchableOpacity>
           ))}
         </View>
+
+        {/* ── Tutoiement / vouvoiement ─────────────────── */}
+        {relation !== 'pet' && (
+          <>
+            <SectionLabel text={t('create.sectionFormality')} large />
+            <View style={styles.toneGrid}>
+              {([
+                { value: 'tu' as const, emoji: '🤝', tKey: 'create.formalityTu' },
+                { value: 'vous' as const, emoji: '🎩', tKey: 'create.formalityVous' },
+              ]).map((f) => (
+                <TouchableOpacity
+                  key={f.value}
+                  style={[styles.toneBtn, formality === f.value && styles.toneBtnActive]}
+                  onPress={() => setFormality(f.value)}
+                >
+                  <Text style={styles.toneEmoji}>{f.emoji}</Text>
+                  <Text style={[styles.toneLabel, formality === f.value && styles.toneLabelActive]}>{t(f.tKey)}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </>
+        )}
 
         {/* ── Format ───────────────────────────────────── */}
         <SectionLabel text={t('create.sectionFormat')} large />

@@ -50,6 +50,7 @@ interface GenerateRequest {
   is_regeneration?: boolean;
   sender_civilite?: 'M.' | 'Mme' | null;
   contact_civilite?: 'M.' | 'Mme' | null;
+  formality?: 'tu' | 'vous'; // tutoiement ou vouvoiement du destinataire
   pet_from_mode?: boolean;
   pet_from_name?: string;
   pet_from_type?: string;
@@ -242,12 +243,13 @@ function buildOccasionContext(req: GenerateRequest): string {
     case 'birth': {
       const otherParent = extras.parent2Name?.trim();
       const baby = extras.babyName?.trim();
-      return `la naissance de ${baby ? `bébé ${baby}` : 'son bébé'}. ${firstName} est le parent du nouveau-né${otherParent ? ` (avec ${otherParent})` : ''}. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent, que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était le bébé ou venait de naître.** ${baby ? `**OBLIGATOIRE — tu DOIS citer le prénom « ${baby} » du bébé dans le message** (au moins une fois, de façon naturelle), en parlant de lui ou d'elle à la troisième personne.` : `Le prénom du bébé n'est pas connu : ne l'invente pas, dis « ton bébé » ou « votre bébé ».`} **INTERDIT ABSOLU — la cérémonie :** ne parle JAMAIS d'une cérémonie ou d'une fête (ni baptême, ni église, ni réception, ni invités, ni présence de l'expéditeur) : parle uniquement du bébé, de la joie du parent et de la vie qui s'ouvre.`;
+      return `la naissance de ${baby ? `bébé ${baby}` : 'son bébé'}. ${firstName} est le parent du nouveau-né${otherParent ? ` (avec ${otherParent})` : ''}. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent (père ou mère : ne suppose pas lequel, suis le genre du destinataire s'il est indiqué), que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était le bébé ou venait de naître.** ${baby ? `**OBLIGATOIRE — tu DOIS citer le prénom « ${baby} » du bébé dans le message** (au moins une fois, de façon naturelle), en parlant de lui ou d'elle à la troisième personne.` : `Le prénom du bébé n'est pas connu : ne l'invente pas, dis « ton bébé » ou « votre bébé ».`} ${otherParent ? `Le prénom de l'autre parent est fourni : cite aussi « ${otherParent} » dans le message (le message peut parler des deux parents).` : `L'autre parent n'est pas cité : écris uniquement à ${firstName}, sans supposer de couple. Interdit : « les parents », « papa et maman », « votre couple », « vous deux », « votre famille unie », et toute allusion à la présence, à l'absence ou à l'identité de l'autre parent.`} **INTERDIT ABSOLU — la cérémonie :** ne parle JAMAIS d'une cérémonie ou d'une fête (ni baptême, ni église, ni réception, ni invités, ni présence de l'expéditeur) : parle uniquement du bébé, de la joie du parent et de la vie qui s'ouvre.`;
     }
 
     case 'baptism': {
       const child = extras.babyName?.trim();
-      return `le baptême de ${child ? child : 'son enfant'}. ${firstName} est le parent de l'enfant baptisé. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent, que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était la personne baptisée.** ${child ? `**OBLIGATOIRE — tu DOIS citer le prénom « ${child} » de l'enfant dans le message** (au moins une fois, de façon naturelle), en parlant de lui ou d'elle à la troisième personne.` : `Le prénom de l'enfant n'est pas connu : ne l'invente pas, dis « ton enfant » ou « votre enfant ».`} **INTERDIT ABSOLU — la cérémonie :** ne parle JAMAIS de la cérémonie elle-même (ni église, prêtre, eau du baptême, parrain, marraine, fête, repas, invités, « jour J », présence de l'expéditeur). Ne dis pas si le baptême a déjà eu lieu ou est à venir : parle uniquement de l'enfant, de la joie du parent et de la vie qui s'ouvre.`;
+      const otherParent = extras.parent2Name?.trim();
+      return `le baptême de ${child ? child : 'son enfant'}. ${firstName} est le parent de l'enfant baptisé${otherParent ? ` (avec ${otherParent})` : ''}. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent (père ou mère : ne suppose pas lequel, suis le genre du destinataire s'il est indiqué), que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était la personne baptisée.** ${child ? `**OBLIGATOIRE — tu DOIS citer le prénom « ${child} » de l'enfant dans le message** (au moins une fois, de façon naturelle), en parlant de lui ou d'elle à la troisième personne.` : `Le prénom de l'enfant n'est pas connu : ne l'invente pas, dis « ton enfant » ou « votre enfant ».`} ${otherParent ? `Le prénom de l'autre parent est fourni : cite aussi « ${otherParent} » dans le message (le message peut parler des deux parents).` : `L'autre parent n'est pas cité : écris uniquement à ${firstName}, sans supposer de couple. Interdit : « les parents », « papa et maman », « votre couple », « vous deux », « votre famille unie », et toute allusion à la présence, à l'absence ou à l'identité de l'autre parent.`} **INTERDIT ABSOLU — la cérémonie :** ne parle JAMAIS de la cérémonie elle-même (ni église, prêtre, eau du baptême, parrain, marraine, fête, repas, invités, « jour J », présence de l'expéditeur). Ne dis pas si le baptême a déjà eu lieu ou est à venir : parle uniquement de l'enfant, de la joie du parent et de la vie qui s'ouvre.`;
     }
 
     case 'communion':
@@ -369,7 +371,7 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
     case 'wedding':
       return `**Consignes spécifiques mariage :**
 - Félicite le couple pour leur amour et leur engagement.
-- **Point de vue :** si le destinataire n'est pas le/la partenaire de l'utilisateur, l'expéditeur est un ami ou un proche des mariés qui envoie un message pour les féliciter (pas forcément invité : ne suppose pas qu'il assiste à la cérémonie ou à la fête), et surtout PAS un marié. Ne parle jamais de « notre » amour, de « nous », ni de « mon cœur et le tien ». Adresse-toi aux mariés avec « vous » (ou « tu » si tu écris à une seule personne) et parle de leur amour à eux.
+- **Point de vue :** si le destinataire n'est pas le/la partenaire de l'utilisateur, l'expéditeur est un ami ou un proche des mariés qui envoie un message pour les féliciter (pas forcément invité : ne suppose pas qu'il assiste à la cérémonie ou à la fête), et surtout PAS un marié. Ne parle jamais de « notre » amour, de « nous », ni de « mon cœur et le tien ». Adresse-toi aux mariés en respectant la règle de tutoiement / vouvoiement, et parle de leur amour à eux.
 - **OBLIGATOIRE :** si le prénom de l'autre personne du couple est fourni dans le contexte, cite-le dans le message. **INTERDIT :** parler de la cérémonie elle-même (église, mairie, fête, réception, invités, jour J).
 - Si tu as des infos sur leur relation (durée, contexte dans les souvenirs), mentionne-les.
 - Exprime un vœu sincère pour leur avenir commun.
@@ -387,8 +389,8 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
 
     case 'birth':
       return `**Consignes spécifiques naissance :**
-- Félicite les parents avec chaleur et émotion ("Quel bonheur de savoir que [bébé] a rejoint votre vie !").
-- Exprime des vœux tendres pour l'enfant et des encouragements pour les parents.
+- Félicite le parent destinataire avec chaleur et émotion (ex : "Quel bonheur de savoir que [bébé] est arrivé dans ta vie !"). N'écris pas « les parents » ni « votre vie » au pluriel, sauf si le prénom de l'autre parent est fourni.
+- Exprime des vœux tendres pour l'enfant et des encouragements pour le parent.
 - **Destinataire :** le message s'adresse au parent (${firstName}), jamais à un adulte qui viendrait de naître. Parle du bébé à la troisième personne.
 - **OBLIGATOIRE :** si le prénom du bébé est fourni dans le contexte, cite-le dans le message. **INTERDIT :** parler d'une cérémonie ou d'une fête (église, réception, invités).
 - Si une cagnotte ou un cadeau est mentionné dans les souvenirs, intègre-le naturellement. 👶`;
@@ -586,6 +588,12 @@ Génère ${format} pour ${occasionContext}
   }
 
   prompt += `\n**Formule de clôture :** Termine toujours le message par une formule chaleureuse et sincère adaptée au ton (ex: "Je t'embrasse", "Avec toute mon affection", "Bien à toi", "Plein de bisous"...). Ne mets pas de signature ni de prénom.`;
+
+  if (req.formality === 'vous') {
+    prompt += `\n**RÈGLE ABSOLUE — Vouvoiement :** Vouvoie le destinataire dans tout le message, avec la forme de politesse de la langue du message (« vous » en français, « Sie » en allemand, « usted » en espagnol, « Lei » en italien, « o senhor / a senhora » en portugais). Ne le tutoie jamais.`;
+  } else if (req.formality === 'tu') {
+    prompt += `\n**RÈGLE ABSOLUE — Tutoiement :** Tutoie le destinataire dans tout le message, avec la forme familière de la langue du message (« tu » en français, « du » en allemand, « tú » en espagnol, « tu » en italien, « tu / você » en portugais). Ne le vouvoie jamais.`;
+  }
 
   prompt += `\n**RÈGLE ABSOLUE — Anti-hallucination :** N'invente jamais de détails personnels (voyages, destinations, hobbies, souvenirs, anecdotes, lieux, événements passés) qui ne sont pas explicitement fournis dans le contexte. Si aucune information personnelle n'est disponible, génère un message chaleureux et sincère mais entièrement générique.`;
 
