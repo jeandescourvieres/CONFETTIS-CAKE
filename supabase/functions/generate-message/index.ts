@@ -116,13 +116,13 @@ function extractFirstName(fullName: string): string {
 
 /**
  * Mariage / fiançailles : précise QUI écrit. Sauf si le destinataire est le/la partenaire amoureux·se de l'utilisateur,
- * l'expéditeur est un invité ou un proche : il félicite le couple, il ne se marie pas.
+ * l'expéditeur est un ami ou un proche (pas forcément invité) qui envoie un message pour féliciter : il ne se marie pas.
  */
 function coupleSenderRole(relation: string, firstName: string, kind: 'mariage' | 'fiançailles'): string {
   if (relation === 'partner') {
     return ` Ici, ${firstName} est le/la partenaire de l'utilisateur : l'utilisateur est l'un des deux membres du couple, il peut donc dire « nous » et parler de leur amour à tous les deux.`;
   }
-  return ` **L'UTILISATEUR N'EST PAS L'UN DES ${kind === 'mariage' ? 'MARIÉS' : 'FIANCÉS'} :** il écrit en tant qu'invité ou proche pour féliciter ${firstName} et la personne avec qui ${firstName} s'engage. Il ne se marie pas, n'est pas amoureux de ${firstName}. Interdit : « nous », « notre », « nos », « mon cœur et le tien », « mon mari/ma femme », ou toute phrase qui laisse croire que l'expéditeur est l'un des ${kind === 'mariage' ? 'mariés' : 'fiancés'}. Parle de leur amour à eux (« votre amour », « votre union », « vous deux ») et de ce que toi, invité(e), tu leur souhaites.`;
+  return ` **L'UTILISATEUR N'EST PAS L'UN DES ${kind === 'mariage' ? 'MARIÉS' : 'FIANCÉS'} :** il écrit en tant qu'ami ou proche, qui envoie simplement un message pour féliciter ${firstName} et la personne avec qui ${firstName} s'engage. Il n'est PAS forcément invité : ne suppose jamais sa présence à la cérémonie ou à la fête, n'écris pas « je serai là », « à bientôt à la fête », « ce jour-là à tes côtés », sauf si c'est écrit dans les souvenirs fournis. Il ne se marie pas, n'est pas amoureux de ${firstName}. Interdit : « nous », « notre », « nos », « mon cœur et le tien », « mon mari/ma femme », ou toute phrase qui laisse croire que l'expéditeur est l'un des ${kind === 'mariage' ? 'mariés' : 'fiancés'}. Parle de leur amour à eux (« votre amour », « votre union », « vous deux ») et de ce que toi, tu leur souhaites.`;
 }
 
 function getAgeGroupInstructions(age: number | null | undefined, firstName: string): string {
@@ -353,7 +353,7 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
     case 'wedding':
       return `**Consignes spécifiques mariage :**
 - Félicite le couple pour leur amour et leur engagement.
-- **Point de vue :** si le destinataire n'est pas le/la partenaire de l'utilisateur, l'expéditeur est un invité ou un proche des mariés, PAS un marié. Ne parle jamais de « notre » amour, de « nous », ni de « mon cœur et le tien ». Adresse-toi aux mariés avec « vous » (ou « tu » si tu écris à une seule personne) et parle de leur amour à eux.
+- **Point de vue :** si le destinataire n'est pas le/la partenaire de l'utilisateur, l'expéditeur est un ami ou un proche des mariés qui envoie un message pour les féliciter (pas forcément invité : ne suppose pas qu'il assiste à la cérémonie ou à la fête), et surtout PAS un marié. Ne parle jamais de « notre » amour, de « nous », ni de « mon cœur et le tien ». Adresse-toi aux mariés avec « vous » (ou « tu » si tu écris à une seule personne) et parle de leur amour à eux.
 - Si tu as des infos sur leur relation (durée, contexte dans les souvenirs), mentionne-les.
 - Exprime un vœu sincère pour leur avenir commun.
 - Termine sur une note festive et chaleureuse. 💍`;
@@ -550,7 +550,7 @@ Génère ${format} pour ${occasionContext}
 **Ton :** ${tone}
 **LANGUE DE GÉNÉRATION OBLIGATOIRE :** Génère le message UNIQUEMENT en ${langName}. Ne mélange pas les langues.
 **IMPORTANT — Relation :** Utilise uniquement la relation indiquée ci-dessus. N'invente pas de lien de parenté ou d'affection non spécifié (ne suppose pas que c'est une cousine, sœur, etc. si ce n'est pas précisé).
-**IMPORTANT — Point de vue :** Le message est écrit par UNE SEULE personne, à la première personne du singulier ("je", "mon", "ma", "mes"). N'utilise jamais "nous", "notre", "nos" sauf si le contexte l'impose explicitement (ex: message à son/sa partenaire amoureux·se). Pour un mariage ou des fiançailles, l'expéditeur est un invité ou un proche : il ne dit jamais "nous" pour parler du couple.
+**IMPORTANT — Point de vue :** Le message est écrit par UNE SEULE personne, à la première personne du singulier ("je", "mon", "ma", "mes"). N'utilise jamais "nous", "notre", "nos" sauf si le contexte l'impose explicitement (ex: message à son/sa partenaire amoureux·se). Pour un mariage ou des fiançailles, l'expéditeur est un ami ou un proche qui félicite (pas forcément invité) : il ne dit jamais "nous" pour parler du couple.
 **RÈGLE ABSOLUE — Pas de formule d'ouverture :** Ne commence JAMAIS le message par une formule d'appel ou une salutation directe ("Bonjour [prénom]", "Salut [prénom]", "Cher [prénom]", "Hey [prénom]", "Coucou [prénom]", etc.). La formule d'ouverture est gérée séparément. Commence directement par le contenu du message.
 **RÈGLE ABSOLUE — Accords de genre :** N'utilise JAMAIS les formes épicènes avec tiret ("heureux-se", "content-e", "ému-e", "ravi-e", etc.) NI avec parenthèses ("fort(e)", "déterminé(e)", "fier(ère)", etc.). Accorde toujours au genre de l'expéditeur.`;
 
