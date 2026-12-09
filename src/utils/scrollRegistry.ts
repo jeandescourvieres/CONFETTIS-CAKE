@@ -11,3 +11,7 @@ export const scrollToTopRegistry = {
     _registry.get(key)?.();
   },
 };
+
+// Retour sur l'accueil : si on revient d'un écran ouvert depuis un bouton de l'accueil,
+// on garde la position de défilement (au lieu de remonter tout en haut).
+export const homeReturn = { keep: false, y: 0 };

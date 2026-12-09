@@ -14,6 +14,7 @@ import * as SecureStore from '../../src/utils/storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTabScrollToTop } from '../../src/hooks/useTabScrollToTop';
+import { homeReturn } from '../../src/utils/scrollRegistry';
 import { Button3D } from '../../src/components/ui/Button3D';
 import { PremiumGateModal } from '../../src/components/ui/PremiumGateModal';
 import { useRelationBarometer } from '../../src/hooks/useRelationBarometer';
@@ -389,7 +390,17 @@ export default function HomeScreen() {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { isTablet } = useTablet();
-  const router = useRouter();
+  const rawRouter = useRouter();
+  // Chaque navigation lancée depuis l'accueil mémorise la position de défilement :
+  // au retour (bouton Retour), on retrouve le bouton sur lequel on a cliqué.
+  const router = useMemo(() => {
+    const remember = () => { homeReturn.keep = true; homeReturn.y = scrollYRef.current; };
+    return {
+      ...rawRouter,
+      push: ((...args: any[]) => { remember(); return (rawRouter.push as any)(...args); }) as typeof rawRouter.push,
+      navigate: ((...args: any[]) => { remember(); return (rawRouter.navigate as any)(...args); }) as typeof rawRouter.navigate,
+    };
+  }, [rawRouter]);
   const { t } = useTranslation();
   const profile = useAuthStore((s) => s.profile);
   const appTheme = useThemeStore((s) => s.theme);
@@ -415,7 +426,14 @@ export default function HomeScreen() {
   const pendingStartScroll = useRef(false);
   useTabScrollToTop('index', () => scrollRef.current?.scrollTo({ y: 0, animated: false }));
   useFocusEffect(useCallback(() => {
-    scrollRef.current?.scrollTo({ y: 0, animated: false });
+    const keepPosition = homeReturn.keep;
+    homeReturn.keep = false;
+    if (keepPosition) {
+      const y = homeReturn.y;
+      setTimeout(() => { try { scrollRef.current?.scrollTo({ y, animated: false }); } catch { /* silent */ } }, 0);
+    } else {
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
+    }
     if (pendingStartScroll.current) {
       pendingStartScroll.current = false;
       setTimeout(() => {
@@ -426,7 +444,8 @@ export default function HomeScreen() {
         } catch { /* silent */ }
       }, 150);
     }
-    // Réinitialise tous les accordéons à chaque retour sur la home
+    // Réinitialise tous les accordéons à chaque arrivée sur la home (sauf retour d'un bouton : on garde la mise en page)
+    if (keepPosition) return;
     setBriefsOpen(false);
     setWeatherOpen(false);
     setAnimalCardOpen(false);

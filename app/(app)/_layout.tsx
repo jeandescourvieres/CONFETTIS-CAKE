@@ -5,7 +5,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Typography, Radii, Spacing, TAB_BAR_CONTENT_HEIGHT } from '@constants/theme';
 import { useThemeStore } from '../../src/stores/themeStore';
-import { scrollToTopRegistry } from '../../src/utils/scrollRegistry';
+import { scrollToTopRegistry, homeReturn } from '../../src/utils/scrollRegistry';
 import { useTablet } from '../../src/hooks/useTablet';
 import { useTranslation } from 'react-i18next';
 import { VoiceCommandButton } from '../../src/components/VoiceCommandButton';
@@ -74,6 +74,7 @@ function PersistentTabBar() {
               return;
             }
             if (tab.routeName === 'index') {
+              homeReturn.keep = false;
               router.navigate('/(app)/' as never);
             } else {
               const path = tab.routeName.replace('/index', '');
