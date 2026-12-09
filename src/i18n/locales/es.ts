@@ -3923,7 +3923,7 @@ const es = {
     noBirthdaysThisMonth: 'Sin cumpleaños este mes',
     noNameDaysThisMonth: 'Sin onomásticas este mes',
     birthdayListTitle: 'Cumpleaños de este mes:',
-    allListTitle: "Cumpleaños y onomásticas de este mes",
+    allListTitle: "Cumpleaños y onomásticas de este mes:",
     nameDayListTitle: 'Onomásticas de este mes:',
     nextMonthsAll: 'Próximos cumpleaños y onomásticas:',
     nextMonthsBirthday: 'Próximos cumpleaños:',

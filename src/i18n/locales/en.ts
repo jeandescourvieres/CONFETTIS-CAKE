@@ -3925,7 +3925,7 @@ const en = {
     noBirthdaysThisMonth: 'No birthdays this month',
     noNameDaysThisMonth: 'No name days this month',
     birthdayListTitle: 'Birthdays this month:',
-    allListTitle: "Birthdays and name days this month",
+    allListTitle: "Birthdays and name days this month:",
     nameDayListTitle: 'Name days this month:',
     nextMonthsAll: 'Upcoming birthdays & name days:',
     nextMonthsBirthday: 'Upcoming birthdays:',

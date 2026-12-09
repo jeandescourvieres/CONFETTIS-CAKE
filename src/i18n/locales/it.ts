@@ -3925,7 +3925,7 @@ const it = {
     noBirthdaysThisMonth: 'Nessun compleanno questo mese',
     noNameDaysThisMonth: 'Nessun onomastico questo mese',
     birthdayListTitle: 'Compleanni del mese:',
-    allListTitle: "Compleanni e onomastici del mese",
+    allListTitle: "Compleanni e onomastici del mese:",
     nameDayListTitle: 'Onomastici del mese:',
     nextMonthsAll: 'Prossimi compleanni & onomastici:',
     nextMonthsBirthday: 'Prossimi compleanni:',

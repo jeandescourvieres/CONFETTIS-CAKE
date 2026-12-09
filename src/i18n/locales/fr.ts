@@ -3862,7 +3862,7 @@ Télécharge l'app et entre ce code à l'inscription !
     noBirthdaysThisMonth: 'Aucun anniversaire ce mois',
     noNameDaysThisMonth: 'Aucune fête ce mois',
     birthdayListTitle: 'Liste des anniversaires du mois :',
-    allListTitle: "Anniversaires et fêtes du mois",
+    allListTitle: "Anniversaires et fêtes du mois :",
     nameDayListTitle: 'Liste des fêtes des prénoms du mois :',
     nextMonthsAll: 'Anniversaires & fêtes des mois suivants :',
     nextMonthsBirthday: 'Anniversaires des mois suivants :',

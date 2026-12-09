@@ -980,6 +980,7 @@ function EventCard({
         name={event.contact.name}
         size="md"
         badge={isBirthday ? '🎁' : '🌸'}
+        badgeScale={1.8}
       />
       <View style={styles.eventInfo}>
         <Text style={styles.eventName}>{event.contact.name}</Text>

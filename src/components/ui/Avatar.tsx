@@ -11,6 +11,7 @@ interface AvatarProps {
   size?: AvatarSize;
   style?: ViewStyle;
   badge?: string;  // emoji badge affiché en bas à droite
+  badgeScale?: number; // agrandit le badge (1 = taille d'origine)
 }
 
 const sizeMap: Record<AvatarSize, number> = {
@@ -21,7 +22,7 @@ const sizeMap: Record<AvatarSize, number> = {
   xl: 88,
 };
 
-export function Avatar({ uri, name, size = 'md', style, badge }: AvatarProps) {
+export function Avatar({ uri, name, size = 'md', style, badge, badgeScale = 1 }: AvatarProps) {
   const dim = sizeMap[size];
   const fontSize = dim * 0.38;
   const initials = name
@@ -47,8 +48,8 @@ export function Avatar({ uri, name, size = 'md', style, badge }: AvatarProps) {
         )}
       </View>
       {badge ? (
-        <View style={[styles.badge, { width: dim * 0.36, height: dim * 0.36, borderRadius: (dim * 0.36) / 2 }]}>
-          <Text style={{ fontSize: dim * 0.2 }}>{badge}</Text>
+        <View style={[styles.badge, { width: dim * 0.36 * badgeScale, height: dim * 0.36 * badgeScale, borderRadius: (dim * 0.36 * badgeScale) / 2, bottom: -2 * badgeScale, right: -2 * badgeScale }]}>
+          <Text style={{ fontSize: dim * 0.2 * badgeScale }}>{badge}</Text>
         </View>
       ) : null}
     </View>

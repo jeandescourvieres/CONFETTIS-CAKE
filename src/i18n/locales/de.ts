@@ -3925,7 +3925,7 @@ const de = {
     noBirthdaysThisMonth: 'Keine Geburtstage diesen Monat',
     noNameDaysThisMonth: 'Keine Namenstage diesen Monat',
     birthdayListTitle: 'Geburtstage diesen Monat:',
-    allListTitle: "Geburtstage und Namenstage diesen Monat",
+    allListTitle: "Geburtstage und Namenstage diesen Monat:",
     nameDayListTitle: 'Namenstage diesen Monat:',
     nextMonthsAll: 'Bevorstehende Geburtstage & Namenstage:',
     nextMonthsBirthday: 'Bevorstehende Geburtstage:',
