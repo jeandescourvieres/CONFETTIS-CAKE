@@ -605,7 +605,8 @@ export default function HomeScreen() {
   const firstName = profile?.full_name?.split(' ')[0] ?? 'toi';
   const greeting = getGreeting(firstName, t);
   const greetingEmojis = getGreetingEmojis();
-  const greetingSymbol = getGreetingSymbol();
+  // Symbole de part et d'autre du bouton « Voir » : météo réelle si disponible, sinon symbole de l'heure
+  const greetingSymbol = weather?.emoji ?? getGreetingSymbol();
 
   const customEventsTodayCount = useMemo(() => {
     const now = new Date();
