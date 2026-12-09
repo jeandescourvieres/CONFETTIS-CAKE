@@ -9,6 +9,7 @@ const fr = {
     notes: 'Notes',
     messages: 'Messages',
     agenda: 'Agenda',
+    calendar: "Calendrier",
     search: 'Recherche',
     compat: 'Compatibilité',
     explore: 'Explorer',

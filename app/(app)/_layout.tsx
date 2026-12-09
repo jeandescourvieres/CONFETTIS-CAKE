@@ -23,6 +23,7 @@ const VISIBLE_TABS: { routeName: string; emoji: string; labelKey: string }[] = [
   { routeName: 'notes',           emoji: '📝', labelKey: 'tabBar.notes'      },
   { routeName: 'creations',       emoji: '💬', labelKey: 'tabBar.messages'   },
   { routeName: 'agenda',          emoji: '📅', labelKey: 'tabBar.agenda'     },
+  { routeName: 'calendar',        emoji: '🗓️', labelKey: 'tabBar.calendar'   },
   { routeName: 'search/index',    emoji: '🔍', labelKey: 'tabBar.search'     },
   { routeName: 'compat/index',    emoji: '💑', labelKey: 'tabBar.compat'     },
   { routeName: 'explore',         emoji: '🔭', labelKey: 'tabBar.explore'    },

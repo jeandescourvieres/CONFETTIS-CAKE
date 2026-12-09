@@ -571,18 +571,22 @@ export default function CalendarScreen() {
 
         {/* ── Intro anniversaires ── */}
         {eventType === 'birthday' && !isHolidays && (
-          <FeatureIntroCard
-            introText={t('calendar.birthdayIntroText')}
-            modeEmploiLines={t('calendar.birthdayModeEmploiLines', { returnObjects: true }) as string[]}
-          />
+          <View style={{ marginBottom: 16 }}>
+            <FeatureIntroCard
+              introText={t('calendar.birthdayIntroText')}
+              modeEmploiLines={t('calendar.birthdayModeEmploiLines', { returnObjects: true }) as string[]}
+            />
+          </View>
         )}
 
         {/* ── Intro fêtes des prénoms ── */}
         {eventType === 'name_day' && (
-          <FeatureIntroCard
-            introText={t('calendar.nameDayIntroText')}
-            modeEmploiLines={t('calendar.nameDayModeEmploiLines', { returnObjects: true }) as string[]}
-          />
+          <View style={{ marginBottom: 16 }}>
+            <FeatureIntroCard
+              introText={t('calendar.nameDayIntroText')}
+              modeEmploiLines={t('calendar.nameDayModeEmploiLines', { returnObjects: true }) as string[]}
+            />
+          </View>
         )}
 
         {/* Grille calendrier */}
@@ -1160,9 +1164,9 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   calEventEmoji: {
     position: 'absolute',
-    bottom: 0,
-    fontSize: 13,
-    lineHeight: 14,
+    bottom: -2,
+    fontSize: 18,
+    lineHeight: 20,
   },
   publicHolSection: {
     backgroundColor: '#FFFBEB',
