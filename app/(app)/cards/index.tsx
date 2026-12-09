@@ -175,7 +175,7 @@ export default function CardsOccasionScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: C.background },
+    container: { flex: 1, backgroundColor: Colors.background },
     content:   { padding: Spacing[4], gap: Spacing[4], paddingBottom: 80 },
     infoCard:  { borderRadius: Radii.xl, padding: Spacing[4], gap: 12, shadowColor: '#7C3AED', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.3, shadowRadius: 14, elevation: 8 },
     infoTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base },

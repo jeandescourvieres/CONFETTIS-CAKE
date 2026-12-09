@@ -13,7 +13,7 @@ import { useColors } from '../../src/hooks/useColors';
 import { useContacts } from '../../src/hooks/useContacts';
 import { extractFirstName } from '../../src/utils/nameHelpers';
 import { saveMessage, updateMessagePhoto, markMessageSent } from '../../src/services/messages.service';
-import { Typography, Spacing, Radii } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii } from '../../src/constants/theme';
 import type { Contact } from '../../src/types/models';
 
 // ── Catalogue fixe (12 thèmes) — les scènes détaillées sont côté serveur ──
@@ -531,7 +531,7 @@ ${resultUrl}` });
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: C.background },
+    container: { flex: 1, backgroundColor: Colors.background },
     topbar: {
       flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
       paddingHorizontal: Spacing[4], paddingVertical: 12,
