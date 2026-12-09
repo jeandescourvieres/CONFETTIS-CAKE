@@ -54,6 +54,7 @@ export interface OccasionExtras {
   partner2ForContactId?: string; // contact auquel se rapporte partner2Name (évite de garder le prénom d'un autre contact)
   // birth
   babyName?: string;
+  babyForContactId?: string; // contact (parent) auquel se rapporte babyName
   parent1Name?: string;
   parent2Name?: string;
   parentNames?: string; // combinaison de parent1Name + parent2Name, utilisée par le prompt IA

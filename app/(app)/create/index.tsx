@@ -221,6 +221,15 @@ function ExtraFields({ color }: { color: string }) {
   const linkedPartner = currentContact?.partner_contact_id ? allContacts.find((c) => c.id === currentContact.partner_contact_id) : undefined;
   const savedSpouse = currentContact?.spouse_name?.trim() || (linkedPartner ? extractFirstName(linkedPartner.name) : '');
   const isCouple = occasion === 'wedding' || occasion === 'engagement';
+  // Naissance / baptême : le prénom de l'enfant est propre à chaque message, on ne le garde pas d'un contact à l'autre
+  const isChild = occasion === 'birth' || occasion === 'baptism';
+  useEffect(() => {
+    if (!isChild) return;
+    const key = contactId ?? '';
+    if (extras.babyForContactId !== key) {
+      setExtras({ babyName: '', parent2Name: '', babyForContactId: key });
+    }
+  }, [isChild, contactId]);
   useEffect(() => {
     if (!isCouple) return;
     const key = contactId ?? '';
@@ -270,7 +279,7 @@ function ExtraFields({ color }: { color: string }) {
             {t('create.birthParentHint', { name: who })}
           </Text>
           <TextInput
-            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)', marginBottom: 8 }]}
+            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)', marginBottom: 8 }, !extras.babyName?.trim() && { borderWidth: 2, borderColor: '#DC2626' }]}
             value={extras.babyName ?? ''}
             onChangeText={(v) => setExtras({ babyName: v })}
             placeholder={t('create.babyNamePh')}
@@ -298,7 +307,7 @@ function ExtraFields({ color }: { color: string }) {
             {t('create.baptismParentHint', { name: who })}
           </Text>
           <TextInput
-            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }]}
+            style={[styles.input, { backgroundColor: 'rgba(255,255,255,0.7)' }, !extras.babyName?.trim() && { borderWidth: 2, borderColor: '#DC2626' }]}
             value={extras.babyName ?? ''}
             onChangeText={(v) => setExtras({ babyName: v })}
             placeholder={t('create.baptismChildPh')}
@@ -938,6 +947,14 @@ export default function CreateScreen() {
       if (contactId && contacts.find((c) => c.id === contactId)?.spouse_name !== spouse) {
         updateContact.mutate({ id: contactId, updates: { spouse_name: spouse } });
       }
+    }
+    // Naissance / baptême : le prénom de l'enfant est obligatoire (le message le cite)
+    if ((occasion === 'birth' || occasion === 'baptism') && !extras.babyName?.trim()) {
+      Alert.alert(
+        t('create.spouseRequiredTitle'),
+        t(occasion === 'birth' ? 'create.childRequiredBirth' : 'create.childRequiredBaptism'),
+      );
+      return;
     }
     generate();
   };

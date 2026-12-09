@@ -241,11 +241,13 @@ function buildOccasionContext(req: GenerateRequest): string {
 
     case 'birth': {
       const otherParent = extras.parent2Name?.trim();
-      return `la naissance de ${extras.babyName ? `bébé ${extras.babyName}` : 'son bébé'}. ${firstName} est le parent du nouveau-né${otherParent ? ` (avec ${otherParent})` : ''}. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent, que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était le bébé ou venait de naître.** ${extras.babyName ? `Le bébé ${extras.babyName} est évoqué à la troisième personne.` : `Le prénom du bébé n'est pas connu : ne l'invente pas, dis « ton bébé » ou « votre bébé ».`}`;
+      const baby = extras.babyName?.trim();
+      return `la naissance de ${baby ? `bébé ${baby}` : 'son bébé'}. ${firstName} est le parent du nouveau-né${otherParent ? ` (avec ${otherParent})` : ''}. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent, que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était le bébé ou venait de naître.** ${baby ? `**OBLIGATOIRE — tu DOIS citer le prénom « ${baby} » du bébé dans le message** (au moins une fois, de façon naturelle), en parlant de lui ou d'elle à la troisième personne.` : `Le prénom du bébé n'est pas connu : ne l'invente pas, dis « ton bébé » ou « votre bébé ».`} **INTERDIT ABSOLU — la cérémonie :** ne parle JAMAIS d'une cérémonie ou d'une fête (ni baptême, ni église, ni réception, ni invités, ni présence de l'expéditeur) : parle uniquement du bébé, de la joie du parent et de la vie qui s'ouvre.`;
     }
 
     case 'baptism': {
-      return `le baptême de ${extras.babyName ? extras.babyName : 'son enfant'}. ${firstName} est le parent de l'enfant baptisé. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent, que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était la personne baptisée.** ${extras.babyName ? `L'enfant ${extras.babyName} est évoqué à la troisième personne.` : `Le prénom de l'enfant n'est pas connu : ne l'invente pas, dis « ton enfant » ou « votre enfant ».`}`;
+      const child = extras.babyName?.trim();
+      return `le baptême de ${child ? child : 'son enfant'}. ${firstName} est le parent de l'enfant baptisé. C'est ${relation} de l'utilisateur. **Le message s'adresse à ${firstName}, le parent, que l'on félicite : ne parle JAMAIS de ${firstName} comme s'il ou elle était la personne baptisée.** ${child ? `**OBLIGATOIRE — tu DOIS citer le prénom « ${child} » de l'enfant dans le message** (au moins une fois, de façon naturelle), en parlant de lui ou d'elle à la troisième personne.` : `Le prénom de l'enfant n'est pas connu : ne l'invente pas, dis « ton enfant » ou « votre enfant ».`} **INTERDIT ABSOLU — la cérémonie :** ne parle JAMAIS de la cérémonie elle-même (ni église, prêtre, eau du baptême, parrain, marraine, fête, repas, invités, « jour J », présence de l'expéditeur). Ne dis pas si le baptême a déjà eu lieu ou est à venir : parle uniquement de l'enfant, de la joie du parent et de la vie qui s'ouvre.`;
     }
 
     case 'communion':
@@ -388,14 +390,16 @@ function buildOccasionGuidelines(req: GenerateRequest): string {
 - Félicite les parents avec chaleur et émotion ("Quel bonheur de savoir que [bébé] a rejoint votre vie !").
 - Exprime des vœux tendres pour l'enfant et des encouragements pour les parents.
 - **Destinataire :** le message s'adresse au parent (${firstName}), jamais à un adulte qui viendrait de naître. Parle du bébé à la troisième personne.
+- **OBLIGATOIRE :** si le prénom du bébé est fourni dans le contexte, cite-le dans le message. **INTERDIT :** parler d'une cérémonie ou d'une fête (église, réception, invités).
 - Si une cagnotte ou un cadeau est mentionné dans les souvenirs, intègre-le naturellement. 👶`;
 
     case 'baptism':
       return `**Consignes spécifiques baptême :**
 - Adopte un registre doux, spirituel et bienveillant. Ce message célèbre un moment solennel et intime.
-- Félicite la famille pour ce beau jour de grâce et de lumière.
+- Félicite le parent pour la belle étape que vit son enfant, avec douceur et lumière, sans parler de la cérémonie.
 - Exprime des vœux tendres pour l'enfant : qu'il/elle grandisse entouré·e d'amour et de bienveillance.
 - **Destinataire :** le message s'adresse au parent de l'enfant baptisé (${firstName}), jamais à l'enfant ni à un adulte baptisé. Parle de l'enfant à la troisième personne (par son prénom s'il est connu), sans lui adresser de vœu direct.
+- **OBLIGATOIRE :** si le prénom de l'enfant est fourni dans le contexte, cite-le dans le message. **INTERDIT :** parler de la cérémonie elle-même (église, prêtre, eau du baptême, parrain, marraine, fête, repas, invités, jour J).
 - Termine par une note de paix et de lumière, sans tomber dans le cliché religieux formel.
 - **INTERDIT absolument** : tout humour, toute légèreté déplacée, tout ton festif bruyant.
 - Émojis conseillés : 🕊️ 🌿 💛 ✨`;
