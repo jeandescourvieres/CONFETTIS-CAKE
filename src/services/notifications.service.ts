@@ -4,6 +4,7 @@ import type { Contact, UpcomingEvent } from '../types/models';
 import { Config } from '../constants/config';
 import { extractFirstName, extractLastName } from '../utils/nameHelpers';
 import { getUpcomingHolidays, type HolidayWithDate } from '../utils/generalHolidays';
+import * as SecureStore from '../utils/storage';
 
 // Configure le handler global (affichage même en foreground)
 Notifications.setNotificationHandler({
@@ -37,6 +38,29 @@ export async function requestNotificationPermissions(): Promise<boolean> {
 // ── Planification ──────────────────────────────
 
 /**
+ * Déclencheur d'une notification dont le jour d'envoi est triggerDays jours d'ici :
+ *  - un jour futur, ou aujourd'hui avant 9h : notification programmée à 9h ;
+ *  - aujourd'hui après 9h : envoi immédiat, UNE SEULE FOIS par jour et par notification
+ *    (sinon chaque reprogrammation — lancement de l'appli, retour au premier plan —
+ *    renverrait la même notification) ;
+ *  - undefined : déjà envoyée aujourd'hui, on n'en crée pas de nouvelle.
+ */
+async function resolveTrigger(
+  triggerDays: number,
+  triggerDate: Date,
+  key: string,
+): Promise<Notifications.NotificationTriggerInput | undefined> {
+  const dated = { type: Notifications.SchedulableTriggerInputTypes.DATE, date: triggerDate } as const;
+  if (triggerDays > 0 || triggerDate.getTime() > Date.now()) return dated;
+  const n = new Date();
+  const day = `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`;
+  const firedKey = `cc_notif_fired_${key}_${day}`;
+  if ((await SecureStore.getItemAsync(firedKey)) === '1') return undefined;
+  await SecureStore.setItemAsync(firedKey, '1');
+  return null;
+}
+
+/**
  * Planifie un rappel pour un événement donné (anniversaire ou fête).
  * Le rappel est envoyé X jours avant l'événement à 9h00.
  */
@@ -51,7 +75,6 @@ export async function scheduleEventReminder(
   triggerDate.setDate(triggerDate.getDate() + triggerDays);
   triggerDate.setHours(9, 0, 0, 0);
 
-  const isToday = triggerDays === 0; // la notification part immédiatement
   const raw = event.contact.name;
   const firstName = extractFirstName(raw).trim() || raw;
   const fullName = `${firstName} ${extractLastName(raw)}`.trim() || raw;
@@ -67,6 +90,9 @@ export async function scheduleEventReminder(
 
   const body = "N'oubliez pas de lui envoyer un message. ❤️";
 
+  const trigger = await resolveTrigger(triggerDays, triggerDate, `${event.contact.id}_${event.eventType}_${daysBefore}`);
+  if (trigger === undefined) return null; // déjà envoyée aujourd'hui
+
   const id = await Notifications.scheduleNotificationAsync({
     content: {
       title,
@@ -74,9 +100,7 @@ export async function scheduleEventReminder(
       data: { contactId: event.contact.id, eventType: event.eventType },
       sound: 'default',
     },
-    trigger: isToday
-      ? null // notification immédiate si c'est aujourd'hui
-      : { type: Notifications.SchedulableTriggerInputTypes.DATE, date: triggerDate },
+    trigger,
   });
 
   return id;
@@ -134,6 +158,8 @@ async function scheduleHolidayReminder(holiday: HolidayWithDate): Promise<string
   triggerDate.setHours(9, 0, 0, 0);
 
   const isToday = triggerDays === 0;
+  const trigger = await resolveTrigger(triggerDays, triggerDate, `h_${holiday.id}`);
+  if (trigger === undefined) return null; // déjà envoyée aujourd'hui
 
   const title = isToday
     ? `${holiday.emoji} ${holiday.name} — c'est aujourd'hui !`
@@ -150,9 +176,7 @@ async function scheduleHolidayReminder(holiday: HolidayWithDate): Promise<string
       data: { holidayId: holiday.id, occasion: holiday.occasion ?? null },
       sound: 'default',
     },
-    trigger: isToday
-      ? null
-      : { type: Notifications.SchedulableTriggerInputTypes.DATE, date: triggerDate },
+    trigger,
   });
 }
 

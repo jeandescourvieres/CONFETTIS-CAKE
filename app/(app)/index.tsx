@@ -453,6 +453,8 @@ export default function HomeScreen() {
     SecureStore.getItemAsync(WELCOME_SIMPLE_KEY).then((val) => {
       if (val === 'closed') setShowSimpleWelcome(false);
     });
+    SecureStore.getItemAsync('cc_quick_open').then((val) => { if (val === 'open') setQuickOpen(true); });
+    SecureStore.getItemAsync('cc_quicknav_open').then((val) => { if (val === 'open') setQuickNavOpen(true); });
   }, []);
 
   const [premiumGateVisible, setPremiumGateVisible] = useState(false);
@@ -480,6 +482,7 @@ export default function HomeScreen() {
   const [childCardOpen, setChildCardOpen] = useState(false);
   const [agendaOpen, setAgendaOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
+  const [quickNavOpen, setQuickNavOpen] = useState(false);
   const [modesFreeOpen, setModesFreeOpen] = useState(true);
   const [modesFullOpen, setModesFullOpen] = useState(false);
   const [morseCardOpen, setMorseCardOpen] = useState(false);
@@ -1040,7 +1043,7 @@ export default function HomeScreen() {
             </View>
 
             {/* Grille accès rapide */}
-            <TouchableOpacity onPress={() => setQuickOpen((v) => !v)} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginRight: Spacing[4] }}>
+            <TouchableOpacity onPress={() => { const next = !quickOpen; setQuickOpen(next); SecureStore.setItemAsync('cc_quick_open', next ? 'open' : 'closed'); }} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginRight: Spacing[4] }}>
               <Text style={[styles.quickSectionLabel, { flex: 1 }]}>{t('home.quickSectionLabel')}</Text>
               <Text style={{ color: Colors.primary, fontSize: 18, fontWeight: '700' }}>{quickOpen ? '▲' : '▼'}</Text>
             </TouchableOpacity>
@@ -1443,8 +1446,11 @@ export default function HomeScreen() {
             <View style={{ alignSelf: 'center', marginTop: Spacing[5], marginBottom: Spacing[2] }}>
               <Button3D label={t('home.backToLearningMode')} onPress={toggleHomeMode} color="#FFD600" shadowColor="#F57F17" textColor="#4A2000" />
             </View>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, marginHorizontal: Spacing[4], marginBottom: Spacing[4], textAlign: 'center' }}>{t('home.quickNavTitle')}</Text>
-            <View style={styles.quickGrid}>
+            <TouchableOpacity onPress={() => { const next = !quickNavOpen; setQuickNavOpen(next); SecureStore.setItemAsync('cc_quicknav_open', next ? 'open' : 'closed'); }} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginHorizontal: Spacing[4], marginBottom: Spacing[4] }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, flex: 1, textAlign: 'center' }}>{t('home.quickNavTitle')}</Text>
+              <Text style={{ color: Colors.primary, fontSize: 18, fontWeight: '700' }}>{quickNavOpen ? '▲' : '▼'}</Text>
+            </TouchableOpacity>
+            {quickNavOpen && <View style={styles.quickGrid}>
               <QuickAction emoji="💬✨" label={t('home.quickCreateMessage')}    onPress={() => router.push('/(app)/create' as never)} accent />
               <SortedQuickActions items={[
                 { emoji: '😎',  label: t('home.quickModeJeune'),       onPress: () => router.push('/(app)/mode-jeune' as never) },
@@ -1470,7 +1476,7 @@ export default function HomeScreen() {
                 { emoji: '🔔',  label: t('home.quickShareReminder'),   onPress: () => setReminderInfoVisible(true) },
                 { emoji: '📒',  label: t('home.quickGuestbook'),       onPress: () => router.push('/(app)/guestbook/' as never) },
               ]} />
-            </View>
+            </View>}
 
             {/* Derniers messages — carte accordéon */}
             {recentSent.length > 0 && (
