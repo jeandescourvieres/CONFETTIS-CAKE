@@ -237,6 +237,8 @@ const de = {
     step3Intro: 'Mit oder ohne KI, per Sprache, animiert oder sogar im Morsecode. Wähle deine Art zu schreiben.',
     andMore: 'Und das ist noch nicht alles… 🐾',
     modesFreeTitle: '🎓 Lernmodus',
+    modesFreeIntro: "Für einen sanften Start: Schreib deine Nachricht auf deine Art, nimm eine fertige Vorlage oder wähle den Jugendstil.",
+    modesFullIntro: "Für Fortgeschrittene: Lass die KI für dich schreiben, lass dein Tier oder dein Kind schreiben, schick eine Sprachnachricht, eine animierte Karte, eine Fotokarte oder eine geheime Morse-Nachricht.",
     modesFullTitle: '⭐ Voller Modus',
     modesFullHook: 'Psst… hier warten Schätze 🎁 Öffne es, du wirst staunen! 👀',
     modesBadge: 'voller Modus',

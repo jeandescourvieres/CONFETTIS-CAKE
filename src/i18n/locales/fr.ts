@@ -161,6 +161,8 @@ const fr = {
     step3Intro: 'Avec ou sans IA, en vocal, animé, ou même en code Morse. Choisis ta façon d’écrire.',
     andMore: "Et ce n'est pas tout… 🐾",
     modesFreeTitle: '🎓 Mode apprentissage',
+    modesFreeIntro: "Pour démarrer en douceur : écris ton message à ta façon, pars d'un modèle tout prêt, ou choisis le style jeune.",
+    modesFullIntro: "Pour aller plus loin : laisse l'IA écrire pour toi, fais écrire ton animal ou ton enfant, envoie un message vocal, une carte animée, une carte photo ou un message secret en Morse.",
     modesFullTitle: '⭐ Mode complet',
     modesFullHook: 'Psst… il y a des trésors là-dedans 🎁 Ouvre vite, tu vas être surpris(e) ! 👀',
     modesBadge: 'mode complet',

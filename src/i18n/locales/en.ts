@@ -237,6 +237,8 @@ const en = {
     step3Intro: 'With or without AI, voice, animated, or even Morse code. Pick your way of writing.',
     andMore: "And that's not all… 🐾",
     modesFreeTitle: '🎓 Learning mode',
+    modesFreeIntro: "To start gently: write your message your own way, start from a ready-made template, or pick the youth style.",
+    modesFullIntro: "To go further: let AI write for you, have your pet or your child write, send a voice message, an animated card, a photo card or a secret Morse message.",
     modesFullTitle: '⭐ Full mode',
     modesFullHook: 'Psst… there are treasures in here 🎁 Open it, you will be surprised! 👀',
     modesBadge: 'full mode',

@@ -993,12 +993,12 @@ export default function HomeScreen() {
 
             {/* Modes d'envoi — 2 pavés repliables */}
             {([
-              { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', full: false, tiles: [
+              { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', intro: t('home.modesFreeIntro'), full: false, tiles: [
                 { emoji: '✏️', label: t('home.tileManual'),   go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '📋', label: t('home.tileTemplate'), go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '😎', label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
               ] },
-              { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), full: true, tiles: [
+              { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), intro: t('home.modesFullIntro'), full: true, tiles: [
                 { emoji: '✨', label: t('home.tileAi'),         go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '🐾', label: t('home.tileAnimal'),     go: () => setAnimalInfoVisible(true) },
                 { emoji: '🧒', label: t('home.tileChild'),      go: () => router.push('/(app)/create' as never) },
@@ -1019,6 +1019,9 @@ export default function HomeScreen() {
                     <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#374151', marginTop: 6, lineHeight: 20 }}>{g.hook}</Text>
                   ) : null}
                 </TouchableOpacity>
+                {g.open && g.intro ? (
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
+                ) : null}
                 {g.open && (
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
                     {g.tiles.map((tile) => (
