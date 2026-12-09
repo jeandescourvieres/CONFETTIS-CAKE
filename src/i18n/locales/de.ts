@@ -4317,6 +4317,7 @@ const de = {
   },
 
   cardsIndex: {
+    morseIntro: "Deine Nachricht wird als Geheimcode verschickt: Dein Lieber hört die Pieptöne, sieht den Code und kann die Nachricht mit einem Klick enthüllen 🤫 Wähle unten zuerst den Anlass: Der Morse-Modus ist schon aktiviert.",
     title: 'Animierte Festnachricht 🎴',
     introTitle: 'Überrasche deine Lieben mit einer animierten Nachricht!',
     introText: "Stell dir vor: Du schickst jemandem einen Link. Er klickt. Auf seinem Telefon öffnet sich eine bunte Seite mit seinem Namen in groß, einer festlichen Animation, Musik und deiner persönlichen Nachricht.\n\nDer Empfänger braucht keine App. Ein einfacher Link, und das Fest beginnt.\n\nDas ist die Animierte Festnachricht — viel besser als eine SMS oder E-Mail, und eine Aufmerksamkeit, die man nicht vergisst.",

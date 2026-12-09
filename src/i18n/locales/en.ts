@@ -4317,6 +4317,7 @@ const en = {
   },
 
   cardsIndex: {
+    morseIntro: "Your message will be sent in secret code: your loved one hears the beeps, sees the code and can reveal the message with one click 🤫 First choose the occasion below: Morse mode will already be on.",
     title: 'Animated Festive Message 🎴',
     introTitle: 'Surprise your loved ones with an animated message!',
     introText: "Imagine: you send a link to someone. They click. On their phone, a colorful page opens with their name in large text, a festive animation, music, and your personal message.\n\nNo need for the recipient to have the app. Just a link, and the party begins.\n\nThat's the Animated Festive Message — much better than an SMS or email, and an attention they won't forget.",

@@ -34,16 +34,17 @@ export default function CardPreviewScreen() {
   const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
-  const { id, contactName: paramName, contactId, senderName: paramSender } = useLocalSearchParams<{
+  const { id, contactName: paramName, contactId, senderName: paramSender, morse: paramMorse } = useLocalSearchParams<{
     id: string;
     contactName?: string;
     contactId?: string;
     senderName?: string;
+    morse?: string;
   }>();
   const [senderName, setSenderName] = useState(paramSender ?? '');
   const [cardMusic, setCardMusic] = useState<string>('aucune');
   const [cardAnim, setCardAnim]   = useState<string>('confetti');
-  const [morseMode,    setMorseMode]    = useState<boolean>(false);
+  const [morseMode,    setMorseMode]    = useState<boolean>(paramMorse === '1');
   const [cardMsgBg,    setCardMsgBg]    = useState<string>('');
   const [cardTitle,    setCardTitle]    = useState<string>('');
   const [cardBg,       setCardBg]       = useState<string>('');

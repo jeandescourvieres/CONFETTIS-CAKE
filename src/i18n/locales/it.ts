@@ -4317,6 +4317,7 @@ const it = {
   },
 
   cardsIndex: {
+    morseIntro: "Il tuo messaggio sarà inviato in codice segreto: il tuo caro sente i bip, vede il codice e può rivelare il messaggio con un clic 🤫 Scegli prima l'occasione qui sotto: la modalità Morse sarà già attiva.",
     title: 'Messaggio Festivo Animato 🎴',
     introTitle: 'Sorprendi i tuoi cari con un messaggio animato!',
     introText: "Immagina: invii un link a qualcuno. Lo clicca. Sul suo telefono si apre una pagina colorata con il suo nome in grande, un'animazione festiva, musica e il tuo messaggio personale.\n\nIl destinatario non ha bisogno dell'app. Un semplice link, e la festa ha inizio.\n\nEcco il Messaggio Festivo Animato — molto meglio di un SMS o un'email, e un'attenzione che si ricorda.",

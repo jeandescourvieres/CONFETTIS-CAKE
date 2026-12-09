@@ -32,7 +32,8 @@ export default function CardsOccasionScreen() {
   const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
-  const params = useLocalSearchParams<{ occasion?: string; contactName?: string; contactId?: string }>();
+  const params = useLocalSearchParams<{ occasion?: string; contactName?: string; contactId?: string; morse?: string }>();
+  const isMorse = params.morse === '1';
   const [loading, setLoading] = useState<string | null>(null);
   const styles = useMemo(() => makeStyles(C), [C]);
 
@@ -71,6 +72,7 @@ export default function CardsOccasionScreen() {
             id: templateId,
             contactName: params.contactName ?? '',
             contactId:   params.contactId   ?? '',
+            ...(isMorse ? { morse: '1' } : {}),
           },
         } as never);
       } else {
@@ -81,7 +83,7 @@ export default function CardsOccasionScreen() {
     } finally {
       setLoading(null);
     }
-  }, [router, params]);
+  }, [router, params, isMorse]);
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -92,14 +94,14 @@ export default function CardsOccasionScreen() {
         <View style={{ gap: 12 }}>
           <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
             <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: 34 }}>🎉</Text>
+              <Text style={{ fontSize: 34 }}>{isMorse ? '🔐' : '🎉'}</Text>
             </View>
             <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF', lineHeight: 26 }}>
-              {t('cardsIndex.introTitle')}
+              {isMorse ? t('home.tileMorse') : t('cardsIndex.introTitle')}
             </Text>
           </View>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, fontStyle: 'italic' }}>
-            {t('cardsIndex.introText')}
+            {isMorse ? t('cardsIndex.morseIntro') : t('cardsIndex.introText')}
           </Text>
         </View>
 
