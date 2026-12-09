@@ -1434,6 +1434,8 @@ export default function PreviewScreen() {
   // ── Validation / envoi : repères clairs pour l'utilisateur ───────────────
   const scrollToSend     = () => scrollRef.current?.scrollTo({ y: Math.max(0, sendSectionY.current - 12), animated: true });
   const scrollToValidate = () => scrollRef.current?.scrollTo({ y: Math.max(0, readySectionY.current - 12), animated: true });
+  // Parcours « À ta façon » : tant que le message n'est pas écrit, la page sert à l'écrire
+  const isWritingManually = isManualEntry && (isEditing || !generatedContent.trim());
   const handleValidateMessage = () => { setMessageValidated(true); setValidatedPopupVisible(true); };
   const closeValidatedPopup = () => { setValidatedPopupVisible(false); setTimeout(scrollToSend, 250); };
 
@@ -1553,7 +1555,7 @@ export default function PreviewScreen() {
         >
           <Text style={[styles.backLinkText, { color: C.primary }]}>{t('createPreview.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{isManualEntry && (isEditing || !generatedContent.trim()) ? t('createPreview.titleManual') : isEditing ? t('createPreview.titleEdit') : t('createPreview.titlePreview')}</Text>
+        <Text style={styles.topbarTitle}>{isWritingManually ? t('createPreview.titleManual') : isEditing ? t('createPreview.titleEdit') : t('createPreview.titlePreview')}</Text>
         <View style={styles.topbarActions}>
           {!isEditing && !isManualMode.current && (
             <TouchableOpacity
@@ -1577,6 +1579,18 @@ export default function PreviewScreen() {
       </View>
 
       <ScrollView ref={scrollRef} contentContainerStyle={[styles.content, isTablet && styles.contentTablet]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+
+        {/* ── Pavé titre (parcours « À ta façon ») ───────── */}
+        {isWritingManually && (
+          <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
+            <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 34 }}>✏️</Text>
+            </View>
+            <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>
+              {t('createPreview.titleManual')}
+            </Text>
+          </View>
+        )}
 
         {/* ── Album cover ───────────────────────────────── */}
         <LinearGradient
