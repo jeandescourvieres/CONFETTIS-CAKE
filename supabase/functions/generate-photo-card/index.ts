@@ -145,7 +145,6 @@ Deno.serve(async (req: Request) => {
     form.append('prompt', prompt);
     form.append('size', '1024x1536');
     form.append('quality', 'low');
-    form.append('input_fidelity', 'high');
     form.append('image', new Blob([bytes], { type: 'image/jpeg' }), 'photo.jpg');
 
     const resp = await fetch('https://api.openai.com/v1/images/edits', {
