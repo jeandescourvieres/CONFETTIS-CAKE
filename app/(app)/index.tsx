@@ -479,6 +479,7 @@ export default function HomeScreen() {
   const [animalCardOpen, setAnimalCardOpen] = useState(false);
   const [childCardOpen, setChildCardOpen] = useState(false);
   const [agendaOpen, setAgendaOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
   const [modesFreeOpen, setModesFreeOpen] = useState(true);
   const [modesFullOpen, setModesFullOpen] = useState(false);
   const [morseCardOpen, setMorseCardOpen] = useState(false);
@@ -1039,9 +1040,12 @@ export default function HomeScreen() {
             </View>
 
             {/* Grille accès rapide */}
-            <Text style={styles.quickSectionLabel}>{t('home.quickSectionLabel')}</Text>
-            <Text style={styles.quickSectionSub}>{t('home.quickSectionSub')}</Text>
-            <View style={styles.quickGrid}>
+            <TouchableOpacity onPress={() => setQuickOpen((v) => !v)} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginRight: Spacing[4] }}>
+              <Text style={[styles.quickSectionLabel, { flex: 1 }]}>{t('home.quickSectionLabel')}</Text>
+              <Text style={{ color: Colors.primary, fontSize: 18, fontWeight: '700' }}>{quickOpen ? '▲' : '▼'}</Text>
+            </TouchableOpacity>
+            {quickOpen && <Text style={styles.quickSectionSub}>{t('home.quickSectionSub')}</Text>}
+            {quickOpen && <View style={styles.quickGrid}>
               <QuickAction emoji="💬✨" label={t('home.quickCreateMessage')}   onPress={() => router.push('/(app)/create' as never)} accent />
               <SortedQuickActions items={[
                 { emoji: '😎',  label: t('home.quickModeJeune'),      onPress: () => router.push('/(app)/mode-jeune' as never) },
@@ -1054,7 +1058,7 @@ export default function HomeScreen() {
                 { emoji: '🔔',  label: t('home.quickShareReminder'),  onPress: () => setReminderInfoVisible(true) },
                 { emoji: '🎉',  label: t('home.quickUnbirthday'),     onPress: () => router.push('/(app)/unbirthday' as never) },
               ]} />
-            </View>
+            </View>}
 
             {/* Info strip */}
             <View style={styles.infoStrip}>
