@@ -516,6 +516,7 @@ export default function PreviewScreen() {
       setSigOpen(false);
       setOpeningOpen(false);
       setClosingOpen(false);
+      setTextGroupOpen(false);
       setBgOpen(false);
       setPhotoOpen(false);
       setMultiOpen(false);
@@ -802,6 +803,7 @@ export default function PreviewScreen() {
   const [openingOpen,     setOpeningOpen]     = useState(false);
   const [openingFormula,  setOpeningFormula]  = useState<string | null>(null);
   const [closingOpen,     setClosingOpen]     = useState(false);
+  const [textGroupOpen,   setTextGroupOpen]   = useState(false); // regroupe début / fin / signature
   const [closingFormula,  setClosingFormula]  = useState<string | null>(null);
   const [bgOpen,          setBgOpen]          = useState(false);
   const [photoOpen,   setPhotoOpen]   = useState(false);
@@ -818,7 +820,7 @@ export default function PreviewScreen() {
     if (sigOpen) {
       setTimeout(() => {
         scrollRef.current?.scrollTo({ y: sigSectionY.current, animated: true });
-      }, 100);
+      }, 250);
     }
   }, [sigOpen]);
 
@@ -1425,7 +1427,7 @@ export default function PreviewScreen() {
     Keyboard.dismiss();
     setIsEditing(false);
     if (section === 'bg') setBgOpen(true);
-    else if (section === 'sig') setSigOpen(true);
+    else if (section === 'sig') { setTextGroupOpen(true); setSigOpen(true); }
   };
 
   const handleRegenerate = () => {
@@ -2509,6 +2511,21 @@ export default function PreviewScreen() {
           </View>
         )}
 
+        {/* ── Retoucher mon message (regroupe début, fin et signature) ── */}
+        {!isNoEdit && (
+          <View style={[styles.sigSection, { borderWidth: 2, borderColor: C.primary }]}>
+            <TouchableOpacity style={styles.sigSectionHeader} onPress={() => setTextGroupOpen((o) => !o)} activeOpacity={0.7}>
+              <View style={styles.accordionLeft}>
+                <Text style={styles.sigSectionTitle}>{t('createPreview.textGroupTitle')}</Text>
+                <Text style={styles.accordionSub}>{t('createPreview.textGroupSub')}</Text>
+              </View>
+              <Text style={[styles.accordionArrow, { color: C.primary }]}>{textGroupOpen ? '▾' : '▸'}</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
+        {textGroupOpen && (
+          <>
         {/* ── Mots d'ouverture ──────────────────────────── */}
         {!isNoEdit && (
           <View style={[styles.sigSection, { borderColor: '#7C3AED' }]}>
@@ -2740,6 +2757,9 @@ export default function PreviewScreen() {
               </>
             )}
           </View>
+        )}
+
+          </>
         )}
 
         {/* ── PS d'excuse de retard ───────────────────── */}

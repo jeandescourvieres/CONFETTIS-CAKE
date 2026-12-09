@@ -3743,6 +3743,8 @@ const en = {
     photoSub: 'Your photo, or any photo, appears in the message — a personal touch that makes a difference',
     photoAdded: '📸 Photo added',
     photoValidate: "✅ Confirm this photo",
+    textGroupTitle: "✏️ Fine-tune my message",
+    textGroupSub: "Opening words, closing words and signature — click to customise.",
     photoModeUnder: '📝 Text below',
     photoModeOverlay: '🖼 Text over photo',
     photoRemove: '🗑 Remove photo',

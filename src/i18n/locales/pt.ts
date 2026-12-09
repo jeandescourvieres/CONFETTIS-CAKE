@@ -3743,6 +3743,8 @@ const pt = {
     photoSub: 'A sua foto, ou uma foto escolhida, aparece na mensagem — um toque pessoal que faz a diferença',
     photoAdded: '📸 Foto adicionada',
     photoValidate: "✅ Confirmar esta foto",
+    textGroupTitle: "✏️ Retocar a minha mensagem",
+    textGroupSub: "Primeiras palavras, últimas palavras e assinatura — clica para personalizar.",
     photoModeUnder: '📝 Texto abaixo',
     photoModeOverlay: '🖼 Texto sobre a foto',
     photoRemove: '🗑 Remover foto',

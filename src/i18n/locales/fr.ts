@@ -3680,6 +3680,8 @@ Télécharge l'app et entre ce code à l'inscription !
     photoSub: 'Ta photo, ou une photo de ton choix, apparaît en signature — une touche personnelle qui fait la différence',
     photoAdded: '📸 Photo ajoutée',
     photoValidate: "✅ Valider cette photo",
+    textGroupTitle: "✏️ Retoucher mon message",
+    textGroupSub: "Premiers mots, derniers mots et signature — clique pour personnaliser.",
     photoModeUnder: '📝 Texte en dessous',
     photoModeOverlay: '🖼 Texte sur la photo',
     photoRemove: '🗑 Supprimer la photo',

@@ -3743,6 +3743,8 @@ const de = {
     photoSub: 'Dein Foto oder ein beliebiges Foto erscheint in der Nachricht — eine persönliche Note',
     photoAdded: '📸 Foto hinzugefügt',
     photoValidate: "✅ Dieses Foto bestätigen",
+    textGroupTitle: "✏️ Meine Nachricht anpassen",
+    textGroupSub: "Anfangsworte, Schlussworte und Signatur — klicke, um sie anzupassen.",
     photoModeUnder: '📝 Text darunter',
     photoModeOverlay: '🖼 Text über Foto',
     photoRemove: '🗑 Foto entfernen',
