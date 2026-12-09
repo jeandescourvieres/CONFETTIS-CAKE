@@ -684,7 +684,7 @@ const pt = {
     seeFullMessage: 'Ver mensagem completa',
     loading: 'A carregar...',
     useThisTemplate: '✉️ Usar este modelo',
-    templateOccasionTitle: 'Para que ocasião?',
+    templateOccasionTitle: 'Escolher um modelo',
     thousandsOfTemplates: 'Milhares de modelos prontos a enviar',
     writtenWithCare: 'Escritos com cuidado, para cada ocasião',
     templateIntroBody: 'Um casamento, um nascimento, uma promoção, um dia do nome… cada momento conta. Criámos uma biblioteca para cada um, porque a mensagem certa no momento certo faz toda a diferença. 💛',
