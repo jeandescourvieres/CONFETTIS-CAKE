@@ -669,7 +669,7 @@ export default function CalendarScreen() {
         {eventsThisMonth.length > 0 && (
           <>
             <Text style={styles.listTitle}>
-              {eventType === 'birthday' ? t('calendar.birthdayListTitle') : t('calendar.nameDayListTitle')}
+              {isAll ? t('calendar.allListTitle') : eventType === 'birthday' ? t('calendar.birthdayListTitle') : t('calendar.nameDayListTitle')}
             </Text>
             <View style={styles.eventsList}>
               {eventsThisMonth

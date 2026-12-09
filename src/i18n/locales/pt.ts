@@ -3925,6 +3925,7 @@ const pt = {
     noBirthdaysThisMonth: 'Sem aniversários este mês',
     noNameDaysThisMonth: 'Sem dias do nome este mês',
     birthdayListTitle: 'Aniversários deste mês:',
+    allListTitle: "Aniversários e dias do nome deste mês",
     nameDayListTitle: 'Dias do nome deste mês:',
     nextMonthsAll: 'Próximos aniversários & dias do nome:',
     nextMonthsBirthday: 'Próximos aniversários:',
