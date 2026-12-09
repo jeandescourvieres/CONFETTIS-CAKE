@@ -360,6 +360,8 @@ export default function AICardCreateScreen() {
           id: picked.id,
           contactName: firstName,
           contactId: selectedContact.id,
+          // « Rien du tout » (anniversaire) : ni prénom ni âge sur la carte
+          ...(selectedOccasion === 'birthday' && birthdayDisplay === 'none' ? { noName: '1' } : {}),
         },
       } as never);
     } catch {

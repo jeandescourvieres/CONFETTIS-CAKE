@@ -34,13 +34,15 @@ export default function CardPreviewScreen() {
   const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
-  const { id, contactName: paramName, contactId, senderName: paramSender, morse: paramMorse } = useLocalSearchParams<{
+  const { id, contactName: paramName, contactId, senderName: paramSender, morse: paramMorse, noName: paramNoName } = useLocalSearchParams<{
     id: string;
     contactName?: string;
     contactId?: string;
     senderName?: string;
     morse?: string;
+    noName?: string;
   }>();
+  const noName = paramNoName === '1'; // carte sans prénom ni âge
   const [senderName, setSenderName] = useState(paramSender ?? '');
   const [cardMusic, setCardMusic] = useState<string>('aucune');
   const [cardAnim, setCardAnim]   = useState<string>('confetti');
@@ -77,7 +79,7 @@ export default function CardPreviewScreen() {
 
   const { data: template, isLoading, isError } = useCardTemplate(id);
   const { data: contactData } = useContact(contactId ?? '');
-  const [recipientName, setRecipientName] = useState(() => extractFirstName(paramName ?? ''));
+  const [recipientName, setRecipientName] = useState(() => (noName ? '' : extractFirstName(paramName ?? '')));
   const [nameEditing, setNameEditing] = useState(false);
   const [recipientAge, setRecipientAge] = useState<number | undefined>(() => {
     if (!contactId) return undefined;
@@ -88,20 +90,20 @@ export default function CardPreviewScreen() {
 
   // Resynchronise destinataire/expéditeur si on revient sur cet écran (même template) pour un autre contact
   React.useEffect(() => {
-    setRecipientName(extractFirstName(paramName ?? ''));
+    setRecipientName(noName ? '' : extractFirstName(paramName ?? ''));
     setSenderName(paramSender ?? '');
-  }, [contactId, paramName, paramSender]);
+  }, [contactId, paramName, paramSender, noName]);
 
   // Pré-remplit le prénom depuis le contact si le param URL était vide
   React.useEffect(() => {
-    if (!recipientName && contactData?.name) {
+    if (!noName && !recipientName && contactData?.name) {
       setRecipientName(extractFirstName(contactData.name));
     }
   }, [contactData]);
 
   // Calcule l'âge depuis la date de naissance du contact
   React.useEffect(() => {
-    if (!contactData?.birthday) return;
+    if (noName || !contactData?.birthday) return;
     const birth = new Date(contactData.birthday);
     const today = new Date();
     let age = today.getFullYear() - birth.getFullYear();
