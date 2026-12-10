@@ -502,6 +502,8 @@ export default function HomeScreen() {
   }, [homeMode, profile?.plan]);
 
   const [briefsOpen, setBriefsOpen] = useState(false);
+  const [startSlide, setStartSlide] = useState(0);
+  const [startCarouselW, setStartCarouselW] = useState(0);
   const [horoscopeHelpVisible, setHoroscopeHelpVisible] = useState(false);
   const [animalInfoVisible, setAnimalInfoVisible] = useState(false);
   const [morseInfoVisible, setMorseInfoVisible] = useState(false);
@@ -973,27 +975,43 @@ export default function HomeScreen() {
             {/* Pavé démarrage — 3 étapes */}
             <View ref={startCardRef} collapsable={false} style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFFFFF', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 3, borderColor: Colors.primary, gap: 4 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.primary, textAlign: 'center', marginBottom: 6 }}>{t('home.startCardTitle')}</Text>
-              {([
-                { n: 1, color: '#7C3AED', title: t('home.step1Title'), intro: t('home.step1Intro'), onPress: () => { pendingStartScroll.current = true; router.push('/(app)/profile-intro' as never); } },
-                { n: 2, color: '#0891B2', title: t('home.step2Title'), intro: t('home.step2Intro'), onPress: () => { pendingStartScroll.current = true; router.push('/(app)/contacts' as never); } },
-                { n: 3, color: '#CC3377', title: t('home.step3Title'), intro: t('home.step3Intro'), onPress: () => { pendingStartScroll.current = true; router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never); } },
-              ]).map((st, i) => (
-                <TouchableOpacity
-                  key={st.n}
-                  onPress={st.onPress}
-                  activeOpacity={0.8}
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: '#E5E7EB' }}
-                >
-                  <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: st.color, alignItems: 'center', justifyContent: 'center' }}>
-                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff' }}>{st.n}</Text>
+              {(
+                <View onLayout={(e) => setStartCarouselW(e.nativeEvent.layout.width)}>
+                  {startCarouselW > 0 && (
+                    <ScrollView
+                      horizontal
+                      pagingEnabled
+                      showsHorizontalScrollIndicator={false}
+                      onMomentumScrollEnd={(e) => setStartSlide(Math.round(e.nativeEvent.contentOffset.x / startCarouselW))}
+                    >
+                      {([
+                        { n: 1, color: '#7C3AED', emoji: '👤', title: t('home.step1Title'), intro: t('home.step1Intro'), onPress: () => { pendingStartScroll.current = true; router.push('/(app)/profile-intro' as never); } },
+                        { n: 2, color: '#0891B2', emoji: '👥', title: t('home.step2Title'), intro: t('home.step2Intro'), onPress: () => { pendingStartScroll.current = true; router.push('/(app)/contacts' as never); } },
+                        { n: 3, color: '#CC3377', emoji: '💌', title: t('home.step3Title'), intro: t('home.step3Intro'), onPress: () => { pendingStartScroll.current = true; router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never); } },
+                      ]).map((st) => (
+                        <TouchableOpacity
+                          key={st.n}
+                          onPress={st.onPress}
+                          activeOpacity={0.85}
+                          style={{ width: startCarouselW, alignItems: 'center', gap: 8, paddingVertical: 8 }}
+                        >
+                          <View style={{ width: '92%', height: 120, borderRadius: Radii.xl, backgroundColor: st.color, alignItems: 'center', justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 48 }}>{st.emoji}</Text>
+                            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff' }}>{st.n}</Text>
+                          </View>
+                          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: st.color, textAlign: 'center' }}>{st.title}</Text>
+                          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 19, textAlign: 'center', paddingHorizontal: 8 }}>{st.intro}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
+                  )}
+                  <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8, marginTop: 6 }}>
+                    {[0, 1, 2].map((d) => (
+                      <View key={d} style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: d === startSlide ? Colors.primary : '#D1D5DB' }} />
+                    ))}
                   </View>
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: st.color }}>{st.title}</Text>
-                    <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 19 }}>{st.intro}</Text>
-                  </View>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 26, color: st.color }}>›</Text>
-                </TouchableOpacity>
-              ))}
+                </View>
+              )}
             </View>
 
             {/* Pavé : tu es prévenu avant chaque anniversaire et fête */}
