@@ -60,6 +60,7 @@ export interface Contact {
   child_parent_name?: string | null;      // ex: "Sophie" — parent du contact enfant
   child_parent_contact_id?: string | null; // id du contact parent
   child_gender?: 'male' | 'female' | null; // genre de l'enfant
+  child_is_mine?: boolean | null;          // enfant lié au profil de l'utilisateur (« C'est mon enfant »)
   partner_contact_id?: string | null;     // id du contact partenaire/conjoint
   spouse_name?: string | null;            // prénom du (futur) conjoint — messages de mariage / fiançailles
   preferred_language: AppLanguage | null; // langue du message IA pour ce contact

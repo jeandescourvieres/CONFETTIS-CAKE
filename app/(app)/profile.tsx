@@ -27,6 +27,7 @@ import { useMyPots } from '../../src/hooks/usePot';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { SUPPORTED_LANGUAGES, type AppLanguage } from '../../src/i18n';
 import { useColors } from '../../src/hooks/useColors';
+import { extractFirstName } from '../../src/utils/nameHelpers';
 import { AppThemePicker } from '../../src/components/ui/AppThemePicker';
 import { schedulePetBirthdayReminders } from '../../src/services/notifications.service';
 import Constants from 'expo-constants';
@@ -365,6 +366,39 @@ export default function ProfileScreen() {
                       >
                         <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: Colors.white }}>{t('profile.writeBtn')}</Text>
                       </TouchableOpacity>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </>
+          );
+        })()}
+
+        {/* ── Mes enfants (liés au profil) ─────────── */}
+        {(() => {
+          const myChildren = contacts.filter((c) => c.relation === 'child_of' && (c as any).child_is_mine);
+          if (myChildren.length === 0) return null;
+          return (
+            <>
+              <Text style={styles.sectionTitle}>{t('profile.myChildrenSection')}</Text>
+              <View style={{ marginHorizontal: Spacing[4], gap: 8 }}>
+                {myChildren.map((child) => {
+                  const g = (child as any).child_gender;
+                  return (
+                    <TouchableOpacity
+                      key={child.id}
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.primaryContainer + '40', borderRadius: Radii.lg, padding: Spacing[3] }}
+                      onPress={() => router.push({ pathname: '/(app)/contact/[id]', params: { id: child.id } } as never)}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={{ fontSize: 26 }}>{g === 'female' ? '👧' : g === 'male' ? '👦' : '👶'}</Text>
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.onSurface }}>{extractFirstName(child.name)}</Text>
+                        {!!(child as any).child_parent_name && (
+                          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurfaceVariant }}>{(child as any).child_parent_name}</Text>
+                        )}
+                      </View>
+                      <Text style={{ fontSize: 18, color: C.primary }}>›</Text>
                     </TouchableOpacity>
                   );
                 })}

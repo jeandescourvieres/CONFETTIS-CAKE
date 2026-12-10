@@ -842,6 +842,8 @@ const fr = {
       sectionChildren: 'Enfants 👶',
       childrenDesc: "🎂 Fête son anniversaire ou sa fête — 💌 laisse-le/la écrire seul·e à {{name}} — 🎴 ajoute une carte animée. Tout en quelques secondes.",
       addChildBtn: '👶 Ajouter un enfant',
+      childIsMineOn: "✓ C'est mon enfant",
+      childIsMineOff: "Pas lié à mon profil — toucher pour « C'est mon enfant »",
       childBornOnFemale: 'Née le',
       childBornOnMale: 'Né le',
       childFromTitle: 'De {{child}} → {{parent}}',
@@ -1047,6 +1049,8 @@ const fr = {
     boy: '👦 Garçon',
     childParentLabel: 'Parent (contact existant)',
     selectParentPlaceholder: 'Sélectionner un parent 👆',
+    childIsMine: "C'est mon enfant",
+    childIsMineHint: "Seul le parent d'un enfant peut écrire un message en son nom.",
     petTypeLabel: "🐾 Type d'animal",
     petTypeDog: 'Chien',
     petTypeCat: 'Chat',
@@ -1395,6 +1399,7 @@ Télécharge l'app et entre ce code à l'inscription !
     back: '‹ Retour',
     selfieText: "C'est moi ! 🙋‍♂️✨😎",
     familySection: '👨‍👩‍👧 Ma famille',
+    myChildrenSection: 'Mes enfants',
     partnerLabel: 'Partenaire',
     familyLabel: 'Famille',
     writeBtn: '✉ Écrire',
@@ -4282,6 +4287,13 @@ Télécharge l'app et entre ce code à l'inscription !
       whatsapp: '💬 WhatsApp',
       copy: '📋 Copié',
     },
+  },
+
+  childConsent: {
+    title: 'Message de la part de {{name}}',
+    body: "Seuls les parents de {{name}} peuvent écrire en son nom.\n\n{{name}} est-il ton enfant ? Il sera alors lié à ton profil (tu pourras le modifier dans sa fiche).",
+    cancel: 'Non',
+    confirm: "Oui, c'est mon enfant",
   },
 
   validation: {

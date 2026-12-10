@@ -627,7 +627,7 @@ export default function CreateScreen() {
   }, [contacts]);
   const childToOther  = childToOtherParam === '1';
   const goChildMessage = async (mode: 'to_parent' | 'to_other', ch: typeof contactChildren[number]) => {
-    if (!(await confirmIsParent(ch.id, extractFirstName(ch.name)))) return;
+    if (!(await confirmIsParent(ch as any, (id) => updateContact.mutateAsync({ id, updates: { child_is_mine: true } as any })))) return;
     const b = ch.birthday && !ch.birthday.startsWith('0000-') ? new Date(ch.birthday) : null;
     let age: number | null = null;
     if (b) {

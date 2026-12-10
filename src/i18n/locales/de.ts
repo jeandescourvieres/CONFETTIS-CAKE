@@ -920,6 +920,8 @@ const de = {
       sectionChildren: 'Kinder 👶',
       childrenDesc: '🎂 Geburtstag oder Namenstag feiern — 💌 alleine an {{name}} schreiben lassen — 🎴 animierte Karte hinzufügen. Alles in Sekunden.',
       addChildBtn: '👶 Kind hinzufügen',
+      childIsMineOn: '✓ Das ist mein Kind',
+      childIsMineOff: 'Nicht mit meinem Profil verknüpft – tippen für „Das ist mein Kind“',
       childBornOnFemale: 'Geboren am',
       childBornOnMale: 'Geboren am',
       childFromTitle: 'Von {{child}} → {{parent}}',
@@ -1125,6 +1127,8 @@ const de = {
     boy: '👦 Junge',
     childParentLabel: 'Elternteil (bestehender Kontakt)',
     selectParentPlaceholder: 'Elternteil auswählen 👆',
+    childIsMine: 'Das ist mein Kind',
+    childIsMineHint: 'Nur die Eltern eines Kindes dürfen in seinem Namen schreiben.',
     petTypeLabel: '🐾 Tierart',
     petTypeDog: 'Hund',
     petTypeCat: 'Katze',
@@ -1459,6 +1463,7 @@ const de = {
     back: '‹ Zurück',
     selfieText: "Das bin ich! 🙋‍♂️✨😎",
     familySection: '👨‍👩‍👧 Meine Familie',
+    myChildrenSection: 'Meine Kinder',
     partnerLabel: 'Partner/in',
     familyLabel: 'Familie',
     writeBtn: '✉ Schreiben',
@@ -4347,6 +4352,13 @@ const de = {
       whatsapp: '💬 WhatsApp',
       copy: '📋 Kopiert',
     },
+  },
+
+  childConsent: {
+    title: 'Nachricht von {{name}}',
+    body: "Nur die Eltern von {{name}} dürfen in seinem Namen schreiben.\n\nIst {{name}} dein Kind? Es wird dann mit deinem Profil verknüpft (du kannst das in der Kontaktkarte ändern).",
+    cancel: 'Nein',
+    confirm: 'Ja, das ist mein Kind',
   },
 
   validation: {

@@ -127,6 +127,7 @@ export default function NewContactScreen() {
   const [avatarUri, setAvatarUri] = useState<string | null>(null);
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
   const [childGender, setChildGender] = useState<'male' | 'female' | null>(null);
+  const [childIsMine, setChildIsMine] = useState(false);
   const [childParentContactId, setChildParentContactId] = useState<string | null>(null);
   const [childParentName, setChildParentName] = useState<string>('');
   const [showChildParentPicker, setShowChildParentPicker] = useState(false);
@@ -433,6 +434,7 @@ export default function NewContactScreen() {
           pet_owner_contact_id: null,
           breed: relation === 'pet' ? (petBreed.trim() || null) : null,
           child_gender: relation === 'child_of' ? (childGender ?? null) : undefined,
+          child_is_mine: relation === 'child_of' ? childIsMine : undefined,
           child_parent_name: relation === 'child_of' ? (childParentName || null) : undefined,
           child_parent_contact_id: relation === 'child_of' ? (childParentContactId ?? null) : undefined,
         } as any);
@@ -829,6 +831,18 @@ export default function NewContactScreen() {
                 </Text>
               </TouchableOpacity>
             </View>
+            {/* Lié à mon profil */}
+            <TouchableOpacity
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: childIsMine ? '#DCFCE7' : '#FFFFFF', borderRadius: 12, borderWidth: 1.5, borderColor: childIsMine ? '#16A34A' : Colors.outlineVariant, padding: 12 }}
+              onPress={() => setChildIsMine((v) => !v)}
+              activeOpacity={0.8}
+            >
+              <Text style={{ fontSize: 22 }}>{childIsMine ? '✅' : '👨‍👩‍👧'}</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: Colors.onSurface }}>{t('contactNew.childIsMine')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 17 }}>{t('contactNew.childIsMineHint')}</Text>
+              </View>
+            </TouchableOpacity>
           </View>
         )}
 

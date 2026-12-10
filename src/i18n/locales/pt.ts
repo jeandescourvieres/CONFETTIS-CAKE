@@ -920,6 +920,8 @@ const pt = {
       sectionChildren: 'Filhos 👶',
       childrenDesc: '🎂 Celebra o aniversário ou dia do nome — 💌 deixa-o/a escrever a {{name}} — 🎴 adiciona um cartão animado. Tudo em segundos.',
       addChildBtn: '👶 Adicionar um filho/a',
+      childIsMineOn: '✓ É o meu filho/a',
+      childIsMineOff: 'Não ligado ao meu perfil — toca para «É o meu filho/a»',
       childBornOnFemale: 'Nascida em',
       childBornOnMale: 'Nascido em',
       childFromTitle: 'De {{child}} → {{parent}}',
@@ -1125,6 +1127,8 @@ const pt = {
     boy: '👦 Menino',
     childParentLabel: 'Progenitor (contacto existente)',
     selectParentPlaceholder: 'Selecionar um progenitor 👆',
+    childIsMine: 'É o meu filho/a',
+    childIsMineHint: 'Só o pai ou a mãe de uma criança pode escrever uma mensagem em seu nome.',
     petTypeLabel: '🐾 Tipo de animal',
     petTypeDog: 'Cão',
     petTypeCat: 'Gato',
@@ -1459,6 +1463,7 @@ const pt = {
     back: '‹ Voltar',
     selfieText: "Sou eu! 🙋‍♂️✨😎",
     familySection: '👨‍👩‍👧 A minha família',
+    myChildrenSection: 'Os meus filhos',
     partnerLabel: 'Parceiro/a',
     familyLabel: 'Família',
     writeBtn: '✉ Escrever',
@@ -4347,6 +4352,13 @@ const pt = {
       whatsapp: '💬 WhatsApp',
       copy: '📋 Copiado',
     },
+  },
+
+  childConsent: {
+    title: 'Mensagem da parte de {{name}}',
+    body: "Só os pais de {{name}} podem escrever em seu nome.\n\n{{name}} é o teu filho/a? Ficará ligado ao teu perfil (podes alterar na ficha dele).",
+    cancel: 'Não',
+    confirm: 'Sim, é o meu filho/a',
   },
 
   validation: {

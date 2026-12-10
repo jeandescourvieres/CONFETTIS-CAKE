@@ -111,6 +111,7 @@ export default function ContactDetailScreen() {
   const [showChildBirthdayPicker, setShowChildBirthdayPicker] = useState(false);
   const [newChildNameDay, setNewChildNameDay] = useState('');
   const [newChildGender, setNewChildGender] = useState<'male' | 'female' | null>(null);
+  const [newChildIsMine, setNewChildIsMine] = useState(false);
   const [editingChildId, setEditingChildId] = useState<string | null>(null);
   const [isSavingChild, setIsSavingChild] = useState(false);
   const { mutateAsync: createContact } = useCreateContact();
@@ -378,6 +379,7 @@ export default function ContactDetailScreen() {
     setNewChildBirthdayDate(null);
     setNewChildNameDay('');
     setNewChildGender(null);
+    setNewChildIsMine(false);
     setAddChildModalVisible(true);
   };
 
@@ -386,6 +388,7 @@ export default function ContactDetailScreen() {
     setNewChildName(extractFirstName(child.name));
     setNewChildLastName(extractLastName(child.name));
     setNewChildGender((child as any).child_gender ?? null);
+    setNewChildIsMine(!!(child as any).child_is_mine);
     const bday = child.birthday ?? '';
     setNewChildBirthday(bday ? bday.replace(/^0000-/, '').split('-').reverse().join('/') : '');
     if (bday && !bday.startsWith('0000-')) {
@@ -418,7 +421,7 @@ export default function ContactDetailScreen() {
     const name_day = newChildNameDay.trim() ? parseNameDay(newChildNameDay) : null;
     try {
       if (editingChildId) {
-        await updateContact({ id: editingChildId, updates: { name: childFullName, child_gender: newChildGender, birthday, name_day } as any });
+        await updateContact({ id: editingChildId, updates: { name: childFullName, child_gender: newChildGender, child_is_mine: newChildIsMine, birthday, name_day } as any });
       } else {
         await createContact({
           name: childFullName,
@@ -426,6 +429,7 @@ export default function ContactDetailScreen() {
           child_parent_name: contact!.name,
           child_parent_contact_id: contact!.id,
           child_gender: newChildGender,
+          child_is_mine: newChildIsMine,
           birthday,
           name_day,
           phone: null,
@@ -1089,6 +1093,13 @@ export default function ContactDetailScreen() {
                       <Text style={styles.heroPetChipText}>👤 {(contact as any).child_parent_name}</Text>
                     </View>
                   )}
+                  <TouchableOpacity
+                    style={styles.heroPetChip}
+                    onPress={() => updateContact({ id: contact.id, updates: { child_is_mine: !(contact as any).child_is_mine } as any })}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.heroPetChipText}>{(contact as any).child_is_mine ? t('contacts.detail.childIsMineOn') : t('contacts.detail.childIsMineOff')}</Text>
+                  </TouchableOpacity>
                 </View>
               );
             })()}
@@ -1530,7 +1541,7 @@ export default function ContactDetailScreen() {
                           {/* → maman/papa (contact courant) */}
                           <TouchableOpacity
                             style={{ backgroundColor: '#FDF4FF', borderRadius: 10, borderWidth: 1.5, borderColor: '#9333EA40', padding: 10, flexDirection: 'row', alignItems: 'center', gap: 8 }}
-                            onPress={async () => { if (await confirmIsParent(child.id, extractFirstName(child.name))) router.push({ pathname: '/(app)/create', params: { contactId: contact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never); }}
+                            onPress={async () => { if (await confirmIsParent(child as any, (id) => updateContact({ id, updates: { child_is_mine: true } as any }))) router.push({ pathname: '/(app)/create', params: { contactId: contact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never); }}
                             activeOpacity={0.85}
                           >
                             <Text style={{ fontSize: 18 }}>💌</Text>
@@ -1548,7 +1559,7 @@ export default function ContactDetailScreen() {
                           {partnerContact && (
                             <TouchableOpacity
                               style={{ backgroundColor: '#FFF7ED', borderRadius: 10, borderWidth: 1.5, borderColor: '#D9770640', padding: 10, flexDirection: 'row', alignItems: 'center', gap: 8 }}
-                              onPress={async () => { if (await confirmIsParent(child.id, extractFirstName(child.name))) router.push({ pathname: '/(app)/create', params: { contactId: partnerContact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never); }}
+                              onPress={async () => { if (await confirmIsParent(child as any, (id) => updateContact({ id, updates: { child_is_mine: true } as any }))) router.push({ pathname: '/(app)/create', params: { contactId: partnerContact.id, childFromName: extractFirstName(child.name), ...ageParams } } as never); }}
                               activeOpacity={0.85}
                             >
                               <Text style={{ fontSize: 18 }}>💌</Text>
@@ -3413,6 +3424,18 @@ export default function ContactDetailScreen() {
                   </TouchableOpacity>
                 ))}
               </View>
+
+              <TouchableOpacity
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: newChildIsMine ? '#DCFCE7' : '#FFFFFF', borderRadius: 12, borderWidth: 1.5, borderColor: newChildIsMine ? '#16A34A' : '#D1D5DB', padding: 12, marginBottom: 16 }}
+                onPress={() => setNewChildIsMine((v) => !v)}
+                activeOpacity={0.8}
+              >
+                <Text style={{ fontSize: 22 }}>{newChildIsMine ? '✅' : '👨‍👩‍👧'}</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: '#1F1147' }}>{t('contactNew.childIsMine')}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#6B7280', lineHeight: 17 }}>{t('contactNew.childIsMineHint')}</Text>
+                </View>
+              </TouchableOpacity>
 
               <Text style={styles.addPetSectionLabel}>Nom</Text>
               <TextInput

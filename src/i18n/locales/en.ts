@@ -920,6 +920,8 @@ const en = {
       sectionChildren: 'Children 👶',
       childrenDesc: "🎂 Celebrate their birthday or name day — 💌 let them write alone to {{name}} — 🎴 add an animated card. All in seconds.",
       addChildBtn: '👶 Add a child',
+      childIsMineOn: '✓ This is my child',
+      childIsMineOff: 'Not linked to my profile — tap for “This is my child”',
       childBornOnFemale: 'Born on',
       childBornOnMale: 'Born on',
       childFromTitle: 'From {{child}} → {{parent}}',
@@ -1125,6 +1127,8 @@ const en = {
     boy: '👦 Boy',
     childParentLabel: 'Parent (existing contact)',
     selectParentPlaceholder: 'Select a parent 👆',
+    childIsMine: 'This is my child',
+    childIsMineHint: 'Only a child’s parent can write a message in their name.',
     petTypeLabel: '🐾 Pet type',
     petTypeDog: 'Dog',
     petTypeCat: 'Cat',
@@ -1459,6 +1463,7 @@ const en = {
     back: '‹ Back',
     selfieText: "That's me! 🙋‍♂️✨😎",
     familySection: '👨‍👩‍👧 My family',
+    myChildrenSection: 'My children',
     partnerLabel: 'Partner',
     familyLabel: 'Family',
     writeBtn: '✉ Write',
@@ -4347,6 +4352,13 @@ const en = {
       whatsapp: '💬 WhatsApp',
       copy: '📋 Copied',
     },
+  },
+
+  childConsent: {
+    title: 'Message from {{name}}',
+    body: "Only {{name}}’s parents can write in their name.\n\nIs {{name}} your child? They will then be linked to your profile (you can change this in their profile card).",
+    cancel: 'No',
+    confirm: 'Yes, this is my child',
   },
 
   validation: {
