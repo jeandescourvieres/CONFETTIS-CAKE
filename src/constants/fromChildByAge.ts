@@ -37,3 +37,23 @@ export function pickByAge(
   const list = band ? byAge[band] : [];
   return list.length > 0 ? list : fallback;
 }
+
+export const CHILD_WRITE_MIN_AGE = 3;
+export const CHILD_WRITE_MAX_AGE = 17;
+
+/** Âge d'après la date de naissance (null si inconnue ou sans année). */
+export function ageFromBirthday(birthday: string | null | undefined): number | null {
+  if (!birthday || birthday.startsWith('0000-')) return null;
+  const b = new Date(birthday);
+  if (isNaN(b.getTime())) return null;
+  const now = new Date();
+  let age = now.getFullYear() - b.getFullYear();
+  if (now < new Date(now.getFullYear(), b.getMonth(), b.getDate())) age--;
+  return age < 0 ? null : age;
+}
+
+/** Un enfant peut « écrire » de 3 à 17 ans ; sans date de naissance, on le propose. */
+export function childCanWrite(birthday: string | null | undefined): boolean {
+  const age = ageFromBirthday(birthday);
+  return age === null || (age >= CHILD_WRITE_MIN_AGE && age <= CHILD_WRITE_MAX_AGE);
+}

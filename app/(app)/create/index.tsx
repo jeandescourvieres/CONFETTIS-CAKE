@@ -45,7 +45,7 @@ import { FROM_CHILD_BIRTHDAY, FROM_CHILD_NAMEDAY } from '../../../src/constants/
 import { FROM_CHILD_OTHER_BIRTHDAY, FROM_CHILD_OTHER_NAMEDAY } from '../../../src/constants/fromChildOtherMessages';
 import { FROM_CHILD_PARENTDAY_BY_AGE, FROM_CHILD_PARENTDAY } from '../../../src/constants/fromChildParentDay';
 import { PARENTDAY_I18N, PARENTDAY_ROLE, PARENTDAY_FETE, type ParentDayLang } from '../../../src/constants/fromChildParentDayI18n';
-import { pickByAge, FROM_CHILD_BIRTHDAY_BY_AGE, FROM_CHILD_NAMEDAY_BY_AGE, FROM_CHILD_OTHER_BIRTHDAY_BY_AGE, FROM_CHILD_OTHER_NAMEDAY_BY_AGE } from '../../../src/constants/fromChildByAge';
+import { childCanWrite, pickByAge, FROM_CHILD_BIRTHDAY_BY_AGE, FROM_CHILD_NAMEDAY_BY_AGE, FROM_CHILD_OTHER_BIRTHDAY_BY_AGE, FROM_CHILD_OTHER_NAMEDAY_BY_AGE } from '../../../src/constants/fromChildByAge';
 import { useCardTemplates } from '../../../src/hooks/useCards';
 import { CardThumbnail } from '../../../src/components/cards/CardThumbnail';
 import { FETE_GROUPS, type FeteSubGroup } from '../../../src/constants/feteMessages';
@@ -613,13 +613,13 @@ export default function CreateScreen() {
   const contactChildren = useMemo(() => {
     if (!effectiveContactId) return [];
     // seuls les enfants liés à mon profil (« C'est mon enfant ») peuvent écrire
-    return contacts.filter((c) => c.relation === 'child_of' && (c as any).child_is_mine && (c as any).child_parent_contact_id === effectiveContactId);
+    return contacts.filter((c) => c.relation === 'child_of' && (c as any).child_is_mine && childCanWrite(c.birthday) && (c as any).child_parent_contact_id === effectiveContactId);
   }, [contacts, effectiveContactId]);
   // Parents (contacts) qui ont au moins un enfant enregistré — écran de départ de « Ton enfant écrit »
   const childParents = useMemo(() => {
     const byParent = new Map<string, typeof contacts>();
     contacts.forEach((c) => {
-      const pid = c.relation === 'child_of' && (c as any).child_is_mine ? ((c as any).child_parent_contact_id as string | null) : null;
+      const pid = c.relation === 'child_of' && (c as any).child_is_mine && childCanWrite(c.birthday) ? ((c as any).child_parent_contact_id as string | null) : null;
       if (!pid) return;
       byParent.set(pid, [...(byParent.get(pid) ?? []), c]);
     });
@@ -649,7 +649,7 @@ export default function CreateScreen() {
   };
   // Tous mes enfants (liés à mon profil), quel que soit le contact dont on ouvre la page d'écriture
   const myChildren = useMemo(
-    () => contacts.filter((c) => c.relation === 'child_of' && (c as any).child_is_mine),
+    () => contacts.filter((c) => c.relation === 'child_of' && (c as any).child_is_mine && childCanWrite(c.birthday)),
     [contacts],
   );
   // L'enfant choisi écrit au contact de cette page : à son parent (Maman/Papa) si c'est lui, sinon à une tierce personne
