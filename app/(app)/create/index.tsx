@@ -647,9 +647,40 @@ export default function CreateScreen() {
       setChildOtherSender({ name, age, parentName: parentContact?.name ?? contactName ?? '', gender: (ch as any).child_gender ?? '' });
     }
   };
-  const startChildMessage = (mode: 'to_parent' | 'to_other') => {
-    if (contactChildren.length === 1) goChildMessage(mode, contactChildren[0]);
-    else setChildPickerMode(mode);
+  // Tous mes enfants (liés à mon profil), quel que soit le contact dont on ouvre la page d'écriture
+  const myChildren = useMemo(
+    () => contacts.filter((c) => c.relation === 'child_of' && (c as any).child_is_mine),
+    [contacts],
+  );
+  // L'enfant choisi écrit au contact de cette page : à son parent (Maman/Papa) si c'est lui, sinon à une tierce personne
+  const goChildToHere = async (ch: typeof myChildren[number]) => {
+    if ((ch as any).child_parent_contact_id && (ch as any).child_parent_contact_id === effectiveContactId) {
+      return goChildMessage('to_parent', ch);
+    }
+    const b = ch.birthday && !ch.birthday.startsWith('0000-') ? new Date(ch.birthday) : null;
+    let age: number | null = null;
+    if (b) {
+      const now = new Date();
+      age = now.getFullYear() - b.getFullYear();
+      if (now < new Date(now.getFullYear(), b.getMonth(), b.getDate())) age--;
+      if (age < 0) age = null;
+    }
+    const parentContact = contacts.find((c) => c.id === (ch as any).child_parent_contact_id);
+    router.push({
+      pathname: '/(app)/create',
+      params: {
+        contactId: effectiveContactId ?? '',
+        childFromName: extractFirstName(ch.name),
+        childToOther: '1',
+        childParentName: parentContact?.name ?? (ch as any).child_parent_name ?? '',
+        childGender: (ch as any).child_gender ?? '',
+        ...(age !== null ? { childFromAge: String(age) } : {}),
+      },
+    } as never);
+  };
+  const startChildToHere = () => {
+    if (myChildren.length === 1) goChildToHere(myChildren[0]);
+    else setChildPickerMode('to_here');
   };
   const childName     = childNameParam ?? null;
   const childAge      = childAgeParam ? parseInt(childAgeParam) : null;
@@ -666,7 +697,7 @@ export default function CreateScreen() {
   const [showContactPicker, setShowContactPicker] = useState(false);
   const [petPickerDirection, setPetPickerDirection] = useState<'to' | 'from' | 'from_to_third' | null>(null);
   const [petPickerFreeThird, setPetPickerFreeThird] = useState(false);
-  const [childPickerMode, setChildPickerMode] = useState<'to_parent' | 'to_other' | null>(null);
+  const [childPickerMode, setChildPickerMode] = useState<'to_parent' | 'to_other' | 'to_here' | null>(null);
   const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null; parentName: string; gender: string } | null>(null);
   const [childOtherSearch, setChildOtherSearch] = useState('');
   const [ttsMode, setTtsMode] = useState(false);
@@ -3190,37 +3221,26 @@ export default function CreateScreen() {
 
         {/* ── Carte animal de Sophie ── */}
         {/* ── Carte enfants de Sophie ── */}
-        {effectiveContactId && relation !== 'pet' && relation !== 'child_of' && !childFromName && contactChildren.length > 0 && (
+        {effectiveContactId && relation !== 'pet' && relation !== 'child_of' && !childFromName && myChildren.length > 0 && (
           <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginTop: Spacing[3], marginBottom: Spacing[3], backgroundColor: '#7C2D12' }}>
             <View style={{ padding: 20, alignItems: 'center' as const, gap: 8 }}>
               <Text style={{ fontSize: 52 }}>🧒</Text>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', textAlign: 'center' as const, lineHeight: 24 }}>
-                {contactChildren.length === 1
-                  ? `Et si ${extractFirstName(contactChildren[0].name)}, ${(contactChildren[0] as any).child_gender === 'female' ? 'la fille' : (contactChildren[0] as any).child_gender === 'male' ? 'le fils' : "l'enfant"} de ${firstNameInput || 'ce contact'}, prenait le clavier ?`
-                  : `Et si un des enfants de ${firstNameInput || 'ce contact'} prenait le clavier ?`}
+                {t('create.childTileTitle')}
               </Text>
               <View style={{ width: 40, height: 2, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 22 }}>
-                {'Un petit mot tendre pour un anniversaire ou une fête — à ' + (firstNameInput || 'ce contact') + ' ou à quelqu\'un d\'autre. Uniquement des messages adaptés aux enfants 💛'}
+                {t('create.childTileBody')}
               </Text>
             </View>
-            <View style={{ paddingHorizontal: 16, paddingBottom: 16, gap: 8 }}>
+            <View style={{ paddingHorizontal: 16, paddingBottom: 16 }}>
               <TouchableOpacity
-                style={{ borderRadius: Radii.full, backgroundColor: '#FDBA74', paddingVertical: 12, alignItems: 'center' as const }}
+                style={{ borderRadius: Radii.full, backgroundColor: '#FDBA74', paddingVertical: 12, paddingHorizontal: 12, alignItems: 'center' as const }}
                 activeOpacity={0.85}
-                onPress={() => startChildMessage('to_parent')}
+                onPress={startChildToHere}
               >
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#7C2D12' }}>
-                  {contactChildren.length === 1 ? `${extractFirstName(contactChildren[0].name)} écrit à ${firstNameInput || 'ce contact'}` : `Un enfant écrit à ${firstNameInput || 'ce contact'}`}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={{ borderRadius: Radii.full, backgroundColor: 'rgba(255,255,255,0.15)', paddingVertical: 12, alignItems: 'center' as const, borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)' }}
-                activeOpacity={0.85}
-                onPress={() => startChildMessage('to_other')}
-              >
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' }}>
-                  {contactChildren.length === 1 ? `${extractFirstName(contactChildren[0].name)} écrit à quelqu'un d'autre` : "Un enfant écrit à quelqu'un d'autre"}
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#7C2D12', textAlign: 'center' as const }}>
+                  {t('create.childTileBtn', { name: firstNameInput || '…' })}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -3662,17 +3682,17 @@ export default function CreateScreen() {
         <TouchableOpacity style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' }} activeOpacity={1} onPress={() => setChildPickerMode(null)}>
           <TouchableOpacity activeOpacity={1} style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 36, gap: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.onSurface }}>Quel enfant écrit ?</Text>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.onSurface }}>{t('create.childPickTitle')}</Text>
               <TouchableOpacity onPress={() => setChildPickerMode(null)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                 <Text style={{ fontSize: 22, color: C.onSurfaceVariant }}>✕</Text>
               </TouchableOpacity>
             </View>
-            {contactChildren.map((ch) => (
+            {(childPickerMode === 'to_here' ? myChildren : contactChildren).map((ch) => (
               <TouchableOpacity
                 key={ch.id}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: C.primaryContainer, borderRadius: 16, padding: 16 }}
                 activeOpacity={0.8}
-                onPress={() => { const m = childPickerMode; setChildPickerMode(null); if (m) goChildMessage(m, ch); }}
+                onPress={() => { const m = childPickerMode; setChildPickerMode(null); if (m === 'to_here') goChildToHere(ch); else if (m) goChildMessage(m, ch); }}
               >
                 <Text style={{ fontSize: 28 }}>🧒</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.onSurface, flex: 1 }}>{extractFirstName(ch.name)}</Text>
