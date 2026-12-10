@@ -75,6 +75,9 @@ export interface OccasionExtras {
   // enfant écrit au parent (enfant → parent)
   childFromName?: string;
   childFromAge?: number;
+  // enfant qui écrit à quelqu'un d'autre que son parent : parent + genre, pour la signature « la fille de … »
+  childParentName?: string;
+  childGender?: string;
 }
 
 export interface CreateState {

@@ -405,6 +405,14 @@ function FloatingParticle({ emoji, delay, x }: { emoji: string; delay: number; x
   );
 }
 
+/** « DESCOURVIERES Jean » ou « Jean DESCOURVIERES » → « Jean Descourvieres » */
+function displayFullName(raw: string): string {
+  const parts = raw.trim().split(/\s+/).filter(Boolean);
+  const isUpper = (w: string) => w.length > 1 && w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w);
+  const cap = (w: string) => w.toLowerCase().replace(/(^|[-'])([a-zà-ÿ])/g, (_m, a: string, b: string) => a + b.toUpperCase());
+  return [...parts.filter((w) => !isUpper(w)), ...parts.filter(isUpper).map(cap)].join(' ');
+}
+
 export default function PreviewScreen() {
   const bottomInsets = useSafeAreaInsets();
   const router = useRouter();
@@ -440,6 +448,7 @@ export default function PreviewScreen() {
     setFontStyle,
     setFontSize,
     setIsItalic,
+    extras,
   } = useCreateStore();
 
   const assist = useWritingAssistant();
@@ -1208,7 +1217,22 @@ export default function PreviewScreen() {
 
   const senderFirstName = (petDirection === 'from' || petDirection === 'from_to_third') && petName
     ? petName
+    : extras.childFromName
+    ? extras.childFromName
     : computedSig;
+
+  // 2e ligne de la signature : « le chat de Jean Descourvieres » / « la fille de Sophie Martin »
+  // (seulement quand le message part vers quelqu'un d'autre que le maître ou le parent)
+  const signatureSub = (() => {
+    if (petDirection === 'from_to_third' && petName && petOwnerName) {
+      return `${petSpeciesPhrase(petType, petBreed, petGender)} de ${displayFullName(petOwnerName)}`;
+    }
+    if (extras.childFromName && extras.childParentName) {
+      const key = extras.childGender === 'female' ? 'sigChildDaughter' : extras.childGender === 'male' ? 'sigChildSon' : 'sigChildOf';
+      return t(`createPreview.${key}`, { parent: displayFullName(extras.childParentName) });
+    }
+    return null;
+  })();
 
   const reactionLink = savedMessageId
     ? `\n\n💬 Réagis à ce message : https://confetticake.fr/reaction.html?id=${savedMessageId}`
@@ -1337,7 +1361,7 @@ export default function PreviewScreen() {
       : null;
     const openingLine = resolvedOpening ? `${resolvedOpening}\n` : '';
     const formuleLine = closingFormula ? `\n${closingFormula}` : '';
-    const closing = senderFirstName ? `\n${senderFirstName}` : '';
+    const closing = senderFirstName ? `\n${senderFirstName}${signatureSub ? `\n${signatureSub}` : ''}` : '';
     const bodyText = `${openingLine}${contentToSend}${formuleLine}${closing}${effectiveReactionLink}`;
     const fullText = `${emoji} ${title}\n\n${bodyText}`;
     const baseText = channelId === 'email' ? bodyText : fullText;
@@ -1512,6 +1536,9 @@ export default function PreviewScreen() {
             )}
             {senderFirstName && (
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#555', textAlign: 'right', marginTop: 2, paddingRight: 8 }}>{senderFirstName}</Text>
+            )}
+            {senderFirstName && !!signatureSub && (
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#555', textAlign: 'right', paddingRight: 8 }}>{signatureSub}</Text>
             )}
           </View>
           <View style={{ alignItems: 'center', marginTop: 10, gap: 2 }}>
@@ -1888,6 +1915,11 @@ export default function PreviewScreen() {
                   {senderFirstName && (
                     <Text style={{ fontFamily: getFontFamily(fontStyle), fontSize: 14, color: Colors.onSurfaceVariant, fontStyle: 'italic', textAlign: 'right' }}>
                       {senderFirstName}
+                    </Text>
+                  )}
+                  {senderFirstName && !!signatureSub && (
+                    <Text style={{ fontFamily: getFontFamily(fontStyle), fontSize: 13, color: Colors.onSurfaceVariant, fontStyle: 'italic', textAlign: 'right' }}>
+                      {signatureSub}
                     </Text>
                   )}
                 </View>
@@ -2318,6 +2350,9 @@ export default function PreviewScreen() {
                     )}
                     {senderFirstName && (
                       <Text style={[styles.messageSender, { fontFamily: mFont, fontSize: fSizeObj.size, lineHeight: fSizeObj.lineHeight, textAlign: 'right', fontStyle: isItalic ? 'italic' : 'normal' }]}>{senderFirstName}</Text>
+                    )}
+                    {senderFirstName && !!signatureSub && (
+                      <Text style={[styles.messageSender, { fontFamily: mFont, fontSize: fSizeObj.size - 2, lineHeight: fSizeObj.lineHeight, textAlign: 'right', fontStyle: isItalic ? 'italic' : 'normal' }]}>{signatureSub}</Text>
                     )}
                     {showLatePS && (
                       <>

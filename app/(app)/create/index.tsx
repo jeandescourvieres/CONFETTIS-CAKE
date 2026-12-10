@@ -596,7 +596,7 @@ export default function CreateScreen() {
     generationError, generatedContent, reset, bumpSessionKey,
   } = useCreateStore();
 
-  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, vocal, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates, childMode } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; vocal?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string; childMode?: string }>();
+  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, vocal, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates, childMode, childParentName: childParentNameParam, childGender: childGenderParam } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; vocal?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string; childMode?: string; childParentName?: string; childGender?: string }>();
 
   const effectiveContactId = contactId ?? contactIdParam ?? null;
   const contactPets = useMemo(() => {
@@ -641,7 +641,8 @@ export default function CreateScreen() {
       router.push({ pathname: '/(app)/create', params: { contactId: effectiveContactId ?? '', childFromName: name, ...(age !== null ? { childFromAge: String(age) } : {}) } } as never);
     } else {
       setChildOtherSearch('');
-      setChildOtherSender({ name, age });
+      const parentContact = contacts.find((c) => c.id === effectiveContactId);
+      setChildOtherSender({ name, age, parentName: parentContact?.name ?? contactName ?? '', gender: (ch as any).child_gender ?? '' });
     }
   };
   const startChildMessage = (mode: 'to_parent' | 'to_other') => {
@@ -664,7 +665,7 @@ export default function CreateScreen() {
   const [petPickerDirection, setPetPickerDirection] = useState<'to' | 'from' | 'from_to_third' | 'from_other' | null>(null);
   const [petPickerFreeThird, setPetPickerFreeThird] = useState(false);
   const [childPickerMode, setChildPickerMode] = useState<'to_parent' | 'to_other' | null>(null);
-  const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null } | null>(null);
+  const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null; parentName: string; gender: string } | null>(null);
   const [childOtherSearch, setChildOtherSearch] = useState('');
   const [ttsMode, setTtsMode] = useState(false);
   const ttsModeRef = useRef(false);
@@ -770,12 +771,16 @@ export default function CreateScreen() {
     if (childNameParam) {
       setExtras({ childName: childNameParam, childAge: childAgeParam ? parseInt(childAgeParam) : undefined });
     }
-    if (childFromNameParam) {
-      setExtras({ childFromName: childFromNameParam, childFromAge: childFromAgeParam ? parseInt(childFromAgeParam) : undefined });
-    }
+    // Toujours réécrit (undefined si on n'est pas dans le mode « enfant ») : évite qu'un ancien enfant reste dans la signature
+    setExtras({
+      childFromName: childFromNameParam || undefined,
+      childFromAge: childFromNameParam && childFromAgeParam ? parseInt(childFromAgeParam) : undefined,
+      childParentName: childFromNameParam && childParentNameParam ? childParentNameParam : undefined,
+      childGender: childFromNameParam && childGenderParam ? childGenderParam : undefined,
+    });
 
     setStep(toTemplates ? 'template-occasion' : 'form');
-  }, [contactIdParam, contactFromParam, prefillMessage, occasionParam, childNameParam, childAgeParam, childFromNameParam, childFromAgeParam, toTemplates]);
+  }, [contactIdParam, contactFromParam, prefillMessage, occasionParam, childNameParam, childAgeParam, childFromNameParam, childFromAgeParam, childParentNameParam, childGenderParam, toTemplates]);
 
   // Charger les modèles filtrés par occasion + ton + longueur (+ style pour anniversaire)
   useEffect(() => {
@@ -3306,7 +3311,7 @@ export default function CreateScreen() {
                 <TouchableOpacity
                   key={o.value}
                   style={{ flexGrow: 1, flexBasis: '45%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 10, borderRadius: 10, borderWidth: 1.5, borderColor: occasion === o.value ? '#7C3AED' : '#9333EA30', backgroundColor: occasion === o.value ? '#7C3AED' : '#F5F3FF' }}
-                  onPress={() => setOccasion(o.value)}
+                  onPress={() => { setOccasion(o.value); setExtras({ childFromName: childFromName ?? undefined, childFromAge: childFromAge ?? undefined, childParentName: childParentNameParam || undefined, childGender: childGenderParam || undefined }); }}
                   activeOpacity={0.8}
                 >
                   <Text style={{ fontSize: 16 }}>{o.emoji}</Text>
@@ -3766,7 +3771,7 @@ export default function CreateScreen() {
                       const sender = childOtherSender;
                       setChildOtherSender(null);
                       setChildOtherSearch('');
-                      if (sender) router.push({ pathname: '/(app)/create', params: { contactId: c.id, childFromName: sender.name, childToOther: '1', ...(sender.age !== null ? { childFromAge: String(sender.age) } : {}) } } as never);
+                      if (sender) router.push({ pathname: '/(app)/create', params: { contactId: c.id, childFromName: sender.name, childToOther: '1', childParentName: sender.parentName, childGender: sender.gender, ...(sender.age !== null ? { childFromAge: String(sender.age) } : {}) } } as never);
                     }}
                   >
                     <Text style={{ fontSize: 20 }}>👤</Text>
