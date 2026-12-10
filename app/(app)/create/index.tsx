@@ -661,7 +661,7 @@ export default function CreateScreen() {
   const [manualCivilite, setManualCivilite] = useState<'M.' | 'Mme' | null>(null);
   const [ageInput, setAgeInput] = useState('');
   const [showContactPicker, setShowContactPicker] = useState(false);
-  const [petPickerDirection, setPetPickerDirection] = useState<'to' | 'from' | 'from_to_third' | null>(null);
+  const [petPickerDirection, setPetPickerDirection] = useState<'to' | 'from' | 'from_to_third' | 'from_other' | null>(null);
   const [petPickerFreeThird, setPetPickerFreeThird] = useState(false);
   const [childPickerMode, setChildPickerMode] = useState<'to_parent' | 'to_other' | null>(null);
   const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null } | null>(null);
@@ -3227,9 +3227,9 @@ export default function CreateScreen() {
                 onPress={() => {
                   if (contactPets.length === 1) {
                     const p = contactPets[0];
-                    router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '', thirdName: '', thirdId: '' } } as never);
+                    router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '', thirdName: '', thirdId: '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
                   } else {
-                    setPetPickerDirection('from');
+                    setPetPickerDirection('from_other');
                   }
                 }}
               >
@@ -3814,6 +3814,9 @@ export default function CreateScreen() {
                     if (dir === 'from_to_third') {
                       const extraParams = petPickerFreeThird ? { thirdName: '', thirdId: '' } : { thirdName: contactName, thirdId: contactId };
                       router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: useAuthStore.getState().profile?.full_name ?? '', ownerId: '', ...extraParams, personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
+                    } else if (dir === 'from_other') {
+                      // L'animal du contact écrit à un tiers (choisi ensuite dans l'écran suivant)
+                      router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '', thirdName: '', thirdId: '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
                     } else {
                       router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: dir ?? 'to', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '' } } as never);
                     }

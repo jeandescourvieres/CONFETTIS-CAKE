@@ -4345,6 +4345,7 @@ const es = {
 
   validation: {
     recipientName: "El nombre del destinatario",
+    thirdRecipient: 'El destinatario del mensaje (elige un contacto en la parte superior de la pantalla)',
     missingTitle: "Falta información",
     missingMsg: "Para continuar, rellena:\n",
     ok: "OK",

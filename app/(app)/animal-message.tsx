@@ -17,6 +17,8 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants
 import { useColors } from '../../src/hooks/useColors';
 import { extractFirstName } from '../../src/utils/nameHelpers';
 import { feminizePetSpeech } from '../../src/utils/petGrammar';
+import { alertMissing } from '../../src/utils/alertMissing';
+import { useTranslation } from 'react-i18next';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -50,6 +52,7 @@ const PET_HIDDEN_OCCASIONS = new Set(['bonjour', 'merci', 'encouragement', 'bonn
 
 export default function AnimalMessageScreen() {
   const C = useColors();
+  const { t } = useTranslation();
   const router = useRouter();
   const {
     petId, petName, petType, breed, petGender, direction,
@@ -266,6 +269,11 @@ export default function AnimalMessageScreen() {
 
   // ── Utiliser un message ───────────────────────────────────────────────────
   const useMessage = (content: string, occ?: string | null) => {
+    // L'animal écrit à un tiers : il faut avoir choisi qui (sinon le message partirait vers le mauvais contact)
+    if (isFromToThird && !(selectedThirdId || thirdId)) {
+      alertMissing([t('validation.thirdRecipient')]);
+      return;
+    }
     const imageUrl = withImage ? getImageUrl(occ ?? occasion) : null;
     const destId   = isFromToThird ? (selectedThirdId ?? thirdId ?? ownerId ?? petId) : petId;
     router.push({

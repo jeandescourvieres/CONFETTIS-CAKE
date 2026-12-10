@@ -4282,6 +4282,7 @@ Télécharge l'app et entre ce code à l'inscription !
 
   validation: {
     recipientName: "Le prénom du destinataire",
+    thirdRecipient: "Le destinataire du message (choisis un contact en haut de l'écran)",
     missingTitle: "Il manque des informations",
     missingMsg: "Pour continuer, merci de renseigner :\n",
     ok: "OK",
