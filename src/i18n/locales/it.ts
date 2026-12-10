@@ -691,6 +691,8 @@ const it = {
     childTileTitle: 'E se uno dei tuoi figli prendesse la penna?',
     childTileBody: 'Un dolce pensiero per un compleanno o una festa, scritto come se lo avesse fatto tuo figlio. Solo messaggi adatti ai bambini 💛',
     childTileBtn: 'Scegli il figlio che scrive a {{name}}',
+    childFromBannerTitle: "💌 Da parte di {{child}}",
+    childFromBannerBody: "{{child}} scrive a {{name}}. Scegli qui sotto come scrivere il messaggio.",
     childPickTitle: 'Quale figlio scrive?',
     fromChildDesc: 'Questi messaggi sono scritti in prima persona, come se li avesse scritti {{name}} — con la tenerezza, la goffaggine e l\'umorismo di un bambino che parla al suo genitore 💛\n\nScegli un modello, personalizzalo se vuoi, e aggiungi una cartolina animata per un\'attenzione indimenticabile 🎴',
     seeFullMessage: 'Vedi il messaggio completo',

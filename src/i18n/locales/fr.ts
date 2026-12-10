@@ -571,6 +571,8 @@ const fr = {
     childTileTitle: 'Et si un de tes enfants prenait la plume ?',
     childTileBody: 'Un petit mot tendre pour un anniversaire ou une fête, écrit comme si ton enfant l\'avait fait lui-même. Uniquement des messages adaptés aux enfants 💛',
     childTileBtn: 'Choisir l\'enfant qui écrit à {{name}}',
+    childFromBannerTitle: "💌 De la part de {{child}}",
+    childFromBannerBody: "{{child}} écrit à {{name}}. Choisis ci-dessous comment écrire le message.",
     childPickTitle: 'Quel enfant écrit ?',
     fromChildDesc: "Ces messages sont écrits à la première personne, comme si {{name}} les avait écrits — avec la tendresse, la maladresse et l'humour d'un enfant qui parle à son parent 💛\n\nChoisis un modèle, personnalise-le si tu veux, et ajoute une carte animée pour une attention inoubliable 🎴",
     seeFullMessage: 'Voir le message complet',

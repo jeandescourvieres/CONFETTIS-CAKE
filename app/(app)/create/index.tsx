@@ -3120,6 +3120,18 @@ export default function CreateScreen() {
           </View>
         )}
 
+        {/* ── Bannière : un enfant écrit à ce contact ── */}
+        {childFromName && (
+          <View style={{ backgroundColor: '#FDF4FF', borderRadius: 12, borderWidth: 1.5, borderColor: '#9333EA40', padding: 12, gap: 2, marginBottom: 4 }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#7C3AED' }}>
+              {t('create.childFromBannerTitle', { child: childFromName })}{childFromAge !== null ? ` (${childFromAge})` : ''}
+            </Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#6D28D9' }}>
+              {t('create.childFromBannerBody', { child: childFromName, name: firstNameInput || t('create.thisContact') })}
+            </Text>
+          </View>
+        )}
+
         {/* ── Sélection du mode ──────────────────────────────────────────── */}
         <SectionLabel text={firstNameInput ? `Comment veux-tu écrire à ${firstNameInput} ?` : 'Comment veux-tu envoyer ton message ?'} large />
 

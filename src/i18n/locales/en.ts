@@ -691,6 +691,8 @@ const en = {
     childTileTitle: 'What if one of your children picked up the pen?',
     childTileBody: 'A sweet little note for a birthday or a celebration, written as if your child had done it themselves. Only child-friendly messages 💛',
     childTileBtn: 'Choose the child who writes to {{name}}',
+    childFromBannerTitle: "💌 From {{child}}",
+    childFromBannerBody: "{{child}} is writing to {{name}}. Choose below how to write the message.",
     childPickTitle: 'Which child is writing?',
     fromChildDesc: "These messages are written in the first person, as if {{name}} had written them — with the tenderness, clumsiness and humour of a child talking to their parent 💛\n\nChoose a template, customise it if you want, and add an animated card for an unforgettable touch 🎴",
     seeFullMessage: 'See full message',

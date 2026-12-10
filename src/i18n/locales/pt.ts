@@ -691,6 +691,8 @@ const pt = {
     childTileTitle: 'E se um dos teus filhos pegasse na caneta?',
     childTileBody: 'Uma palavrinha carinhosa para um aniversário ou uma festa, escrita como se o teu filho a tivesse feito sozinho. Só mensagens adequadas a crianças 💛',
     childTileBtn: 'Escolher o filho que escreve a {{name}}',
+    childFromBannerTitle: "💌 Da parte de {{child}}",
+    childFromBannerBody: "{{child}} escreve a {{name}}. Escolhe abaixo como escrever a mensagem.",
     childPickTitle: 'Que filho escreve?',
     fromChildDesc: 'Estas mensagens são escritas na primeira pessoa, como se {{name}} as tivesse redigido — com a ternura, a torpeza e o humor de uma criança a falar ao seu pai/mãe 💛\n\nEscolhe um modelo, personaliza-o se quiseres, e adiciona um cartão animado para uma atenção inesquecível 🎴',
     seeFullMessage: 'Ver mensagem completa',

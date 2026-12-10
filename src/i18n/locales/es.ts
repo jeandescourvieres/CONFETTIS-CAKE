@@ -690,6 +690,8 @@ const es = {
     childTileTitle: '¿Y si uno de tus hijos tomara la pluma?',
     childTileBody: 'Unas palabras tiernas para un cumpleaños o una fiesta, escritas como si tu hijo las hubiera escrito él mismo. Solo mensajes adaptados a los niños 💛',
     childTileBtn: 'Elegir al hijo que escribe a {{name}}',
+    childFromBannerTitle: "💌 De parte de {{child}}",
+    childFromBannerBody: "{{child}} escribe a {{name}}. Elige abajo cómo escribir el mensaje.",
     childPickTitle: '¿Qué hijo escribe?',
     fromChildDesc: 'Estos mensajes están escritos en primera persona, como si {{name}} los hubiera escrito — con la ternura, la torpeza y el humor de un niño hablando a su padre/madre 💛\n\nElige un modelo, personalízalo si quieres, y añade una tarjeta animada para un detalle inolvidable 🎴',
     seeFullMessage: 'Ver el mensaje completo',

@@ -691,6 +691,8 @@ const de = {
     childTileTitle: 'Wie wäre es, wenn eines deiner Kinder zur Feder greift?',
     childTileBody: 'Ein liebes kleines Wort zum Geburtstag oder Fest, geschrieben, als hätte dein Kind es selbst verfasst. Nur kindgerechte Nachrichten 💛',
     childTileBtn: 'Kind auswählen, das an {{name}} schreibt',
+    childFromBannerTitle: "💌 Von {{child}}",
+    childFromBannerBody: "{{child}} schreibt an {{name}}. Wähle unten, wie du die Nachricht schreiben möchtest.",
     childPickTitle: 'Welches Kind schreibt?',
     fromChildDesc: 'Diese Nachrichten sind in der ersten Person geschrieben, als hätte {{name}} sie geschrieben — mit der Zärtlichkeit, Unbeholfenheit und dem Humor eines Kindes, das mit seinem Elternteil spricht 💛\n\nWähle eine Vorlage, passe sie an wenn du willst, und füge eine animierte Karte für eine unvergessliche Aufmerksamkeit hinzu 🎴',
     seeFullMessage: 'Vollständige Nachricht anzeigen',
