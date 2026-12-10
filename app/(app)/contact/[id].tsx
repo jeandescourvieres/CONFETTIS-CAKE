@@ -1609,9 +1609,11 @@ export default function ContactDetailScreen() {
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 18, marginBottom: 8 }}>
             {partnerContact ? (() => {
               const partnerFirst = partnerContact.name.split(' ').slice(1).join(' ') || partnerContact.name.split(' ')[0];
-              return `${contactFirstName} et ${partnerFirst} sont liés 💑\n\nMaintenant, quand c'est l'anniversaire ou la fête de ${contactFirstName}, leurs enfants peuvent lui envoyer un message comme si c'était eux qui l'avaient écrit — "Bon anni Maman !". Et pareil pour ${partnerFirst} — "Bon anni Papa !"\n\nChaque parent reçoit son message, chaque enfant signe à sa façon. Une attention qui touche au cœur, organisée par toi en quelques secondes ✨`;
+              return `${contactFirstName} et ${partnerFirst} sont liés 💑
+
+Tu retrouves le couple dans les deux fiches. Quand l'un de tes enfants (lié à ton profil) veut écrire à ${contactFirstName} ou à ${partnerFirst}, tu peux choisir l'un ou l'autre.`;
             })()
-              : `Lie le partenaire de ${contactFirstName} pour que leurs enfants puissent écrire à Maman ET à Papa pour leur anniversaire ou leur fête 💑`
+              : `Lie le conjoint ou la conjointe de ${contactFirstName} pour retrouver le couple dans les deux fiches. Tes enfants (liés à ton profil) pourront alors écrire à l'un comme à l'autre 💑`
             }
           </Text>
           {partnerContact ? (
