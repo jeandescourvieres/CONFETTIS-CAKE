@@ -4254,6 +4254,14 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   cardBackgrounds: {
+    photo: "Ma photo",
+    photoTitle: "📷 Ta photo en fond de carte",
+    photoIntro: "Choisis une photo de ton téléphone (vacances, souvenir…). La personne qui reçoit la carte la verra derrière ton message.",
+    consent: "Cette photo est la mienne, ou j'ai l'accord des personnes qui y figurent.",
+    consentFirst: "Coche d'abord la case de consentement.",
+    pickGallery: "🖼️ Choisir dans la galerie",
+    takePhoto: "📷 Prendre une photo",
+    uploading: "Envoi de la photo…",
     none: "Aucun fond",
     aurore: "Aurore boréale",
     lanternes: "Lanternes flottantes",

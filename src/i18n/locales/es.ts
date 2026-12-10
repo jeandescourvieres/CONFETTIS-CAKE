@@ -4317,6 +4317,14 @@ const es = {
   },
 
   cardBackgrounds: {
+    photo: "Mi foto",
+    photoTitle: "📷 Tu foto como fondo de la tarjeta",
+    photoIntro: "Elige una foto de tu móvil (vacaciones, recuerdo…). La persona que reciba la tarjeta la verá detrás de tu mensaje.",
+    consent: "Esta foto es mía, o tengo el permiso de las personas que aparecen en ella.",
+    consentFirst: "Marca primero la casilla de consentimiento.",
+    pickGallery: "🖼️ Elegir de la galería",
+    takePhoto: "📷 Hacer una foto",
+    uploading: "Enviando la foto…",
     none: "Sin fondo",
     aurore: "Aurora boreal",
     lanternes: "Linternas flotantes",

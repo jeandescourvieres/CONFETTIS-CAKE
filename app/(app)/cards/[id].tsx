@@ -36,7 +36,7 @@ export default function CardPreviewScreen() {
   const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
-  const { id, contactName: paramName, contactId, senderName: paramSender, morse: paramMorse, noName: paramNoName, bgImg: paramBgImg } = useLocalSearchParams<{
+  const { id, contactName: paramName, contactId, senderName: paramSender, morse: paramMorse, noName: paramNoName, bgImg: paramBgImg, bgPhoto: paramBgPhoto } = useLocalSearchParams<{
     id: string;
     contactName?: string;
     contactId?: string;
@@ -44,6 +44,7 @@ export default function CardPreviewScreen() {
     morse?: string;
     noName?: string;
     bgImg?: string;
+    bgPhoto?: string;
   }>();
   const noName = paramNoName === '1'; // carte sans prénom ni âge
   const [senderName, setSenderName] = useState(paramSender ?? '');
@@ -53,7 +54,9 @@ export default function CardPreviewScreen() {
   const [cardMsgBg,    setCardMsgBg]    = useState<string>('');
   const [cardTitle,    setCardTitle]    = useState<string>('');
   const [cardBg,       setCardBg]       = useState<string>('');
-  const [cardBgImg,    setCardBgImg]    = useState<string>(paramBgImg ?? ''); // fond paysage / thème
+  const [cardBgImg,    setCardBgImg]    = useState<string>(paramBgImg ?? ''); // fond paysage / thème, ou 'photo'
+  const [cardBgPhoto,  setCardBgPhoto]  = useState<string>(paramBgPhoto ?? ''); // URL de « ma photo » en fond
+  const bgImageUri = cardBgImg === 'photo' ? cardBgPhoto : (cardBgImg ? cardBackgroundUrl(cardBgImg) : '');
 
   const CARD_ANIMS = [
     { key: 'confetti',  emoji: '🎊', label: t('festif.anims.confetti')  },
@@ -200,7 +203,8 @@ export default function CardPreviewScreen() {
     if (morseMode) params.set('morse', '1');
     if (cardMsgBg) params.set('msg_bg', cardMsgBg);
     if (cardBg) params.set('card_bg', cardBg);
-    if (cardBgImg) params.set('bg_img', cardBgImg);
+    if (cardBgImg === 'photo' && cardBgPhoto) params.set('bg_photo', cardBgPhoto);
+    else if (cardBgImg && cardBgImg !== 'photo') params.set('bg_img', cardBgImg);
     if (cardTitle.trim()) params.set('title', cardTitle.trim());
     const cardLink = `https://cartes.confetticake.fr/card.html?${params.toString()}`;
     if (morseMode) {
@@ -211,7 +215,7 @@ export default function CardPreviewScreen() {
     return recipientName
       ? t('festif.shareCardWithName', { name: recipientName, link: cardLink })
       : t('festif.shareCardNoName', { link: cardLink });
-  }, [recipientName, recipientAge, id, generatedMessage, senderName, cardPhotoUri, cardPhotoSize, cardPhotoShape, cardMusic, cardAnim, morseMode, personalMessage, cardMsgBg, cardTitle, cardBg, cardBgImg, t]);
+  }, [recipientName, recipientAge, id, generatedMessage, senderName, cardPhotoUri, cardPhotoSize, cardPhotoShape, cardMusic, cardAnim, morseMode, personalMessage, cardMsgBg, cardTitle, cardBg, cardBgImg, cardBgPhoto, t]);
 
   const handleShare = useCallback(async () => {
     try {
@@ -281,9 +285,9 @@ export default function CardPreviewScreen() {
           start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
           style={styles.cardPreview}
         >
-          {!!cardBgImg && (
+          {!!bgImageUri && (
             <>
-              <Image source={{ uri: cardBackgroundUrl(cardBgImg) }} style={StyleSheet.absoluteFill} resizeMode="cover" />
+              <Image source={{ uri: bgImageUri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
               <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.28)' }]} />
             </>
           )}
@@ -476,7 +480,7 @@ export default function CardPreviewScreen() {
         <View style={[styles.nameRow, { gap: 8 }]}>
           <Text style={styles.nameLabel}>{t('festif.cardBgImageLabel')}</Text>
           <Text style={styles.nameSub}>{t('festif.cardBgImageSub')}</Text>
-          <CardBackgroundPicker value={cardBgImg} onChange={setCardBgImg} horizontal />
+          <CardBackgroundPicker value={cardBgImg} onChange={setCardBgImg} photoUrl={cardBgPhoto} onPhotoChange={setCardBgPhoto} horizontal />
         </View>
 
         {/* Couleur du fond de la carte */}
@@ -752,7 +756,8 @@ export default function CardPreviewScreen() {
                 if (cardTitle.trim()) urlParams.set('title', cardTitle.trim());
                 if (morseMode) urlParams.set('morse', '1');
                 if (cardBg) urlParams.set('card_bg', cardBg);
-                if (cardBgImg) urlParams.set('bg_img', cardBgImg);
+                if (cardBgImg === 'photo' && cardBgPhoto) urlParams.set('bg_photo', cardBgPhoto);
+                else if (cardBgImg && cardBgImg !== 'photo') urlParams.set('bg_img', cardBgImg);
                 WebBrowser.openBrowserAsync(`https://cartes.confetticake.fr/card.html?${urlParams.toString()}`);
               }}
               activeOpacity={0.85}

@@ -4319,6 +4319,14 @@ const en = {
   },
 
   cardBackgrounds: {
+    photo: "My photo",
+    photoTitle: "📷 Your photo as card background",
+    photoIntro: "Pick a photo from your phone (holiday, memory…). The person who receives the card will see it behind your message.",
+    consent: "This photo is mine, or I have the consent of the people in it.",
+    consentFirst: "Tick the consent box first.",
+    pickGallery: "🖼️ Choose from gallery",
+    takePhoto: "📷 Take a photo",
+    uploading: "Uploading the photo…",
     none: "No background",
     aurore: "Northern lights",
     lanternes: "Floating lanterns",

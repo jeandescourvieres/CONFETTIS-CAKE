@@ -254,7 +254,8 @@ export default function AICardCreateScreen() {
   const [selectedOccasion, setSelectedOccasion] = useState<CardOccasion | null>(null);
   const [birthdayDisplay, setBirthdayDisplay] = useState<BirthdayDisplayOption>('name');
   const [selectedStyle, setSelectedStyle] = useState<CardStyle | null>(null);
-  const [selectedBg, setSelectedBg] = useState<string>(''); // fond paysage / thème ('' = aucun)
+  const [selectedBg, setSelectedBg] = useState<string>(''); // fond paysage / thème, 'photo' = ma photo ('' = aucun)
+  const [selectedBgPhoto, setSelectedBgPhoto] = useState<string>(''); // URL de ma photo
   const [message, setMessage] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -365,14 +366,14 @@ export default function AICardCreateScreen() {
           contactId: selectedContact.id,
           // « Rien du tout » (anniversaire) : ni prénom ni âge sur la carte
           ...(selectedOccasion === 'birthday' && birthdayDisplay === 'none' ? { noName: '1' } : {}),
-          ...(selectedBg ? { bgImg: selectedBg } : {}),
+          ...(selectedBg === 'photo' && selectedBgPhoto ? { bgImg: 'photo', bgPhoto: selectedBgPhoto } : selectedBg && selectedBg !== 'photo' ? { bgImg: selectedBg } : {}),
         },
       } as never);
     } catch {
       Alert.alert(t('common.error'), t('aiCards.errCard'));
       setIsGeneratingCard(false);
     }
-  }, [selectedContact, selectedOccasion, birthdayDisplay, firstName, message, language, router, selectedBg]);
+  }, [selectedContact, selectedOccasion, birthdayDisplay, firstName, message, language, router, selectedBg, selectedBgPhoto]);
 
 
   // ── Navigation ───────────────────────────────────────────────────────────────
@@ -512,7 +513,7 @@ export default function AICardCreateScreen() {
           <>
             <Text style={styles.stepTitle}>{t('aiCards.bgTitle')}</Text>
             <Text style={styles.stepSub}>{t('aiCards.bgSub')}</Text>
-            <CardBackgroundPicker value={selectedBg} onChange={setSelectedBg} />
+            <CardBackgroundPicker value={selectedBg} onChange={setSelectedBg} photoUrl={selectedBgPhoto} onPhotoChange={setSelectedBgPhoto} />
           </>
         )}
 
@@ -687,10 +688,10 @@ export default function AICardCreateScreen() {
               </View>
               <View style={styles.recapDivider} />
               <View style={styles.recapRow}>
-                <Text style={styles.recapIcon}>{CARD_BACKGROUNDS.find((b) => b.slug === selectedBg)?.emoji ?? '🎨'}</Text>
+                <Text style={styles.recapIcon}>{selectedBg === 'photo' ? '📷' : (CARD_BACKGROUNDS.find((b) => b.slug === selectedBg)?.emoji ?? '🎨')}</Text>
                 <View style={styles.recapInfo}>
                   <Text style={styles.recapLabel}>{t('aiCards.recapBg')}</Text>
-                  <Text style={styles.recapValue}>{selectedBg ? t(`cardBackgrounds.${selectedBg}`) : t('cardBackgrounds.none')}</Text>
+                  <Text style={styles.recapValue}>{selectedBg === 'photo' ? t('cardBackgrounds.photo') : selectedBg ? t(`cardBackgrounds.${selectedBg}`) : t('cardBackgrounds.none')}</Text>
                 </View>
               </View>
               <View style={styles.recapDivider} />

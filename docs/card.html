@@ -198,6 +198,7 @@
   var customTitle = p.get('title')   || '';
   var cardBgKey   = p.get('card_bg') || '';
   var cardBgImg   = (p.get('bg_img') || '').replace(/[^a-z_]/g, '');
+  var cardBgPhoto = p.get('bg_photo') || '';   // photo perso en fond (uniquement depuis notre stockage)
 
   var CARD_BG_COLORS = {
     violet:    ['#9b59ff', '#5a0eb5'],
@@ -634,9 +635,15 @@
         theme = Object.assign({}, theme, { bg: CARD_BG_COLORS[cardBgKey] });
       }
       // Fond paysage / thème : image derrière les particules + voile sombre pour garder le texte lisible
-      window.__cardBgImage = !!cardBgImg;
-      if (cardBgImg) {
-        wrap.style.background = 'linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.38)), url(' + SUPABASE_URL + '/storage/v1/object/public/card-backgrounds/' + cardBgImg + '.jpg) center / cover no-repeat';
+      var bgImageUrl = '';
+      if (cardBgPhoto && cardBgPhoto.indexOf(SUPABASE_URL + '/storage/v1/object/public/contact-avatars/') === 0 && !/["'()\s]/.test(cardBgPhoto)) {
+        bgImageUrl = cardBgPhoto;
+      } else if (cardBgImg) {
+        bgImageUrl = SUPABASE_URL + '/storage/v1/object/public/card-backgrounds/' + cardBgImg + '.jpg';
+      }
+      window.__cardBgImage = !!bgImageUrl;
+      if (bgImageUrl) {
+        wrap.style.background = 'linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.38)), url(' + bgImageUrl + ') center / cover no-repeat';
       }
       startParticles(canvas, theme);
 

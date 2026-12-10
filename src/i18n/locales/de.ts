@@ -4319,6 +4319,14 @@ const de = {
   },
 
   cardBackgrounds: {
+    photo: "Mein Foto",
+    photoTitle: "📷 Dein Foto als Kartenhintergrund",
+    photoIntro: "Wähle ein Foto von deinem Handy (Urlaub, Erinnerung …). Die Person, die die Karte erhält, sieht es hinter deiner Nachricht.",
+    consent: "Dieses Foto ist von mir, oder ich habe das Einverständnis der abgebildeten Personen.",
+    consentFirst: "Setze zuerst das Häkchen bei der Einverständniserklärung.",
+    pickGallery: "🖼️ Aus der Galerie wählen",
+    takePhoto: "📷 Foto aufnehmen",
+    uploading: "Foto wird hochgeladen …",
     none: "Kein Hintergrund",
     aurore: "Polarlichter",
     lanternes: "Schwebende Laternen",

@@ -4319,6 +4319,14 @@ const it = {
   },
 
   cardBackgrounds: {
+    photo: "La mia foto",
+    photoTitle: "📷 La tua foto come sfondo del biglietto",
+    photoIntro: "Scegli una foto dal tuo telefono (vacanze, ricordo…). Chi riceve il biglietto la vedrà dietro il tuo messaggio.",
+    consent: "Questa foto è mia, oppure ho il consenso delle persone che vi compaiono.",
+    consentFirst: "Spunta prima la casella del consenso.",
+    pickGallery: "🖼️ Scegli dalla galleria",
+    takePhoto: "📷 Scatta una foto",
+    uploading: "Invio della foto…",
     none: "Nessuno sfondo",
     aurore: "Aurora boreale",
     lanternes: "Lanterne fluttuanti",

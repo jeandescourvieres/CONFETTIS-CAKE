@@ -1,32 +1,78 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, Image, ScrollView, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, Image, ScrollView, StyleSheet, Modal, ActivityIndicator, Alert } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Radii } from '../../constants/theme';
 import { CARD_BACKGROUNDS, cardBackgroundUrl } from '../../constants/cardBackgrounds';
+import { uploadCardImage } from '../../services/cardImageUpload';
 
 interface Props {
-  value: string;                       // slug du fond choisi, '' = aucun
+  value: string;                       // slug du fond choisi, 'photo' = ma photo, '' = aucun
   onChange: (slug: string) => void;
+  photoUrl?: string;                   // URL de « ma photo » une fois envoyée
+  onPhotoChange?: (url: string) => void;
   horizontal?: boolean;                // true : bandeau défilant ; false : grille de 3 colonnes
 }
 
 const SELECTED = '#7C3AED';
 
-export function CardBackgroundPicker({ value, onChange, horizontal = false }: Props) {
+export function CardBackgroundPicker({ value, onChange, photoUrl = '', onPhotoChange, horizontal = false }: Props) {
   const { t } = useTranslation();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
-  const items = [{ slug: '', emoji: '🚫' }, ...CARD_BACKGROUNDS];
+  const handlePhotoTile = () => {
+    // Une photo est déjà envoyée mais pas sélectionnée : on la ré-active. Sinon (ou si on reclique dessus) : nouvelle photo.
+    if (photoUrl && value !== 'photo') { onChange('photo'); return; }
+    setConsent(false);
+    setModalOpen(true);
+  };
+
+  const pickPhoto = async (source: 'camera' | 'gallery') => {
+    if (!consent) { Alert.alert(t('cardBackgrounds.photoTitle'), t('cardBackgrounds.consentFirst')); return; }
+    const perm = source === 'camera'
+      ? await ImagePicker.requestCameraPermissionsAsync()
+      : await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (perm.status !== 'granted') return;
+    const opts = { mediaTypes: ImagePicker.MediaTypeOptions.Images, allowsEditing: true, aspect: [9, 16] as [number, number], quality: 0.8 };
+    const result = source === 'camera' ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);
+    if (result.canceled || !result.assets[0]) return;
+    setUploading(true);
+    try {
+      const url = await uploadCardImage(result.assets[0].uri, 'card-bg');
+      onPhotoChange?.(url);
+      onChange('photo');
+      setModalOpen(false);
+    } catch (e) {
+      const status = (e as { status?: number }).status;
+      Alert.alert(t('festif.uploadErrorTitle'), t('festif.uploadFailed', { status: status ?? '?' }));
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const items: { slug: string; emoji: string }[] = [{ slug: 'photo', emoji: '📷' }, { slug: '', emoji: '🚫' }, ...CARD_BACKGROUNDS];
 
   const renderItem = (it: { slug: string; emoji: string }) => {
     const active = value === it.slug;
+    const isPhoto = it.slug === 'photo';
     return (
       <TouchableOpacity
         key={it.slug || 'none'}
-        onPress={() => onChange(it.slug)}
+        onPress={() => (isPhoto ? handlePhotoTile() : onChange(it.slug))}
         activeOpacity={0.85}
         style={[horizontal ? styles.itemH : styles.itemGrid, active && styles.itemActive]}
       >
-        {it.slug ? (
+        {isPhoto ? (
+          photoUrl ? (
+            <Image source={{ uri: photoUrl }} style={styles.thumb} resizeMode="cover" />
+          ) : (
+            <View style={[styles.thumb, styles.photoThumb]}>
+              <Text style={{ fontSize: 34 }}>📷</Text>
+            </View>
+          )
+        ) : it.slug ? (
           <Image source={{ uri: cardBackgroundUrl(it.slug) }} style={styles.thumb} resizeMode="cover" />
         ) : (
           <View style={[styles.thumb, styles.noneThumb]}>
@@ -35,7 +81,7 @@ export function CardBackgroundPicker({ value, onChange, horizontal = false }: Pr
         )}
         <View style={styles.labelWrap}>
           <Text style={styles.label} numberOfLines={2}>
-            {it.slug ? `${it.emoji} ${t(`cardBackgrounds.${it.slug}`)}` : t('cardBackgrounds.none')}
+            {isPhoto ? t('cardBackgrounds.photo') : it.slug ? `${it.emoji} ${t(`cardBackgrounds.${it.slug}`)}` : t('cardBackgrounds.none')}
           </Text>
         </View>
         {active && (
@@ -45,14 +91,57 @@ export function CardBackgroundPicker({ value, onChange, horizontal = false }: Pr
     );
   };
 
-  if (horizontal) {
-    return (
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingVertical: 4 }}>
-        {items.map(renderItem)}
-      </ScrollView>
-    );
-  }
-  return <View style={styles.grid}>{items.map(renderItem)}</View>;
+  return (
+    <>
+      {horizontal ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingVertical: 4 }}>
+          {items.map(renderItem)}
+        </ScrollView>
+      ) : (
+        <View style={styles.grid}>{items.map(renderItem)}</View>
+      )}
+
+      {/* Choix de la photo + case de consentement */}
+      <Modal visible={modalOpen} transparent animationType="fade" onRequestClose={() => !uploading && setModalOpen(false)}>
+        <View style={styles.overlay}>
+          <View style={styles.sheet}>
+            <Text style={styles.sheetTitle}>{t('cardBackgrounds.photoTitle')}</Text>
+            <Text style={styles.sheetIntro}>{t('cardBackgrounds.photoIntro')}</Text>
+
+            <TouchableOpacity
+              style={[styles.consentRow, consent && styles.consentRowOn]}
+              onPress={() => setConsent((c) => !c)}
+              activeOpacity={0.85}
+            >
+              <View style={[styles.checkbox, consent && styles.checkboxOn]}>
+                {consent && <Text style={styles.checkMark}>✓</Text>}
+              </View>
+              <Text style={styles.consentText}>{t('cardBackgrounds.consent')}</Text>
+            </TouchableOpacity>
+
+            {uploading ? (
+              <View style={{ alignItems: 'center', gap: 8, paddingVertical: 14 }}>
+                <ActivityIndicator size="large" color={SELECTED} />
+                <Text style={styles.sheetIntro}>{t('cardBackgrounds.uploading')}</Text>
+              </View>
+            ) : (
+              <>
+                <TouchableOpacity style={[styles.sheetBtn, !consent && styles.sheetBtnOff]} onPress={() => pickPhoto('gallery')} activeOpacity={0.85}>
+                  <Text style={styles.sheetBtnText}>{t('cardBackgrounds.pickGallery')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={[styles.sheetBtn, !consent && styles.sheetBtnOff]} onPress={() => pickPhoto('camera')} activeOpacity={0.85}>
+                  <Text style={styles.sheetBtnText}>{t('cardBackgrounds.takePhoto')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.cancelBtn} onPress={() => setModalOpen(false)} activeOpacity={0.8}>
+                  <Text style={styles.cancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
+    </>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -62,8 +151,25 @@ const styles = StyleSheet.create({
   itemActive: { borderColor: SELECTED },
   thumb: { width: '100%', aspectRatio: 2 / 3, backgroundColor: Colors.surfaceContainerHighest },
   noneThumb: { alignItems: 'center', justifyContent: 'center' },
+  photoThumb: { alignItems: 'center', justifyContent: 'center', backgroundColor: '#EDE9FE' },
   labelWrap: { paddingVertical: 6, paddingHorizontal: 4, minHeight: 38, justifyContent: 'center' },
   label: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 11, color: Colors.onSurface, textAlign: 'center', lineHeight: 14 },
   check: { position: 'absolute', top: 6, right: 6, width: 24, height: 24, borderRadius: 12, backgroundColor: SELECTED, alignItems: 'center', justifyContent: 'center' },
   checkText: { color: '#fff', fontSize: 14, fontWeight: '800' },
+
+  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: 20 },
+  sheet: { backgroundColor: '#fff', borderRadius: 20, padding: 18, gap: 12 },
+  sheetTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface },
+  sheetIntro: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 20 },
+  consentRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FEF3C7', borderRadius: Radii.lg, padding: 14, borderWidth: 3, borderColor: '#F59E0B' },
+  consentRowOn: { backgroundColor: '#DCFCE7', borderColor: '#16A34A' },
+  checkbox: { width: 32, height: 32, borderRadius: 8, borderWidth: 3, borderColor: '#B45309', backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  checkboxOn: { backgroundColor: '#16A34A', borderColor: '#16A34A' },
+  checkMark: { color: '#fff', fontSize: 20, fontWeight: '800' },
+  consentText: { flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurface, lineHeight: 19 },
+  sheetBtn: { backgroundColor: SELECTED, borderRadius: Radii.full, paddingVertical: 14, alignItems: 'center' },
+  sheetBtnOff: { opacity: 0.35 },
+  sheetBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: '#fff' },
+  cancelBtn: { alignItems: 'center', paddingVertical: 8 },
+  cancelText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurfaceVariant },
 });
