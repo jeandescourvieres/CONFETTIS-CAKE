@@ -940,6 +940,8 @@ const it = {
       linkExistingIntro: 'Il figlio/a di {{name}} ha già una scheda nei tuoi contatti? Collegala qui invece di crearne una nuova.',
       linkChildModalIntro: 'Scegli tra i tuoi contatti la persona che è figlio/a di {{name}}. La sua scheda verrà associata a {{name}} e la sua relazione diventerà «figlio/a di {{name}}».',
       sectionPartner: 'Partner / coniuge 💑',
+      partnerLinkedText: '{{name}} e {{partner}} sono collegati 💑\n\nTrovi la coppia in entrambe le schede. Quando uno dei tuoi figli (collegato al tuo profilo) vuole scrivere a {{name}} o a {{partner}}, puoi scegliere l\'uno o l\'altro.',
+      partnerUnlinkedText: 'Collega il partner o il coniuge di {{name}} per ritrovare la coppia in entrambe le schede. I tuoi figli (collegati al tuo profilo) potranno allora scrivere all\'uno e all\'altro 💑',
       seeCard: 'Vedi la sua cartolina →',
       linkPartner: '💑 Collega il partner',
       learnMoreAbout: 'Scopri di più su {{name}}',

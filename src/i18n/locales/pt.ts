@@ -940,6 +940,8 @@ const pt = {
       linkExistingIntro: 'O filho/a de {{name}} já tem ficha nos teus contactos? Associa-a aqui em vez de criar uma nova.',
       linkChildModalIntro: 'Escolhe nos teus contactos a pessoa que é filho/a de {{name}}. A ficha ficará associada a {{name}} e a relação passará a «filho/a de {{name}}».',
       sectionPartner: 'Parceiro/a / cônjuge 💑',
+      partnerLinkedText: '{{name}} e {{partner}} estão ligados 💑\n\nVês o casal nas duas fichas. Quando um dos teus filhos (ligado ao teu perfil) quiser escrever a {{name}} ou a {{partner}}, podes escolher um ou outro.',
+      partnerUnlinkedText: 'Liga o cônjuge ou parceiro/a de {{name}} para ver o casal nas duas fichas. Os teus filhos (ligados ao teu perfil) poderão então escrever a um e a outro 💑',
       seeCard: 'Ver o seu cartão →',
       linkPartner: '💑 Ligar o parceiro/a',
       learnMoreAbout: 'Saber mais sobre {{name}}',

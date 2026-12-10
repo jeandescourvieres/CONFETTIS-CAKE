@@ -938,6 +938,8 @@ const es = {
       linkExistingIntro: '¿El hijo/a de {{name}} ya tiene ficha en tus contactos? Vincúlala aquí en lugar de crear una nueva.',
       linkChildModalIntro: 'Elige en tus contactos a la persona que es hijo/a de {{name}}. Su ficha se asociará a {{name}} y su relación pasará a ser «hijo/a de {{name}}».',
       sectionPartner: 'Pareja / cónyuge 💑',
+      partnerLinkedText: '{{name}} y {{partner}} están vinculados 💑\n\nVerás a la pareja en las dos fichas. Cuando uno de tus hijos (vinculado a tu perfil) quiera escribir a {{name}} o a {{partner}}, podrás elegir a uno u otro.',
+      partnerUnlinkedText: 'Vincula a la pareja o cónyuge de {{name}} para ver a la pareja en las dos fichas. Tus hijos (vinculados a tu perfil) podrán entonces escribir a uno y a otro 💑',
       seeCard: 'Ver su tarjeta →',
       linkPartner: '💑 Vincular la pareja',
       learnMoreAbout: 'Saber más sobre {{name}}',

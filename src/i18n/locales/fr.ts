@@ -862,6 +862,8 @@ const fr = {
       linkExistingIntro: "L'enfant de {{name}} a déjà sa fiche dans tes contacts ? Relie-la ici au lieu d'en créer une nouvelle.",
       linkChildModalIntro: "Choisis dans tes contacts la personne qui est l'enfant de {{name}}. Sa fiche sera rattachée à {{name}} et sa relation deviendra « enfant de {{name}} ».",
       sectionPartner: 'Partenaire / conjoint·e 💑',
+      partnerLinkedText: '{{name}} et {{partner}} sont liés 💑\n\nTu retrouves le couple dans les deux fiches. Quand l\'un de tes enfants (lié à ton profil) veut écrire à {{name}} ou à {{partner}}, tu peux choisir l\'un ou l\'autre.',
+      partnerUnlinkedText: 'Lie le conjoint ou la conjointe de {{name}} pour retrouver le couple dans les deux fiches. Tes enfants (liés à ton profil) pourront alors écrire à l\'un comme à l\'autre 💑',
       seeCard: 'Voir sa carte →',
       linkPartner: '💑 Lier le partenaire',
       learnMoreAbout: 'En savoir plus sur {{name}}',

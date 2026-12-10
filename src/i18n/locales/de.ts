@@ -940,6 +940,8 @@ const de = {
       linkExistingIntro: 'Das Kind von {{name}} hat schon einen Eintrag in deinen Kontakten? Verknüpfe ihn hier, statt einen neuen anzulegen.',
       linkChildModalIntro: 'Wähle aus deinen Kontakten die Person, die das Kind von {{name}} ist. Ihr Eintrag wird {{name}} zugeordnet und ihre Beziehung wird zu „Kind von {{name}}“.',
       sectionPartner: 'Partner / Ehepartner 💑',
+      partnerLinkedText: '{{name}} und {{partner}} sind verknüpft 💑\n\nDas Paar erscheint in beiden Kontaktkarten. Wenn eines deiner Kinder (mit deinem Profil verknüpft) {{name}} oder {{partner}} schreiben möchte, kannst du eine der beiden Personen wählen.',
+      partnerUnlinkedText: 'Verknüpfe den Partner bzw. die Partnerin von {{name}}, um das Paar in beiden Kontaktkarten zu sehen. Deine Kinder (mit deinem Profil verknüpft) können dann an beide schreiben 💑',
       seeCard: 'Seine Karte ansehen →',
       linkPartner: '💑 Partner verknüpfen',
       learnMoreAbout: 'Mehr über {{name}} erfahren',

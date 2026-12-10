@@ -53,6 +53,7 @@ import { useTablet } from '../../../src/hooks/useTablet';
 import { supabase } from '../../../src/services/supabase';
 import { MANUAL_STARTERS, pickRandom } from '../../../src/constants/manualStarters';
 import { petSpeciesPhrase } from '../../../src/utils/petGrammar';
+import { petOwnerSignatureLine } from '../../../src/utils/petSignature';
 import { FESTIVE_IMAGES, FESTIVE_OVERLAY, getFestiveImageUrl, hasFestiveImages, unbirthdaySlugForLang } from '../../../src/utils/festiveImageUrl';
 import { resolveGenderTokens } from '../../../src/utils/genderTokens';
 import { useContacts } from '../../../src/hooks/useContacts';
@@ -1240,12 +1241,12 @@ export default function PreviewScreen() {
   const signatureSub = (() => {
     if (petDirection === 'from_to_third' && petName && petOwnerName) {
       // Pas de doublon : si le texte cite déjà le nom de famille du maître, on ne répète pas « le chat de … »
-      const ownerWords = petOwnerName.trim().split(/s+/).filter(Boolean);
+      const ownerWords = petOwnerName.trim().split(/\s+/).filter(Boolean);
       const upperWords = ownerWords.filter((w) => w.length > 1 && w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w));
       const lastNames = (upperWords.length ? upperWords : ownerWords.slice(1)).map((w) => w.toLowerCase()).filter((w) => w.length >= 3);
       const body = (generatedContent ?? '').toLowerCase();
       if (lastNames.some((w) => body.includes(w))) return null;
-      return `${petSpeciesPhrase(petType, petBreed, petGender)} de ${displayFullName(petOwnerName)}`;
+      return petOwnerSignatureLine(i18n.language, petType, petBreed, petGender, displayFullName(petOwnerName));
     }
     if (extras.childFromName && extras.childParentName) {
       const key = extras.childGender === 'female' ? 'sigChildDaughter' : extras.childGender === 'male' ? 'sigChildSon' : 'sigChildOf';

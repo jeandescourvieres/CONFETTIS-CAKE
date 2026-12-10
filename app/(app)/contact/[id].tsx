@@ -1609,11 +1609,9 @@ export default function ContactDetailScreen() {
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 18, marginBottom: 8 }}>
             {partnerContact ? (() => {
               const partnerFirst = partnerContact.name.split(' ').slice(1).join(' ') || partnerContact.name.split(' ')[0];
-              return `${contactFirstName} et ${partnerFirst} sont liés 💑
-
-Tu retrouves le couple dans les deux fiches. Quand l'un de tes enfants (lié à ton profil) veut écrire à ${contactFirstName} ou à ${partnerFirst}, tu peux choisir l'un ou l'autre.`;
+              return t('contacts.detail.partnerLinkedText', { name: contactFirstName, partner: partnerFirst });
             })()
-              : `Lie le conjoint ou la conjointe de ${contactFirstName} pour retrouver le couple dans les deux fiches. Tes enfants (liés à ton profil) pourront alors écrire à l'un comme à l'autre 💑`
+              : t('contacts.detail.partnerUnlinkedText', { name: contactFirstName })
             }
           </Text>
           {partnerContact ? (

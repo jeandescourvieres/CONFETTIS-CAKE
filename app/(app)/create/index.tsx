@@ -44,6 +44,7 @@ import { confirmIsParent } from '../../../src/utils/childParentConsent';
 import { FROM_CHILD_BIRTHDAY, FROM_CHILD_NAMEDAY } from '../../../src/constants/fromChildMessages';
 import { FROM_CHILD_OTHER_BIRTHDAY, FROM_CHILD_OTHER_NAMEDAY } from '../../../src/constants/fromChildOtherMessages';
 import { FROM_CHILD_PARENTDAY_BY_AGE, FROM_CHILD_PARENTDAY } from '../../../src/constants/fromChildParentDay';
+import { PARENTDAY_I18N, PARENTDAY_ROLE, PARENTDAY_FETE, type ParentDayLang } from '../../../src/constants/fromChildParentDayI18n';
 import { pickByAge, FROM_CHILD_BIRTHDAY_BY_AGE, FROM_CHILD_NAMEDAY_BY_AGE, FROM_CHILD_OTHER_BIRTHDAY_BY_AGE, FROM_CHILD_OTHER_NAMEDAY_BY_AGE } from '../../../src/constants/fromChildByAge';
 import { useCardTemplates } from '../../../src/hooks/useCards';
 import { CardThumbnail } from '../../../src/components/cards/CardThumbnail';
@@ -576,7 +577,7 @@ export default function CreateScreen() {
   const { isTablet } = useTablet();
   const insets = useSafeAreaInsets();
   const C = useColors();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const myProfile = useAuthStore((s) => s.profile);
   const { data: contacts = [] } = useContacts();
@@ -1397,10 +1398,21 @@ export default function CreateScreen() {
           </View>
           {msgs.map((msg) => {
             const contactCivilite = contacts.find((c) => c.id === contactId)?.civilite;
-            const parentRole  = contactCivilite === 'M.' ? 'Papa' : contactCivilite === 'Mme' ? 'Maman' : parentFirstName;
-            const isMale      = contactCivilite === 'M.';
-            const isFemale2   = contactCivilite === 'Mme';
-            const filled = msg.text
+            const lang = (i18n.language || 'fr').slice(0, 2) as ParentDayLang | 'fr';
+            // Messages fête des Mères/Pères : traduits hors français ; le rôle suit la fête quand la civilité est inconnue
+            const localized = isParentDay && lang !== 'fr' ? PARENTDAY_I18N[lang]?.[msg.id] : undefined;
+            const isMotherDay = occasion === 'mothersday';
+            const isFemale2 = contactCivilite === 'Mme' || (isParentDay && contactCivilite !== 'M.' && isMotherDay);
+            const isMale = contactCivilite === 'M.' || (isParentDay && contactCivilite !== 'Mme' && !isMotherDay);
+            const frRole = isMale ? 'Papa' : isFemale2 ? 'Maman' : parentFirstName;
+            const parentRole = localized && PARENTDAY_ROLE[lang as ParentDayLang]
+              ? PARENTDAY_ROLE[lang as ParentDayLang][isMale ? 'father' : 'mother']
+              : frRole;
+            const fete = localized ? PARENTDAY_FETE[lang as ParentDayLang][isMotherDay ? 'mothersday' : 'fathersday'] : '';
+            const rawText = localized ? localized[1] : msg.text;
+            const label = localized ? localized[0] : msg.label;
+            const filled = rawText
+              .replace(/\{fete\}/gi, fete)
               .replace(/\{role\}/gi, parentRole)
               .replace(/\{le_la\}/gi, isFemale2 ? 'la' : 'le')
               .replace(/\{meilleur_e\}/gi, isFemale2 ? 'meilleure' : 'meilleur')
@@ -1410,35 +1422,23 @@ export default function CreateScreen() {
               <View key={msg.id} style={styles.templateCard}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                   <Text style={{ fontSize: 20 }}>{msg.emoji}</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: Colors.onSurface }}>{msg.label}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: Colors.onSurface }}>{label}</Text>
                 </View>
                 <Text style={styles.templateCardPreview} numberOfLines={6}>{filled}</Text>
                 <View style={styles.templateCardFooter}>
                   <TouchableOpacity
-                    onPress={() => setTemplatePreview({ display: filled, raw: msg.text })}
+                    onPress={() => setTemplatePreview({ display: filled, raw: filled })}
                     activeOpacity={0.75}
                   >
                     <Text style={[styles.templateCardSeeMore, { color: '#7C3AED' }]}>👁️ {t('create.seeFullMessage')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
-                    onPress={() => {
-                      const contactCiv2  = contacts.find((c) => c.id === contactId)?.civilite;
-                      const role2        = contactCiv2 === 'M.' ? 'Papa' : contactCiv2 === 'Mme' ? 'Maman' : parentFirstName;
-                      const isFemale3    = contactCiv2 === 'Mme';
-                      handleTemplateSelect(
-                        msg.text
-                          .replace(/\{role\}/gi, role2)
-                          .replace(/\{le_la\}/gi, isFemale3 ? 'la' : 'le')
-                          .replace(/\{meilleur_e\}/gi, isFemale3 ? 'meilleure' : 'meilleur')
-                          .replace(/\{e_cuisin\}/gi, isFemale3 ? 'ère' : '')
-                          .replace(/\{prenom\}/gi, parentFirstName)
-                      );
-                    }}
+                    onPress={() => handleTemplateSelect(filled)}
                     disabled={creatingTemplateContent !== null}
                     activeOpacity={0.8}
                   >
                     <Text style={styles.templateCardCta}>
-                      {creatingTemplateContent === msg.text ? t('create.loading') : t('create.useThisMessage')}
+                      {creatingTemplateContent === filled ? t('create.loading') : t('create.useThisMessage')}
                     </Text>
                   </TouchableOpacity>
                 </View>

@@ -940,6 +940,8 @@ const en = {
       linkExistingIntro: "{{name}}'s child already has a profile in your contacts? Link it here instead of creating a new one.",
       linkChildModalIntro: "Pick from your contacts the person who is {{name}}'s child. Their profile will be attached to {{name}} and their relation will become “child of {{name}}”.",
       sectionPartner: 'Partner / spouse 💑',
+      partnerLinkedText: '{{name}} and {{partner}} are linked 💑\n\nYou will find the couple in both profiles. When one of your children (linked to your profile) wants to write to {{name}} or {{partner}}, you can pick either one.',
+      partnerUnlinkedText: 'Link {{name}}\'s spouse or partner to see the couple in both profiles. Your children (linked to your profile) will then be able to write to either of them 💑',
       seeCard: 'See their card →',
       linkPartner: '💑 Link partner',
       learnMoreAbout: 'Learn more about {{name}}',
