@@ -653,6 +653,8 @@ export default function CreateScreen() {
     [contacts],
   );
   // L'enfant choisi écrit au contact de cette page : à son parent (Maman/Papa) si c'est lui, sinon à une tierce personne
+  // Enfants proposés pour écrire à ce contact : pas ses propres enfants (ceux-là s'ouvrent depuis sa fiche)
+  const hereChildren = myChildren.filter((c) => !((c as any).child_parent_contact_id && (c as any).child_parent_contact_id === effectiveContactId));
   const goChildToHere = async (ch: typeof myChildren[number]) => {
     if ((ch as any).child_parent_contact_id && (ch as any).child_parent_contact_id === effectiveContactId) {
       return goChildMessage('to_parent', ch);
@@ -679,7 +681,7 @@ export default function CreateScreen() {
     } as never);
   };
   const startChildToHere = () => {
-    if (myChildren.length === 1) goChildToHere(myChildren[0]);
+    if (hereChildren.length === 1) goChildToHere(hereChildren[0]);
     else setChildPickerMode('to_here');
   };
   const childName     = childNameParam ?? null;
@@ -3233,7 +3235,7 @@ export default function CreateScreen() {
 
         {/* ── Carte animal de Sophie ── */}
         {/* ── Carte enfants de Sophie ── */}
-        {effectiveContactId && relation !== 'pet' && relation !== 'child_of' && !childFromName && myChildren.length > 0 && (
+        {effectiveContactId && relation !== 'pet' && relation !== 'child_of' && !childFromName && hereChildren.length > 0 && (
           <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginTop: Spacing[3], marginBottom: Spacing[3], backgroundColor: '#7C2D12' }}>
             <View style={{ padding: 20, alignItems: 'center' as const, gap: 8 }}>
               <Text style={{ fontSize: 52 }}>🧒</Text>
@@ -3699,7 +3701,7 @@ export default function CreateScreen() {
                 <Text style={{ fontSize: 22, color: C.onSurfaceVariant }}>✕</Text>
               </TouchableOpacity>
             </View>
-            {(childPickerMode === 'to_here' ? myChildren : contactChildren).map((ch) => (
+            {(childPickerMode === 'to_here' ? hereChildren : contactChildren).map((ch) => (
               <TouchableOpacity
                 key={ch.id}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: C.primaryContainer, borderRadius: 16, padding: 16 }}
