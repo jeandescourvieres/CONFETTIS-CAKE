@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useRef } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
   StyleSheet, ActivityIndicator, Alert,
@@ -282,8 +282,10 @@ export default function AICardCreateScreen() {
     : [];
 
   // ── Génération message IA ────────────────────────────────────────────────────
-  const handleGenerateMessage = useCallback(async () => {
+  const genSeq = useRef(0); // ignore les réponses périmées si l'utilisateur change plusieurs fois de suite
+  const handleGenerateMessage = useCallback(async (override?: { formality?: 'tu' | 'vous'; language?: string }) => {
     if (!selectedContact || !selectedOccasion) return;
+    const mySeq = ++genSeq.current;
     setIsGenerating(true);
     try {
       // Mapping card-only occasions → occasion IA la plus proche
@@ -301,14 +303,14 @@ export default function AICardCreateScreen() {
         age: selectedContact.birthday ? undefined : undefined,
         occasion: occasionForAI,
         style_hint: 'Court',
-        language,
-        formality,
+        language: (override?.language ?? language) as typeof language,
+        formality: override?.formality ?? formality,
       });
-      setMessage(content);
+      if (mySeq === genSeq.current) setMessage(content);
     } catch {
-      Alert.alert(t('common.error'), t('aiCards.errGenerating'));
+      if (mySeq === genSeq.current) Alert.alert(t('common.error'), t('aiCards.errGenerating'));
     } finally {
-      setIsGenerating(false);
+      if (mySeq === genSeq.current) setIsGenerating(false);
     }
   }, [selectedContact, selectedOccasion, firstName, language, formality]);
 
@@ -567,7 +569,7 @@ export default function AICardCreateScreen() {
                   <TouchableOpacity
                     key={l.code}
                     style={[styles.langBtn, language === l.code && { borderColor: C.primary, backgroundColor: C.primaryContainer }]}
-                    onPress={() => setLanguage(l.code)}
+                    onPress={() => { if (language === l.code) return; setLanguage(l.code); if (message.trim()) handleGenerateMessage({ language: l.code }); }}
                     activeOpacity={0.8}
                   >
                     <Text style={styles.langFlag}>{l.flag}</Text>
@@ -588,7 +590,7 @@ export default function AICardCreateScreen() {
                   <TouchableOpacity
                     key={f.value}
                     style={[styles.langBtn, formality === f.value && { borderColor: C.primary, backgroundColor: C.primaryContainer }]}
-                    onPress={() => setFormality(f.value)}
+                    onPress={() => { if (formality === f.value) return; setFormality(f.value); if (message.trim()) handleGenerateMessage({ formality: f.value }); }}
                     activeOpacity={0.8}
                   >
                     <Text style={styles.langFlag}>{f.emoji}</Text>
@@ -645,7 +647,7 @@ export default function AICardCreateScreen() {
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.msgActionBtn, { borderColor: Colors.onSurfaceVariant }]}
-                    onPress={handleGenerateMessage}
+                    onPress={() => handleGenerateMessage()}
                     activeOpacity={0.8}
                   >
                     <Text style={[styles.msgActionBtnText, { color: Colors.onSurfaceVariant }]}>{t('aiCards.regenBtn')}</Text>
@@ -655,7 +657,7 @@ export default function AICardCreateScreen() {
             ) : (
               <TouchableOpacity
                 style={[styles.generateMsgBtn, { backgroundColor: C.primary }]}
-                onPress={handleGenerateMessage}
+                onPress={() => handleGenerateMessage()}
                 activeOpacity={0.85}
               >
                 <Text style={styles.generateMsgBtnText}>{t('aiCards.generateMsgBtn')}</Text>
