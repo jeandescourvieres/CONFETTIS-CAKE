@@ -650,7 +650,7 @@ export default function AnimalMessageScreen() {
         {/* ── Sélection du mode ─────────────────────────────────────────── */}
         {mode === null && (!isFrom || fromStep === 'mode') && !isFromToThird && (
           <>
-            {isFrom && (
+            {isFrom && !ownerId && (
               <TouchableOpacity onPress={() => setFromStep('recipient')} style={styles.backLink}>
                 <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Changer de destinataire</Text>
               </TouchableOpacity>

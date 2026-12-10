@@ -1260,6 +1260,10 @@ export default function ContactDetailScreen() {
                   </Text>
                 </TouchableOpacity>
 
+                {(contact.pet_owner_contact_id || contact.pet_owner_name) ? (
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: C.onSurfaceVariant, textAlign: 'center', lineHeight: 17 }}>{t('contacts.detail.animalThirdOwnerOnly')}</Text>
+                ) : (
+                  <>
                 {/* Intro + bouton "écrit à quelqu'un" */}
                 <View style={{ borderLeftWidth: 4, borderLeftColor: '#D97706', backgroundColor: '#FFF7ED', borderRadius: Radii.lg, padding: 14, gap: 4 }}>
                   <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: '#92400E' }}>{t('contacts.detail.writeAnimalToThirdIntroTitle', { name: contactFirstName })}</Text>
@@ -1274,6 +1278,8 @@ export default function ContactDetailScreen() {
                 >
                   <Text style={styles.sendMessageBtnText}>{t('contacts.detail.writeAnimalToThirdBtn', { name: contactFirstName })}</Text>
                 </TouchableOpacity>
+                  </>
+                )}
               </View>
             );
           })()

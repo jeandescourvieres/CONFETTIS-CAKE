@@ -823,6 +823,7 @@ const fr = {
       writeFromAnimalBtnShort: '🐾 Message de {{petName}}',
       writeAnimalToThirdIntroTitle: "✍️ {{name}} écrit à quelqu'un",
       writeAnimalToThirdBtn: "✍️ {{name}} écrit à quelqu'un",
+      animalThirdOwnerOnly: "Seul le maître d'un animal peut le faire écrire à quelqu'un d'autre.",
       customizeCardTitle: '🖼️ Personnaliser la carte de {{name}}',
       writeMessage: '✨ Écrire un message à {{name}}',
       autoSend: "🤖 Activer l'envoi automatique pour {{name}}",

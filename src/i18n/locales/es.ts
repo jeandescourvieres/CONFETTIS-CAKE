@@ -899,6 +899,7 @@ const es = {
       writeFromAnimalBtnShort: '🐾 Mensaje de {{petName}}',
       writeAnimalToThirdIntroTitle: '✍️ {{name}} escribe a alguien',
       writeAnimalToThirdBtn: '✍️ {{name}} escribe a alguien',
+      animalThirdOwnerOnly: 'Solo el dueño de una mascota puede hacer que escriba a otra persona.',
       customizeCardTitle: '🖼️ Personalizar la tarjeta de {{name}}',
       writeMessage: '✨ Escribir un mensaje a {{name}}',
       autoSend: '🤖 Activar el envío automático para {{name}}',

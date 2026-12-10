@@ -901,6 +901,7 @@ const it = {
       writeFromAnimalBtnShort: '🐾 Messaggio da {{petName}}',
       writeAnimalToThirdIntroTitle: '✍️ {{name}} scrive a qualcuno',
       writeAnimalToThirdBtn: '✍️ {{name}} scrive a qualcuno',
+      animalThirdOwnerOnly: "Solo il padrone di un animale può farlo scrivere a un'altra persona.",
       customizeCardTitle: '🖼️ Personalizza la cartolina di {{name}}',
       writeMessage: '✨ Scrivi un messaggio a {{name}}',
       autoSend: '🤖 Attiva l\'invio automatico per {{name}}',

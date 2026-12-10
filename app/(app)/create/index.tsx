@@ -662,7 +662,7 @@ export default function CreateScreen() {
   const [manualCivilite, setManualCivilite] = useState<'M.' | 'Mme' | null>(null);
   const [ageInput, setAgeInput] = useState('');
   const [showContactPicker, setShowContactPicker] = useState(false);
-  const [petPickerDirection, setPetPickerDirection] = useState<'to' | 'from' | 'from_to_third' | 'from_other' | null>(null);
+  const [petPickerDirection, setPetPickerDirection] = useState<'to' | 'from' | 'from_to_third' | null>(null);
   const [petPickerFreeThird, setPetPickerFreeThird] = useState(false);
   const [childPickerMode, setChildPickerMode] = useState<'to_parent' | 'to_other' | null>(null);
   const [childOtherSender, setChildOtherSender] = useState<{ name: string; age: number | null; parentName: string; gender: string } | null>(null);
@@ -3203,7 +3203,7 @@ export default function CreateScreen() {
               <View style={{ width: 40, height: 2, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 22 }}>
                 {contactPets.length === 1
-                  ? `${contactPets[0].name} peut écrire à ${firstNameInput || 'son humain'} — ou à quelqu'un d'autre de ton choix. L'IA s'exprime à sa place ! 🐾`
+                  ? `${contactPets[0].name} peut écrire à ${firstNameInput || 'son humain'}. L'IA s'exprime à sa place ! 🐾`
                   : `Les animaux de ${firstNameInput || 'ce contact'} prennent la plume ! L'IA s'exprime à leur place — hilarant et attendrissant 🐾`}
               </Text>
             </View>
@@ -3226,22 +3226,7 @@ export default function CreateScreen() {
                   {t('create.petWritesTo', { name: firstNameInput || t('create.thisContact') })}
                 </Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                style={{ borderRadius: Radii.full, backgroundColor: 'rgba(255,255,255,0.15)', paddingVertical: 12, alignItems: 'center' as const, borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)' }}
-                activeOpacity={0.85}
-                onPress={() => {
-                  if (contactPets.length === 1) {
-                    const p = contactPets[0];
-                    router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: (contacts.find((c) => c.id === effectiveContactId)?.name ?? contactName ?? firstNameInput.trim()), ownerId: contactId ?? '', thirdName: '', thirdId: '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
-                  } else {
-                    setPetPickerDirection('from_other');
-                  }
-                }}
-              >
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' }}>
-                  {t('create.petWritesToSomeoneElse')}
-                </Text>
-              </TouchableOpacity>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: 'rgba(255,255,255,0.7)', textAlign: 'center', lineHeight: 17 }}>{t('contacts.detail.animalThirdOwnerOnly')}</Text>
             </View>
           </View>
         )}
@@ -3819,9 +3804,6 @@ export default function CreateScreen() {
                     if (dir === 'from_to_third') {
                       const extraParams = petPickerFreeThird ? { thirdName: '', thirdId: '' } : { thirdName: contactName, thirdId: contactId };
                       router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: useAuthStore.getState().profile?.full_name ?? '', ownerId: '', ...extraParams, personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
-                    } else if (dir === 'from_other') {
-                      // L'animal du contact écrit à un tiers (choisi ensuite dans l'écran suivant)
-                      router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: (contacts.find((c) => c.id === effectiveContactId)?.name ?? contactName ?? firstNameInput.trim()), ownerId: contactId ?? '', thirdName: '', thirdId: '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
                     } else {
                       router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: dir ?? 'to', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '' } } as never);
                     }
