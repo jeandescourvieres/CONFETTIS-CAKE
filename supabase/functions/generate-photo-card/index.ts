@@ -61,6 +61,31 @@ function errorResp(status: number, message: string) {
   });
 }
 
+
+const NO_CAKE = ' Do NOT include a birthday cake or birthday candles.';
+const OCCASION_STYLES: Record<string, string> = {
+  birthday: 'The occasion is a birthday: include festive birthday touches such as balloons, confetti or a cake with candles.',
+  nameday: 'The occasion is a name day: add flowers, ribbons and a cheerful spring-like festive mood, with NO birthday cake and NO candles.',
+  wedding: 'The occasion is a wedding: an elegant romantic mood with white and blush flowers, soft golden light, floating petals and tiny hearts.' + NO_CAKE,
+  engagement: 'The occasion is an engagement: a romantic mood with sparkling diamonds, red and pink roses, champagne glasses and soft glowing lights.' + NO_CAKE,
+  birth: 'The occasion is the birth of a baby: a soft pastel mood with little stars, a crescent moon, gentle clouds, teddy bears and pastel balloons.' + NO_CAKE,
+  baptism: 'The occasion is a baptism: a pure, peaceful mood in white and soft blue, with white doves, gentle heavenly light and pastel flowers.' + NO_CAKE,
+  communion: 'The occasion is a first communion: a bright, serene mood in white and gold, with soft light, white flowers and a few white doves.' + NO_CAKE,
+  graduation: 'The occasion is a graduation: academic caps flying in the air, rolled diplomas, confetti and a proud, triumphant mood.' + NO_CAKE,
+  promotion: 'The occasion is a job promotion or professional success: a triumphant mood with golden stars, a trophy, confetti and a rising-arrow motif.' + NO_CAKE,
+  thanks: 'The occasion is saying thank you: a warm grateful mood with a generous bouquet of flowers, golden light, little hearts and a wrapped gift.' + NO_CAKE,
+  newyear: 'The occasion is New Year: a midnight sky full of golden fireworks, champagne glasses, shiny confetti and streamers.' + NO_CAKE,
+  christmas: 'The occasion is Christmas: a cozy winter mood with a decorated Christmas tree, twinkling lights, gentle snowfall, red and gold ornaments and wrapped gifts.' + NO_CAKE,
+  easter: 'The occasion is Easter: a spring mood with colorful painted eggs, cute chicks and bunnies, blooming flowers and a sunny garden.' + NO_CAKE,
+  valentines: "The occasion is Valentine's Day: a romantic mood with red roses, floating hearts and warm pink and red light." + NO_CAKE,
+  mothersday: "The occasion is Mother's Day: a tender mood with a big bouquet of pastel flowers, soft pink tones, hearts and warm light." + NO_CAKE,
+  fathersday: "The occasion is Father's Day: a warm, proud mood in blue and brown tones, with a gift box, a mug, a necktie motif and stars." + NO_CAKE,
+  halloween: 'The occasion is Halloween: a playful, cute-spooky mood with carved glowing pumpkins, friendly bats, candles, an orange and purple night sky and a big moon. Fun, never scary or gory.' + NO_CAKE,
+  retirement: 'The occasion is a retirement: a relaxed carefree mood with palm trees, a hammock, a sunny beach, a travel suitcase and a sunset.' + NO_CAKE,
+  support: 'The occasion is a message of support and comfort: a calm, soft and comforting mood with warm golden light, gentle pastel colors, white flowers and a few soft hearts. Absolutely no confetti, no balloons, no party elements, no birthday cake, no candles.',
+  greetings: 'The occasion is a friendly hello: a bright, sunny, cheerful mood with colorful flowers, stars and a feeling of joy.' + NO_CAKE,
+};
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
@@ -83,9 +108,9 @@ Deno.serve(async (req: Request) => {
   }
 
   const { image_base64, theme } = body;
-  const occasionText = body.occasion === 'nameday'
-    ? 'The occasion is a name day: add flowers, ribbons and a cheerful spring-like festive mood, with NO birthday cake and NO candles.'
-    : 'The occasion is a birthday: include festive birthday touches such as balloons, confetti or a cake with candles.';
+  const occasionKey = typeof body.occasion === 'string' && Object.prototype.hasOwnProperty.call(OCCASION_STYLES, body.occasion) ? body.occasion : 'birthday';
+  const occasionText = OCCASION_STYLES[occasionKey];
+  const gentle = occasionKey === 'support';
   const clean = (v: unknown, max: number) =>
     typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
   const scene = clean(body.scene, 200);
@@ -136,7 +161,9 @@ Deno.serve(async (req: Request) => {
   const prompt =
     `${scene ? `Transform this photo into a festive greeting-card portrait: the same person ${scene}. Fun and flattering.` : THEMES[theme!]} ${occasionText} ` +
     (color ? `Use ${color} as the dominant color of the outfit and decor. ` : '') +
-    'The person has a warm, natural, joyful smile and a happy, cheerful expression. ' +
+    (gentle
+      ? 'The person has a warm, gentle, reassuring smile and a kind, caring expression. '
+      : 'The person has a warm, natural, joyful smile and a happy, cheerful expression. ') +
     'Keep the face, hair, beard and skin tone clearly recognizable and faithful to the original photo. ' +
     'No text, no letters, no watermark. Vertical portrait composition.';
 

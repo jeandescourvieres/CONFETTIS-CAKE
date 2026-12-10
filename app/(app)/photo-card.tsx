@@ -16,6 +16,14 @@ import { saveMessage, updateMessagePhoto, markMessageSent } from '../../src/serv
 import { Colors, Typography, Spacing, Radii } from '../../src/constants/theme';
 import type { Contact } from '../../src/types/models';
 
+// Mêmes occasions que « Écris avec un modèle » (libellés : create.occasions.*)
+const PHOTO_OCCASIONS: readonly (readonly [string, string])[] = [
+  ['birthday', '🎂'], ['nameday', '🌸'], ['wedding', '💍'], ['engagement', '💎'], ['birth', '👶'],
+  ['baptism', '🕊️'], ['communion', '✝️'], ['graduation', '🎓'], ['promotion', '📈'], ['thanks', '🙏'],
+  ['newyear', '🎆'], ['christmas', '🎄'], ['easter', '🐣'], ['valentines', '💝'], ['mothersday', '👩'],
+  ['fathersday', '👨'], ['halloween', '🎃'], ['retirement', '🌴'], ['support', '🤍'], ['greetings', '👋'],
+];
+
 // ── Catalogue fixe (12 thèmes) — les scènes détaillées sont côté serveur ──
 type Gender = 'male' | 'female' | null;
 const CATALOG: { key: string; emoji: string; fr: { m: string; f: string } }[] = [
@@ -95,7 +103,7 @@ export default function PhotoCardScreen() {
   const [contact, setContact] = useState<Contact | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const [occasion, setOccasion] = useState<'birthday' | 'nameday'>('birthday');
+  const [occasion, setOccasion] = useState<string>('birthday');
   const [consent, setConsent] = useState(false);
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [photoB64, setPhotoB64] = useState<string | null>(null);
@@ -179,7 +187,10 @@ export default function PhotoCardScreen() {
       const item = CATALOG.find((c) => c.key === sel.key);
       suffix = item ? (gender === 'male' ? item.fr.m : item.fr.f) : '';
     }
-    const key = occasion === 'birthday' ? 'photoCard.captionBirthday' : 'photoCard.captionNameday';
+    if (occasion === 'support') suffix = ''; // pas de surnom rigolo sur un message de soutien
+    const key = occasion === 'birthday' ? 'photoCard.captionBirthday'
+      : occasion === 'nameday' ? 'photoCard.captionNameday'
+      : `photoCard.cap_${occasion}`;
     setCaption(t(key, { name: firstName, suffix: suffix ? ` ${suffix}` : '' }));
   }, [firstName, occasion, sel, gender, lang, t]);
 
@@ -389,15 +400,15 @@ ${resultUrl}` });
 
             {/* 2. Occasion */}
             <Text style={s.step}>{t('photoCard.step2')}</Text>
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-              {([['birthday', '🎂', 'occBirthday'], ['nameday', '🌸', 'occNameday']] as const).map(([v, e, k]) => (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+              {PHOTO_OCCASIONS.filter(([v]) => !((v === 'mothersday' && contact?.civilite === 'M.') || (v === 'fathersday' && contact?.civilite === 'Mme'))).map(([v, e]) => (
                 <TouchableOpacity
                   key={v}
-                  style={[s.chip, { flex: 1, alignItems: 'center', paddingVertical: 16 }, occasion === v && s.chipActive]}
+                  style={[s.chip, { width: '48%', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 6 }, occasion === v && s.chipActive]}
                   onPress={() => setOccasion(v)}
                   activeOpacity={0.85}
                 >
-                  <Text style={[s.chipText, { fontSize: Typography.base }, occasion === v && { color: '#fff' }]}>{e} {t(`photoCard.${k}`)}</Text>
+                  <Text style={[s.chipText, { fontSize: Typography.sm }, occasion === v && { color: '#fff' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{e} {t(`create.occasions.${v}`)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
