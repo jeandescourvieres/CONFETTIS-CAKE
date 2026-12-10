@@ -1225,6 +1225,12 @@ export default function PreviewScreen() {
   // (seulement quand le message part vers quelqu'un d'autre que le maître ou le parent)
   const signatureSub = (() => {
     if (petDirection === 'from_to_third' && petName && petOwnerName) {
+      // Pas de doublon : si le texte cite déjà le nom de famille du maître, on ne répète pas « le chat de … »
+      const ownerWords = petOwnerName.trim().split(/s+/).filter(Boolean);
+      const upperWords = ownerWords.filter((w) => w.length > 1 && w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w));
+      const lastNames = (upperWords.length ? upperWords : ownerWords.slice(1)).map((w) => w.toLowerCase()).filter((w) => w.length >= 3);
+      const body = (generatedContent ?? '').toLowerCase();
+      if (lastNames.some((w) => body.includes(w))) return null;
       return `${petSpeciesPhrase(petType, petBreed, petGender)} de ${displayFullName(petOwnerName)}`;
     }
     if (extras.childFromName && extras.childParentName) {

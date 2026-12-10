@@ -180,7 +180,8 @@ export default function AnimalMessageScreen() {
     if (isFromToThird && occasion) {
       const raw = getPetThirdPartyMessages(petType ?? 'autre', occasion as PetThirdPartyOccasion);
       msgs = raw.map((tpl) => {
-        let filled = fillPetThirdPartyMessage(tpl, recipientName, petIdentite, petName, ownerFirstName);
+        // {identite} = prénom de l'animal seul : « le chat de [maître] » est ajouté en signature (évite le doublon)
+        let filled = fillPetThirdPartyMessage(tpl, recipientName, petName, petName, ownerFirstName);
         // Accord genre destinataire
         if (recipientIsFemale) filled = filled.replace(/\bCher\b/g, 'Chère');
         // Accord genre propriétaire (templates écrits au féminin par défaut)
