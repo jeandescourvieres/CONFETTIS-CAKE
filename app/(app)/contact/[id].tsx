@@ -1264,6 +1264,8 @@ export default function ContactDetailScreen() {
                 >
                   <Text style={styles.sendMessageBtnText}>{t('contacts.detail.messageToAnimalBtn', { name: contactFirstName })}</Text>
                 </TouchableOpacity>
+                {!contact.pet_owner_contact_id && !contact.pet_owner_name && (
+                  <>
                 {/* Intro + bouton "De la part de" */}
                 <View style={{ borderLeftWidth: 4, borderLeftColor: C.primary, backgroundColor: C.primaryContainer + '55', borderRadius: Radii.lg, padding: 14, gap: 6 }}>
                   <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: C.primary }}>{t('contacts.detail.messagesFromIntroTitle', { name: contact.name })}</Text>
@@ -1286,6 +1288,8 @@ export default function ContactDetailScreen() {
                     {ownerFirst ? t('contacts.detail.writeFromAnimalBtn', { petName: contactFirstName, ownerName: ownerFirst }) : t('contacts.detail.writeFromAnimalBtnShort', { petName: contactFirstName })}
                   </Text>
                 </TouchableOpacity>
+                  </>
+                )}
 
                 {(contact.pet_owner_contact_id || contact.pet_owner_name) ? (
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: C.onSurfaceVariant, textAlign: 'center', lineHeight: 17 }}>{t('contacts.detail.animalThirdOwnerOnly')}</Text>
@@ -1363,22 +1367,6 @@ export default function ContactDetailScreen() {
                 >
                   <Text style={styles.sendMessageBtnText}>
                     {pets.length === 1 ? t('contacts.detail.writeToContactPet', { name: contactFirstName }) : t('contacts.detail.writeToContactPets', { name: contactFirstName })}
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[styles.sendMessageBtn, { backgroundColor: '#C2410C', marginBottom: 0 }]}
-                  onPress={() => {
-                    if (pets.length === 1) {
-                      router.push({ pathname: '/(app)/animal-message', params: { petId: pets[0].id, petName: pets[0].name, petType: (pets[0] as any).pet_type ?? 'autre', breed: (pets[0] as any).breed ?? '', petGender: (pets[0] as any).pet_gender ?? '', direction: 'from', ownerName: contact.name, ownerId: id } } as never);
-                    } else {
-                      setContactPetPickerDirection('from');
-                      setShowContactPetPicker(true);
-                    }
-                  }}
-                  activeOpacity={0.85}
-                >
-                  <Text style={styles.sendMessageBtnText}>
-                    {pets.length === 1 ? t('contacts.detail.contactPetWrites', { name: contactFirstName }) : t('contacts.detail.contactPetsWrite', { name: contactFirstName })}
                   </Text>
                 </TouchableOpacity>
               </>

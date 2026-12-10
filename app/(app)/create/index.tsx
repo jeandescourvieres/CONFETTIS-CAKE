@@ -3188,49 +3188,6 @@ export default function CreateScreen() {
         )}
 
         {/* ── Carte animal de Sophie ── */}
-        {effectiveContactId && relation !== 'pet' && contactPets.length > 0 && (
-          <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginTop: Spacing[3], marginBottom: Spacing[3], backgroundColor: '#3B0764' }}>
-            {/* Hero */}
-            <View style={{ padding: 20, alignItems: 'center' as const, gap: 8 }}>
-              <Text style={{ fontSize: 52 }}>
-                {contactPets.length === 1 ? (({ chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', cochon_d_inde: '🐾', souris: '🐭', poisson: '🐠', tortue: '🐢', autre: '🐾' } as Record<string,string>)[(contactPets[0] as any).pet_type ?? ''] ?? '🐾') : '🐾'}
-              </Text>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', textAlign: 'center' as const, lineHeight: 24 }}>
-                {contactPets.length === 1
-                  ? `Et si ${contactPets[0].name}, ${({ chien: 'le chien', chat: 'le chat', lapin: 'le lapin', oiseau: "l'oiseau", cheval: 'le cheval', hamster: 'le hamster', perroquet: 'le perroquet', cochon_d_inde: 'le cochon d\'Inde', souris: 'la souris', poisson: 'le poisson', tortue: 'la tortue', autre: "l'animal" } as Record<string,string>)[(contactPets[0] as any).pet_type ?? ''] ?? "l'animal"} de ${firstNameInput || 'ce contact'}, prenait le clavier ?`
-                  : `Et si un des animaux de ${firstNameInput || 'ce contact'} prenait le clavier ?`}
-              </Text>
-              <View style={{ width: 40, height: 2, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 22 }}>
-                {contactPets.length === 1
-                  ? `${contactPets[0].name} peut écrire à ${firstNameInput || 'son humain'}. L'IA s'exprime à sa place ! 🐾`
-                  : `Les animaux de ${firstNameInput || 'ce contact'} prennent la plume ! L'IA s'exprime à leur place — hilarant et attendrissant 🐾`}
-              </Text>
-            </View>
-
-            {/* Boutons */}
-            <View style={{ paddingHorizontal: 16, paddingBottom: 16, gap: 8 }}>
-              <TouchableOpacity
-                style={{ borderRadius: Radii.full, backgroundColor: '#C084FC', paddingVertical: 12, alignItems: 'center' as const }}
-                activeOpacity={0.85}
-                onPress={() => {
-                  if (contactPets.length === 1) {
-                    const p = contactPets[0];
-                    router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '' } } as never);
-                  } else {
-                    setPetPickerDirection('from');
-                  }
-                }}
-              >
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#3B0764' }}>
-                  {t('create.petWritesTo', { name: firstNameInput || t('create.thisContact') })}
-                </Text>
-              </TouchableOpacity>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.xs, color: 'rgba(255,255,255,0.7)', textAlign: 'center', lineHeight: 17 }}>{t('contacts.detail.animalThirdOwnerOnly')}</Text>
-            </View>
-          </View>
-        )}
-
         {/* ── Carte enfants de Sophie ── */}
         {effectiveContactId && relation !== 'pet' && relation !== 'child_of' && !childFromName && contactChildren.length > 0 && (
           <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginTop: Spacing[3], marginBottom: Spacing[3], backgroundColor: '#7C2D12' }}>
