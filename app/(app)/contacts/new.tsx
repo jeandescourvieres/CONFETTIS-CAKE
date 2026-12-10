@@ -842,6 +842,9 @@ export default function NewContactScreen() {
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: Colors.onSurface }}>{t('contactNew.childIsMine')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 17 }}>{t('contactNew.childIsMineHint')}</Text>
               </View>
+              <View style={{ width: 28, height: 28, borderRadius: 8, borderWidth: 2, borderColor: childIsMine ? '#16A34A' : '#9CA3AF', backgroundColor: childIsMine ? '#16A34A' : '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                {childIsMine && <Text style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>✓</Text>}
+              </View>
             </TouchableOpacity>
           </View>
         )}

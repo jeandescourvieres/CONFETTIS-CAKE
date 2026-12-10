@@ -3495,6 +3495,9 @@ export default function ContactDetailScreen() {
                   <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: '#1F1147' }}>{t('contactNew.childIsMine')}</Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#6B7280', lineHeight: 17 }}>{t('contactNew.childIsMineHint')}</Text>
                 </View>
+                <View style={{ width: 28, height: 28, borderRadius: 8, borderWidth: 2, borderColor: newChildIsMine ? '#16A34A' : '#9CA3AF', backgroundColor: newChildIsMine ? '#16A34A' : '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                  {newChildIsMine && <Text style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>✓</Text>}
+                </View>
               </TouchableOpacity>
 
               <Text style={styles.addPetSectionLabel}>Nom</Text>
