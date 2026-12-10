@@ -1190,8 +1190,6 @@ const it = {
     petInfoWriteRest: ' — un messaggio dolce o divertente indirizzato direttamente a Rex, Micio o Coco.',
     petInfoFromPetBold: "Far scrivere l'animale al suo padrone",
     petInfoFromPetRest: " — l'IA scrive un messaggio come se fosse l'animale a prendere la penna! Esilarante e commovente 💛",
-    petInfoToOtherBold: "Far scrivere l'animale a qualcun altro",
-    petInfoToOtherRest: " — l'animale può anche scrivere a un amico di famiglia o a una persona cara!",
     addAnotherPet: '🐾 Aggiungi un altro animale',
     addPet: '🐾 Aggiungi un animale',
     petAutoSaveHint: 'Il contatto verrà salvato automaticamente prima di aprire il modulo animale.',

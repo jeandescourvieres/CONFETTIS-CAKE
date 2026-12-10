@@ -1112,8 +1112,6 @@ const fr = {
     petInfoWriteRest: ' — un message tendre ou drôle directement adressé à Rex, Minou ou Coco.',
     petInfoFromPetBold: "Faire écrire l'animal à son maître",
     petInfoFromPetRest: " — l'IA rédige un message comme si c'était l'animal qui prenait la plume ! Hilarant et attendrissant 💛",
-    petInfoToOtherBold: "Faire écrire l'animal à quelqu'un d'autre",
-    petInfoToOtherRest: " — l'animal peut aussi écrire à un ami de la famille ou un proche !",
     addAnotherPet: '🐾 Ajouter un autre animal',
     addPet: '🐾 Ajouter un animal',
     petAutoSaveHint: "Le contact sera enregistré automatiquement avant d'ouvrir le formulaire animal.",

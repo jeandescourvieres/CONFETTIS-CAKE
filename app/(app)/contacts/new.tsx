@@ -1072,11 +1072,6 @@ export default function NewContactScreen() {
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{t('contactNew.petInfoFromPetBold')}</Text>
                 {t('contactNew.petInfoFromPetRest')}
               </Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: '#92400E', lineHeight: 20 }}>
-                {'✍️ '}
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold' }}>{t('contactNew.petInfoToOtherBold')}</Text>
-                {t('contactNew.petInfoToOtherRest')}
-              </Text>
             </View>
             {isEditing && linkedPets.length > 0 && (
               <View style={styles.petList}>

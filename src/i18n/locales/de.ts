@@ -1190,8 +1190,6 @@ const de = {
     petInfoWriteRest: ' — eine süße oder lustige Nachricht direkt an Rex, Minka oder Coco.',
     petInfoFromPetBold: 'Das Haustier an sein Herrchen/Frauchen schreiben lassen',
     petInfoFromPetRest: ' — die KI verfasst eine Nachricht, als ob das Haustier selbst zur Feder greift! Urkomisch und herzerwärmend 💛',
-    petInfoToOtherBold: 'Das Haustier an jemand anderen schreiben lassen',
-    petInfoToOtherRest: ' — das Haustier kann auch an einen Freund der Familie oder einen geliebten Menschen schreiben!',
     addAnotherPet: '🐾 Weiteres Haustier hinzufügen',
     addPet: '🐾 Haustier hinzufügen',
     petAutoSaveHint: 'Der Kontakt wird automatisch gespeichert, bevor das Haustier-Formular geöffnet wird.',

@@ -1190,8 +1190,6 @@ const en = {
     petInfoWriteRest: ' — a sweet or funny message addressed directly to Rex, Kitty or Coco.',
     petInfoFromPetBold: 'Have the pet write to its owner',
     petInfoFromPetRest: " — the AI writes a message as if the pet itself were holding the pen! Hilarious and heartwarming 💛",
-    petInfoToOtherBold: 'Have the pet write to someone else',
-    petInfoToOtherRest: ' — the pet can also write to a family friend or loved one!',
     addAnotherPet: '🐾 Add another pet',
     addPet: '🐾 Add a pet',
     petAutoSaveHint: "The contact will be saved automatically before opening the pet form.",
