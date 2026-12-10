@@ -4316,6 +4316,27 @@ const es = {
     },
   },
 
+  validation: {
+    recipientName: "El nombre del destinatario",
+    missingTitle: "Falta información",
+    missingMsg: "Para continuar, rellena:\n",
+    ok: "OK",
+    petName: "El nombre del animal",
+    petSpecies: "El tipo de animal (perro, gato…)",
+    petGender: "El género (macho o hembra)",
+    petOwner: "El propietario («Es mi animal» o un contacto)",
+    eventTitle: "El título del evento",
+    potTitle: "El título de la hucha",
+    potContact: "El contacto para quien es la hucha",
+    potAmount: "El importe objetivo (mayor que 0)",
+    reminderTitle: "El texto del recordatorio (¿qué quieres recordar?)",
+    messageText: "El texto de tu mensaje",
+    messageOrTemplate: "Un mensaje (elige una plantilla o escribe el tuyo)",
+    recipients: "Al menos un destinatario",
+    groupContact: "El contacto afectado",
+    groupTrigger: "La ocasión del recordatorio (cumpleaños o santo)",
+  },
+
   cardBackgrounds: {
     photo: "Mi foto",
     photoTitle: "📷 Tu foto como fondo de la tarjeta",

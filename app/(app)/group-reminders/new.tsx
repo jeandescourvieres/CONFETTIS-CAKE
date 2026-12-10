@@ -10,6 +10,7 @@ import type { TFunction } from 'i18next';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { alertMissing } from '../../../src/utils/alertMissing';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { useCreateGroupReminder } from '../../../src/hooks/useGroupReminders';
 import { extractFirstName } from '../../../src/utils/nameHelpers';
@@ -115,6 +116,7 @@ function NewGroupReminderScreen() {
   };
 
   const handleConfirm = () => {
+    if (alertMissing(canProceed3 ? [] : [t('validation.recipients')])) return;
     if (!contactId || !trigger) return;
     const content = customMode ? customContent.trim() : null;
     createReminder(
@@ -367,13 +369,12 @@ function NewGroupReminderScreen() {
           <Button3D
             label={t('groupReminders.continueBtn')}
             onPress={() => {
-              if (step === 1 && !canProceed1) return;
-              if (step === 2 && !canProceed2) return;
+              if (step === 1 && alertMissing([...(contactId ? [] : [t('validation.groupContact')]), ...(trigger ? [] : [t('validation.groupTrigger')])])) return;
+              if (step === 2 && alertMissing(canProceed2 ? [] : [t('validation.messageText')])) return;
               setStep((s) => (s + 1) as Step);
             }}
             fullWidth
             size="lg"
-            disabled={(step === 1 && !canProceed1) || (step === 2 && !canProceed2)}
           />
         ) : (
           <Button3D
@@ -381,7 +382,7 @@ function NewGroupReminderScreen() {
             onPress={handleConfirm}
             fullWidth
             size="lg"
-            disabled={saving || !canProceed3}
+            disabled={saving}
           />
         )}
       </View>

@@ -19,6 +19,7 @@ import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { alertMissing } from '../../../src/utils/alertMissing';
 import { PotGuideSection } from '../../../src/components/pot/PotGuideSection';
 
 export default function PotNewScreen() {
@@ -42,7 +43,11 @@ export default function PotNewScreen() {
   const isValid = title.trim() && selectedContactId && parsedAmount > 0;
 
   const handleCreate = async () => {
-    if (!isValid) return;
+    const missing: string[] = [];
+    if (!title.trim()) missing.push(t('validation.potTitle'));
+    if (!selectedContactId) missing.push(t('validation.potContact'));
+    if (!(parsedAmount > 0)) missing.push(t('validation.potAmount'));
+    if (alertMissing(missing)) return;
     try {
       const pot = await createPot({
         contact_id: selectedContactId!,
@@ -88,8 +93,8 @@ export default function PotNewScreen() {
           />
           <TouchableOpacity
             onPress={handleCreate}
-            disabled={!isValid || isPending}
-            style={[styles.saveBtn, (!isValid || isPending) && { opacity: 0.4 }]}
+            disabled={isPending}
+            style={[styles.saveBtn, isPending && { opacity: 0.4 }]}
           >
             <Text style={styles.saveBtnText}>{t('potNew.saveBtn')}</Text>
           </TouchableOpacity>
@@ -224,7 +229,7 @@ export default function PotNewScreen() {
           onPress={handleCreate}
           fullWidth
           size="lg"
-          disabled={!isValid || isPending}
+          disabled={isPending}
         />
 
         <View style={{ height: 40 }} />

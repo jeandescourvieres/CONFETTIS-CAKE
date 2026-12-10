@@ -16,6 +16,7 @@ import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { alertMissing } from '../../../src/utils/alertMissing';
 import { useTranslation } from 'react-i18next';
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
@@ -75,7 +76,7 @@ export default function NewReminderScreen() {
   const canSave = title.trim().length > 0;
 
   const handleSave = async () => {
-    if (!canSave) return;
+    if (alertMissing(canSave ? [] : [t('validation.reminderTitle')])) return;
     const payload = {
       title:        title.trim(),
       contact_id:   contactId,
@@ -313,7 +314,7 @@ export default function NewReminderScreen() {
           onPress={handleSave}
           fullWidth
           size="lg"
-          disabled={!canSave || isPending}
+          disabled={isPending}
         />
 
         <View style={{ height: 40 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }} />

@@ -19,6 +19,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import { useRouter, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { vocalIntent } from '../../../src/utils/scrollRegistry';
+import { alertMissing } from '../../../src/utils/alertMissing';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
 import { useContacts, useContact, useMyPets, useUpdateContact } from '../../../src/hooks/useContacts';
@@ -944,6 +945,7 @@ export default function CreateScreen() {
   };
 
   const handleGenerate = () => {
+    if (alertMissing(firstNameInput.trim() ? [] : [t('validation.recipientName')])) return;
     // Mariage / fiançailles : le prénom de l'autre personne du couple est obligatoire (sauf si le contact est le/la partenaire de l'utilisateur)
     const needsSpouse = (occasion === 'wedding' || occasion === 'engagement') && relation !== 'partner';
     const spouse = extras.partner2Name?.trim() ?? '';
@@ -976,7 +978,8 @@ export default function CreateScreen() {
   const styles = useMemo(() => makeStyles(C), [C]);
 
   const handleWriteManually = async () => {
-    if (!firstNameInput.trim() || !user) return;
+    if (alertMissing(firstNameInput.trim() ? [] : [t('validation.recipientName')])) return;
+    if (!user) return;
     if (!contactId) {
       Alert.alert(
         t('create.alertContactRequired'),
@@ -1239,9 +1242,9 @@ export default function CreateScreen() {
 
           {/* Bouton générer */}
           <TouchableOpacity
-            style={[{ borderRadius: Radii.full, paddingVertical: 14, alignItems: 'center' as const, backgroundColor: '#7C3AED' }, (!firstNameInput.trim() || isPending) && { opacity: 0.5 }]}
+            style={[{ borderRadius: Radii.full, paddingVertical: 14, alignItems: 'center' as const, backgroundColor: '#7C3AED' }, isPending && { opacity: 0.5 }]}
             onPress={handleGenerate}
-            disabled={!firstNameInput.trim() || isPending}
+            disabled={isPending}
             activeOpacity={0.85}
           >
             {isPending
@@ -3012,7 +3015,7 @@ export default function CreateScreen() {
         <View style={{ marginTop: 12, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[3] }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
             {([
-              { emoji: '✏️', label: t('home.tileManual'), full: false, disabled: !firstNameInput.trim() || isCreatingManual, go: handleWriteManually },
+              { emoji: '✏️', label: t('home.tileManual'), full: false, disabled: isCreatingManual, go: handleWriteManually },
               { emoji: '📋', label: t('home.tileTemplate'), full: false, disabled: false, go: () => { setBirthdayCategory(null); setBirthdaySubGroupId(null); setStep(childFromName ? 'template-from-child' : 'template-occasion'); } },
               ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 ? [
                 { emoji: '😎', label: t('home.tileYouth'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/mode-jeune', params: { preselectedContactId: effectiveContactId ?? '' } } as never) },
@@ -3614,9 +3617,9 @@ export default function CreateScreen() {
 
         {/* ── CTA IA ───────────────────────────────────── */}
         <TouchableOpacity
-          style={[styles.ctaBtn, (isPending || !firstNameInput.trim()) && { opacity: 0.5 }]}
+          style={[styles.ctaBtn, isPending && { opacity: 0.5 }]}
           onPress={handleGenerate}
-          disabled={isPending || !firstNameInput.trim()}
+          disabled={isPending}
           activeOpacity={0.85}
         >
           <Text style={styles.ctaBtnText}>

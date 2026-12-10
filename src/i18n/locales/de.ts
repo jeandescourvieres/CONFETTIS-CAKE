@@ -4318,6 +4318,27 @@ const de = {
     },
   },
 
+  validation: {
+    recipientName: "Der Vorname des Empfängers",
+    missingTitle: "Es fehlen Angaben",
+    missingMsg: "Bitte ergänze, um fortzufahren:\n",
+    ok: "OK",
+    petName: "Der Name des Tiers",
+    petSpecies: "Die Tierart (Hund, Katze …)",
+    petGender: "Das Geschlecht (männlich oder weiblich)",
+    petOwner: "Der Besitzer („Das ist mein Tier“ oder ein Kontakt)",
+    eventTitle: "Der Titel des Ereignisses",
+    potTitle: "Der Titel des Geldtopfs",
+    potContact: "Der Kontakt, für den der Geldtopf ist",
+    potAmount: "Der Zielbetrag (größer als 0)",
+    reminderTitle: "Der Text der Erinnerung (woran möchtest du dich erinnern?)",
+    messageText: "Der Text deiner Nachricht",
+    messageOrTemplate: "Eine Nachricht (wähle eine Vorlage oder schreibe selbst)",
+    recipients: "Mindestens ein Empfänger",
+    groupContact: "Der betroffene Kontakt",
+    groupTrigger: "Der Anlass der Erinnerung (Geburtstag oder Namenstag)",
+  },
+
   cardBackgrounds: {
     photo: "Mein Foto",
     photoTitle: "📷 Dein Foto als Kartenhintergrund",

@@ -4318,6 +4318,27 @@ const en = {
     },
   },
 
+  validation: {
+    recipientName: "The recipient's first name",
+    missingTitle: "Some information is missing",
+    missingMsg: "To continue, please fill in:\n",
+    ok: "OK",
+    petName: "The pet's name",
+    petSpecies: "The type of pet (dog, cat…)",
+    petGender: "The gender (male or female)",
+    petOwner: "The owner (“It’s my pet” or a contact)",
+    eventTitle: "The event title",
+    potTitle: "The pot title",
+    potContact: "The contact the pot is for",
+    potAmount: "The target amount (greater than 0)",
+    reminderTitle: "The reminder text (what do you want to remember?)",
+    messageText: "Your message text",
+    messageOrTemplate: "A message (pick a template or write your own)",
+    recipients: "At least one recipient",
+    groupContact: "The contact concerned",
+    groupTrigger: "The reminder occasion (birthday or name day)",
+  },
+
   cardBackgrounds: {
     photo: "My photo",
     photoTitle: "📷 Your photo as card background",

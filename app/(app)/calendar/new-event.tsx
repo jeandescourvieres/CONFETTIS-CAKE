@@ -15,6 +15,7 @@ import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../.
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { alertMissing } from '../../../src/utils/alertMissing';
 
 const REMIND_VALUES = [0, 1, 3, 7] as const;
 
@@ -60,10 +61,7 @@ export default function NewEventScreen() {
   }, [isEditing, editTitle, editDate, editDescription, editRemind]);
 
   const handleSave = async () => {
-    if (!title.trim()) {
-      Alert.alert(t('newEvent.errTitleRequired'), t('newEvent.errTitleMsg'));
-      return;
-    }
+    if (alertMissing(!title.trim() ? [t('validation.eventTitle')] : [])) return;
 
     const eventDateISO = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
@@ -118,8 +116,8 @@ export default function NewEventScreen() {
         </Text>
         <TouchableOpacity
           onPress={handleSave}
-          disabled={isPending || !title.trim()}
-          style={[styles.saveBtn, (!title.trim() || isPending) && { opacity: 0.4 }]}
+          disabled={isPending}
+          style={[styles.saveBtn, isPending && { opacity: 0.4 }]}
         >
           <Text style={styles.saveBtnText}>{t('newEvent.save')}</Text>
         </TouchableOpacity>
@@ -214,7 +212,7 @@ export default function NewEventScreen() {
           onPress={handleSave}
           fullWidth
           size="lg"
-          disabled={isPending || !title.trim()}
+          disabled={isPending}
         />
         <View style={{ height: TAB_BAR_CONTENT_HEIGHT + insets.bottom }} />
       </ScrollView>

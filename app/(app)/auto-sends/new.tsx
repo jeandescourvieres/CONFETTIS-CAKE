@@ -10,6 +10,7 @@ import type { TFunction } from 'i18next';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { alertMissing } from '../../../src/utils/alertMissing';
 import { useTemplates, useCreateScheduledSend, useCreateCustomTemplate } from '../../../src/hooks/useAutoSends';
 import { useContacts } from '../../../src/hooks/useContacts';
 import type { CardTemplate } from '../../../src/services/autoSends.service';
@@ -555,13 +556,12 @@ export default function NewAutoSendScreen() {
                 ? t('autoSends.continueWithCount', { count: selectedContactIds.size })
                 : t('autoSends.continueBtn')}
               onPress={() => {
-                if (step === 1 && !canProceed1) return;
-                if (step === 2 && !canProceed2) return;
+                if (step === 1 && alertMissing(canProceed1 ? [] : [customMode ? t('validation.messageText') : t('validation.messageOrTemplate')])) return;
+                if (step === 2 && alertMissing(canProceed2 ? [] : [t('validation.recipients')])) return;
                 setStep((s) => (s + 1) as Step);
               }}
               fullWidth
               size="lg"
-              disabled={(step === 1 && !canProceed1) || (step === 2 && !canProceed2)}
             />
           ) : (
             <Button3D

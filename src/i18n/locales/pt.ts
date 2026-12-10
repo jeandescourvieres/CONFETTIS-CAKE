@@ -4318,6 +4318,27 @@ const pt = {
     },
   },
 
+  validation: {
+    recipientName: "O nome do destinatário",
+    missingTitle: "Faltam informações",
+    missingMsg: "Para continuar, preenche:\n",
+    ok: "OK",
+    petName: "O nome do animal",
+    petSpecies: "O tipo de animal (cão, gato…)",
+    petGender: "O género (macho ou fêmea)",
+    petOwner: "O dono («É o meu animal» ou um contacto)",
+    eventTitle: "O título do evento",
+    potTitle: "O título da vaquinha",
+    potContact: "O contacto para quem é a vaquinha",
+    potAmount: "O montante a atingir (superior a 0)",
+    reminderTitle: "O texto do lembrete (de que queres lembrar-te?)",
+    messageText: "O texto da tua mensagem",
+    messageOrTemplate: "Uma mensagem (escolhe um modelo ou escreve a tua)",
+    recipients: "Pelo menos um destinatário",
+    groupContact: "O contacto em causa",
+    groupTrigger: "A ocasião do lembrete (aniversário ou dia do nome)",
+  },
+
   cardBackgrounds: {
     photo: "A minha foto",
     photoTitle: "📷 A tua foto como fundo do cartão",

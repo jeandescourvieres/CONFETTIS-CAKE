@@ -17,6 +17,7 @@ import { useColors } from '../../../src/hooks/useColors';
 import { Avatar } from '../../../src/components/ui/Avatar';
 import type { Contact } from '../../../src/types/models';
 import { Button3D } from '../../../src/components/ui/Button3D';
+import { alertMissing } from '../../../src/utils/alertMissing';
 import { useTranslation } from 'react-i18next';
 
 const toTagKey = (tag: string): string =>
@@ -118,10 +119,12 @@ export default function NewPetScreen() {
       owner:   !ownerContact && !isMyPet,
     };
     setErrors(newErrors);
-    if (Object.values(newErrors).some(Boolean)) {
-      Alert.alert(t('animauxNew.errRequiredTitle'), t('animauxNew.errRequiredMsg'));
-      return;
-    }
+    const missing: string[] = [];
+    if (newErrors.name)    missing.push(t('validation.petName'));
+    if (newErrors.species) missing.push(t('validation.petSpecies'));
+    if (newErrors.gender)  missing.push(t('validation.petGender'));
+    if (newErrors.owner)   missing.push(t('validation.petOwner'));
+    if (alertMissing(missing)) return;
     if (!user) {
       Alert.alert(t('common.error'), t('animauxNew.errNotConnected'));
       return;
@@ -440,7 +443,7 @@ export default function NewPetScreen() {
           onPress={handleSave}
           fullWidth
           size="lg"
-          disabled={!(!!name.trim() && !!species && !!gender && (isMyPet || !!ownerContact)) || saving}
+          disabled={saving}
         />
         <View style={{ height: 200 }} />
       </ScrollView>

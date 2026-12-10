@@ -4253,6 +4253,27 @@ Télécharge l'app et entre ce code à l'inscription !
     },
   },
 
+  validation: {
+    recipientName: "Le prénom du destinataire",
+    missingTitle: "Il manque des informations",
+    missingMsg: "Pour continuer, merci de renseigner :\n",
+    ok: "OK",
+    petName: "Le nom de l'animal",
+    petSpecies: "Le type d'animal (chien, chat…)",
+    petGender: "Le genre (mâle ou femelle)",
+    petOwner: "Le propriétaire (« C'est mon animal » ou un contact)",
+    eventTitle: "Le titre de l'événement",
+    potTitle: "Le titre de la cagnotte",
+    potContact: "Le contact pour qui est la cagnotte",
+    potAmount: "Le montant à atteindre (supérieur à 0)",
+    reminderTitle: "Le texte du rappel (de quoi veux-tu te souvenir ?)",
+    messageText: "Le texte de ton message",
+    messageOrTemplate: "Un message (choisis un modèle ou écris le tien)",
+    recipients: "Au moins un destinataire",
+    groupContact: "Le contact concerné",
+    groupTrigger: "L'occasion du rappel (anniversaire ou fête)",
+  },
+
   cardBackgrounds: {
     photo: "Ma photo",
     photoTitle: "📷 Ta photo en fond de carte",

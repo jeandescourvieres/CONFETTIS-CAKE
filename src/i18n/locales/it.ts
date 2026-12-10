@@ -4318,6 +4318,27 @@ const it = {
     },
   },
 
+  validation: {
+    recipientName: "Il nome del destinatario",
+    missingTitle: "Mancano delle informazioni",
+    missingMsg: "Per continuare, compila:\n",
+    ok: "OK",
+    petName: "Il nome dell'animale",
+    petSpecies: "Il tipo di animale (cane, gatto…)",
+    petGender: "Il genere (maschio o femmina)",
+    petOwner: "Il proprietario («È il mio animale» o un contatto)",
+    eventTitle: "Il titolo dell'evento",
+    potTitle: "Il titolo della colletta",
+    potContact: "Il contatto a cui è destinata la colletta",
+    potAmount: "L'importo da raggiungere (maggiore di 0)",
+    reminderTitle: "Il testo del promemoria (cosa vuoi ricordare?)",
+    messageText: "Il testo del tuo messaggio",
+    messageOrTemplate: "Un messaggio (scegli un modello o scrivi il tuo)",
+    recipients: "Almeno un destinatario",
+    groupContact: "Il contatto interessato",
+    groupTrigger: "L'occasione del promemoria (compleanno o onomastico)",
+  },
+
   cardBackgrounds: {
     photo: "La mia foto",
     photoTitle: "📷 La tua foto come sfondo del biglietto",
