@@ -928,6 +928,7 @@ const de = {
       addChildBtn: '👶 Kind hinzufügen',
       childIsMineOn: '✓ Das ist mein Kind',
       childIsMineOff: 'Nicht mit meinem Profil verknüpft – tippen für „Das ist mein Kind“',
+      childNotMineHint: 'Nur die Eltern können {{child}} schreiben lassen: Öffne die Kontaktkarte und aktiviere „Das ist mein Kind“, falls es dein Kind ist.',
       childBornOnFemale: 'Geboren am',
       childBornOnMale: 'Geboren am',
       childFromTitle: 'Von {{child}} → {{parent}}',
@@ -4362,7 +4363,7 @@ const de = {
 
   childConsent: {
     title: 'Nachricht von {{name}}',
-    body: "Nur die Eltern von {{name}} dürfen in seinem Namen schreiben.\n\nIst {{name}} dein Kind? Es wird dann mit deinem Profil verknüpft (du kannst das in der Kontaktkarte ändern).",
+    body: "Nur die Eltern von {{name}} dürfen in seinem Namen schreiben.\n\nWenn es dein Kind ist, öffne die Kontaktkarte und aktiviere „Das ist mein Kind“.",
     cancel: 'Nein',
     confirm: 'Ja, das ist mein Kind',
   },

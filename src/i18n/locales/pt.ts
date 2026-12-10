@@ -928,6 +928,7 @@ const pt = {
       addChildBtn: '👶 Adicionar um filho/a',
       childIsMineOn: '✓ É o meu filho/a',
       childIsMineOff: 'Não ligado ao meu perfil — toca para «É o meu filho/a»',
+      childNotMineHint: 'Só o pai ou a mãe pode fazer {{child}} escrever: abre a ficha e ativa «É o meu filho/a» se for.',
       childBornOnFemale: 'Nascida em',
       childBornOnMale: 'Nascido em',
       childFromTitle: 'De {{child}} → {{parent}}',
@@ -4362,7 +4363,7 @@ const pt = {
 
   childConsent: {
     title: 'Mensagem da parte de {{name}}',
-    body: "Só os pais de {{name}} podem escrever em seu nome.\n\n{{name}} é o teu filho/a? Ficará ligado ao teu perfil (podes alterar na ficha dele).",
+    body: "Só os pais de {{name}} podem escrever em seu nome.\n\nSe for o teu filho/a, abre a ficha e ativa «É o meu filho/a».",
     cancel: 'Não',
     confirm: 'Sim, é o meu filho/a',
   },

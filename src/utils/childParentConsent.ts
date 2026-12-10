@@ -19,21 +19,7 @@ export async function confirmIsParent(child: ChildLike, link: (childId: string) 
     try { await link(child.id); } catch { /* non bloquant */ }
     return true;
   }
-  const first = child.name.trim().split(/\s+/).filter((w) => !(w.length > 1 && w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w)))[0] ?? child.name;
-  return new Promise((resolve) => {
-    Alert.alert(
-      i18n.t('childConsent.title', { name: first }),
-      i18n.t('childConsent.body', { name: first }),
-      [
-        { text: i18n.t('childConsent.cancel'), style: 'cancel', onPress: () => resolve(false) },
-        {
-          text: i18n.t('childConsent.confirm'),
-          onPress: async () => {
-            try { await link(child.id); resolve(true); } catch { resolve(false); }
-          },
-        },
-      ],
-      { cancelable: true, onDismiss: () => resolve(false) },
-    );
-  });
+  const first = child.name.trim().split(/s+/).filter((w) => !(w.length > 1 && w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w)))[0] ?? child.name;
+  Alert.alert(i18n.t('childConsent.title', { name: first }), i18n.t('childConsent.body', { name: first }));
+  return false;
 }

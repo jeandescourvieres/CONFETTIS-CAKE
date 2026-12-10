@@ -1540,6 +1540,14 @@ export default function ContactDetailScreen() {
                         return a >= 0 ? a : null;
                       })() : null;
                       const ageParams = age !== null ? { childFromAge: String(age) } : {};
+                      // Seul le parent (enfant lié à son profil) peut faire écrire l'enfant
+                      if (!(child as any).child_is_mine) {
+                        return (
+                          <Text style={{ marginTop: 6, fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 17 }}>
+                            {t('contacts.detail.childNotMineHint', { child: extractFirstName(child.name) })}
+                          </Text>
+                        );
+                      }
                       return (
                         <View style={{ marginTop: 6, gap: 6 }}>
                           {/* → maman/papa (contact courant) */}

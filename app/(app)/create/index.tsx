@@ -611,13 +611,14 @@ export default function CreateScreen() {
   }, [contacts, effectiveContactId]);
   const contactChildren = useMemo(() => {
     if (!effectiveContactId) return [];
-    return contacts.filter((c) => c.relation === 'child_of' && (c as any).child_parent_contact_id === effectiveContactId);
+    // seuls les enfants liés à mon profil (« C'est mon enfant ») peuvent écrire
+    return contacts.filter((c) => c.relation === 'child_of' && (c as any).child_is_mine && (c as any).child_parent_contact_id === effectiveContactId);
   }, [contacts, effectiveContactId]);
   // Parents (contacts) qui ont au moins un enfant enregistré — écran de départ de « Ton enfant écrit »
   const childParents = useMemo(() => {
     const byParent = new Map<string, typeof contacts>();
     contacts.forEach((c) => {
-      const pid = c.relation === 'child_of' ? ((c as any).child_parent_contact_id as string | null) : null;
+      const pid = c.relation === 'child_of' && (c as any).child_is_mine ? ((c as any).child_parent_contact_id as string | null) : null;
       if (!pid) return;
       byParent.set(pid, [...(byParent.get(pid) ?? []), c]);
     });

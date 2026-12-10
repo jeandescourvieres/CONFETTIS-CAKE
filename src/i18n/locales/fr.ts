@@ -850,6 +850,7 @@ const fr = {
       addChildBtn: '👶 Ajouter un enfant',
       childIsMineOn: "✓ C'est mon enfant",
       childIsMineOff: "Pas lié à mon profil — toucher pour « C'est mon enfant »",
+      childNotMineHint: "Seul son parent peut faire écrire {{child}} : ouvre sa fiche et active « C'est mon enfant » si c'est ton enfant.",
       childBornOnFemale: 'Née le',
       childBornOnMale: 'Né le',
       childFromTitle: 'De {{child}} → {{parent}}',
@@ -4297,7 +4298,7 @@ Télécharge l'app et entre ce code à l'inscription !
 
   childConsent: {
     title: 'Message de la part de {{name}}',
-    body: "Seuls les parents de {{name}} peuvent écrire en son nom.\n\n{{name}} est-il ton enfant ? Il sera alors lié à ton profil (tu pourras le modifier dans sa fiche).",
+    body: "Seuls les parents de {{name}} peuvent écrire en son nom.\n\nSi c'est ton enfant, ouvre sa fiche et active « C'est mon enfant ».",
     cancel: 'Non',
     confirm: "Oui, c'est mon enfant",
   },

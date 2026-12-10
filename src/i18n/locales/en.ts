@@ -928,6 +928,7 @@ const en = {
       addChildBtn: '👶 Add a child',
       childIsMineOn: '✓ This is my child',
       childIsMineOff: 'Not linked to my profile — tap for “This is my child”',
+      childNotMineHint: 'Only their parent can make {{child}} write: open their card and turn on “This is my child” if so.',
       childBornOnFemale: 'Born on',
       childBornOnMale: 'Born on',
       childFromTitle: 'From {{child}} → {{parent}}',
@@ -4362,7 +4363,7 @@ const en = {
 
   childConsent: {
     title: 'Message from {{name}}',
-    body: "Only {{name}}’s parents can write in their name.\n\nIs {{name}} your child? They will then be linked to your profile (you can change this in their profile card).",
+    body: "Only {{name}}’s parents can write in their name.\n\nIf this is your child, open their card and turn on “This is my child”.",
     cancel: 'No',
     confirm: 'Yes, this is my child',
   },
