@@ -9,6 +9,7 @@ import { CREMAILLERE_GROUPS, type CremaillereSubGroup } from '../../src/constant
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
+import { useCreateStore } from '../../src/stores/createStore';
 
 const ACCENT = '#7C3AED';
 const ACCENT_LIGHT = '#EDE9FE';
@@ -46,6 +47,7 @@ export default function CremaillereLibraryScreen() {
   };
 
   const useMessage = (text: string) => {
+    useCreateStore.getState().bumpSessionKey(); // nouveau message : l'aperçu repart de zéro
     router.push({
       pathname: '/(app)/create/preview',
       params: { contactId: contactId ?? '', prefillMessage: fillMessage(text) },

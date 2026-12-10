@@ -543,6 +543,9 @@ export default function PreviewScreen() {
       setLocalContent('');
       // Panneau idées
       setIdeasStep('closed');
+      // Validation du message précédent
+      setMessageValidated(false);
+      setValidatedPopupVisible(false);
     }
   }, [sessionKey]);
 

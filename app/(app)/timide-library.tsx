@@ -9,6 +9,7 @@ import { TIMIDE_GROUPS, type TimideOccasion } from '../../src/constants/timideMe
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
+import { useCreateStore } from '../../src/stores/createStore';
 
 const ACCENT = '#6B7280';
 const ACCENT_LIGHT = '#F3F4F6';
@@ -40,6 +41,7 @@ export default function TimideLibraryScreen() {
   const fillMessage = (text: string) => text.replace(/\[Prénom\]/gi, firstName);
 
   const useMessage = (text: string) => {
+    useCreateStore.getState().bumpSessionKey(); // nouveau message : l'aperçu repart de zéro
     router.push({
       pathname: '/(app)/create/preview',
       params: { contactId: contactId ?? '', prefillMessage: fillMessage(text) },

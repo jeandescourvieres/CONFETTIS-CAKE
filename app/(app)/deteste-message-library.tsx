@@ -10,6 +10,7 @@ import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } f
 import { useColors } from '../../src/hooks/useColors';
 import { useContacts } from '../../src/hooks/useContacts';
 import { useTranslation } from 'react-i18next';
+import { useCreateStore } from '../../src/stores/createStore';
 
 const ACCENT = '#374151';
 const ACCENT_LIGHT = '#F9FAFB';
@@ -67,6 +68,7 @@ export default function DestesteMessageLibraryScreen() {
   }[occasion ?? 'birthday'];
 
   const useMessage = (msg: DestesteMessage) => {
+    useCreateStore.getState().bumpSessionKey(); // nouveau message : l'aperçu repart de zéro
     router.push({
       pathname: '/(app)/create/preview',
       params: { contactId: contactId ?? '', prefillMessage: fillMessage(msg.body) },

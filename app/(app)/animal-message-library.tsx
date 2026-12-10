@@ -24,6 +24,7 @@ import { useColors } from '../../src/hooks/useColors';
 import { useAuthStore } from '../../src/stores/authStore';
 import { useContacts } from '../../src/hooks/useContacts';
 import { useTranslation } from 'react-i18next';
+import { useCreateStore } from '../../src/stores/createStore';
 
 const PET_EMOJI: Record<string, string> = {
   chien: '🐶',
@@ -146,6 +147,7 @@ export default function AnimalMessageLibraryScreen() {
   const useMessage = (msg: LibraryMessage) => {
     const canHaveImage = (petType === 'chat' || petType === 'chien') && !!breed;
     const imageUrl = canHaveImage && occasion ? getPetImageUrl(petType, breed ?? null, occasion) : null;
+    useCreateStore.getState().bumpSessionKey(); // nouveau message : l'aperçu repart de zéro
     router.push({
       pathname: '/(app)/create/preview',
       params: {

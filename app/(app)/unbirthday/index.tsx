@@ -176,6 +176,7 @@ export default function UnbirthdayScreen() {
       setOccasion('unbirthday');
       setGeneratedContent(displayedText);
       setSavedMessageId(saved.id);
+      useCreateStore.getState().bumpSessionKey(); // nouveau message : l'aperçu repart de zéro
       router.push({ pathname: '/(app)/create/preview', params: { fromTemplate: '1' } } as never);
     } catch (err) {
       Alert.alert(t('common.error'), err instanceof Error ? err.message : t('create.alertTemplateError'));

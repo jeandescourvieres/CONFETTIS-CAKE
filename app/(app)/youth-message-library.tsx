@@ -23,6 +23,7 @@ import {
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
+import { useCreateStore } from '../../src/stores/createStore';
 
 type ViewMode = 'age_groups' | 'subcategories' | 'messages';
 
@@ -91,6 +92,7 @@ export default function YouthMessageLibraryScreen() {
   };
 
   const useMessage = (msg: YouthMessage) => {
+    useCreateStore.getState().bumpSessionKey(); // nouveau message : l'aperçu repart de zéro
     router.push({
       pathname: '/(app)/create/preview',
       params: {

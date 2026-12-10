@@ -9,6 +9,7 @@ import { ADO_PARENT_GROUPS, type BirthdaySubGroup } from '../../src/constants/bi
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
+import { useCreateStore } from '../../src/stores/createStore';
 
 const ACCENT = '#D97706';
 const ACCENT_LIGHT = '#FFFBEB';
@@ -54,6 +55,7 @@ export default function AdoParentLibraryScreen() {
   };
 
   const useMessage = (text: string) => {
+    useCreateStore.getState().bumpSessionKey(); // nouveau message : l'aperçu repart de zéro
     router.push({
       pathname: '/(app)/create/preview',
       params: { contactId: contactId ?? '', prefillMessage: fillMessage(text) },

@@ -19,6 +19,7 @@ import { extractFirstName } from '../../src/utils/nameHelpers';
 import { feminizePetSpeech } from '../../src/utils/petGrammar';
 import { alertMissing } from '../../src/utils/alertMissing';
 import { useTranslation } from 'react-i18next';
+import { useCreateStore } from '../../src/stores/createStore';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -277,6 +278,7 @@ export default function AnimalMessageScreen() {
     }
     const imageUrl = withImage ? getImageUrl(occ ?? occasion) : null;
     const destId   = isFromToThird ? (selectedThirdId ?? thirdId ?? ownerId ?? petId) : petId;
+    useCreateStore.getState().bumpSessionKey(); // nouveau message : l'aperçu repart de zéro
     router.push({
       pathname: '/(app)/create/preview',
       params: {
