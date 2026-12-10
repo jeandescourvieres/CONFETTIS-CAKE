@@ -105,6 +105,8 @@ export default function PhotoCardScreen() {
   const [search, setSearch] = useState('');
   const [occasion, setOccasion] = useState<string>('birthday');
   const [consent, setConsent] = useState(false);
+  const [subject, setSubject] = useState<'person' | 'animal'>('person');
+  const consentOk = subject === 'animal' || consent; // pas de consentement pour un animal
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [photoB64, setPhotoB64] = useState<string | null>(null);
   const [ideas, setIdeas] = useState<Idea[] | null>(null);
@@ -187,12 +189,12 @@ export default function PhotoCardScreen() {
       const item = CATALOG.find((c) => c.key === sel.key);
       suffix = item ? (gender === 'male' ? item.fr.m : item.fr.f) : '';
     }
-    if (occasion === 'support') suffix = ''; // pas de surnom rigolo sur un message de soutien
+    if (occasion === 'support' || subject === 'animal') suffix = ''; // pas de surnom rigolo sur un message de soutien
     const key = occasion === 'birthday' ? 'photoCard.captionBirthday'
       : occasion === 'nameday' ? 'photoCard.captionNameday'
       : `photoCard.cap_${occasion}`;
     setCaption(t(key, { name: firstName, suffix: suffix ? ` ${suffix}` : '' }));
-  }, [firstName, occasion, sel, gender, lang, t]);
+  }, [firstName, occasion, subject, sel, gender, lang, t]);
 
   useEffect(() => {
     if (!loading) { setElapsed(0); return; }
@@ -208,7 +210,7 @@ export default function PhotoCardScreen() {
   };
 
   const pickPhoto = async (source: 'camera' | 'gallery') => {
-    if (!consent) {
+    if (!consentOk) {
       Alert.alert('…', t('photoCard.consentFirst'));
       return;
     }
@@ -248,6 +250,7 @@ export default function PhotoCardScreen() {
         body: {
           image_base64: photoB64,
           occasion,
+          subject,
           color: contact.favourite_color ?? '',
           ...themeBody,
         },
@@ -415,22 +418,36 @@ ${resultUrl}` });
 
             {/* 3. Photo */}
             <Text style={s.step}>{t('photoCard.step3')}</Text>
-            <Text style={s.hint}>{t('photoCard.photoHint')}</Text>
-            <TouchableOpacity
-              style={[s.consentRow, consent && s.consentRowOn]}
-              onPress={() => setConsent((v) => !v)}
-              activeOpacity={0.85}
-            >
-              <View style={[s.checkbox, consent && s.checkboxOn]}>
-                {consent && <Text style={s.checkMark}>✓</Text>}
-              </View>
-              <Text style={s.consentText}>{t('photoCard.consent')}</Text>
-            </TouchableOpacity>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              {([['person', '👤', 'subjectPerson'], ['animal', '🐾', 'subjectAnimal']] as const).map(([v, e, k]) => (
+                <TouchableOpacity
+                  key={v}
+                  style={[s.chip, { flex: 1, alignItems: 'center', paddingVertical: 12 }, subject === v && s.chipActive]}
+                  onPress={() => setSubject(v)}
+                  activeOpacity={0.85}
+                >
+                  <Text style={[s.chipText, { fontSize: Typography.sm }, subject === v && { color: '#fff' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{e} {t(`photoCard.${k}`)}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            <Text style={s.hint}>{t(subject === 'animal' ? 'photoCard.photoHintAnimal' : 'photoCard.photoHint')}</Text>
+            {subject === 'person' && (
+              <TouchableOpacity
+                style={[s.consentRow, consent && s.consentRowOn]}
+                onPress={() => setConsent((v) => !v)}
+                activeOpacity={0.85}
+              >
+                <View style={[s.checkbox, consent && s.checkboxOn]}>
+                  {consent && <Text style={s.checkMark}>✓</Text>}
+                </View>
+                <Text style={s.consentText}>{t('photoCard.consent')}</Text>
+              </TouchableOpacity>
+            )}
             <View style={{ gap: 10 }}>
-              <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#7C3AED' }, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('camera')} activeOpacity={0.85}>
+              <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#7C3AED' }, !consentOk && { opacity: 0.55 }]} onPress={() => pickPhoto('camera')} activeOpacity={0.85}>
                 <Text style={s.bigBtnText}>{t('photoCard.btnCamera')}</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#0891B2' }, !consent && { opacity: 0.55 }]} onPress={() => pickPhoto('gallery')} activeOpacity={0.85}>
+              <TouchableOpacity style={[s.bigBtn, { backgroundColor: '#0891B2' }, !consentOk && { opacity: 0.55 }]} onPress={() => pickPhoto('gallery')} activeOpacity={0.85}>
                 <Text style={s.bigBtnText}>{t('photoCard.btnGallery')}</Text>
               </TouchableOpacity>
             </View>
@@ -492,9 +509,9 @@ ${resultUrl}` });
             />
 
             <TouchableOpacity
-              style={[s.bigBtn, { backgroundColor: '#16A34A' }, (!photoB64 || !consent || !contact) && { opacity: 0.4 }]}
+              style={[s.bigBtn, { backgroundColor: '#16A34A' }, (!photoB64 || !consentOk || !contact) && { opacity: 0.4 }]}
               onPress={() => generate(false)}
-              disabled={!photoB64 || !consent || !contact}
+              disabled={!photoB64 || !consentOk || !contact}
               activeOpacity={0.85}
             >
               <Text style={s.bigBtnText}>{t('photoCard.create')}</Text>

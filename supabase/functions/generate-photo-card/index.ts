@@ -100,7 +100,7 @@ Deno.serve(async (req: Request) => {
   if (authErr || !userData?.user) return errorResp(401, 'Non authentifié');
   const userId = userData.user.id;
 
-  let body: { image_base64?: string; theme?: string; scene?: string; color?: string; occasion?: string };
+  let body: { image_base64?: string; theme?: string; scene?: string; color?: string; occasion?: string; subject?: string };
   try {
     body = await req.json();
   } catch {
@@ -111,6 +111,7 @@ Deno.serve(async (req: Request) => {
   const occasionKey = typeof body.occasion === 'string' && Object.prototype.hasOwnProperty.call(OCCASION_STYLES, body.occasion) ? body.occasion : 'birthday';
   const occasionText = OCCASION_STYLES[occasionKey];
   const gentle = occasionKey === 'support';
+  const animal = body.subject === 'animal';
   const clean = (v: unknown, max: number) =>
     typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
   const scene = clean(body.scene, 200);
@@ -158,13 +159,21 @@ Deno.serve(async (req: Request) => {
   }
   if (bytes.length > MAX_IMAGE_BYTES) return errorResp(413, 'Image trop lourde (6 Mo maximum)');
 
+  const baseText = scene ? `Transform this photo into a festive greeting-card portrait: the same person ${scene}. Fun and flattering.` : THEMES[theme!];
+  const themeText = animal
+    ? baseText.replace(/the same person/g, 'the same pet animal (same species, breed, fur color and markings)')
+    : baseText;
   const prompt =
-    `${scene ? `Transform this photo into a festive greeting-card portrait: the same person ${scene}. Fun and flattering.` : THEMES[theme!]} ${occasionText} ` +
+    `${themeText} ${occasionText} ` +
     (color ? `Use ${color} as the dominant color of the outfit and decor. ` : '') +
-    (gentle
-      ? 'The person has a warm, gentle, reassuring smile and a kind, caring expression. '
-      : 'The person has a warm, natural, joyful smile and a happy, cheerful expression. ') +
-    'Keep the face, hair, beard and skin tone clearly recognizable and faithful to the original photo. ' +
+    (animal
+      ? (gentle ? 'The animal looks calm, gentle and soothing. ' : 'The animal looks happy, cheerful and full of personality. ') +
+        'It stays a real, cute animal with its natural body and face (no human body, no human face), simply wearing costume accessories where it fits. ' +
+        'Keep the species, breed, fur color, markings and face clearly recognizable and faithful to the original photo. '
+      : (gentle
+          ? 'The person has a warm, gentle, reassuring smile and a kind, caring expression. '
+          : 'The person has a warm, natural, joyful smile and a happy, cheerful expression. ') +
+        'Keep the face, hair, beard and skin tone clearly recognizable and faithful to the original photo. ') +
     'No text, no letters, no watermark. Vertical portrait composition.';
 
   try {
