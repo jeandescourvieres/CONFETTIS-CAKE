@@ -3232,7 +3232,7 @@ export default function CreateScreen() {
                 onPress={() => {
                   if (contactPets.length === 1) {
                     const p = contactPets[0];
-                    router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '', thirdName: '', thirdId: '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
+                    router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: (contacts.find((c) => c.id === effectiveContactId)?.name ?? contactName ?? firstNameInput.trim()), ownerId: contactId ?? '', thirdName: '', thirdId: '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
                   } else {
                     setPetPickerDirection('from_other');
                   }
@@ -3821,7 +3821,7 @@ export default function CreateScreen() {
                       router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: useAuthStore.getState().profile?.full_name ?? '', ownerId: '', ...extraParams, personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
                     } else if (dir === 'from_other') {
                       // L'animal du contact écrit à un tiers (choisi ensuite dans l'écran suivant)
-                      router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '', thirdName: '', thirdId: '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
+                      router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from_to_third', ownerName: (contacts.find((c) => c.id === effectiveContactId)?.name ?? contactName ?? firstNameInput.trim()), ownerId: contactId ?? '', thirdName: '', thirdId: '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
                     } else {
                       router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: dir ?? 'to', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '' } } as never);
                     }
