@@ -277,10 +277,21 @@ function buildOccasionContext(req: GenerateRequest): string {
       return `envoyer un message de Saint-Valentin à ${firstName}. C'est ${relation} de l'utilisateur.`;
 
     case 'mothersday':
-      return `souhaiter une bonne fête des Mères à ${firstName}. C'est ${relation} de l'utilisateur.`;
-
-    case 'fathersday':
-      return `souhaiter une bonne fête des Pères à ${firstName}. C'est ${relation} de l'utilisateur.`;
+    case 'fathersday': {
+      const fete = req.occasion === 'mothersday' ? 'des Mères' : 'des Pères';
+      if (extras.childFromName) {
+        const age = extras.childFromAge;
+        const tonEnfant = !age ? "un enfant qui écrit à son parent avec tendresse"
+          : age <= 3  ? "un tout-petit : phrases très courtes, mots simples (maman/papa), plein d'amour, style presque maladroit et attendrissant"
+          : age <= 6  ? "un enfant de maternelle : phrases courtes, vocabulaire simple, beaucoup de câlins et de cœurs"
+          : age <= 10 ? "un enfant de primaire : sincère, direct, un peu maladroit mais touchant, quelques détails concrets du quotidien"
+          : age <= 14 ? "un ado qui essaie de cacher ses émotions mais les montre malgré lui, ton un peu cool mais tendre au fond"
+          : "un grand ado ou jeune adulte : message mature mais avec la chaleur d'un enfant qui parle à son parent";
+        const childDesc = age ? `${extras.childFromName} (${age} ans)` : extras.childFromName;
+        return `souhaiter une bonne fête ${fete} à ${firstName}. Le message est rédigé à la première personne comme si c'était ${childDesc}, son enfant, qui l'avait écrit. Style attendu : ${tonEnfant}.${lateMention}`;
+      }
+      return `souhaiter une bonne fête ${fete} à ${firstName}. C'est ${relation} de l'utilisateur.`;
+    }
 
     case 'halloween':
       return `envoyer un message d'Halloween à ${firstName}. C'est ${relation} de l'utilisateur.`;

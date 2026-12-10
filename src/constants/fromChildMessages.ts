@@ -5,7 +5,7 @@
 export interface FromChildMessage {
   id: string;
   text: string;
-  occasion: 'birthday' | 'nameday';
+  occasion: 'birthday' | 'nameday' | 'parentday';
   emoji: string;
   label: string;
 }
