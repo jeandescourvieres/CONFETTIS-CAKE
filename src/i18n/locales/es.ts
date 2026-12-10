@@ -22,6 +22,8 @@ const es = {
     settings: 'Ajustes',
   },
   festif: {
+    cardBgImageLabel: "🖼️ Fondo de paisaje o tema (opcional)",
+    cardBgImageSub: "Una imagen de ambiente detrás de tu tarjeta. Elige «Sin fondo» para conservar el color.",
     loading: 'Cargando la tarjeta…',
     notFound: 'Tarjeta no encontrada',
     back: 'Volver',
@@ -4314,6 +4316,25 @@ const es = {
     },
   },
 
+  cardBackgrounds: {
+    none: "Sin fondo",
+    aurore: "Aurora boreal",
+    lanternes: "Linternas flotantes",
+    lucioles: "Bosque de luciérnagas",
+    iles_flottantes: "Islas flotantes",
+    cerisiers: "Cerezos en flor",
+    recif: "Arrecife mágico",
+    desert_etoile: "Desierto estrellado",
+    bibliotheque: "Biblioteca mágica",
+    serre: "Invernadero exótico",
+    nuages_bonbon: "Nubes de algodón de azúcar",
+    cabane: "Casa del árbol",
+    nenuphars: "Nenúfares",
+    confettis_or: "Confeti dorado",
+    aquarelle_fleurs: "Flores de acuarela",
+    ruelle_fleurie: "Callejón florido",
+  },
+
   cardsIndex: {
     aiCardSub: "La IA selecciona una tarjeta adecuada y redacta el mensaje para tu ser querido: tú solo eliges el estilo.",
     aiCardBtn: "Crear mi tarjeta IA",
@@ -4354,6 +4375,9 @@ const es = {
   },
 
   aiCards: {
+    recapBg: "Fondo",
+    bgTitle: "🖼️ ¿Qué fondo para tu tarjeta?",
+    bgSub: "Elige un paisaje o un tema: se colocará detrás de tu nombre y tu mensaje.",
     title: 'Tarjeta IA personalizada',
     step: 'Paso {{step}} / 5',
     helpTitle: '¿Cómo crear tu tarjeta IA?',

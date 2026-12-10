@@ -197,6 +197,7 @@
   var msgBgKey    = p.get('msg_bg')  || '';
   var customTitle = p.get('title')   || '';
   var cardBgKey   = p.get('card_bg') || '';
+  var cardBgImg   = (p.get('bg_img') || '').replace(/[^a-z_]/g, '');
 
   var CARD_BG_COLORS = {
     violet:    ['#9b59ff', '#5a0eb5'],
@@ -368,8 +369,12 @@
     }
 
     function draw() {
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
+      if (window.__cardBgImage) {
+        ctx.clearRect(0, 0, W, H);   // fond image : canvas transparent
+      } else {
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      }
 
       for (var j = 0; j < particles.length; j++) {
         var pt = particles[j];
@@ -627,6 +632,11 @@
         : getTheme(eff.effect_type || '', card.occasion || '');
       if (cardBgKey && CARD_BG_COLORS[cardBgKey]) {
         theme = Object.assign({}, theme, { bg: CARD_BG_COLORS[cardBgKey] });
+      }
+      // Fond paysage / thème : image derrière les particules + voile sombre pour garder le texte lisible
+      window.__cardBgImage = !!cardBgImg;
+      if (cardBgImg) {
+        wrap.style.background = 'linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.38)), url(' + SUPABASE_URL + '/storage/v1/object/public/card-backgrounds/' + cardBgImg + '.jpg) center / cover no-repeat';
       }
       startParticles(canvas, theme);
 

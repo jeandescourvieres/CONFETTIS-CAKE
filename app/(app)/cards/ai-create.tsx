@@ -15,6 +15,8 @@ import { Avatar } from '../../../src/components/ui/Avatar';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { CardBackgroundPicker } from '../../../src/components/cards/CardBackgroundPicker';
+import { CARD_BACKGROUNDS } from '../../../src/constants/cardBackgrounds';
 import { useTranslation } from 'react-i18next';
 import type { Contact } from '../../../src/types/models';
 import type { Occasion } from '../../../src/stores/createStore';
@@ -252,6 +254,7 @@ export default function AICardCreateScreen() {
   const [selectedOccasion, setSelectedOccasion] = useState<CardOccasion | null>(null);
   const [birthdayDisplay, setBirthdayDisplay] = useState<BirthdayDisplayOption>('name');
   const [selectedStyle, setSelectedStyle] = useState<CardStyle | null>(null);
+  const [selectedBg, setSelectedBg] = useState<string>(''); // fond paysage / thème ('' = aucun)
   const [message, setMessage] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -362,13 +365,14 @@ export default function AICardCreateScreen() {
           contactId: selectedContact.id,
           // « Rien du tout » (anniversaire) : ni prénom ni âge sur la carte
           ...(selectedOccasion === 'birthday' && birthdayDisplay === 'none' ? { noName: '1' } : {}),
+          ...(selectedBg ? { bgImg: selectedBg } : {}),
         },
       } as never);
     } catch {
       Alert.alert(t('common.error'), t('aiCards.errCard'));
       setIsGeneratingCard(false);
     }
-  }, [selectedContact, selectedOccasion, birthdayDisplay, firstName, message, language, router]);
+  }, [selectedContact, selectedOccasion, birthdayDisplay, firstName, message, language, router, selectedBg]);
 
 
   // ── Navigation ───────────────────────────────────────────────────────────────
@@ -503,32 +507,12 @@ export default function AICardCreateScreen() {
           </>
         )}
 
-        {/* ── Étape 3 — Style visuel ───────────────────── */}
+        {/* ── Étape 3 — Fond de la carte (paysage / thème) ── */}
         {step === 3 && (
           <>
-            <Text style={styles.stepTitle}>{t('aiCards.step3Title')}</Text>
-            {selectedOccasionInfo && (
-              <Text style={styles.stepSub}>
-                {t('aiCards.stylesFor', { emoji: selectedOccasionInfo.emoji, label: t(`aiCards.occasions.${selectedOccasion}`) })}
-              </Text>
-            )}
-            <View style={styles.styleGrid}>
-              {occasionStyles.map((s) => {
-                const active = selectedStyle?.label === s.label;
-                return (
-                  <TouchableOpacity
-                    key={s.label}
-                    style={[styles.styleCard, active && { borderColor: C.primary, backgroundColor: C.primaryContainer + '60' }]}
-                    onPress={() => setSelectedStyle(s)}
-                    activeOpacity={0.8}
-                  >
-                    <Text style={styles.styleEmoji}>{s.emoji}</Text>
-                    <Text style={[styles.styleLabel, active && { color: C.primary }]}>{s.label}</Text>
-                    {active && <Text style={[styles.checkmark, { color: C.primary, marginTop: 4 }]}>✓</Text>}
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
+            <Text style={styles.stepTitle}>{t('aiCards.bgTitle')}</Text>
+            <Text style={styles.stepSub}>{t('aiCards.bgSub')}</Text>
+            <CardBackgroundPicker value={selectedBg} onChange={setSelectedBg} />
           </>
         )}
 
@@ -703,10 +687,10 @@ export default function AICardCreateScreen() {
               </View>
               <View style={styles.recapDivider} />
               <View style={styles.recapRow}>
-                <Text style={styles.recapIcon}>{selectedStyle?.emoji ?? '🎨'}</Text>
+                <Text style={styles.recapIcon}>{CARD_BACKGROUNDS.find((b) => b.slug === selectedBg)?.emoji ?? '🎨'}</Text>
                 <View style={styles.recapInfo}>
-                  <Text style={styles.recapLabel}>{t('aiCards.recapStyle')}</Text>
-                  <Text style={styles.recapValue}>{selectedStyle?.label ?? '—'}</Text>
+                  <Text style={styles.recapLabel}>{t('aiCards.recapBg')}</Text>
+                  <Text style={styles.recapValue}>{selectedBg ? t(`cardBackgrounds.${selectedBg}`) : t('cardBackgrounds.none')}</Text>
                 </View>
               </View>
               <View style={styles.recapDivider} />
@@ -754,12 +738,11 @@ export default function AICardCreateScreen() {
         )}
         {step === 3 && (
           <TouchableOpacity
-            style={[styles.nextBtn, { backgroundColor: selectedStyle ? '#7C3AED' : Colors.surfaceContainerHighest }]}
-            onPress={async () => { if (!selectedStyle) return; await handleGenerateMessage(); setStep(4); }}
+            style={[styles.nextBtn, { backgroundColor: '#7C3AED' }]}
+            onPress={async () => { await handleGenerateMessage(); setStep(4); }}
             activeOpacity={0.85}
-            disabled={!selectedStyle}
           >
-            <Text style={[styles.nextBtnText, !selectedStyle && { color: Colors.onSurfaceVariant }]}>
+            <Text style={styles.nextBtnText}>
               {t('aiCards.nextMessage')}
             </Text>
           </TouchableOpacity>

@@ -22,6 +22,8 @@ const it = {
     settings: 'Impostazioni',
   },
   festif: {
+    cardBgImageLabel: "🖼️ Sfondo paesaggio o tema (facoltativo)",
+    cardBgImageSub: "Un'immagine d'atmosfera dietro il tuo biglietto. Scegli «Nessuno sfondo» per mantenere il colore.",
     loading: 'Caricamento della carta…',
     notFound: 'Carta non trovata',
     back: 'Indietro',
@@ -4316,6 +4318,25 @@ const it = {
     },
   },
 
+  cardBackgrounds: {
+    none: "Nessuno sfondo",
+    aurore: "Aurora boreale",
+    lanternes: "Lanterne fluttuanti",
+    lucioles: "Bosco di lucciole",
+    iles_flottantes: "Isole fluttuanti",
+    cerisiers: "Ciliegi in fiore",
+    recif: "Barriera magica",
+    desert_etoile: "Deserto stellato",
+    bibliotheque: "Biblioteca magica",
+    serre: "Serra esotica",
+    nuages_bonbon: "Nuvole zucchero filato",
+    cabane: "Casa sull'albero",
+    nenuphars: "Ninfee",
+    confettis_or: "Coriandoli dorati",
+    aquarelle_fleurs: "Fiori ad acquerello",
+    ruelle_fleurie: "Vicolo fiorito",
+  },
+
   cardsIndex: {
     aiCardSub: "L'IA seleziona un biglietto adatto e scrive il messaggio per il tuo caro: tu scegli solo lo stile.",
     aiCardBtn: "Crea il mio biglietto IA",
@@ -4356,6 +4377,9 @@ const it = {
   },
 
   aiCards: {
+    recapBg: "Sfondo",
+    bgTitle: "🖼️ Quale sfondo per il tuo biglietto?",
+    bgSub: "Scegli un paesaggio o un tema: sarà dietro il tuo nome e il tuo messaggio.",
     title: 'Carta IA personalizzata',
     step: 'Passo {{step}} / 5',
     helpTitle: 'Come creare la tua carta IA?',

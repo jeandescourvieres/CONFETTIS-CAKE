@@ -22,6 +22,8 @@ const en = {
     settings: 'Settings',
   },
   festif: {
+    cardBgImageLabel: "🖼️ Landscape or theme background (optional)",
+    cardBgImageSub: "A mood image placed behind your card. Pick “No background” to keep the color.",
     loading: 'Loading card…',
     notFound: 'Card not found',
     back: 'Back',
@@ -4316,6 +4318,25 @@ const en = {
     },
   },
 
+  cardBackgrounds: {
+    none: "No background",
+    aurore: "Northern lights",
+    lanternes: "Floating lanterns",
+    lucioles: "Firefly forest",
+    iles_flottantes: "Floating islands",
+    cerisiers: "Cherry blossoms",
+    recif: "Magic reef",
+    desert_etoile: "Starry desert",
+    bibliotheque: "Magic library",
+    serre: "Exotic greenhouse",
+    nuages_bonbon: "Candy clouds",
+    cabane: "Treehouse",
+    nenuphars: "Water lilies",
+    confettis_or: "Golden confetti",
+    aquarelle_fleurs: "Watercolor flowers",
+    ruelle_fleurie: "Flowery alley",
+  },
+
   cardsIndex: {
     aiCardSub: "The AI selects a suitable card and writes the message for your loved one: you just pick the style.",
     aiCardBtn: "Create my AI card",
@@ -4356,6 +4377,9 @@ const en = {
   },
 
   aiCards: {
+    recapBg: "Background",
+    bgTitle: "🖼️ Which background for your card?",
+    bgSub: "Pick a landscape or a theme: it will sit behind your name and message.",
     title: 'Custom AI Card',
     step: 'Step {{step}} / 5',
     helpTitle: 'How to create your AI card?',

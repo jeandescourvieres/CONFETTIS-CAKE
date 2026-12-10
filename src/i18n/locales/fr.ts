@@ -4253,6 +4253,25 @@ Télécharge l'app et entre ce code à l'inscription !
     },
   },
 
+  cardBackgrounds: {
+    none: "Aucun fond",
+    aurore: "Aurore boréale",
+    lanternes: "Lanternes flottantes",
+    lucioles: "Forêt de lucioles",
+    iles_flottantes: "Îles flottantes",
+    cerisiers: "Cerisiers en fleurs",
+    recif: "Récif magique",
+    desert_etoile: "Désert étoilé",
+    bibliotheque: "Bibliothèque magique",
+    serre: "Serre exotique",
+    nuages_bonbon: "Nuages bonbon",
+    cabane: "Cabane dans l'arbre",
+    nenuphars: "Nénuphars",
+    confettis_or: "Confettis dorés",
+    aquarelle_fleurs: "Fleurs à l'aquarelle",
+    ruelle_fleurie: "Ruelle fleurie",
+  },
+
   cardsIndex: {
     aiCardSub: "L'IA sélectionne une carte adaptée et rédige le message pour ton proche : tu choisis juste le style.",
     aiCardBtn: "Créer ma carte IA",
@@ -4293,6 +4312,8 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   festif: {
+    cardBgImageLabel: "🖼️ Fond paysage ou thème (optionnel)",
+    cardBgImageSub: "Une image d'ambiance placée derrière ta carte. Choisis « Aucun fond » pour garder la couleur.",
     // États de chargement / erreur
     loading: 'Chargement de la carte…',
     notFound: 'Carte introuvable',
@@ -4454,6 +4475,9 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   aiCards: {
+    recapBg: "Fond",
+    bgTitle: "🖼️ Quel fond pour ta carte ?",
+    bgSub: "Choisis un paysage ou un thème : il sera incrusté derrière ton prénom et ton message.",
     title: 'Carte IA personnalisée',
     step: 'Étape {{step}} / 5',
     helpTitle: 'Comment créer ta carte IA ?',

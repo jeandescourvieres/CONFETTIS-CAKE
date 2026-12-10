@@ -22,6 +22,8 @@ const de = {
     settings: 'Einstellungen',
   },
   festif: {
+    cardBgImageLabel: "🖼️ Landschafts- oder Themenhintergrund (optional)",
+    cardBgImageSub: "Ein Stimmungsbild hinter deiner Karte. Wähle „Kein Hintergrund“, um die Farbe zu behalten.",
     loading: 'Karte wird geladen…',
     notFound: 'Karte nicht gefunden',
     back: 'Zurück',
@@ -4316,6 +4318,25 @@ const de = {
     },
   },
 
+  cardBackgrounds: {
+    none: "Kein Hintergrund",
+    aurore: "Polarlichter",
+    lanternes: "Schwebende Laternen",
+    lucioles: "Glühwürmchen-Wald",
+    iles_flottantes: "Schwebende Inseln",
+    cerisiers: "Kirschblüten",
+    recif: "Magisches Riff",
+    desert_etoile: "Sternenwüste",
+    bibliotheque: "Magische Bibliothek",
+    serre: "Exotisches Gewächshaus",
+    nuages_bonbon: "Zuckerwatte-Wolken",
+    cabane: "Baumhaus",
+    nenuphars: "Seerosen",
+    confettis_or: "Goldenes Konfetti",
+    aquarelle_fleurs: "Aquarellblumen",
+    ruelle_fleurie: "Blumengasse",
+  },
+
   cardsIndex: {
     aiCardSub: "Die KI wählt eine passende Karte und schreibt die Nachricht für deinen Lieben: Du wählst nur den Stil.",
     aiCardBtn: "Meine KI-Karte erstellen",
@@ -4356,6 +4377,9 @@ const de = {
   },
 
   aiCards: {
+    recapBg: "Hintergrund",
+    bgTitle: "🖼️ Welcher Hintergrund für deine Karte?",
+    bgSub: "Wähle eine Landschaft oder ein Thema: Es liegt hinter deinem Namen und deiner Nachricht.",
     title: 'Personalisierte KI-Karte',
     step: 'Schritt {{step}} / 5',
     helpTitle: 'Wie erstelle ich meine KI-Karte?',
