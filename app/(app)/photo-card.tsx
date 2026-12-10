@@ -418,6 +418,7 @@ ${resultUrl}` });
 
             {/* 3. Photo */}
             <Text style={s.step}>{t('photoCard.step3')}</Text>
+            <Text style={s.hint}>{t('photoCard.photoHint')}</Text>
             <View style={{ flexDirection: 'row', gap: 10 }}>
               {([['person', '👤', 'subjectPerson'], ['animal', '🐾', 'subjectAnimal']] as const).map(([v, e, k]) => (
                 <TouchableOpacity
@@ -430,7 +431,7 @@ ${resultUrl}` });
                 </TouchableOpacity>
               ))}
             </View>
-            <Text style={s.hint}>{t(subject === 'animal' ? 'photoCard.photoHintAnimal' : 'photoCard.photoHint')}</Text>
+            {subject === 'animal' && <Text style={s.hint}>{t('photoCard.photoHintAnimal')}</Text>}
             {subject === 'person' && (
               <TouchableOpacity
                 style={[s.consentRow, consent && s.consentRowOn]}
