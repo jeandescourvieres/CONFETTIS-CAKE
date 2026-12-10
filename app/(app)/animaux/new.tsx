@@ -329,12 +329,14 @@ export default function NewPetScreen() {
             </View>
             <TouchableOpacity
               onPress={() => setIsMyPet(false)}
-              activeOpacity={0.7}
-              style={{ alignSelf: 'flex-start' }}
+              activeOpacity={0.8}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FEF3C7', borderRadius: Radii.lg, borderWidth: 2.5, borderColor: '#F59E0B', paddingVertical: 14, paddingHorizontal: 14 }}
             >
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, textDecorationLine: 'underline' }}>
+              <Text style={{ fontSize: 22 }}>🔁</Text>
+              <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#92400E', lineHeight: 21 }}>
                 {t('animauxNew.notMyPet')}
               </Text>
+              <Text style={{ fontSize: 20, color: '#92400E' }}>›</Text>
             </TouchableOpacity>
           </View>
         ) : (
