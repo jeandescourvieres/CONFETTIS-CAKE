@@ -334,6 +334,8 @@ export default function ContactDetailScreen() {
     ...partnerChildren.filter((pc) => !ownChildren.some((c) => c.id === pc.id)),
   ];
   const [showMyPetPicker, setShowMyPetPicker] = useState(false);
+  const [ownerModalVisible, setOwnerModalVisible] = useState(false);
+  const [ownerSearch, setOwnerSearch] = useState('');
   const [showContactPetPicker, setShowContactPetPicker] = useState(false);
   const [contactPetPickerDirection, setContactPetPickerDirection] = useState<'to' | 'from'>('from');
   const siblingPets = usePetsByOwnerName(
@@ -1019,6 +1021,9 @@ export default function ContactDetailScreen() {
                 {`🏠 de ${(contact.pet_owner_name.trim().split(/\s+/).find((p: string) => p !== p.toUpperCase()) ?? contact.pet_owner_name.trim().split(/\s+/)[0]) || contact.pet_owner_name}`}
               </Text>
             ) : null}
+            {contact.relation === 'pet' && !contact.pet_owner_name && !contact.pet_owner_contact_id ? (
+              <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 0 }}>{t('contacts.detail.petHeroMine')}</Text>
+            ) : null}
 
             {/* Alerte prochaine occasion */}
             {nextEvent && isUrgent(nextEvent.days) && (
@@ -1188,30 +1193,41 @@ export default function ContactDetailScreen() {
         </View>
 
         {/* Son humain — affiché uniquement pour les animaux, au-dessus du bouton */}
-        {contact.relation === 'pet' && contact.pet_owner_name && (
-          <View style={styles.section}>
-            <Text style={styles.sectionLabel}>{t('contacts.detail.sectionHisHuman')}</Text>
-            <TouchableOpacity
-              style={styles.coordsCard}
-              activeOpacity={contact.pet_owner_contact_id ? 0.75 : 1}
-              onPress={() => {
-                if (contact.pet_owner_contact_id) {
-                  router.push({ pathname: '/(app)/contact/[id]', params: { id: contact.pet_owner_contact_id } } as never);
-                }
-              }}
-            >
-              <View style={styles.coordRow}>
-                <Text style={styles.coordIcon}>👤</Text>
-                <Text style={[styles.coordValue, contact.pet_owner_contact_id && { color: C.primary }]}>
-                  {contact.pet_owner_name}
-                </Text>
-                {contact.pet_owner_contact_id && (
-                  <Text style={{ color: C.primary, fontSize: 18, marginLeft: 'auto' }}>›</Text>
-                )}
+        {contact.relation === 'pet' && (() => {
+          const isMine = !contact.pet_owner_contact_id && !contact.pet_owner_name;
+          return (
+            <View style={styles.section}>
+              <Text style={styles.sectionLabel}>{t('contacts.detail.sectionHisHuman')}</Text>
+              <View style={styles.coordsCard}>
+                <TouchableOpacity
+                  activeOpacity={contact.pet_owner_contact_id ? 0.75 : 1}
+                  onPress={() => {
+                    if (contact.pet_owner_contact_id) {
+                      router.push({ pathname: '/(app)/contact/[id]', params: { id: contact.pet_owner_contact_id } } as never);
+                    }
+                  }}
+                >
+                  <View style={styles.coordRow}>
+                    <Text style={styles.coordIcon}>{isMine ? '🐾' : '👤'}</Text>
+                    <Text style={[styles.coordValue, contact.pet_owner_contact_id && { color: C.primary }]}>
+                      {isMine ? t('contacts.detail.petOwnerMe') : contact.pet_owner_name}
+                    </Text>
+                    {contact.pet_owner_contact_id && (
+                      <Text style={{ color: C.primary, fontSize: 18, marginLeft: 'auto' }}>›</Text>
+                    )}
+                  </View>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ alignSelf: 'flex-start', marginTop: 10, backgroundColor: C.primary, borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 16 }}
+                  onPress={() => { setOwnerSearch(''); setOwnerModalVisible(true); }}
+                  activeOpacity={0.85}
+                >
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.white }}>{t('contacts.detail.petOwnerChange')}</Text>
+                </TouchableOpacity>
               </View>
-            </TouchableOpacity>
-          </View>
-        )}
+            </View>
+          );
+        })()}
 
         {/* Bouton envoyer un message */}
         {contact.relation === 'pet' ? (
@@ -2779,6 +2795,52 @@ export default function ContactDetailScreen() {
       </ScrollView>
 
       {/* Modal sélection de mon animal */}
+      <Modal visible={ownerModalVisible} transparent animationType="slide" onRequestClose={() => setOwnerModalVisible(false)}>
+        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setOwnerModalVisible(false)}>
+          <TouchableOpacity activeOpacity={1} style={[styles.helpModalCard, { gap: 12, maxHeight: '85%' }]}>
+            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, textAlign: 'center' }}>
+              {t('contacts.detail.petOwnerModalTitle', { name: contact.name })}
+            </Text>
+            <TouchableOpacity
+              style={{ backgroundColor: '#DCFCE7', borderWidth: 2, borderColor: '#16A34A', borderRadius: Radii.lg, padding: 14, alignItems: 'center' }}
+              onPress={async () => {
+                setOwnerModalVisible(false);
+                await updateContact({ id: contact.id, updates: { pet_owner_contact_id: null, pet_owner_name: null } as any });
+              }}
+              activeOpacity={0.85}
+            >
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#166534' }}>{t('contacts.detail.petOwnerMineBtn')}</Text>
+            </TouchableOpacity>
+            <TextInput
+              value={ownerSearch}
+              onChangeText={setOwnerSearch}
+              placeholder={t('contacts.detail.petOwnerSearch')}
+              placeholderTextColor="#9CA3AF"
+              style={{ borderWidth: 1.5, borderColor: '#D1D5DB', borderRadius: Radii.lg, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: Colors.onSurface }}
+            />
+            <ScrollView style={{ maxHeight: 280 }} keyboardShouldPersistTaps="handled">
+              {[...allContacts]
+                .filter((c) => c.relation !== 'pet' && c.id !== contact.id && (!ownerSearch.trim() || c.name.toLowerCase().includes(ownerSearch.trim().toLowerCase())))
+                .sort((x, y) => x.name.localeCompare(y.name, 'fr'))
+                .map((c) => (
+                  <TouchableOpacity
+                    key={c.id}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderBottomWidth: 0.5, borderBottomColor: '#E5E7EB' }}
+                    onPress={async () => {
+                      setOwnerModalVisible(false);
+                      await updateContact({ id: contact.id, updates: { pet_owner_contact_id: c.id, pet_owner_name: c.name } as any });
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={{ fontSize: 18 }}>👤</Text>
+                    <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base, color: Colors.onSurface }}>{c.name}</Text>
+                  </TouchableOpacity>
+                ))}
+            </ScrollView>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
+
       <Modal visible={showMyPetPicker} transparent animationType="slide" onRequestClose={() => setShowMyPetPicker(false)}>
         <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setShowMyPetPicker(false)}>
           <TouchableOpacity activeOpacity={1} style={[styles.helpModalCard, { gap: 14 }]}>
