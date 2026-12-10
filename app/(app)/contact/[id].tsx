@@ -1078,12 +1078,14 @@ export default function ContactDetailScreen() {
               const parentContact = allContacts.find((c) => c.id === (contact as any).child_parent_contact_id);
               const partnerOfParent = parentContact ? allContacts.find((c) => c.id === (parentContact as any).partner_contact_id) : null;
               const parents = [parentContact, partnerOfParent].filter(Boolean) as typeof allContacts;
-              if (!parents.length && !(contact as any).child_parent_name) return null;
+              const hasParent = parents.length > 0 || !!(contact as any).child_parent_name;
               return (
                 <View style={styles.heroPetsRow}>
+                  {hasParent && (
                   <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: 'rgba(255,255,255,0.85)', textAlign: 'center', width: '100%' }}>
                     {(contact as any).child_gender === 'female' ? t('contacts.detail.childOfFemale') : (contact as any).child_gender === 'male' ? t('contacts.detail.childOfMale') : t('contacts.detail.childOfNeutral')}
                   </Text>
+                  )}
                   {parents.length > 0 ? parents.map((p) => (
                     <TouchableOpacity
                       key={p.id}
@@ -1093,11 +1095,11 @@ export default function ContactDetailScreen() {
                     >
                       <Text style={styles.heroPetChipText}>👤 {`${extractFirstName(p.name)} ${extractLastName(p.name)}`.trim() || p.name}</Text>
                     </TouchableOpacity>
-                  )) : (
+                  )) : (contact as any).child_parent_name ? (
                     <View style={styles.heroPetChip}>
                       <Text style={styles.heroPetChipText}>👤 {(contact as any).child_parent_name}</Text>
                     </View>
-                  )}
+                  ) : null}
                   <TouchableOpacity
                     style={styles.heroPetChip}
                     onPress={() => updateContact({ id: contact.id, updates: { child_is_mine: !(contact as any).child_is_mine } as any })}
