@@ -16,6 +16,7 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { useTabScrollToTop } from '../../src/hooks/useTabScrollToTop';
 import { homeReturn } from '../../src/utils/scrollRegistry';
 import { Button3D } from '../../src/components/ui/Button3D';
+import { AiCardPave } from '../../src/components/home/AiCardPave';
 import { PremiumGateModal } from '../../src/components/ui/PremiumGateModal';
 import { useRelationBarometer } from '../../src/hooks/useRelationBarometer';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -1081,6 +1082,8 @@ export default function HomeScreen() {
               </View>
             ))}
 
+            <AiCardPave />
+
             <View style={{ alignSelf: 'center', marginTop: Spacing[4] }}>
               <Button3D label={t('home.goToAdvancedMode')} onPress={toggleHomeMode} color="#7C3AED" shadowColor="#5B21B6" />
             </View>
@@ -1488,6 +1491,8 @@ export default function HomeScreen() {
                 )}
               </View>
             )}
+
+            <AiCardPave />
 
             {/* Grille navigation rapide */}
             <View style={{ alignSelf: 'center', marginTop: Spacing[5], marginBottom: Spacing[2] }}>
