@@ -309,7 +309,7 @@ export default function CardPreviewScreen() {
               />
             ) : (
               <Text style={{ fontSize: 48 }}>
-                {({ birthday:'🎂', nameday:'🌸', valentines:'💕', wedding:'💍', birth:'👶', graduation:'🎓', mothersday:'💐', fathersday:'👔', christmas:'🎄', newyear:'🎆', support:'🤗', thanks:'🙏', birthday_late:'⏰', courage:'🍀', weekend:'😎' } as Record<string,string>)[template.occasion] ?? '🎉'}
+                {({ birthday:'🎂', nameday:'🌸', valentines:'💕', wedding:'💍', engagement:'💎', birth:'👶', baptism:'🕊️', communion:'🙏', graduation:'🎓', promotion:'📈', retirement:'🌴', mothersday:'💐', fathersday:'👔', christmas:'🎄', newyear:'🎆', easter:'🐣', halloween:'🎃', support:'🤗', thanks:'🙏', birthday_late:'⏰', courage:'🍀', weekend:'😎', greetings:'👋' } as Record<string,string>)[template.occasion] ?? '🌟'}
               </Text>
             )}
             {/* Titre perso, sinon prefix du template */}
