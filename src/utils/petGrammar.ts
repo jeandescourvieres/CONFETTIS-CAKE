@@ -27,7 +27,8 @@ const FEMALE_NOUN: Record<string, string> = {
 };
 
 export function petSpeciesPhrase(petType: string | null | undefined, breed: string | null | undefined, sex: PetSex): string {
-  if (breed) return `${sex === 'female' ? 'la' : 'le'} ${breed}`;
+  // « Autre » n'est pas une vraie race : on retombe sur l'espèce (le chat, la chienne…)
+  if (breed && !/^(autres?|other|inconnue?|unknown)$/i.test(breed.trim())) return `${sex === 'female' ? 'la' : 'le'} ${breed}`;
   const s = SPECIES[petType ?? ''] ?? SPECIES.autre;
   return sex === 'female' ? `${s.femaleArticle}${s.female}` : `${s.maleArticle}${s.male}`;
 }

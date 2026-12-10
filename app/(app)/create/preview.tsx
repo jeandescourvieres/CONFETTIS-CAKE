@@ -1086,7 +1086,18 @@ export default function PreviewScreen() {
   // Le prefill est intégré ici pour éviter toute course avec la useFocusEffect
   useFocusEffect(
     useCallback(() => {
-      if (isNoEdit) { setIsEditing(false); return; }
+      if (isNoEdit) {
+        // Animal vers un tiers : pas d'édition, mais le texte choisi doit quand même être mis dans l'aperçu
+        if (prefillMessage && prefillMessage.trim() && appliedPrefillRef.current !== prefillMessage) {
+          appliedPrefillRef.current = prefillMessage;
+          const formatted = resolveGender(normalizeTemplateContent(prefillMessage), senderGender);
+          setGeneratedContent(formatted);
+          setLocalContent(formatted);
+          isManualMode.current = false;
+        }
+        setIsEditing(false);
+        return;
+      }
 
       // Mode "À ma façon" — force toujours le mode édition actif dès l'arrivée
       if (isManualEntry && !appliedPrefillRef.current) {
