@@ -304,24 +304,24 @@ export default function CardPreviewScreen() {
                 }}
               />
             ) : (
-              <Text style={{ fontSize: 40 }}>
+              <Text style={{ fontSize: 48 }}>
                 {({ birthday:'🎂', nameday:'🌸', valentines:'💕', wedding:'💍', birth:'👶', graduation:'🎓', mothersday:'💐', fathersday:'👔', christmas:'🎄', newyear:'🎆', support:'🤗', thanks:'🙏', birthday_late:'⏰', courage:'🍀', weekend:'😎' } as Record<string,string>)[template.occasion] ?? '🎉'}
               </Text>
             )}
             {/* Titre perso, sinon prefix du template */}
             {!!(cardTitle.trim() || template.text_style?.config?.prefix) && (
-              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: 'rgba(255,255,255,0.85)', textAlign: 'center' }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 16, color: 'rgba(255,255,255,0.95)', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6 }}>
                 {cardTitle.trim() || template.text_style?.config?.prefix}
               </Text>
             )}
             {/* Prénom en grand */}
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: recipientName ? 28 : 16, color: '#fff', textAlign: 'center' }}>
+            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: recipientName ? 34 : 18, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 8 }}>
               {recipientName || t('festif.previewNamePlaceholder')}
             </Text>
             {/* Message personnel en direct */}
             {!!personalMessage.trim() && (
-              <View style={{ backgroundColor: ({ violet:'rgba(74,20,140,0.78)', bleu:'rgba(13,71,161,0.78)', rose:'rgba(136,14,79,0.78)', rouge:'rgba(183,28,28,0.78)', vert:'rgba(27,94,32,0.78)', or:'rgba(230,81,0,0.78)', turquoise:'rgba(0,105,92,0.78)', jaune:'rgba(251,192,45,0.78)', ardoise:'rgba(55,71,79,0.78)', noir:'rgba(26,26,26,0.82)' } as Record<string,string>)[cardMsgBg] ?? 'rgba(0,0,0,0.3)', borderRadius: 10, padding: 8, marginTop: 2, maxWidth: '100%' }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: 'rgba(255,255,255,0.9)', textAlign: 'center', lineHeight: 16 }} numberOfLines={3}>
+              <View style={{ backgroundColor: ({ violet:'rgba(74,20,140,0.78)', bleu:'rgba(13,71,161,0.78)', rose:'rgba(136,14,79,0.78)', rouge:'rgba(183,28,28,0.78)', vert:'rgba(27,94,32,0.78)', or:'rgba(230,81,0,0.78)', turquoise:'rgba(0,105,92,0.78)', jaune:'rgba(251,192,45,0.78)', ardoise:'rgba(55,71,79,0.78)', noir:'rgba(26,26,26,0.82)' } as Record<string,string>)[cardMsgBg] ?? 'rgba(0,0,0,0.3)', borderRadius: 12, padding: 12, marginTop: 6, maxWidth: '100%' }}>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#fff', textAlign: 'center', lineHeight: 19 }} numberOfLines={7}>
                   {personalMessage.trim()}
                 </Text>
                 {!!senderName.trim() && (
@@ -781,7 +781,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
 
   // ── Aperçu ──
   cardContainer: {
-    height: Math.round(Dimensions.get('window').height * 0.22),
+    height: Math.round(Dimensions.get('window').height * 0.44),
   },
   cardPreview: {
     flex: 1,
