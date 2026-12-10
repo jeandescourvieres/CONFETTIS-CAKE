@@ -4388,7 +4388,7 @@ const en = {
   },
 
   cardsIndex: {
-    aiCardSub: "The AI selects a suitable card and writes the message for your loved one: you just pick the style.",
+    aiCardSub: 'Pick the occasion and a background (landscape or your own photo), and the AI writes the message for you.',
     aiCardBtn: "Create my AI card",
     morseIntro: "Your message will be sent in secret code: your loved one hears the beeps, sees the code and can reveal the message with one click 🤫 First choose the occasion below: Morse mode will already be on.",
     title: 'Animated Festive Message 🎴',

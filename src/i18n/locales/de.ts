@@ -4388,7 +4388,7 @@ const de = {
   },
 
   cardsIndex: {
-    aiCardSub: "Die KI wählt eine passende Karte und schreibt die Nachricht für deinen Lieben: Du wählst nur den Stil.",
+    aiCardSub: 'Wähle den Anlass und einen Hintergrund (Landschaft oder dein Foto) – die KI schreibt die Nachricht für dich.',
     aiCardBtn: "Meine KI-Karte erstellen",
     morseIntro: "Deine Nachricht wird als Geheimcode verschickt: Dein Lieber hört die Pieptöne, sieht den Code und kann die Nachricht mit einem Klick enthüllen 🤫 Wähle unten zuerst den Anlass: Der Morse-Modus ist schon aktiviert.",
     title: 'Animierte Festnachricht 🎴',
