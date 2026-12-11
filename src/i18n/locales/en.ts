@@ -219,6 +219,7 @@ const en = {
     goToAdvancedMode: '🍭 Switch to Premium mode',
     allFeaturesBtn: "✨ Everything you can do here in Premium mode:",
     allFeaturesBtnStarter: "✨ Everything you can do here in Starter mode:",
+    startTransition: "So, shall we start? Let's go! 🚀",
     allFeaturesSubline: '💬 Messages · 👥 Contacts · 📅 Agenda · 🐾 Animals',
     whereToStart: 'Where to start? 👋',
     whereToStartSub: 'Start by creating your profile. Then add your contacts. You can then send them messages.',

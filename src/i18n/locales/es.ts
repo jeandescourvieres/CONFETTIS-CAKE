@@ -219,6 +219,7 @@ const es = {
     goToAdvancedMode: '🍭 Cambiar al modo completo',
     allFeaturesBtn: "✨ Todo lo que puedes hacer aquí en modo Premium:",
     allFeaturesBtnStarter: "✨ Todo lo que puedes hacer aquí en modo aprendizaje:",
+    startTransition: "¿Empezamos? ¡Vamos! 🚀",
     allFeaturesSubline: '💬 Mensajes · 👥 Contactos · 📅 Agenda · 🐾 Animales',
     whereToStart: '¿Por dónde empezar? 👋',
     whereToStartSub: 'Empieza creando tu perfil. Luego añade tus contactos. Después podrás enviarles mensajes.',

@@ -973,6 +973,9 @@ export default function HomeScreen() {
               <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 18, color: '#fff' }}>›</Text>
             </TouchableOpacity>
 
+            {/* Transition vers les 3 étapes */}
+            <Text style={{ marginHorizontal: Spacing[4], marginTop: Spacing[5], fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.primary, textAlign: 'center' }}>{t('home.startTransition')}</Text>
+
             {/* Pavé démarrage — 3 étapes */}
             <View ref={startCardRef} collapsable={false} style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFFFFF', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 3, borderColor: Colors.primary, gap: 4 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.primary, textAlign: 'center', marginBottom: 6 }}>{t('home.startCardTitle')}</Text>

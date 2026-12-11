@@ -219,6 +219,7 @@ const de = {
     goToAdvancedMode: '🍭 In den Vollmodus wechseln',
     allFeaturesBtn: "✨ Alles, was du hier im Premium-Modus tun kannst:",
     allFeaturesBtnStarter: "✨ Alles, was du hier im Lernmodus tun kannst:",
+    startTransition: "Na, legen wir los? Los geht's! 🚀",
     allFeaturesSubline: '💬 Nachrichten · 👥 Kontakte · 📅 Agenda · 🐾 Tiere',
     whereToStart: 'Wo anfangen? 👋',
     whereToStartSub: 'Beginne damit, dein Profil zu erstellen. Dann füge deine Kontakte hinzu. Danach kannst du ihnen Nachrichten senden.',
