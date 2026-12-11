@@ -132,6 +132,22 @@ export default function NewContactScreen() {
   const [childParentName, setChildParentName] = useState<string>('');
   const [showChildParentPicker, setShowChildParentPicker] = useState(false);
   const [childParentSearch, setChildParentSearch] = useState('');
+  const [adoptedChildIds, setAdoptedChildIds] = useState<string[]>([]);
+  // Nom de famille = mots en majuscules du nom complet (convention de l'appli)
+  const familyNameOf = (full: string) => full.trim().split(/\s+/).filter((w) => w === w.toUpperCase() && /[A-Z]/.test(w)).join(' ');
+  const lastKey = lastName.trim().toUpperCase();
+  // Enfant : parents déjà enregistrés portant le même nom de famille
+  const suggestedParents = useMemo(() => (relation === 'child_of' && !childParentContactId && lastKey
+    ? allContacts.filter((c) => c.relation !== 'pet' && c.relation !== 'child_of' && familyNameOf(c.name) === lastKey).slice(0, 4) : []),
+    [allContacts, relation, childParentContactId, lastKey]);
+  // Parent : enfants déjà enregistrés sans parent + contacts de même nom de famille
+  const adoptCandidates = useMemo(() => {
+    if (isEditing || relation === 'child_of' || relation === 'pet') return [];
+    const orphan = (c: typeof allContacts[number]) => c.relation === 'child_of' && !(c as any).child_parent_contact_id;
+    const same = (c: typeof allContacts[number]) => !!lastKey && c.relation !== 'pet' && familyNameOf(c.name) === lastKey;
+    return allContacts.filter((c) => orphan(c) || (same(c) && c.relation !== 'child_of')).map((c) => ({ c, same: same(c) }))
+      .sort((a, b) => Number(b.same) - Number(a.same)).slice(0, 12);
+  }, [allContacts, isEditing, relation, lastKey]);
   const [birthday, setBirthday] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [nameDay, setNameDay] = useState<Date | null>(null);
@@ -438,6 +454,12 @@ export default function NewContactScreen() {
           child_parent_name: relation === 'child_of' ? (childParentName || null) : undefined,
           child_parent_contact_id: relation === 'child_of' ? (childParentContactId ?? null) : undefined,
         } as any);
+        // Rattache les enfants cochés au nouveau parent
+        for (const childId of adoptedChildIds) {
+          try {
+            await updateContact({ id: childId, updates: { relation: 'child_of', child_parent_contact_id: created.id, child_parent_name: fullName } as any });
+          } catch { /* un échec de rattachement ne bloque pas la création */ }
+        }
         if (birthdayStr || nameDayStr) {
           Alert.alert(
             t('contactNew.notifySetTitle'),
@@ -830,6 +852,15 @@ export default function NewContactScreen() {
                   {childParentName || t('contactNew.selectParentPlaceholder')}
                 </Text>
               </TouchableOpacity>
+              {suggestedParents.length > 0 && (
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                  {suggestedParents.map((p) => (
+                    <TouchableOpacity key={p.id} onPress={() => { setChildParentContactId(p.id); setChildParentName(p.name); }} activeOpacity={0.8} style={{ backgroundColor: '#FDF4FF', borderWidth: 1.5, borderColor: '#9333EA', borderRadius: 20, paddingVertical: 6, paddingHorizontal: 12 }}>
+                      <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#7C3AED' }}>✨ {t('contactNew.childSuggestAttach', { name: p.name })}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
             </View>
             {/* Lié à mon profil */}
             <TouchableOpacity
@@ -846,6 +877,28 @@ export default function NewContactScreen() {
                 {childIsMine && <Text style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>✓</Text>}
               </View>
             </TouchableOpacity>
+          </View>
+        )}
+
+        {/* Parent : rattacher des enfants déjà enregistrés */}
+        {adoptCandidates.length > 0 && (
+          <View style={{ backgroundColor: '#FDF4FF', borderRadius: 12, borderWidth: 1.5, borderColor: '#9333EA40', padding: 12, gap: 8, marginTop: 8 }}>
+            <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: 14, color: '#7C3AED' }}>{t('contactNew.adoptTitle')}</Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#6D28D9', lineHeight: 18 }}>{t('contactNew.adoptHint')}</Text>
+            {adoptCandidates.map(({ c, same }) => {
+              const on = adoptedChildIds.includes(c.id);
+              return (
+                <TouchableOpacity key={c.id} onPress={() => setAdoptedChildIds((v) => (on ? v.filter((x) => x !== c.id) : [...v, c.id]))} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: on ? '#DCFCE7' : '#FFFFFF', borderRadius: 10, borderWidth: 1.5, borderColor: on ? '#16A34A' : '#D1D5DB', padding: 10 }}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: Colors.onSurface }}>{c.name}</Text>
+                    {same && <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#6B7280' }}>{t('contactNew.adoptSameName')}</Text>}
+                  </View>
+                  <View style={{ width: 26, height: 26, borderRadius: 7, borderWidth: 2, borderColor: on ? '#16A34A' : '#9CA3AF', backgroundColor: on ? '#16A34A' : '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                    {on && <Text style={{ color: '#fff', fontSize: 16, fontWeight: '700' }}>✓</Text>}
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
           </View>
         )}
 
