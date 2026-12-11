@@ -516,6 +516,7 @@ export default function HomeScreen() {
   const [agendaOpen, setAgendaOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickNavOpen, setQuickNavOpen] = useState(false);
+  const [voiceMoreOpen, setVoiceMoreOpen] = useState(false);
   const [modesFreeOpen, setModesFreeOpen] = useState(true);
   const [modesFullOpen, setModesFullOpen] = useState(false);
   const [morseCardOpen, setMorseCardOpen] = useState(false);
@@ -1048,20 +1049,29 @@ export default function HomeScreen() {
 
             {/* Carte pilotage vocal */}
             <View style={{ borderRadius: Radii.xl, backgroundColor: '#4C1D95', padding: Spacing[4], gap: 8, marginTop: 12, marginHorizontal: 16, borderWidth: 3, borderColor: '#FDE047' }}>
-              <View style={{ alignSelf: 'flex-start', backgroundColor: '#FDE047', borderRadius: Radii.full, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.xs, color: '#4C1D95' }}>Nouveau</Text>
-              </View>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff' }}>🎙️ Dis-le, on s'occupe du reste</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>
-                Dis une phrase comme « Envoyer un message d'anniversaire à Sophie DURAND » : on identifie le contact et l'occasion, et on t'amène direct à l'écriture du message.
-              </Text>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff' }}>🎙️ Tu peux piloter l'appli à la voix</Text>
               <TouchableOpacity
-                onPress={() => useVoiceCommandStore.getState().open()}
+                onPress={() => setVoiceMoreOpen((v) => !v)}
                 activeOpacity={0.85}
-                style={{ alignSelf: 'flex-start', backgroundColor: '#FDE047', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 16, marginTop: 4 }}
+                style={{ alignSelf: 'flex-start', backgroundColor: '#FDE047', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 16 }}
               >
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#4C1D95' }}>Essayer maintenant</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#4C1D95' }}>En savoir plus {voiceMoreOpen ? '▲' : '▼'}</Text>
               </TouchableOpacity>
+              {voiceMoreOpen && (
+                <View style={{ gap: 8, marginTop: 4 }}>
+                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: '#fff' }}>Dis-le, on s'occupe du reste</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 20 }}>
+                    Dis une phrase comme « Envoyer un message d'anniversaire à Sophie DURAND » : on identifie le contact et l'occasion, et on t'amène direct à l'écriture du message.
+                  </Text>
+                  <TouchableOpacity
+                    onPress={() => useVoiceCommandStore.getState().open()}
+                    activeOpacity={0.85}
+                    style={{ alignSelf: 'flex-start', backgroundColor: '#FDE047', borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 16, marginTop: 4 }}
+                  >
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#4C1D95' }}>Essayer maintenant</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
             </View>
 
             {/* Modes d'envoi — 2 pavés repliables */}
