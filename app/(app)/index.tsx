@@ -1035,13 +1035,6 @@ export default function HomeScreen() {
               })()}
             </View>
 
-            {/* Pavé : tu es prévenu avant chaque anniversaire et fête */}
-            <TouchableOpacity onPress={() => router.push('/(app)/notifications' as never)} activeOpacity={0.85} style={{ marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#FFF7ED', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#F59E0B', padding: Spacing[4], gap: 6 }}>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#B45309', textAlign: 'center' }}>{t('home.notifTipTitle')}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: '#78350F', lineHeight: 21, textAlign: 'center' }}>{t('home.notifTipBody')}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#B45309', textAlign: 'center', textDecorationLine: 'underline' }}>{t('home.notifTipCta')} ›</Text>
-            </TouchableOpacity>
-
             {/* Renvoi discret vers les couleurs de l'appli */}
             <TouchableOpacity onPress={() => router.push({ pathname: '/(app)/settings', params: { section: 'colors' } } as never)} activeOpacity={0.7} style={{ marginTop: Spacing[4], marginHorizontal: Spacing[4], alignItems: 'center', gap: 2 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, textAlign: 'center' }}>{t('home.paintTip').split(':')[0]} :</Text>

@@ -95,6 +95,13 @@ export default function ContactsScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[styles.scrollContent, isTablet && styles.scrollContentTablet]}
       >
+        {/* Pavé : tu es prévenu·e avant chaque anniversaire et fête */}
+        <TouchableOpacity onPress={() => router.push('/(app)/notifications' as never)} activeOpacity={0.85} style={{ backgroundColor: '#FFF7ED', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#F59E0B', padding: Spacing[4], gap: 6, marginBottom: Spacing[3] }}>
+          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#B45309', textAlign: 'center' }}>{t('home.notifTipTitle')}</Text>
+          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: '#78350F', lineHeight: 21, textAlign: 'center' }}>{t('home.notifTipBody')}</Text>
+          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#B45309', textAlign: 'center', textDecorationLine: 'underline' }}>{t('home.notifTipCta')} ›</Text>
+        </TouchableOpacity>
+
         {/* Accordéon : Comment ajouter des contacts */}
         <TouchableOpacity
           style={styles.accordionHeader}

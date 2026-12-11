@@ -175,7 +175,7 @@ const fr = {
     tileYouth: 'Mode jeune',
     tileAi: "Avec l'IA",
     agendaTitle: "📅 Mon agenda",
-    notifTipTitle: "🔔 Tu es prévenu à temps",
+    notifTipTitle: "🔔 Tu es prévenu·e à temps",
     notifTipBody: "Dès que tu ajoutes un contact, l'appli te notifie avant son anniversaire et sa fête : une semaine avant, 3 jours avant, la veille et le jour J. Tu ne l'oublieras plus !",
     notifTipCta: "Régler mes notifications",
     miniIntro: "Confettis & Cake est une application qui t'aide à ne plus jamais oublier un anniversaire ou une fête, et à trouver les mots justes pour chaque occasion. Tu ajoutes tes proches, l'appli te prévient à temps, et tu envoies un message qui fait plaisir. Le mode Starter est gratuit ; le mode Premium est payant (abonnement) et débloque l'IA, les messages vocaux, les cartes animées et bien plus. Prends ton temps : on avance pas à pas. 💛",
@@ -984,7 +984,7 @@ const fr = {
 
   contactNew: {
     notifySetTitle: "🔔 C'est noté !",
-    notifySetMsg: "Tu seras prévenu avant l'anniversaire et la fête de {{name}} : une semaine avant, 3 jours avant, la veille et le jour J.",
+    notifySetMsg: "Tu seras prévenu·e avant l'anniversaire et la fête de {{name}} : une semaine avant, 3 jours avant, la veille et le jour J.",
     notifySetSettings: "Régler les notifications",
     sendMorning: 'Matin',
     sendAfternoon: 'Après-midi',
@@ -1732,7 +1732,7 @@ Télécharge l'app et entre ce code à l'inscription !
     step1Title: 'Ajoute tes proches',
     step1Text: "Renseigne les dates importantes de ta famille, tes amis, tes collègues.",
     step2Title: 'Reçois une alerte',
-    step2Text: "Tu es prévenu à temps, avec une suggestion de message déjà prête.",
+    step2Text: "Tu es prévenu·e à temps, avec une suggestion de message déjà prête.",
     step3Title: 'Envoie en un geste',
     step3Text: "Personnalise si besoin et envoie par SMS, WhatsApp, e-mail ou carte animée.",
     valuesTitle: 'Pourquoi ConfettiCake ?',
@@ -3262,7 +3262,7 @@ Télécharge l'app et entre ce code à l'inscription !
     modeEmploiLines: [
       '💌 Un lien de réaction unique est inclus automatiquement dans chaque message envoyé',
       "😊 Ton proche appuie sur le lien et choisit sa réaction — ❤️ 😂 😍 🙏 😭 🎉 + message optionnel",
-      "🔔 Tu es notifié instantanément dès qu'il réagit",
+      "🔔 Tu es notifié·e instantanément dès qu'il réagit",
       '🌟 Chaque réaction est sauvegardée ici comme un souvenir précieux 💛✨',
     ],
     emptyTitle: 'Pas encore de réactions',
@@ -4218,8 +4218,8 @@ Télécharge l'app et entre ce code à l'inscription !
     previewYearly: 'Rappel chaque {{day}} {{month}}',
     daysBeforeLabel: 'Me prévenir en avance ?',
     daysBeforeNone: 'Jour J',
-    daysBeforePreview_one: 'Tu seras notifié chaque jour à partir de {{count}} jour avant.',
-    daysBeforePreview_other: 'Tu seras notifié chaque jour à partir de {{count}} jours avant.',
+    daysBeforePreview_one: 'Tu seras notifié·e chaque jour à partir de {{count}} jour avant.',
+    daysBeforePreview_other: 'Tu seras notifié·e chaque jour à partir de {{count}} jours avant.',
   },
 
   contactsImport: {

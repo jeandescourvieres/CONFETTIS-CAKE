@@ -253,7 +253,7 @@ const pt = {
     tileYouth: 'Modo jovem',
     tileAi: "Com IA",
     agendaTitle: "📅 A minha agenda",
-    notifTipTitle: "🔔 És avisado a tempo",
+    notifTipTitle: "🔔 És avisado/a a tempo",
     notifTipBody: "Assim que adicionas um contacto, a app avisa-te antes do aniversário e do dia do nome: uma semana antes, 3 dias antes, na véspera e no próprio dia. Nunca mais te esqueces!",
     notifTipCta: "Definir as minhas notificações",
     miniIntro: "O Confettis & Cake é uma aplicação que te ajuda a nunca mais esquecer um aniversário ou uma festa, e a encontrar as palavras certas para cada ocasião. Adicionas os teus entes queridos, a app avisa-te a tempo e envias uma mensagem que dá alegria. O modo aprendizado é gratuito; o modo Premium é pago (assinatura) e desbloqueia a IA, as mensagens de voz, os cartões animados e muito mais. Leva o teu tempo: vamos passo a passo. 💛",
@@ -1062,7 +1062,7 @@ const pt = {
 
   contactNew: {
     notifySetTitle: "🔔 Anotado!",
-    notifySetMsg: "Serás avisado antes do aniversário e do dia do nome de {{name}}: uma semana antes, 3 dias antes, na véspera e no próprio dia.",
+    notifySetMsg: "Serás avisado/a antes do aniversário e do dia do nome de {{name}}: uma semana antes, 3 dias antes, na véspera e no próprio dia.",
     notifySetSettings: "Definir notificações",
     sendMorning: 'Manhã',
     sendAfternoon: 'Tarde',
@@ -1797,7 +1797,7 @@ const pt = {
     step1Title: 'Adicione seus familiares e amigos',
     step1Text: "Insira as datas importantes da sua família, amigos e colegas.",
     step2Title: 'Receba um alerta',
-    step2Text: "Você é avisado a tempo, com uma sugestão de mensagem já pronta.",
+    step2Text: "Você é avisado/a a tempo, com uma sugestão de mensagem já pronta.",
     step3Title: 'Envie com um gesto',
     step3Text: "Personalize se necessário e envie por SMS, WhatsApp, e-mail ou cartão animado.",
     valuesTitle: 'Por que ConfettiCake?',
@@ -4283,8 +4283,8 @@ const pt = {
     previewYearly: 'Lembrete cada {{day}} {{month}}',
     daysBeforeLabel: 'Avisar com antecedência?',
     daysBeforeNone: 'No próprio dia',
-    daysBeforePreview_one: 'Serás avisado todos os dias a partir de {{count}} dia antes.',
-    daysBeforePreview_other: 'Serás avisado todos os dias a partir de {{count}} dias antes.',
+    daysBeforePreview_one: 'Serás avisado/a todos os dias a partir de {{count}} dia antes.',
+    daysBeforePreview_other: 'Serás avisado/a todos os dias a partir de {{count}} dias antes.',
   },
 
   contactsImport: {

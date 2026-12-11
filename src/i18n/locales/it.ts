@@ -253,7 +253,7 @@ const it = {
     tileYouth: 'Modalità giovane',
     tileAi: "Con l'IA",
     agendaTitle: "📅 La mia agenda",
-    notifTipTitle: "🔔 Sei avvisato per tempo",
+    notifTipTitle: "🔔 Sei avvisato/a per tempo",
     notifTipBody: "Appena aggiungi un contatto, l'app ti avvisa prima del suo compleanno e onomastico: una settimana prima, 3 giorni prima, la vigilia e il giorno stesso. Non lo dimenticherai più!",
     notifTipCta: "Imposta le mie notifiche",
     miniIntro: "Confettis & Cake è un'app che ti aiuta a non dimenticare mai più un compleanno o una festa, e a trovare le parole giuste per ogni occasione. Aggiungi i tuoi cari, l'app ti avvisa in tempo e tu invii un messaggio che fa piacere. La modalità apprendimento è gratuita; la modalità Premium è a pagamento (abbonamento) e sblocca l'IA, i messaggi vocali, le carte animate e molto altro. Prenditi il tuo tempo: andiamo passo dopo passo. 💛",
@@ -1062,7 +1062,7 @@ const it = {
 
   contactNew: {
     notifySetTitle: "🔔 Annotato!",
-    notifySetMsg: "Sarai avvisato prima del compleanno e dell'onomastico di {{name}}: una settimana prima, 3 giorni prima, la vigilia e il giorno stesso.",
+    notifySetMsg: "Sarai avvisato/a prima del compleanno e dell'onomastico di {{name}}: una settimana prima, 3 giorni prima, la vigilia e il giorno stesso.",
     notifySetSettings: "Imposta le notifiche",
     sendMorning: 'Mattina',
     sendAfternoon: 'Pomeriggio',
@@ -1796,7 +1796,7 @@ const it = {
     step1Title: 'Aggiungi i tuoi cari',
     step1Text: "Inserisci le date importanti di famiglia, amici e colleghi.",
     step2Title: 'Ricevi un avviso',
-    step2Text: "Vieni avvisato in tempo, con un suggerimento di messaggio già pronto.",
+    step2Text: "Vieni avvisato/a in tempo, con un suggerimento di messaggio già pronto.",
     step3Title: 'Invia con un gesto',
     step3Text: "Personalizza se necessario e invia via SMS, WhatsApp, email o carta animata.",
     valuesTitle: 'Perché ConfettiCake?',
@@ -4283,8 +4283,8 @@ const it = {
     previewYearly: 'Promemoria ogni {{day}} {{month}}',
     daysBeforeLabel: 'Avvisami in anticipo?',
     daysBeforeNone: 'Il giorno stesso',
-    daysBeforePreview_one: 'Sarai avvisato ogni giorno a partire da {{count}} giorno prima.',
-    daysBeforePreview_other: 'Sarai avvisato ogni giorno a partire da {{count}} giorni prima.',
+    daysBeforePreview_one: 'Sarai avvisato/a ogni giorno a partire da {{count}} giorno prima.',
+    daysBeforePreview_other: 'Sarai avvisato/a ogni giorno a partire da {{count}} giorni prima.',
   },
 
   contactsImport: {
