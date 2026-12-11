@@ -241,6 +241,8 @@ const pt = {
     modesFreeTitle: '🎓 Modo aprendizado',
     modesFreeBadge: 'Gratuito',
     modesFullBadge: 'Pago',
+    modesIntroTitle: "🎉 Duas formas de usar o Confettis     modesFullBadge: 'Pago', Cake",
+    modesIntroBody: "O Confettis     modesFullBadge: 'Pago', Cake ajuda-te a nunca esquecer um aniversário e a escrever mensagens lindas. O modo aprendizado é gratuito: usa-o sem limites para começar. O modo Premium é pago (assinatura): desbloqueia a IA, as mensagens de voz, os cartões animados e muito mais.",
     modesFreeIntro: "Para começar com calma: escreve a tua mensagem à tua maneira, parte de um modelo pronto ou escolhe o estilo jovem.",
     modesFullIntro: "Para ir mais longe: deixa a IA escrever por ti, faz escrever o teu animal ou o teu filho, envia uma mensagem de voz, um cartão animado, um cartão com foto ou uma mensagem secreta em Morse.",
     modesFullTitle: '⭐ Modo completo',

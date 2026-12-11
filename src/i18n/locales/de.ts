@@ -241,6 +241,8 @@ const de = {
     modesFreeTitle: '🎓 Lernmodus',
     modesFreeBadge: 'Kostenlos',
     modesFullBadge: 'Kostenpflichtig',
+    modesIntroTitle: "🎉 Zwei Arten, Confettis     modesFullBadge: 'Kostenpflichtig', Cake zu nutzen",
+    modesIntroBody: "Confettis     modesFullBadge: 'Kostenpflichtig', Cake hilft dir, keinen Geburtstag mehr zu vergessen und schöne Nachrichten zu schreiben. Der Lernmodus ist kostenlos: Nutze ihn ohne Limit für den Einstieg. Der Premium-Modus ist kostenpflichtig (Abo): Er schaltet KI, Sprachnachrichten, animierte Karten und vieles mehr frei.",
     modesFreeIntro: "Für einen sanften Start: Schreib deine Nachricht auf deine Art, nimm eine fertige Vorlage oder wähle den Jugendstil.",
     modesFullIntro: "Für Fortgeschrittene: Lass die KI für dich schreiben, lass dein Tier oder dein Kind schreiben, schick eine Sprachnachricht, eine animierte Karte, eine Fotokarte oder eine geheime Morse-Nachricht.",
     modesFullTitle: '⭐ Voller Modus',

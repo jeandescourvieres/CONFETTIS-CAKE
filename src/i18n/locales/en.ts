@@ -241,6 +241,8 @@ const en = {
     modesFreeTitle: '🎓 Starter mode',
     modesFreeBadge: 'Free',
     modesFullBadge: 'Paid',
+    modesIntroTitle: "🎉 Two ways to use Confettis     modesFullBadge: 'Paid', Cake",
+    modesIntroBody: "Confettis     modesFullBadge: 'Paid', Cake helps you never forget a birthday and write lovely messages. Starter mode is free: use it as much as you like to get going. Premium mode is paid (subscription): it unlocks AI, voice messages, animated cards and much more.",
     modesFreeIntro: "To start gently: write your message your own way, start from a ready-made template, or pick the youth style.",
     modesFullIntro: "To go further: let AI write for you, have your pet or your child write, send a voice message, an animated card, a photo card or a secret Morse message.",
     modesFullTitle: '⭐ Premium mode',

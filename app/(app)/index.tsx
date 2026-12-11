@@ -1068,6 +1068,12 @@ export default function HomeScreen() {
               </TouchableOpacity>
             </View>
 
+            {/* Introduction : présentation de l'appli et des modes gratuit / payant */}
+            <View style={{ marginTop: 16, marginHorizontal: 16, backgroundColor: '#FFFBEB', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#F59E0B', padding: Spacing[4], gap: 8 }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#92400E' }}>{t('home.modesIntroTitle')}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 21 }}>{t('home.modesIntroBody')}</Text>
+            </View>
+
             {/* Modes d'envoi — 2 pavés repliables */}
             {([
               { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', intro: t('home.modesFreeIntro'), full: false, tiles: [
