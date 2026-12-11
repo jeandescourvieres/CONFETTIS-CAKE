@@ -397,7 +397,7 @@ export default function NewContactScreen() {
       ? `${String(nameDay.getMonth() + 1).padStart(2, '0')}-${String(nameDay.getDate()).padStart(2, '0')}`
       : null;
     try {
-      let finalAvatarUrl: string | null = isEditing ? (existingContact?.avatar_url ?? null) : null;
+      let finalAvatarUrl: string | null = isEditing && avatarUri ? (existingContact?.avatar_url ?? null) : null;
       if (avatarUri && !avatarUri.startsWith('http')) {
         finalAvatarUrl = await uploadContactAvatar(avatarUri);
       }
@@ -1333,6 +1333,12 @@ export default function NewContactScreen() {
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant }}>{t('contactNew.pickGallerySub')}</Text>
               </View>
             </TouchableOpacity>
+            {avatarUri ? (
+              <TouchableOpacity onPress={() => { setAvatarUri(null); setShowAvatarPicker(false); }} activeOpacity={0.8} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: Colors.surfaceContainerHighest, borderRadius: 16, padding: 16 }}>
+                <Text style={{ fontSize: 28 }}>🗑️</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#DC2626' }}>{t('contactNew.removePhoto')}</Text>
+              </TouchableOpacity>
+            ) : null}
             <TouchableOpacity onPress={() => setShowAvatarPicker(false)} activeOpacity={0.8} style={{ alignItems: 'center', paddingVertical: 12, borderRadius: 16, borderWidth: 1.5, borderColor: Colors.outlineVariant }}>
               <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 15, color: Colors.onSurfaceVariant }}>{t('contactNew.cancel')}</Text>
             </TouchableOpacity>

@@ -2058,8 +2058,8 @@ export default function HomeScreen() {
         visible={premiumGateVisible}
         onClose={() => setPremiumGateVisible(false)}
         emoji="🍭"
-        title="Le mode complet est réservé au Premium"
-        description="Passe en mode complet pour profiter de l'appli dans son intégralité : horoscope du jour, numérologie, coin animaux, cartes animées et bien plus — avec un abonnement Premium ⭐"
+        title="Le mode Premium est réservé aux abonnés"
+        description="Passe en mode Premium pour profiter de l'appli dans son intégralité : horoscope du jour, numérologie, coin animaux, cartes animées et bien plus — avec un abonnement Premium ⭐"
       />
     </SafeAreaView>
   );
