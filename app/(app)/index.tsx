@@ -1090,6 +1090,9 @@ export default function HomeScreen() {
                 <TouchableOpacity onPress={g.toggle} activeOpacity={0.85}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: g.color, flex: 1 }}>{g.title}</Text>
+                    <View style={{ backgroundColor: g.color, borderRadius: Radii.full, paddingVertical: 2, paddingHorizontal: 10 }}>
+                      <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 12, color: '#fff' }}>{g.full ? t('home.modesFullBadge') : t('home.modesFreeBadge')}</Text>
+                    </View>
                     <Text style={{ color: g.color, fontSize: 18, fontWeight: '700' }}>{g.open ? '▲' : '▼'}</Text>
                   </View>
                   {!g.open && g.hook ? (
