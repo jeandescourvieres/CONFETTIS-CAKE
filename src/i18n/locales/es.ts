@@ -218,6 +218,7 @@ const es = {
     onboardingNoteFooter: '¡Buena exploración… disfrútalo! 🍰',
     goToAdvancedMode: '🍭 Cambiar al modo completo',
     allFeaturesBtn: '✨ Todo lo que puedes hacer aquí:',
+    allFeaturesBtnStarter: "✨ Todo lo que puedes hacer aquí en modo aprendizaje:",
     allFeaturesSubline: '💬 Mensajes · 👥 Contactos · 📅 Agenda · 🐾 Animales',
     whereToStart: '¿Por dónde empezar? 👋',
     whereToStartSub: 'Empieza creando tu perfil. Luego añade tus contactos. Después podrás enviarles mensajes.',

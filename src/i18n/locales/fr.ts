@@ -140,6 +140,7 @@ const fr = {
     onboardingNoteFooter: 'Bonne découverte… profites-en ! 🍰',
     goToAdvancedMode: '🍭 Passer en mode Premium',
     allFeaturesBtn: '✨ Tout ce que tu peux faire ici :',
+    allFeaturesBtnStarter: '✨ Tout ce que tu peux faire ici en mode Starter :',
     allFeaturesSubline: '💬 Messages · 👥 Contacts · 📅 Agenda · 🐾 Animaux',
     whereToStart: 'Par où commencer ? 👋',
     whereToStartSub: 'Commence par créer ton profil. Puis ajoute tes contacts. Tu pourras ensuite leur envoyer des messages.',

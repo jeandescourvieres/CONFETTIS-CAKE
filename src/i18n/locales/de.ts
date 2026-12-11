@@ -218,6 +218,7 @@ const de = {
     onboardingNoteFooter: 'Viel Spaß beim Entdecken… genieß es! 🍰',
     goToAdvancedMode: '🍭 In den Vollmodus wechseln',
     allFeaturesBtn: '✨ Alles, was du hier tun kannst:',
+    allFeaturesBtnStarter: "✨ Alles, was du hier im Lernmodus tun kannst:",
     allFeaturesSubline: '💬 Nachrichten · 👥 Kontakte · 📅 Agenda · 🐾 Tiere',
     whereToStart: 'Wo anfangen? 👋',
     whereToStartSub: 'Beginne damit, dein Profil zu erstellen. Dann füge deine Kontakte hinzu. Danach kannst du ihnen Nachrichten senden.',

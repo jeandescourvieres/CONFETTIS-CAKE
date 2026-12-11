@@ -218,6 +218,7 @@ const en = {
     onboardingNoteFooter: 'Enjoy your discovery… make the most of it! 🍰',
     goToAdvancedMode: '🍭 Switch to Premium mode',
     allFeaturesBtn: '✨ Everything you can do here:',
+    allFeaturesBtnStarter: "✨ Everything you can do here in Starter mode:",
     allFeaturesSubline: '💬 Messages · 👥 Contacts · 📅 Agenda · 🐾 Animals',
     whereToStart: 'Where to start? 👋',
     whereToStartSub: 'Start by creating your profile. Then add your contacts. You can then send them messages.',

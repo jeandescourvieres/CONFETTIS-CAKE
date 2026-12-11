@@ -967,7 +967,7 @@ export default function HomeScreen() {
               activeOpacity={0.8}
             >
               <View style={{ flex: 1, gap: 4 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' }}>{t('home.allFeaturesBtn')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' }}>{t('home.allFeaturesBtnStarter')}</Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.85)' }}>{t('home.allFeaturesSubline')}</Text>
               </View>
               <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 18, color: '#fff' }}>›</Text>
