@@ -217,7 +217,7 @@ const de = {
     onboardingNotePost: 'jederzeit, um alles freizuschalten.',
     onboardingNoteFooter: 'Viel Spaß beim Entdecken… genieß es! 🍰',
     goToAdvancedMode: '🍭 In den Vollmodus wechseln',
-    allFeaturesBtn: '✨ Alles, was du hier tun kannst:',
+    allFeaturesBtn: "✨ Alles, was du hier im Premium-Modus tun kannst:",
     allFeaturesBtnStarter: "✨ Alles, was du hier im Lernmodus tun kannst:",
     allFeaturesSubline: '💬 Nachrichten · 👥 Kontakte · 📅 Agenda · 🐾 Tiere',
     whereToStart: 'Wo anfangen? 👋',

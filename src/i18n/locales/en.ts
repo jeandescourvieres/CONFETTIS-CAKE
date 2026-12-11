@@ -217,7 +217,7 @@ const en = {
     onboardingNotePost: 'at any time to unlock everything.',
     onboardingNoteFooter: 'Enjoy your discovery… make the most of it! 🍰',
     goToAdvancedMode: '🍭 Switch to Premium mode',
-    allFeaturesBtn: '✨ Everything you can do here:',
+    allFeaturesBtn: "✨ Everything you can do here in Premium mode:",
     allFeaturesBtnStarter: "✨ Everything you can do here in Starter mode:",
     allFeaturesSubline: '💬 Messages · 👥 Contacts · 📅 Agenda · 🐾 Animals',
     whereToStart: 'Where to start? 👋',

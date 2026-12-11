@@ -217,7 +217,7 @@ const it = {
     onboardingNotePost: 'in qualsiasi momento per sbloccare tutto.',
     onboardingNoteFooter: 'Buona scoperta… goditi il viaggio! 🍰',
     goToAdvancedMode: '🍭 Passa alla modalità completa',
-    allFeaturesBtn: '✨ Tutto quello che puoi fare qui:',
+    allFeaturesBtn: "✨ Tutto quello che puoi fare qui in modalità Premium:",
     allFeaturesBtnStarter: "✨ Tutto quello che puoi fare qui in modalità apprendimento:",
     allFeaturesSubline: '💬 Messaggi · 👥 Contatti · 📅 Agenda · 🐾 Animali',
     whereToStart: 'Da dove iniziare? 👋',

@@ -139,7 +139,7 @@ const fr = {
     onboardingNotePost: 'à tout moment pour tout débloquer.',
     onboardingNoteFooter: 'Bonne découverte… profites-en ! 🍰',
     goToAdvancedMode: '🍭 Passer en mode Premium',
-    allFeaturesBtn: '✨ Tout ce que tu peux faire ici :',
+    allFeaturesBtn: '✨ Tout ce que tu peux faire ici en mode Premium :',
     allFeaturesBtnStarter: '✨ Tout ce que tu peux faire ici en mode Starter :',
     allFeaturesSubline: '💬 Messages · 👥 Contacts · 📅 Agenda · 🐾 Animaux',
     whereToStart: 'Par où commencer ? 👋',
