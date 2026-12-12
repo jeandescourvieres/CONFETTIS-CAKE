@@ -4710,6 +4710,7 @@ const it = {
     subtitle: "Oggi non c'è nulla da festeggiare… ed è proprio un'ottima ragione per mandare un messaggio.",
     contactTitle: 'Per chi?',
     inspirationTitle: 'Che tono per questo messaggio?',
+    inspirationIntro: "Il Non-compleanno è un messaggio per far piacere a qualcuno senza alcuna occasione: nessuna data da festeggiare, solo la voglia di dire «penso a te». Scegli ora il tono che ti somiglia — umorismo, tenerezza, amicizia, poesia… — e ti propongo messaggi pronti da inviare.",
     listTitle: 'Scegli il tuo messaggio',
     introText: "Non serve un'occasione per fare felice qualcuno! Manda una sorpresa a qualcuno, senza motivo particolare, e festeggia il suo Non-Compleanno 🎉 Divertente, inaspettato e sempre apprezzato.",
     modeEmploi: {

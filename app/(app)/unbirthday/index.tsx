@@ -228,6 +228,9 @@ export default function UnbirthdayScreen() {
 
         {step === 'inspiration' && (
           <>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, marginBottom: Spacing[3] }}>
+              {t('unbirthday.inspirationIntro')}
+            </Text>
             <InspirationPicker value={inspiration} onChange={setInspiration} />
             <View style={{ marginTop: Spacing[4] }}>
               <Button3D

@@ -4710,6 +4710,7 @@ const en = {
     subtitle: "There's nothing to celebrate today… which is exactly a great reason to send a message.",
     contactTitle: 'Who is this for?',
     inspirationTitle: 'What tone for this message?',
+    inspirationIntro: "The Un-birthday is a message to brighten someone's day with no occasion at all: no date to celebrate, just the wish to say “I'm thinking of you”. Now pick the tone that suits you — humor, tenderness, friendship, poetry… — and I'll suggest ready-to-send messages.",
     listTitle: 'Choose your message',
     introText: "No occasion needed to make someone's day! Send a surprise to someone, for no particular reason, and celebrate their Unbirthday 🎉 Fun, unexpected, and always appreciated.",
     modeEmploi: {

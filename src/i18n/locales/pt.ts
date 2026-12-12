@@ -4710,6 +4710,7 @@ const pt = {
     subtitle: 'Hoje não há nada para celebrar… e essa é justamente uma ótima razão para enviar uma mensagem.',
     contactTitle: 'Para quem?',
     inspirationTitle: 'Que tom para esta mensagem?',
+    inspirationIntro: "O Não-aniversário é uma mensagem para alegrar alguém sem nenhuma ocasião: sem data para celebrar, só a vontade de dizer «penso em ti». Escolhe agora o tom que combina contigo — humor, ternura, amizade, poesia… — e eu proponho-te mensagens prontas a enviar.",
     listTitle: 'Escolhe a tua mensagem',
     introText: 'Não precisa de ocasião para fazer alguém feliz! Envie uma surpresa a alguém, sem motivo particular, e celebre o Não-Aniversário dele 🎉 Divertido, inesperado e sempre bem-vindo.',
     modeEmploi: {

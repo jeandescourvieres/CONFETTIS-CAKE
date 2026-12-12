@@ -4710,6 +4710,7 @@ const de = {
     subtitle: 'Heute gibt es nichts zu feiern… und genau das ist ein guter Grund, eine Nachricht zu schicken.',
     contactTitle: 'Für wen?',
     inspirationTitle: 'Welchen Ton für diese Nachricht?',
+    inspirationIntro: "Der Nicht-Geburtstag ist eine Nachricht, um jemandem ohne jeden Anlass eine Freude zu machen: kein Datum zu feiern, nur der Wunsch zu sagen „Ich denke an dich“. Wähle jetzt den Ton, der zu dir passt — Humor, Zärtlichkeit, Freundschaft, Poesie … — und ich schlage dir versandfertige Nachrichten vor.",
     listTitle: 'Wähle deine Nachricht',
     introText: 'Man braucht keinen Anlass, um jemandem eine Freude zu machen! Überrasche jemanden, ganz ohne Grund, und feiert seinen Nicht-Geburtstag 🎉 Lustig, unerwartet und immer willkommen.',
     modeEmploi: {

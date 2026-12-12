@@ -4708,6 +4708,7 @@ const es = {
     subtitle: 'Hoy no hay nada que celebrar… y esa es justo una excelente razón para enviar un mensaje.',
     contactTitle: '¿Para quién?',
     inspirationTitle: '¿Qué tono para este mensaje?',
+    inspirationIntro: "El No-cumpleaños es un mensaje para alegrarle el día a alguien sin ninguna ocasión: sin fecha que celebrar, solo las ganas de decir «pienso en ti». Elige ahora el tono que va contigo — humor, ternura, amistad, poesía… — y te propongo mensajes listos para enviar.",
     listTitle: 'Elige tu mensaje',
     introText: '¡No necesitas una ocasión para hacer feliz a alguien! Envía una sorpresa a alguien, sin motivo particular, y celebra su No-Cumpleaños 🎉 Divertido, inesperado y siempre bien recibido.',
     modeEmploi: {
