@@ -195,7 +195,7 @@ const de = {
     welcomeTaglineShort: 'Die App, um nie wieder einen Anlass zu vergessen 💌 — tippe für mehr',
     welcomeTagline: 'Die App, um nie wieder einen Anlass zu vergessen — und Nachrichten zu senden, die wirklich berühren. 💌',
     introAcc0Title: 'Nachrichten für jeden Anlass',
-    introAcc0Body: 'Geburtstage, Namenstage, Geburten, Hochzeiten, Abschlüsse, Ruhestand, Weihnachten, Valentinstag… Hunderte von gebrauchsfertigen Vorlagen.',
+    introAcc0Body: 'Geburtstage, Namenstage, Geburten, Hochzeiten, Abschlüsse, Ruhestand, Weihnachten, Valentinstag… Tausende von gebrauchsfertigen Vorlagen.',
     introAcc1Title: 'KI schreibt für dich',
     introAcc1Body: 'Einzigartige Nachricht, gereimtes Gedicht, Lied, Humor… in Sekunden. Wähle den Ton und die Sprache. Generiere so oft du willst.',
     introAcc2Title: 'Agenda und automatische Erinnerungen',

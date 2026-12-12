@@ -195,7 +195,7 @@ const pt = {
     welcomeTaglineShort: 'O app que te ajuda a não esquecer nenhuma ocasião 💌 — toque para saber mais',
     welcomeTagline: 'O app que te ajuda a não esquecer nenhuma ocasião — e a enviar mensagens que realmente tocam as pessoas. 💌',
     introAcc0Title: 'Mensagens para cada ocasião',
-    introAcc0Body: 'Aniversários, dias do nome, nascimentos, casamentos, formaturas, aposentadorias, Natal, Dia dos Namorados… Centenas de modelos prontos para usar.',
+    introAcc0Body: 'Aniversários, dias do nome, nascimentos, casamentos, formaturas, aposentadorias, Natal, Dia dos Namorados… Milhares de modelos prontos para usar.',
     introAcc1Title: 'A IA escreve para você',
     introAcc1Body: 'Mensagem única, poema rimado, música, humor… em segundos. Escolha o tom e o idioma. Regenere quantas vezes quiser.',
     introAcc2Title: 'Agenda e lembretes automáticos',

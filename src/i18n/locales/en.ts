@@ -195,7 +195,7 @@ const en = {
     welcomeTaglineShort: 'The app to never forget an occasion 💌 — tap to learn more',
     welcomeTagline: 'The app to never forget an occasion — and send messages that truly touch people. 💌',
     introAcc0Title: 'Messages for every occasion',
-    introAcc0Body: "Birthdays, name days, births, weddings, graduations, retirements, Christmas, Valentine's Day… Hundreds of ready-to-use templates.",
+    introAcc0Body: "Birthdays, name days, births, weddings, graduations, retirements, Christmas, Valentine's Day… Thousands of ready-to-use templates.",
     introAcc1Title: 'AI writes for you',
     introAcc1Body: 'Unique message, rhyming poem, song, humour… in seconds. Choose the tone and language. Regenerate as many times as you want.',
     introAcc2Title: 'Agenda and automatic reminders',

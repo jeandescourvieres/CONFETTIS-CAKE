@@ -195,7 +195,7 @@ const it = {
     welcomeTaglineShort: "L'app che ti aiuta a non dimenticare nessuna occasione 💌 — tocca per saperne di più",
     welcomeTagline: "L'app che ti aiuta a non dimenticare nessuna occasione — e a inviare messaggi che toccano davvero. 💌",
     introAcc0Title: 'Messaggi per ogni occasione',
-    introAcc0Body: 'Compleanni, onomastici, nascite, matrimoni, lauree, pensioni, Natale, San Valentino… Centinaia di modelli pronti all\'uso.',
+    introAcc0Body: 'Compleanni, onomastici, nascite, matrimoni, lauree, pensioni, Natale, San Valentino… Migliaia di modelli pronti all\'uso.',
     introAcc1Title: "L'IA scrive per te",
     introAcc1Body: 'Messaggio unico, poesia rimata, canzone, umorismo… in pochi secondi. Scegli il tono e la lingua. Rigenera quante volte vuoi.',
     introAcc2Title: 'Agenda e promemoria automatici',

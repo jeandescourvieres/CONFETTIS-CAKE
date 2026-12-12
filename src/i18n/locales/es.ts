@@ -195,7 +195,7 @@ const es = {
     welcomeTaglineShort: 'La app para nunca olvidar una ocasión 💌 — toca para saber más',
     welcomeTagline: 'La app para nunca olvidar una ocasión — y enviar mensajes que realmente tocan. 💌',
     introAcc0Title: 'Mensajes para cada ocasión',
-    introAcc0Body: 'Cumpleaños, santos, nacimientos, bodas, titulaciones, jubilaciones, Navidad, San Valentín… Cientos de plantillas listas para usar.',
+    introAcc0Body: 'Cumpleaños, santos, nacimientos, bodas, titulaciones, jubilaciones, Navidad, San Valentín… Miles de plantillas listas para usar.',
     introAcc1Title: 'La IA escribe por ti',
     introAcc1Body: 'Mensaje único, poema rimado, canción, humor… en segundos. Elige el tono y el idioma. Regenera tantas veces como quieras.',
     introAcc2Title: 'Agenda y recordatorios automáticos',

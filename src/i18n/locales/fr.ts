@@ -117,7 +117,7 @@ const fr = {
     welcomeTaglineShort: "L'appli pour ne plus jamais oublier une occasion 💌 — touche pour en savoir plus",
     welcomeTagline: "L'appli pour ne plus jamais oublier une occasion — et envoyer des messages qui touchent vraiment. 💌",
     introAcc0Title: 'Des messages pour chaque occasion',
-    introAcc0Body: "Anniversaires, fêtes, naissances, mariages, diplômes, retraites, Noël, Saint-Valentin… Des centaines de modèles prêts à l'emploi.",
+    introAcc0Body: "Anniversaires, fêtes, naissances, mariages, diplômes, retraites, Noël, Saint-Valentin… Des milliers de modèles prêts à l'emploi.",
     introAcc1Title: "L'IA écrit pour toi",
     introAcc1Body: 'Message unique, poème rimé, chanson, humour… en quelques secondes. Choisis le ton et la langue. Régénère autant de fois que tu veux.',
     introAcc2Title: 'Agenda et rappels automatiques',
