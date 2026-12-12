@@ -314,7 +314,8 @@ export default function ContactsListScreen() {
                 ) : (
                   petContacts.map((pet) => {
                     const petEmoji = PET_EMOJI[pet.pet_type ?? ''] ?? '🐾';
-                    const ownerContact = contacts.find((c) => c.name === pet.pet_owner_name && c.relation !== 'pet');
+                    const ownerContact = (pet.pet_owner_contact_id ? contacts.find((c) => c.id === pet.pet_owner_contact_id) : undefined) ?? contacts.find((c) => c.name === pet.pet_owner_name && c.relation !== 'pet');
+                    const isMyPet = !pet.pet_owner_contact_id && !pet.pet_owner_name; // mon propre animal
                     const bDays = pet.birthday ? daysUntilBirthday(pet.birthday) : null;
                     return (
                       <View key={pet.id} style={styles.petFilterCard}>
@@ -355,6 +356,7 @@ export default function ContactsListScreen() {
                           </View>
                         </View>
                         <View style={styles.petFilterCardBtns}>
+                          {!isMyPet && (
                           <TouchableOpacity
                             style={styles.petFilterBtn}
                             onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: pet.id } } as never)}
@@ -362,9 +364,23 @@ export default function ContactsListScreen() {
                           >
                             <Text style={styles.petFilterBtnText}>Message à {pet.name} 🐾</Text>
                           </TouchableOpacity>
+                          )}
                           <TouchableOpacity
                             style={[styles.petFilterBtn, styles.petFilterBtnSecondary]}
-                            onPress={() => ownerContact && router.push(`/(app)/contact/${ownerContact.id}` as never)}
+                            onPress={() => router.push({
+                              pathname: '/(app)/animal-message',
+                              params: {
+                                petId: pet.id,
+                                petName: pet.name,
+                                petType: (pet as any).pet_type ?? 'autre',
+                                breed: (pet as any).breed ?? '',
+                                petGender: (pet as any).pet_gender ?? '',
+                                direction: 'from',
+                                ownerName: pet.pet_owner_name ?? '',
+                                ownerId: ownerContact?.id ?? '',
+                                personalityTags: JSON.stringify((pet as any).personality_tags ?? []),
+                              },
+                            } as never)}
                             activeOpacity={0.85}
                           >
                             <Text style={[styles.petFilterBtnText, { color: Colors.primary }]}>Message de la part de {pet.name} 🐾</Text>
