@@ -19,6 +19,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useCreateContact, useContact, useUpdateContact, useContacts } from '../../../src/hooks/useContacts';
+import { useAuthStore } from '../../../src/stores/authStore';
 import { getNameDayForName, getCompoundNameDays, type CompoundNameDay } from '../../../src/utils/namedays';
 import { petSexLabels } from '../../../src/utils/petGrammar';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
@@ -94,6 +95,7 @@ export default function NewContactScreen() {
     { value: 'other', label: t('contacts.relations.other'), emoji: '👤' },
   ];
 
+  const myProfileName = useAuthStore((st) => st.profile?.full_name ?? null);
   const { mutateAsync: createContact, isPending: isCreating } = useCreateContact();
   const { mutateAsync: updateContact, isPending: isUpdating } = useUpdateContact();
   const { data: existingContact } = useContact(editId ?? '');
@@ -402,12 +404,18 @@ export default function NewContactScreen() {
         finalAvatarUrl = await uploadContactAvatar(avatarUri);
       }
 
+      // Lien « Fils » / « Fille » : c'est forcément mon enfant → enregistré comme enfant lié à mon profil
+      const isMyChild = relation === 'family' && (familyLink === 'fils' || familyLink === 'fille');
+      const myChildFields = isMyChild
+        ? { child_gender: familyLink === 'fille' ? 'female' : 'male', child_is_mine: true, child_parent_name: myProfileName } as Record<string, unknown>
+        : {};
       if (isEditing && editId) {
         await updateContact({
           id: editId,
           updates: {
+            ...myChildFields,
             name: fullName,
-            relation,
+            relation: isMyChild ? 'child_of' : relation,
             phone: normalizePhone(phone.trim()),
             email: email.trim() || null,
             notes: buildNotes(relation, familyLink, notes),
@@ -430,7 +438,7 @@ export default function NewContactScreen() {
       } else {
         const created = await createContact({
           name: fullName,
-          relation,
+          relation: isMyChild ? 'child_of' : relation,
           phone: normalizePhone(phone.trim()),
           email: email.trim() || null,
           notes: buildNotes(relation, familyLink, notes),
@@ -453,6 +461,7 @@ export default function NewContactScreen() {
           child_is_mine: relation === 'child_of' ? childIsMine : undefined,
           child_parent_name: relation === 'child_of' ? (childParentName || null) : undefined,
           child_parent_contact_id: relation === 'child_of' ? (childParentContactId ?? null) : undefined,
+          ...myChildFields,
         } as any);
         // Rattache les enfants cochés au nouveau parent
         for (const childId of adoptedChildIds) {

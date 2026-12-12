@@ -1079,7 +1079,8 @@ export default function ContactDetailScreen() {
               const parentContact = allContacts.find((c) => c.id === (contact as any).child_parent_contact_id);
               const partnerOfParent = parentContact ? allContacts.find((c) => c.id === (parentContact as any).partner_contact_id) : null;
               const parents = [parentContact, partnerOfParent].filter(Boolean) as typeof allContacts;
-              const hasParent = parents.length > 0 || !!(contact as any).child_parent_name;
+              const mineName = (contact as any).child_is_mine ? (myProfile?.full_name ?? '').trim() : '';
+              const hasParent = parents.length > 0 || !!(contact as any).child_parent_name || !!mineName;
               return (
                 <View style={styles.heroPetsRow}>
                   {hasParent && (
@@ -1087,6 +1088,11 @@ export default function ContactDetailScreen() {
                     {(contact as any).child_gender === 'female' ? t('contacts.detail.childOfFemale') : (contact as any).child_gender === 'male' ? t('contacts.detail.childOfMale') : t('contacts.detail.childOfNeutral')}
                   </Text>
                   )}
+                  {mineName ? (
+                    <View style={styles.heroPetChip}>
+                      <Text style={styles.heroPetChipText}>👤 {mineName} (toi)</Text>
+                    </View>
+                  ) : null}
                   {parents.length > 0 ? parents.map((p) => (
                     <TouchableOpacity
                       key={p.id}
@@ -1111,6 +1117,26 @@ export default function ContactDetailScreen() {
                 </View>
               );
             })()}
+
+            {/* ── Contact ordinaire : le marquer comme mon enfant ── */}
+            {contact.relation !== 'pet' && contact.relation !== 'child_of' && (
+              <View style={styles.heroPetsRow}>
+                <TouchableOpacity
+                  style={styles.heroPetChip}
+                  onPress={() => Alert.alert(
+                    "C'est ton enfant ?",
+                    `${contact.name} sera enregistré comme ton enfant : il pourra écrire à tes contacts (anniversaire, fête…).`,
+                    [
+                      { text: 'Annuler', style: 'cancel' },
+                      { text: "Oui, c'est mon enfant", onPress: () => updateContact({ id: contact.id, updates: { relation: 'child_of', child_is_mine: true, child_parent_name: myProfile?.full_name ?? null } as any }) },
+                    ],
+                  )}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.heroPetChipText}>👶 C'est mon enfant ?</Text>
+                </TouchableOpacity>
+              </View>
+            )}
 
             {/* ── Enfants ── */}
             {contact.relation !== 'pet' && contact.relation !== 'child_of' && children.length > 0 && (
