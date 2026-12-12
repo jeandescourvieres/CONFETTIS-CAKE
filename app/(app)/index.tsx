@@ -979,7 +979,7 @@ export default function HomeScreen() {
             {/* Bouton "Tout ce que tu peux faire ici" */}
             <TouchableOpacity
               style={{ marginHorizontal: Spacing[4], marginTop: Spacing[5], backgroundColor: Colors.primary, borderRadius: Radii.lg, paddingVertical: 13, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center' }}
-              onPress={() => router.push('/(app)/help' as never)}
+              onPress={() => router.push('/(app)/starter-features' as never)}
               activeOpacity={0.8}
             >
               <View style={{ flex: 1, gap: 4 }}>

@@ -248,6 +248,7 @@ export default function AppLayout() {
         <Tabs.Screen name="reactions/index"        options={{ href: null }} />
         <Tabs.Screen name="guestbook/index"        options={{ href: null }} />
         <Tabs.Screen name="features-intro"          options={{ href: null }} />
+        <Tabs.Screen name="starter-features"        options={{ href: null }} />
         <Tabs.Screen name="message-guide"           options={{ href: null }} />
         <Tabs.Screen name="cagnotte-guide"          options={{ href: null }} />
         <Tabs.Screen name="studio/index"           options={{ href: null }} />
