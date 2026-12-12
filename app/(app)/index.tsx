@@ -931,11 +931,11 @@ export default function HomeScreen() {
                 <Text style={{ fontSize: 20, color: 'rgba(255,255,255,0.9)' }}>{showSimpleWelcome ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               {!showSimpleWelcome && (
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.8)', lineHeight: 18 }}>{t('home.welcomeTaglineShort')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.8)', lineHeight: 18 }}>{t('home.welcomeTaglineShort').split('💌')[0]}<Text style={{ fontSize: 22, lineHeight: 26 }}>❤️</Text>{t('home.welcomeTaglineShort').split('💌')[1] ?? ''}</Text>
               )}
               {showSimpleWelcome && (
                 <>
-                  <Text style={styles.welcomeTagline}>{t('home.welcomeTagline')}</Text>
+                  <Text style={styles.welcomeTagline}>{t('home.welcomeTagline').replace('💌', '').trimEnd()} <Text style={{ fontSize: 24, lineHeight: 28 }}>❤️</Text></Text>
                   {introAccordion.map((item, i) => (
                     <TouchableOpacity key={i} style={styles.introAccItem} onPress={() => setFeatAccordionOpen(featAccordionOpen === i ? null : i)} activeOpacity={0.85}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -955,8 +955,12 @@ export default function HomeScreen() {
 
             {/* Note onboarding */}
             <View style={styles.onboardingNote}>
-              <Text style={styles.onboardingNoteText}>{t('home.onboardingNotePre')}{' '}<Text style={styles.onboardingNoteBold}>{t('home.onboardingNoteMode1')}</Text>{' '}{t('home.onboardingNoteMid')}{' '}<Text style={styles.onboardingNoteBold}>{t('home.onboardingNoteMode2')}</Text>{' '}{t('home.onboardingNotePost')}</Text>
-              <Text style={styles.onboardingNoteFooter}>{t('home.onboardingNoteFooter')}</Text>
+              <Text style={styles.onboardingNoteText}>
+                {t('home.onboardingNotePre')}{' '}<Text style={styles.onboardingNoteBold}>{t('home.onboardingNoteMode1')}</Text>{'.\n\n'}
+                {t('home.onboardingNoteModesIntro')}{'\n\n'}
+                <Text style={styles.onboardingNoteBold}>Starter</Text>{t('home.onboardingNoteStarterRest')}{'\n\n'}
+                <Text style={styles.onboardingNoteBold}>Premium</Text>{t('home.onboardingNotePremiumRest')}
+              </Text>
             </View>
             <View style={{ alignSelf: 'center', marginTop: Spacing[3] }}>
               <Button3D label={t('home.goToAdvancedMode')} onPress={toggleHomeMode} color="#7C3AED" shadowColor="#5B21B6" />
