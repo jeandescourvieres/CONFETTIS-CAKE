@@ -250,6 +250,11 @@ export default function ProfileScreen() {
             <Text style={styles.avatarText}>{initials}</Text>
           </View>
           <Text style={styles.heroName}>{profile?.full_name ?? t('profile.user')}</Text>
+          {myPets.length > 0 && (
+            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 14, color: 'rgba(255,255,255,0.95)', marginTop: 4, textAlign: 'center' }}>
+              {myPets.map((pet) => (({ chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', cochon_d_inde: '🐾', souris: '🐭', poisson: '🐠', tortue: '🐢' } as Record<string, string>)[pet.pet_type ?? ''] ?? '🐾') + ' ' + pet.name).join('  ·  ')}
+            </Text>
+          )}
           {user?.email ? (
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.8)', marginTop: 2 }}>{user.email}</Text>
           ) : null}

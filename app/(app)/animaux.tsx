@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useContacts } from '../../src/hooks/useContacts';
+import { useAuthStore } from '../../src/stores/authStore';
 import { BackHeader } from '../../src/components/ui/BackHeader';
 
 export default function AnimauxScreen() {
@@ -14,6 +15,7 @@ export default function AnimauxScreen() {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { data: contacts = [] } = useContacts();
+  const myProfile = useAuthStore((st) => st.profile);
 
   const PET_TYPE_LABEL: Record<string, string> = {
     chien:        t('animaux.petTypes.chien'),
@@ -113,11 +115,16 @@ export default function AnimauxScreen() {
                         return '🧑 ' + (mixed.length && upper.length ? [...mixed, ...upper].join(' ') : (pet as any).pet_owner_name);
                       })()}
                     </Text>
-                  ) : pet.birthday ? (
+                  ) : (
+                    <>
+                      <Text style={styles.petSub}>{'🧑 ' + (myProfile?.full_name ?? 'Moi')}</Text>
+                      {pet.birthday ? (
                     <Text style={styles.petSub}>
                       {new Date(pet.birthday).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })}
                     </Text>
-                  ) : null}
+                      ) : null}
+                    </>
+                  )}
                 </View>
                 <Text style={[styles.petArrow, { color: C.primary }]}>›</Text>
               </TouchableOpacity>
