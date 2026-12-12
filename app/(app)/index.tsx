@@ -460,6 +460,7 @@ export default function HomeScreen() {
     if (keepPosition) return;
     setBriefsOpen(false);
     setWeatherOpen(false);
+    setWeatherCardOpen(false);
     setAnimalCardOpen(false);
     setMorseCardOpen(false);
     setBarometerCardOpenFull(false);
@@ -511,6 +512,7 @@ export default function HomeScreen() {
   const [morseInfoVisible, setMorseInfoVisible] = useState(false);
   const [reminderInfoVisible, setReminderInfoVisible] = useState(false);
   const [weatherOpen, setWeatherOpen] = useState(false);
+  const [weatherCardOpen, setWeatherCardOpen] = useState(false);
   const [dictonOpen, setDictonOpen] = useState(false);
   const [animalCardOpen, setAnimalCardOpen] = useState(false);
   const [childCardOpen, setChildCardOpen] = useState(false);
@@ -720,18 +722,35 @@ export default function HomeScreen() {
                   <>
                     <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
                     <View style={styles.heroSeeRow}>
-                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                       <View style={[styles.heroSeeBtn, { marginTop: 0 }]}>
                         <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
                       </View>
-                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                     </View>
                   </>
                 </TouchableOpacity>
               </View>
+              <View style={{ alignSelf: 'flex-start', marginTop: Spacing[3], flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {(() => {
+                  const th = weather ? getWeatherTheme(weather.emoji) : null;
+                  return (
+                    <TouchableOpacity onPress={() => setWeatherCardOpen(v => !v)} activeOpacity={0.85}>
+                      <LinearGradient colors={th ? th.grad : ['rgba(255,255,255,0.35)', 'rgba(255,255,255,0.25)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: th ? th.txt : '#fff' }}>Météo du jour {weatherCardOpen ? '▲' : '▼'}</Text>
+                      </LinearGradient>
+                    </TouchableOpacity>
+                  );
+                })()}
+                <TouchableOpacity onPress={() => { const next = !briefsOpen; setBriefsOpen(next); SecureStore.setItemAsync('cc_briefs_open', next ? 'open' : 'closed'); }} activeOpacity={0.85}>
+                  <View style={{ borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 14, backgroundColor: '#F3EFFF', borderWidth: 1.5, borderColor: '#C4B5FD' }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' }}>🌸 Brèves du jour {briefsOpen ? '▲' : '▼'}</Text>
+                  </View>
+                </TouchableOpacity>
+              </View>
             </LinearGradient>
 
-            {/* ── Météo standalone (toujours visible) ── */}
+            {/* ── Météo du jour (déroulant via le bouton du hero) ── */}
+            {weatherCardOpen && (
+            <>
             {weatherLoading && !weather && (
               <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[3], borderRadius: Radii.xl, backgroundColor: Colors.surfaceContainerHighest, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                 <Text style={{ fontSize: 28 }}>🌡️</Text>
@@ -815,23 +834,14 @@ export default function HomeScreen() {
                 </View>
               );
             })()}
+            </>
+            )}
 
             {/* Brèves du jour — fête, dicton, zodiac */}
-            <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[3], backgroundColor: '#F3EFFF', borderRadius: Radii.xl, borderWidth: 1.5, borderColor: '#C4B5FD', paddingHorizontal: 14, paddingTop: 8, paddingBottom: 12 }}>
-              <TouchableOpacity
-                onPress={() => { const next = !briefsOpen; setBriefsOpen(next); SecureStore.setItemAsync('cc_briefs_open', next ? 'open' : 'closed'); }}
-                activeOpacity={0.8}
-              >
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 17, color: '#7C3AED' }}>{t('home.briefsTitle')}</Text>
-                  <Text style={{ color: '#7C3AED', fontSize: 18, fontWeight: '700' }}>{briefsOpen ? '▲' : '▼'}</Text>
-                </View>
-                {!briefsOpen && (
-                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#9333EA', marginTop: 4 }}>{t('home.briefsSub')}</Text>
-                )}
-              </TouchableOpacity>
+            <View style={{ display: briefsOpen ? 'flex' : 'none', marginHorizontal: Spacing[4], marginTop: Spacing[3], backgroundColor: '#F3EFFF', borderRadius: Radii.xl, borderWidth: 1.5, borderColor: '#C4B5FD', paddingHorizontal: 14, paddingTop: 8, paddingBottom: 12 }}>
               {briefsOpen && (
                 <View style={{ marginTop: 12, gap: 10 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#9333EA', textAlign: 'center' }}>{t('home.briefsSub')}</Text>
                   {/* Fête du jour */}
                   {todayNames.length > 0 && (
                     <View style={{ backgroundColor: '#FDF4FF', borderRadius: Radii.lg, padding: 10, gap: 8 }}>
@@ -1190,18 +1200,35 @@ export default function HomeScreen() {
                   <>
                     <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
                     <View style={styles.heroSeeRow}>
-                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                       <View style={[styles.heroSeeBtn, { marginTop: 0 }]}>
                         <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
                       </View>
-                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                     </View>
                   </>
                 </TouchableOpacity>
               </View>
+              <View style={{ alignSelf: 'flex-start', marginTop: Spacing[3], flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {(() => {
+                  const th = weather ? getWeatherTheme(weather.emoji) : null;
+                  return (
+                    <TouchableOpacity onPress={() => setWeatherCardOpen(v => !v)} activeOpacity={0.85}>
+                      <LinearGradient colors={th ? th.grad : ['rgba(255,255,255,0.35)', 'rgba(255,255,255,0.25)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: th ? th.txt : '#fff' }}>Météo du jour {weatherCardOpen ? '▲' : '▼'}</Text>
+                      </LinearGradient>
+                    </TouchableOpacity>
+                  );
+                })()}
+                <TouchableOpacity onPress={() => { const next = !briefsOpen; setBriefsOpen(next); SecureStore.setItemAsync('cc_briefs_open', next ? 'open' : 'closed'); }} activeOpacity={0.85}>
+                  <View style={{ borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 14, backgroundColor: '#F3EFFF', borderWidth: 1.5, borderColor: '#C4B5FD' }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' }}>🌸 Brèves du jour {briefsOpen ? '▲' : '▼'}</Text>
+                  </View>
+                </TouchableOpacity>
+              </View>
             </LinearGradient>
 
-            {/* ── Météo standalone (toujours visible) ── */}
+            {/* ── Météo du jour (déroulant via le bouton du hero) ── */}
+            {weatherCardOpen && (
+            <>
             {weatherLoading && !weather && (
               <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[3], borderRadius: Radii.xl, backgroundColor: Colors.surfaceContainerHighest, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                 <Text style={{ fontSize: 28 }}>🌡️</Text>
@@ -1285,23 +1312,14 @@ export default function HomeScreen() {
                 </View>
               );
             })()}
+            </>
+            )}
 
             {/* ── Brèves du jour (mode complet) — fête, dicton, zodiac ── */}
-            <View style={{ marginHorizontal: Spacing[4], marginTop: Spacing[3], backgroundColor: '#F3EFFF', borderRadius: Radii.xl, borderWidth: 1.5, borderColor: '#C4B5FD', paddingHorizontal: 14, paddingTop: 8, paddingBottom: 12 }}>
-              <TouchableOpacity
-                onPress={() => { const next = !briefsOpen; setBriefsOpen(next); SecureStore.setItemAsync('cc_briefs_open', next ? 'open' : 'closed'); }}
-                activeOpacity={0.8}
-              >
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 17, color: '#7C3AED' }}>{t('home.briefsTitle')}</Text>
-                  <Text style={{ color: '#7C3AED', fontSize: 18, fontWeight: '700' }}>{briefsOpen ? '▲' : '▼'}</Text>
-                </View>
-                {!briefsOpen && (
-                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#9333EA', marginTop: 4 }}>{t('home.briefsSub')}</Text>
-                )}
-              </TouchableOpacity>
+            <View style={{ display: briefsOpen ? 'flex' : 'none', marginHorizontal: Spacing[4], marginTop: Spacing[3], backgroundColor: '#F3EFFF', borderRadius: Radii.xl, borderWidth: 1.5, borderColor: '#C4B5FD', paddingHorizontal: 14, paddingTop: 8, paddingBottom: 12 }}>
               {briefsOpen && (
                 <View style={{ marginTop: 12, gap: 10 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#9333EA', textAlign: 'center' }}>{t('home.briefsSub')}</Text>
                   {todayNames.length > 0 && (<View style={{ backgroundColor: '#FDF4FF', borderRadius: Radii.lg, padding: 10, gap: 8 }}><View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Text style={{ fontSize: 24 }}>🌸</Text><Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: '#7C3AED', flex: 1 }}>{t('home.todayFete', { names: todayNames.join(' et ') })}</Text></View>{todayNames.map((name) => (<TouchableOpacity key={name} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' }} onPress={() => router.push({ pathname: '/(app)/explore/prenoms', params: { initialPrenom: name } } as never)} activeOpacity={0.8}><Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: '#9333EA' }}>{t('home.learnMoreName', { name })}</Text><Text style={{ color: '#C084FC' }}>›</Text></TouchableOpacity>))}</View>)}
                   <View style={{ backgroundColor: '#FFFBEB', borderRadius: Radii.lg, padding: 10, borderLeftWidth: 3, borderLeftColor: '#F59E0B' }}><Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 13, color: '#92400E', marginBottom: 3 }}>{t('home.dictonTitle')}</Text><Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 15, color: '#78350F', lineHeight: 22, fontStyle: 'italic' }}>"{getDictonDuJour()}"</Text></View>
                   <View style={{ backgroundColor: Colors.surface, borderRadius: Radii.lg, padding: 10, gap: 8 }}>
@@ -1652,11 +1670,9 @@ export default function HomeScreen() {
               <>
                     <Text style={styles.heroTagline} numberOfLines={3} adjustsFontSizeToFit>{tagline}</Text>
                     <View style={styles.heroSeeRow}>
-                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                       <View style={[styles.heroSeeBtn, { marginTop: 0 }]}>
                         <Text style={styles.heroSeeBtnText}>{t('home.taglineSee')}</Text>
                       </View>
-                      <Text style={styles.heroSeeSymbol}>{greetingSymbol}</Text>
                     </View>
                   </>
             </TouchableOpacity>
