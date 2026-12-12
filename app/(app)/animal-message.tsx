@@ -269,8 +269,16 @@ export default function AnimalMessageScreen() {
   const getImageUrl = (occ: string | null) =>
     occ && canHaveImage ? getPetImageUrl(petType, breed ?? null, occ) : null;
 
+  // Animal d'un contact qui écrit à son maître : c'est l'utilisateur qui tient la plume → mention en fin de message
+  const helperName = extractFirstName(myProfile?.full_name ?? '');
+  const withHelper = (c: string) =>
+    isFrom && (ownerId || ownerName) && helperName && !c.includes("avec l'aide de")
+      ? `${c.trimEnd()}\n\n(avec l'aide de ${helperName})`
+      : c;
+
   // ── Utiliser un message ───────────────────────────────────────────────────
-  const useMessage = (content: string, occ?: string | null) => {
+  const useMessage = (rawContent: string, occ?: string | null) => {
+    const content = withHelper(rawContent);
     // L'animal écrit à un tiers : il faut avoir choisi qui (sinon le message partirait vers le mauvais contact)
     if (isFromToThird && !(selectedThirdId || thirdId)) {
       alertMissing([t('validation.thirdRecipient')]);
@@ -302,7 +310,7 @@ export default function AnimalMessageScreen() {
   };
 
   const shareMessage = async (content: string) => {
-    await Share.share({ message: content });
+    await Share.share({ message: withHelper(content) });
   };
 
   // ── Header ────────────────────────────────────────────────────────────────

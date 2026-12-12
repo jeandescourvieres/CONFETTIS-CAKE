@@ -1266,9 +1266,9 @@ export default function ContactDetailScreen() {
                 >
                   <Text style={styles.sendMessageBtnText}>{t('contacts.detail.messageToAnimalBtn', { name: contactFirstName })}</Text>
                 </TouchableOpacity>
-                {!contact.pet_owner_contact_id && !contact.pet_owner_name && (
+                {(
                   <>
-                {/* Intro + bouton "De la part de" */}
+                {/* Intro + bouton "De la part de" (animal d'un contact → à son maître : autorisé) */}
                 <View style={{ borderLeftWidth: 4, borderLeftColor: C.primary, backgroundColor: C.primaryContainer + '55', borderRadius: Radii.lg, padding: 14, gap: 6 }}>
                   <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: C.primary }}>{t('contacts.detail.messagesFromIntroTitle', { name: contact.name })}</Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurfaceVariant, lineHeight: 20 }}>
