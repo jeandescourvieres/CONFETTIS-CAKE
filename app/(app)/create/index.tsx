@@ -3159,7 +3159,7 @@ export default function CreateScreen() {
                 {(tile as any).image
                   ? <Image source={(tile as any).image} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' }} resizeMode="cover" />
                   : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-                <Text style={(tile as any).image ? { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FFFFFF', textAlign: 'center', width: '100%', paddingVertical: 4, paddingHorizontal: 4, backgroundColor: 'rgba(0,0,0,0.5)' } : { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
+                <Text style={(tile as any).image ? { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center', width: '100%', paddingVertical: 4, paddingHorizontal: 4, backgroundColor: 'rgba(255,255,255,0.88)' } : { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
                 {tile.full && (
                   <View style={{ backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 1, paddingHorizontal: 8 }}>
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>{t('home.modesBadge')}</Text>
