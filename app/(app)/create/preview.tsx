@@ -547,7 +547,6 @@ export default function PreviewScreen() {
       setIdeasStep('closed');
       // Validation du message précédent
       setMessageValidated(false);
-      setValidatedPopupVisible(false);
     }
   }, [sessionKey]);
 
@@ -721,7 +720,6 @@ export default function PreviewScreen() {
   const [imageHelpVisible, setImageHelpVisible] = useState(false);
   const [fontPickerVisible, setFontPickerVisible] = useState(false);
   const [messageValidated, setMessageValidated] = useState(false);
-  const [validatedPopupVisible, setValidatedPopupVisible] = useState(false);
 
   // Charger la police préférée au montage
   useEffect(() => {
@@ -1491,8 +1489,7 @@ export default function PreviewScreen() {
   const scrollToValidate = () => scrollRef.current?.scrollTo({ y: Math.max(0, readySectionY.current - 12), animated: true });
   // Parcours « À ta façon » : tant que le message n'est pas écrit, la page sert à l'écrire
   const isWritingManually = isManualEntry && (isEditing || !generatedContent.trim());
-  const handleValidateMessage = () => { setMessageValidated(true); setValidatedPopupVisible(true); };
-  const closeValidatedPopup = () => { setValidatedPopupVisible(false); setTimeout(scrollToSend, 250); };
+  const handleValidateMessage = () => { setMessageValidated(true); };
 
   const handleOpenAccordion = async (section: 'bg' | 'sig') => {
     const trimmed = localContent.trim();
@@ -3554,12 +3551,8 @@ export default function PreviewScreen() {
         {/* ── Prêt + Boutons action ────────────────────── */}
         {!isEditing && (
           <>
-            <View onLayout={(e) => { readySectionY.current = e.nativeEvent.layout.y; }}>
-              <Text style={styles.readyTitle}>{t('createPreview.readyTitle')}</Text>
-              {!messageValidated && (
-                <Text style={styles.readySub}>{t('createPreview.readyValidateSub')}</Text>
-              )}
-            </View>
+            {/* Ancre de défilement (le bouton « Je valide » est dans la barre fixe du bas) */}
+            <View onLayout={(e) => { readySectionY.current = e.nativeEvent.layout.y; }} />
 
             {/* Régénérer avec l'IA */}
             {!isManualMode.current && !messageValidated && (
@@ -3575,18 +3568,8 @@ export default function PreviewScreen() {
               </TouchableOpacity>
             )}
 
-            {/* Valider le message */}
-            {!messageValidated ? (
-              <View style={{ alignItems: 'center', marginTop: Spacing[4] }}>
-                <TouchableOpacity
-                  style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
-                  onPress={handleValidateMessage}
-                  activeOpacity={0.85}
-                >
-                  <Text style={styles.editValidateBtnText}>{t('createPreview.readyValidateBtn')}</Text>
-                </TouchableOpacity>
-              </View>
-            ) : (
+            {/* Message validé : pastille de confirmation (le bouton de validation est dans la barre fixe) */}
+            {messageValidated && (
               <View style={{ alignItems: 'center', marginTop: Spacing[4] }}>
                 <View style={{ borderRadius: Radii.full, backgroundColor: '#DCFCE7', borderWidth: 1.5, borderColor: '#22C55E', paddingVertical: 8, paddingHorizontal: 18 }}>
                   <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#15803D' }}>{t('createPreview.messageValidatedBadge')}</Text>
@@ -3784,30 +3767,6 @@ export default function PreviewScreen() {
             );
           })()}
         </View>
-      </Modal>
-
-      {/* Modal — Message validé */}
-      <Modal visible={validatedPopupVisible} transparent animationType="fade" onRequestClose={() => closeValidatedPopup()}>
-        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => closeValidatedPopup()}>
-          <View style={styles.helpModalCard}>
-            <View style={styles.helpModalHeader}>
-              <Text style={styles.helpModalTitle}>{t('createPreview.messageValidatedPopupTitle')}</Text>
-              <TouchableOpacity onPress={() => closeValidatedPopup()}>
-                <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
-              </TouchableOpacity>
-            </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurface, lineHeight: 20, textAlign: 'center' }}>
-              {t('createPreview.messageValidatedPopupBody')}
-            </Text>
-            <TouchableOpacity
-              style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6], marginTop: Spacing[4] }]}
-              onPress={closeValidatedPopup}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.editValidateBtnText}>{t('createPreview.messageValidatedPopupBtn')}</Text>
-            </TouchableOpacity>
-          </View>
-        </TouchableOpacity>
       </Modal>
 
       {/* Modal — Copier */}
