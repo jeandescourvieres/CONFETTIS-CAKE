@@ -709,8 +709,8 @@ export default function HomeScreen() {
               <SnowOverlay />
               <ConfettiBar />
               <View style={styles.heroBtnRow}>
-                <TouchableOpacity style={styles.cakeBtn} onPress={() => router.push('/welcome' as never)} activeOpacity={0.75}>
-                  <Text style={styles.cakeBtnText}>{t('home.backToWelcome')}</Text>
+                <TouchableOpacity style={styles.searchBtn} onPress={() => router.push('/welcome' as never)} activeOpacity={0.75} accessibilityLabel={t('home.backToWelcome')}>
+                  <Text style={[styles.searchBtnText, { fontSize: 18, color: '#FF6B9D', fontWeight: '700' }]}>←</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.searchBtn} onPress={() => router.push('/(app)/search' as never)} activeOpacity={0.75}>
                   <Text style={styles.searchBtnText}>🔍</Text>
@@ -729,7 +729,7 @@ export default function HomeScreen() {
                   </>
                 </TouchableOpacity>
               </View>
-              <View style={{ alignSelf: 'flex-start', marginTop: Spacing[3], flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              <View style={{ alignSelf: 'stretch', marginTop: Spacing[3], flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 {(() => {
                   const th = weather ? getWeatherTheme(weather.emoji) : null;
                   return (
@@ -740,6 +740,7 @@ export default function HomeScreen() {
                     </TouchableOpacity>
                   );
                 })()}
+                <Text style={{ fontSize: 30 }}>{greetingSymbol}</Text>
                 <TouchableOpacity onPress={() => { const next = !briefsOpen; setBriefsOpen(next); SecureStore.setItemAsync('cc_briefs_open', next ? 'open' : 'closed'); }} activeOpacity={0.85}>
                   <View style={{ borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 14, backgroundColor: '#F3EFFF', borderWidth: 1.5, borderColor: '#C4B5FD' }}>
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' }}>🌸 Brèves du jour {briefsOpen ? '▲' : '▼'}</Text>
@@ -1187,8 +1188,8 @@ export default function HomeScreen() {
               <SnowOverlay />
               <ConfettiBar />
               <View style={styles.heroBtnRow}>
-                <TouchableOpacity style={styles.cakeBtn} onPress={() => router.push('/welcome' as never)} activeOpacity={0.75}>
-                  <Text style={styles.cakeBtnText}>{t('home.backToWelcome')}</Text>
+                <TouchableOpacity style={styles.searchBtn} onPress={() => router.push('/welcome' as never)} activeOpacity={0.75} accessibilityLabel={t('home.backToWelcome')}>
+                  <Text style={[styles.searchBtnText, { fontSize: 18, color: '#FF6B9D', fontWeight: '700' }]}>←</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.searchBtn} onPress={() => router.push('/(app)/search' as never)} activeOpacity={0.75}>
                   <Text style={styles.searchBtnText}>🔍</Text>
@@ -1207,7 +1208,7 @@ export default function HomeScreen() {
                   </>
                 </TouchableOpacity>
               </View>
-              <View style={{ alignSelf: 'flex-start', marginTop: Spacing[3], flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              <View style={{ alignSelf: 'stretch', marginTop: Spacing[3], flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 {(() => {
                   const th = weather ? getWeatherTheme(weather.emoji) : null;
                   return (
@@ -1218,6 +1219,7 @@ export default function HomeScreen() {
                     </TouchableOpacity>
                   );
                 })()}
+                <Text style={{ fontSize: 30 }}>{greetingSymbol}</Text>
                 <TouchableOpacity onPress={() => { const next = !briefsOpen; setBriefsOpen(next); SecureStore.setItemAsync('cc_briefs_open', next ? 'open' : 'closed'); }} activeOpacity={0.85}>
                   <View style={{ borderRadius: Radii.full, paddingVertical: 8, paddingHorizontal: 14, backgroundColor: '#F3EFFF', borderWidth: 1.5, borderColor: '#C4B5FD' }}>
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' }}>🌸 Brèves du jour {briefsOpen ? '▲' : '▼'}</Text>
@@ -2161,9 +2163,11 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   heroBtnRow: {
     position: 'absolute',
     top: Spacing[3],
+    left: Spacing[4],
     right: Spacing[4],
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     gap: 8,
   },
   cakeBtn: {
