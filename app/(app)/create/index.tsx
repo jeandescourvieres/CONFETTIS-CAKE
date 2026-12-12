@@ -3146,12 +3146,12 @@ export default function CreateScreen() {
               ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 ? [
                 { emoji: '😎', label: t('home.tileYouth'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/mode-jeune', params: { preselectedContactId: effectiveContactId ?? '' } } as never) },
               ] : []),
-              { emoji: '✨', label: t('home.tileAi'), full: true, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
+              { emoji: '✨', label: t('home.tileAi'), full: false, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
               { emoji: '🎙️', label: t('home.tileVoice'), full: true, disabled: false, go: () => { setTtsMode(true); setWriteMode('ai'); setStep('ai-guide'); } },
-              { emoji: '🎊', label: t('home.tileFestive'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never) },
+              { emoji: '🎊', label: t('home.tileFestive'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never) },
               { emoji: '📸', label: t('home.tilePhoto'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/photo-card', params: { ...(effectiveContactId ? { contactId: effectiveContactId } : {}) } } as never) },
-              { emoji: '🔐', label: t('home.tileMorse'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1', ...(contactId ? { contactId, contactName } : {}) } } as never) },
-              { emoji: '🎈', label: t('home.tileUnbirthday'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) },
+              { emoji: '🔐', label: t('home.tileMorse'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1', ...(contactId ? { contactId, contactName } : {}) } } as never) },
+              { emoji: '🎈', label: t('home.tileUnbirthday'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) },
             ]).map((tile) => (
               <TouchableOpacity key={tile.label} onPress={tile.go} disabled={tile.disabled} activeOpacity={0.85}
                 style={{ width: '48%', minHeight: 84, backgroundColor: tile.full ? '#7C3AED18' : '#05966918', borderRadius: Radii.lg, borderWidth: 2, borderColor: tile.full ? '#7C3AED' : '#059669', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4, opacity: tile.disabled ? 0.5 : 1 }}>

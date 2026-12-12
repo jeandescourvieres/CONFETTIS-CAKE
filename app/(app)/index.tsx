@@ -1096,16 +1096,16 @@ export default function HomeScreen() {
                 { emoji: '✏️', label: t('home.tileManual'),   go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '📋', label: t('home.tileTemplate'), go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '😎', label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
+                { emoji: '✨', label: t('home.tileAi'),       go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
+                { emoji: '🎊', label: t('home.tileFestive'),  go: () => router.push('/(app)/cards/' as never) },
+                { emoji: '🔐', label: t('home.tileMorse'),    go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1' } } as never) },
+                { emoji: '🎈', label: t('home.tileUnbirthday'), go: () => router.push('/(app)/unbirthday' as never) },
               ] },
               { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), intro: t('home.modesFullIntro'), full: true, tiles: [
-                { emoji: '✨', label: t('home.tileAi'),         go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '🐾', label: t('home.tileAnimal'),     go: () => setAnimalInfoVisible(true) },
                 { emoji: '🧒', label: t('home.tileChild'),      go: () => router.push({ pathname: '/(app)/create', params: { childMode: '1' } } as never) },
                 { emoji: '🎙️', label: t('home.tileVoice'),      go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', vocal: '1' } } as never) },
-                { emoji: '🎊', label: t('home.tileFestive'),    go: () => router.push('/(app)/cards/' as never) },
                 { emoji: '📸', label: t('home.tilePhoto'),      go: () => router.push('/(app)/photo-card' as never) },
-                { emoji: '🔐', label: t('home.tileMorse'),      go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1' } } as never) },
-                { emoji: '🎈', label: t('home.tileUnbirthday'), go: () => router.push('/(app)/unbirthday' as never) },
               ] },
             ]).map((g) => (
               <View key={g.key} style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
@@ -1163,10 +1163,13 @@ export default function HomeScreen() {
                 { emoji: '🗓️', label: t('home.quickNewEvent'),       onPress: () => router.push('/(app)/calendar/new-event' as never) },
                 { emoji: '🎊',  label: t('home.quickAnimatedMsg'),    onPress: () => router.push('/(app)/cards/' as never) },
                 { emoji: '👥',  label: t('home.quickMyContacts'),     onPress: () => router.push('/(app)/contacts' as never) },
-                { emoji: '🐾',  label: t('home.quickAnimalsWrite'),   onPress: () => setAnimalInfoVisible(true) },
                 { emoji: '🐷',  label: t('home.quickCagnotte'),       onPress: () => router.push('/(app)/cagnotte-guide' as never) },
                 { emoji: '🔔',  label: t('home.quickShareReminder'),  onPress: () => setReminderInfoVisible(true) },
                 { emoji: '🎉',  label: t('home.quickUnbirthday'),     onPress: () => router.push('/(app)/unbirthday' as never) },
+                { emoji: '📡',  label: t('home.quickMorseSecret'),    onPress: () => setMorseInfoVisible(true) },
+                { emoji: '⭐',  label: t('home.quickZodiaque'),       onPress: () => router.push('/(app)/zodiac-season' as never) },
+                { emoji: '⬛',  label: t('home.quickQR'),             onPress: () => router.push('/(app)/qr/' as never) },
+                { emoji: '🌟',  label: t('home.navReferral'),         onPress: () => router.push('/(app)/referral/' as never) },
               ]} />
             </View>}
 

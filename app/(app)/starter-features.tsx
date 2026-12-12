@@ -11,7 +11,9 @@ const FEATURES: { emoji: string; title: string; desc: string; route: string }[] 
   { emoji: '👥', title: 'Contacts', desc: 'Ajoute tes proches avec leurs dates importantes : anniversaire, fête, enfants, partenaire.', route: '/(app)/contacts' },
   { emoji: '📅', title: 'Agenda', desc: "Retrouve en un coup d'œil les prochaines dates à ne pas oublier.", route: '/(app)/agenda' },
   { emoji: '🔔', title: 'Rappels', desc: "L'appli te prévient avant chaque anniversaire et fête. Tu peux aussi créer tes propres rappels.", route: '/(app)/reminders' },
-  { emoji: '🐾', title: 'Animaux', desc: 'Ajoute les animaux de tes proches et pense aussi à eux.', route: '/(app)/animaux' },
+  { emoji: '🎊', title: 'Message festif animé', desc: 'Un lien animé avec prénom, message et musique, à envoyer à ton proche.', route: '/(app)/cards' },
+  { emoji: '🔐', title: 'Message secret (Morse)', desc: 'Un message codé en Morse, pour surprendre.', route: '/(app)/cards?morse=1' },
+  { emoji: '⭐', title: 'Zodiaque', desc: 'Le signe du moment et les contacts concernés.', route: '/(app)/zodiac-season' },
   { emoji: '🔎', title: 'Explorer les prénoms', desc: "Origine, signification, fête… découvre l'histoire d'un prénom.", route: '/(app)/explore/prenoms' },
 ];
 
