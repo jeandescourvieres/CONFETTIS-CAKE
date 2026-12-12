@@ -3176,7 +3176,7 @@ export default function CreateScreen() {
         </View>
 
         {/* ── Option animaux — après les modes, séparée clairement ── */}
-        {myPets.length > 0 && contactId && relation !== 'pet' && (
+        {myPets.length > 0 && contactId && relation !== 'pet' && !childFromName && (
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 8 }}>
               <View style={{ flex: 1, height: 1, backgroundColor: Colors.surfaceContainerHighest }} />
@@ -3242,7 +3242,7 @@ export default function CreateScreen() {
         )}
 
         {/* ── Carte animal de Sophie ── */}
-        {effectiveContactId && relation !== 'pet' && contactPets.length > 0 && (
+        {effectiveContactId && relation !== 'pet' && contactPets.length > 0 && !childFromName && (
           <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginTop: Spacing[3], marginBottom: Spacing[3], backgroundColor: '#064E3B' }}>
             {/* Hero */}
             <View style={{ padding: 20, alignItems: 'center' as const, gap: 8 }}>
@@ -3309,9 +3309,6 @@ export default function CreateScreen() {
           </View>
         )}
 
-        {/* ── Champs IA uniquement ──────────────────────── */}
-        {writeMode === 'ai' && <>
-
         {/* ── Bannière enfant → parent ─────────────────── */}
         {childFromName && (
           <View style={{ backgroundColor: '#FDF4FF', borderRadius: 12, borderWidth: 1.5, borderColor: '#9333EA40', padding: 12, gap: 10 }}>
@@ -3346,6 +3343,9 @@ export default function CreateScreen() {
             </View>
           </View>
         )}
+
+        {/* ── Champs IA uniquement ──────────────────────── */}
+        {writeMode === 'ai' && <>
 
         {/* ── Bannière contexte enfant ─────────────────── */}
         {childName && (
