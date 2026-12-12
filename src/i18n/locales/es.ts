@@ -208,6 +208,8 @@ const es = {
     introAcc5Body: 'Papá Noel, Pirata, Robot, Rey/Reina, Niño, Locutor de radio… ¡Transforma tu mensaje en audio con voces hilarantes!',
     introAcc6Title: 'Retratos IA para tus contactos',
     introAcc6Body: 'Genera un retrato ilustrado único para cada contacto basado en su perfil.',
+    introAcc8Title: 'Todas las formas de enviar tu mensaje',
+    introAcc8Body: 'Mensaje de voz, tarjeta con foto IA, mensaje secreto en Morse, mensaje festivo animado, tarjeta para compartir… Elige la forma más emotiva de decirlo.',
     introAcc7Title: 'Y muchas más funciones…',
     introAcc7Body: 'Lectura vocal con música de fondo, modo pareja, mensajes del niño, libro de visitas, envíos automáticos, código QR…',
     onboardingNotePre: 'Para empezar tranquilamente, estás en',

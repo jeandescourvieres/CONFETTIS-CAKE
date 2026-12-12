@@ -130,6 +130,8 @@ const fr = {
     introAcc5Body: 'Père Noël, Pirate, Robot, Roi/Reine, Enfant, Présentateur radio… Transforme ton message en audio avec des voix hilarantes !',
     introAcc6Title: 'Portraits IA pour tes contacts',
     introAcc6Body: 'Génère un portrait illustré unique pour chaque contact basé sur son profil.',
+    introAcc8Title: "Tous les moyens d'envoyer ton message",
+    introAcc8Body: 'Message vocal, carte photo IA, message secret en Morse, message festif animé, carte à partager… Choisis la façon la plus touchante de dire les choses.',
     introAcc7Title: "Et bien d'autres fonctions…",
     introAcc7Body: "Lecture vocale avec musique de fond, mode couple, messages de l'enfant, livre d'or, envois automatiques, code QR…",
     onboardingNotePre: 'Pour démarrer tranquillement, tu es en',

@@ -208,6 +208,8 @@ const en = {
     introAcc5Body: 'Santa Claus, Pirate, Robot, King/Queen, Child, Radio presenter… Transform your message into audio with hilarious voices!',
     introAcc6Title: 'AI portraits for your contacts',
     introAcc6Body: 'Generate a unique illustrated portrait for each contact based on their profile.',
+    introAcc8Title: 'Every way to send your message',
+    introAcc8Body: 'Voice message, AI photo card, secret Morse message, animated festive message, shareable card… Pick the most touching way to say it.',
     introAcc7Title: 'And many more features…',
     introAcc7Body: 'Vocal reading with background music, couple mode, child messages, guestbook, automatic sends, QR code…',
     onboardingNotePre: 'To get started smoothly, you are in',

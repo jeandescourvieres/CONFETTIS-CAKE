@@ -132,7 +132,8 @@ const HOME_MODE_KEY       = 'cc_home_mode';
 const WELCOME_SIMPLE_KEY  = 'cc_welcome_simple';
 
 // INTRO_ACCORDION est construit dans HomeScreen via useMemo (introAccordion) pour prendre en charge l'i18n
-const INTRO_ACCORDION_EMOJIS = ['💌', '✨', '📅', '🐾', '🎁', '🎙️', '🎨', '⚙️'];
+// [emoji, index de clé i18n introAcc{n}] — l'ordre d'affichage est celui du tableau
+const INTRO_ACCORDION_ITEMS: [string, number][] = [['💌', 0], ['✨', 1], ['📨', 8], ['📅', 2], ['🐾', 3], ['🎁', 4], ['🎙️', 5], ['🎨', 6], ['⚙️', 7]];
 
 const INTRO_FEATURES: { emoji: string; tKey?: string; rich?: 'no-fautes' }[] = [
   { emoji: '🎁', tKey: 'introFeat0' },
@@ -413,7 +414,7 @@ export default function HomeScreen() {
   const customEvents = useUpcomingCustomEvents(365);
   const upcomingHolidaysCount = useMemo(() => getUpcomingHolidays(365).length, []);
   const introAccordion = useMemo(
-    () => INTRO_ACCORDION_EMOJIS.map((emoji, i) => ({
+    () => INTRO_ACCORDION_ITEMS.map(([emoji, i]) => ({
       emoji,
       title: t(`home.introAcc${i}Title`),
       body: t(`home.introAcc${i}Body`),

@@ -208,6 +208,8 @@ const de = {
     introAcc5Body: 'Weihnachtsmann, Pirat, Roboter, König/Königin, Kind, Radiosprecher… Verwandle deine Nachricht mit witzigen Stimmen in Audio!',
     introAcc6Title: 'KI-Porträts für deine Kontakte',
     introAcc6Body: 'Generiere ein einzigartiges illustriertes Porträt für jeden Kontakt basierend auf seinem Profil.',
+    introAcc8Title: 'Alle Wege, deine Nachricht zu senden',
+    introAcc8Body: 'Sprachnachricht, KI-Fotokarte, geheime Morse-Nachricht, animierte Festnachricht, teilbare Karte… Wähle die berührendste Art, es zu sagen.',
     introAcc7Title: 'Und viele weitere Funktionen…',
     introAcc7Body: 'Vorlesen mit Hintergrundmusik, Paarmodus, Kindernachrichten, Gästebuch, automatische Versendungen, QR-Code…',
     onboardingNotePre: 'Um sanft zu starten, bist du im',
