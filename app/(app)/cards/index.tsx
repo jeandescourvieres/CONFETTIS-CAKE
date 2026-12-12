@@ -87,7 +87,7 @@ export default function CardsOccasionScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title={t('cardsIndex.title')} />
+      <BackHeader title={isMorse ? t('home.tileMorseTitle') : t('cardsIndex.title')} />
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/* Intro */}
