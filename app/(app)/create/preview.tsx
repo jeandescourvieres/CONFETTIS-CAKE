@@ -1249,17 +1249,16 @@ export default function PreviewScreen() {
       return petOwnerSignatureLine(i18n.language, petType, petBreed, petGender, displayFullName(petOwnerName));
     }
     if (extras.childFromName) {
-      const parts: string[] = [];
-      if (extras.childParentName) {
-        const key = extras.childGender === 'female' ? 'sigChildDaughter' : extras.childGender === 'male' ? 'sigChildSon' : 'sigChildOf';
-        parts.push(t(`createPreview.${key}`, { parent: displayFullName(extras.childParentName) }));
-      }
-      // Enfant de 12 ans ou moins (ou âge inconnu) : papa/maman l'a aidé — toujours, même s'il écrit à un tiers
+      // Enfant qui écrit à quelqu'un d'autre que son parent : une seule ligne, « le fils de Jean Richard (Papa m'a aidé) »
+      // → le destinataire sait quel enfant écrit, et de qui il est l'enfant. Écrit au parent lui-même : rien de plus.
+      if (!extras.childParentName) return null;
+      const key = extras.childGender === 'female' ? 'sigChildDaughter' : extras.childGender === 'male' ? 'sigChildSon' : 'sigChildOf';
+      let line = t(`createPreview.${key}`, { parent: displayFullName(extras.childParentName) });
       if (extras.childFromAge === undefined || extras.childFromAge <= 12) {
         const parentWord = profile?.civilite === 'Mme' ? 'Maman' : profile?.civilite === 'M.' ? 'Papa' : 'Mon parent';
-        parts.push(`(${parentWord} m'a aidé${extras.childGender === 'female' ? 'e' : ''})`);
+        line += ` (${parentWord} m'a aidé${extras.childGender === 'female' ? 'e' : ''})`;
       }
-      return parts.length ? parts.join('\n') : null;
+      return line;
     }
     return null;
   })();

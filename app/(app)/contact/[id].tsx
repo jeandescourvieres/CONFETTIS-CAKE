@@ -334,6 +334,8 @@ export default function ContactDetailScreen() {
     ...partnerChildren.filter((pc) => !ownChildren.some((c) => c.id === pc.id)),
   ];
   const [showMyPetPicker, setShowMyPetPicker] = useState(false);
+  const [showChildOtherPicker, setShowChildOtherPicker] = useState(false);
+  const [childOtherSearch, setChildOtherSearch] = useState('');
   const [showPetToPetPicker, setShowPetToPetPicker] = useState(false);
   const [ownerModalVisible, setOwnerModalVisible] = useState(false);
   const [ownerSearch, setOwnerSearch] = useState('');
@@ -1389,6 +1391,15 @@ export default function ContactDetailScreen() {
             >
               <Text style={styles.sendMessageBtnText}>{t('contacts.detail.autoSend', { name: contactFirstName })}</Text>
             </TouchableOpacity>
+            {contact.relation === 'child_of' && (
+              <TouchableOpacity
+                style={[styles.sendMessageBtn, { backgroundColor: '#BE185D', marginBottom: 0 }]}
+                onPress={() => { setChildOtherSearch(''); setShowChildOtherPicker(true); }}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.sendMessageBtnText}>👶 {contactFirstName} écrit à quelqu'un</Text>
+              </TouchableOpacity>
+            )}
             {pets.length > 0 && (
               <>
                 <TouchableOpacity
@@ -2925,6 +2936,65 @@ export default function ContactDetailScreen() {
               })}
             </ScrollView>
             <TouchableOpacity onPress={() => setShowPetToPetPicker(false)} style={{ alignItems: 'center', paddingVertical: 8 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>Annuler</Text>
+            </TouchableOpacity>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* L'enfant écrit à un contact (Sophie…) */}
+      <Modal visible={showChildOtherPicker} transparent animationType="slide" onRequestClose={() => setShowChildOtherPicker(false)}>
+        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setShowChildOtherPicker(false)}>
+          <TouchableOpacity activeOpacity={1} style={[styles.helpModalCard, { gap: 12 }]}>
+            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center' }}>
+              👶 {contactFirstName} écrit à qui ?
+            </Text>
+            <TextInput
+              value={childOtherSearch}
+              onChangeText={setChildOtherSearch}
+              placeholder="Rechercher un contact…"
+              placeholderTextColor={Colors.onSurfaceVariant}
+              style={{ backgroundColor: Colors.surfaceContainerHighest, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: Colors.onSurface }}
+            />
+            <ScrollView style={{ maxHeight: 340 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+              {allContacts
+                .filter((c) => c.relation !== 'pet' && c.relation !== 'child_of' && c.id !== contact.id && (!childOtherSearch.trim() || c.name.toLowerCase().includes(childOtherSearch.trim().toLowerCase())))
+                .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
+                .map((c) => (
+                  <TouchableOpacity
+                    key={c.id}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: 0.5, borderBottomColor: Colors.outlineVariant }}
+                    activeOpacity={0.8}
+                    onPress={() => {
+                      setShowChildOtherPicker(false);
+                      const b = contact.birthday && !contact.birthday.startsWith('0000-') ? new Date(contact.birthday) : null;
+                      let age: number | null = null;
+                      if (b) {
+                        const now = new Date();
+                        age = now.getFullYear() - b.getFullYear();
+                        if (now < new Date(now.getFullYear(), b.getMonth(), b.getDate())) age--;
+                        if (age < 0) age = null;
+                      }
+                      router.push({
+                        pathname: '/(app)/create',
+                        params: {
+                          contactId: c.id,
+                          childFromName: extractFirstName(contact.name),
+                          childToOther: '1',
+                          childParentName: (contact as any).child_is_mine ? (myProfile?.full_name ?? '') : ((contact as any).child_parent_name ?? ''),
+                          childGender: (contact as any).child_gender ?? '',
+                          ...(age !== null ? { childFromAge: String(age) } : {}),
+                        },
+                      } as never);
+                    }}
+                  >
+                    <Text style={{ fontSize: 20 }}>👤</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base, color: Colors.onSurface, flex: 1 }}>{c.name}</Text>
+                    <Text style={{ fontSize: 18, color: Colors.primary }}>›</Text>
+                  </TouchableOpacity>
+                ))}
+            </ScrollView>
+            <TouchableOpacity onPress={() => setShowChildOtherPicker(false)} style={{ alignItems: 'center', paddingVertical: 8 }}>
               <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>Annuler</Text>
             </TouchableOpacity>
           </TouchableOpacity>

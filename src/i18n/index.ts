@@ -35,7 +35,34 @@ function getSystemLanguage(): AppLanguage {
   return (SUPPORTED_CODES.includes(code as AppLanguage) ? code : 'fr') as AppLanguage;
 }
 
+// Accord au genre de l'utilisateur pour les formes inclusives qui s'adressent À LUI (« Tu es prévenu·e »).
+// M. → masculin, Mme → féminin, inconnu → forme inclusive conservée. Les formes qui parlent d'autres personnes (« ami·e », « il·elle ») ne sont pas touchées.
+const USER_FORMS: [RegExp, string, string][] = [
+  [/prévenu·e/g, 'prévenu', 'prévenue'],
+  [/notifié·e/g, 'notifié', 'notifiée'],
+  [/parrainé·e/g, 'parrainé', 'parrainée'],
+  [/déconnecté·e/g, 'déconnecté', 'déconnectée'],
+  [/prêt·e/g, 'prêt', 'prête'],
+];
+const userGenderPostProcessor = {
+  type: 'postProcessor' as const,
+  name: 'userGender',
+  process(value: string): string {
+    if (typeof value !== 'string' || !value.includes('·e')) return value;
+    let civilite: string | null | undefined;
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      civilite = require('../stores/authStore').useAuthStore.getState().profile?.civilite;
+    } catch { return value; }
+    if (civilite !== 'M.' && civilite !== 'Mme') return value;
+    let out = value;
+    for (const [re, masc, fem] of USER_FORMS) out = out.replace(re, civilite === 'M.' ? masc : fem);
+    return out;
+  },
+};
+
 i18n
+  .use(userGenderPostProcessor)
   .use(initReactI18next)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   .init({
@@ -51,6 +78,7 @@ i18n
     fallbackLng: 'fr',
     interpolation: { escapeValue: false },
     compatibilityJSON: 'v4',
+    postProcess: ['userGender'],
   } as any);
 
 /** À appeler au démarrage de l'appli pour charger la préférence sauvegardée. */
