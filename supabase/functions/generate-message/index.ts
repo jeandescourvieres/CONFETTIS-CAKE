@@ -54,6 +54,7 @@ interface GenerateRequest {
   pet_from_mode?: boolean;
   pet_from_name?: string;
   pet_from_type?: string;
+  pet_to_pet_type?: string; // si défini : le destinataire est un autre animal (de ce type)
   // Mode traduction : traduit un texte existant sans générer
   text_to_translate?: string;
   // Mode réécriture en poème : transforme un texte existant en poème
@@ -551,7 +552,7 @@ function buildPetFromPrompt(req: GenerateRequest): string {
   let prompt = `Tu es ${petName}, ${personality}.
 
 Tu vas écrire un message à la première personne exactement comme si tu étais cet animal qui s'exprime.
-Adresse-toi directement à ${humanName}.
+Adresse-toi directement à ${humanName}${req.pet_to_pet_type ? `, qui est lui aussi un animal (${req.pet_to_pet_type}) : tu écris à un copain ou une copine animal, de animal à animal, avec complicité, taquinerie et références à la vie d'animal (gamelle, sieste, croquettes, humains qui nous servent). Ne le/la vouvoie pas et ne parle pas de lui/elle comme d'un humain` : ''}.
 **LANGUE DE GÉNÉRATION OBLIGATOIRE :** Génère le message UNIQUEMENT en ${langName}.
 **Occasion :** ${occasionContext}
 

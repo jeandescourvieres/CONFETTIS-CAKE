@@ -58,7 +58,7 @@ export default function AnimalMessageScreen() {
   const {
     petId, petName, petType, breed, petGender, direction,
     ownerName, ownerId,
-    thirdName, thirdId,
+    thirdName, thirdId, thirdIsPet: thirdIsPetParam, thirdPetType,
     personalityTags: rawTags,
   } = useLocalSearchParams<{
     petId: string;
@@ -71,11 +71,14 @@ export default function AnimalMessageScreen() {
     ownerId?: string;
     thirdName?: string;
     thirdId?: string;
+    thirdIsPet?: string;
+    thirdPetType?: string;
     personalityTags?: string;
   }>();
 
   const isFrom        = direction === 'from';
   const isFromToThird = direction === 'from_to_third';
+  const thirdIsPet    = isFromToThird && thirdIsPetParam === '1'; // l'animal écrit à un autre animal (IA ou texte libre, pas de modèles)
   const visibleOccasions = (isFrom || isFromToThird)
     ? OCCASIONS.filter(o => !PET_HIDDEN_OCCASIONS.has(o.value))
     : OCCASIONS.filter(o => o.value === 'birthday' || o.value === 'nameday');
@@ -228,6 +231,7 @@ export default function AnimalMessageScreen() {
             pet_from_name: petName,
             pet_from_type: petType ?? 'autre',
             pet_owner_name: ownerFirstName,
+            ...(thirdIsPet ? { pet_to_pet_type: thirdPetType || 'animal' } : {}),
             personality_tags: tags,
             is_regeneration: false, language: 'fr',
           }
@@ -269,10 +273,10 @@ export default function AnimalMessageScreen() {
   const getImageUrl = (occ: string | null) =>
     occ && canHaveImage ? getPetImageUrl(petType, breed ?? null, occ) : null;
 
-  // Animal d'un contact qui écrit à son maître : c'est l'utilisateur qui tient la plume → mention en fin de message
+  // Tout message envoyé par un animal : c'est l'utilisateur qui tient la plume → mention en fin de message
   const helperName = extractFirstName(myProfile?.full_name ?? '');
   const withHelper = (c: string) =>
-    isFrom && (ownerId || ownerName) && helperName && !c.includes("avec l'aide de")
+    direction !== 'to' && helperName && !c.includes("avec l'aide de")
       ? `${c.trimEnd()}\n\n(avec l'aide de ${helperName})`
       : c;
 
@@ -529,7 +533,7 @@ export default function AnimalMessageScreen() {
                         <Text style={[styles.intro, { color: C.onSurface, marginBottom: 0 }]}>
                           Comment veux-tu écrire ?
                         </Text>
-                        {HAS_TEMPLATES.has(occasion) && (
+                        {HAS_TEMPLATES.has(occasion) && !thirdIsPet && (
                           <TouchableOpacity
                             style={[styles.modeCard, { backgroundColor: C.surface }]}
                             onPress={() => setMode('template')}

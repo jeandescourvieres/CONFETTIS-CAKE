@@ -334,6 +334,7 @@ export default function ContactDetailScreen() {
     ...partnerChildren.filter((pc) => !ownChildren.some((c) => c.id === pc.id)),
   ];
   const [showMyPetPicker, setShowMyPetPicker] = useState(false);
+  const [showPetToPetPicker, setShowPetToPetPicker] = useState(false);
   const [ownerModalVisible, setOwnerModalVisible] = useState(false);
   const [ownerSearch, setOwnerSearch] = useState('');
   const [showContactPetPicker, setShowContactPetPicker] = useState(false);
@@ -1251,7 +1252,8 @@ export default function ContactDetailScreen() {
             const ownerFirst = (contact.pet_owner_name ?? '').trim().split(/\s+/).find((p: string) => p !== p.toUpperCase()) ?? (contact.pet_owner_name ?? '').split(' ')[0] ?? '';
             return (
               <View style={{ gap: 10 }}>
-                {/* Intro Message à l'animal */}
+                {/* Intro Message à l'animal — seulement pour l'animal d'un contact (pas pour son propre animal) */}
+                {(contact.pet_owner_contact_id || contact.pet_owner_name) && (<>
                 <View style={{ borderLeftWidth: 4, borderLeftColor: '#0284C7', backgroundColor: '#EFF6FF', borderRadius: Radii.lg, padding: 14, gap: 4 }}>
                   <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.sm, color: '#0284C7' }}>{t('contacts.detail.writeToAnimalIntroTitle', { name: contactFirstName })}</Text>
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#0369A1', lineHeight: 20 }}>
@@ -1266,6 +1268,7 @@ export default function ContactDetailScreen() {
                 >
                   <Text style={styles.sendMessageBtnText}>{t('contacts.detail.messageToAnimalBtn', { name: contactFirstName })}</Text>
                 </TouchableOpacity>
+                </>)}
                 {(
                   <>
                 {/* Intro + bouton "De la part de" (animal d'un contact → à son maître : autorisé) */}
@@ -1310,6 +1313,13 @@ export default function ContactDetailScreen() {
                   activeOpacity={0.85}
                 >
                   <Text style={styles.sendMessageBtnText}>{t('contacts.detail.writeAnimalToThirdBtn', { name: contactFirstName })}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.sendMessageBtn, { backgroundColor: '#7C3AED' }]}
+                  onPress={() => setShowPetToPetPicker(true)}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.sendMessageBtnText}>🐾 {contactFirstName} écrit à un autre animal</Text>
                 </TouchableOpacity>
                   </>
                 )}
@@ -2835,6 +2845,62 @@ export default function ContactDetailScreen() {
                   </TouchableOpacity>
                 ))}
             </ScrollView>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* Animal → autre animal (uniquement pour ses propres animaux) */}
+      <Modal visible={showPetToPetPicker} transparent animationType="slide" onRequestClose={() => setShowPetToPetPicker(false)}>
+        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setShowPetToPetPicker(false)}>
+          <TouchableOpacity activeOpacity={1} style={[styles.helpModalCard, { gap: 12 }]}>
+            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center' }}>
+              🐾 {contactFirstName} écrit à quel animal ?
+            </Text>
+            <ScrollView style={{ maxHeight: 340 }} showsVerticalScrollIndicator={false}>
+              {allContacts.filter((c) => c.relation === 'pet' && c.id !== contact.id).length === 0 && (
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, textAlign: 'center' }}>
+                  Aucun autre animal dans tes contacts pour le moment.
+                </Text>
+              )}
+              {allContacts.filter((c) => c.relation === 'pet' && c.id !== contact.id).map((other) => {
+                const oEmoji = ({ chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', cochon_d_inde: '🐾', souris: '🐭', poisson: '🐠', tortue: '🐢' } as Record<string, string>)[(other as any).pet_type ?? ''] ?? '🐾';
+                return (
+                  <TouchableOpacity
+                    key={other.id}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#F5F3FF', borderRadius: Radii.lg, padding: Spacing[3], marginBottom: 8, borderWidth: 1.5, borderColor: '#7C3AED' }}
+                    onPress={() => {
+                      setShowPetToPetPicker(false);
+                      router.push({
+                        pathname: '/(app)/animal-message',
+                        params: {
+                          petId: contact.id,
+                          petName: contact.name,
+                          petType: (contact as any).pet_type ?? 'autre',
+                          breed: (contact as any).breed ?? '',
+                          petGender: contact.pet_gender ?? '',
+                          direction: 'from_to_third',
+                          ownerName: myProfile?.full_name ?? '',
+                          ownerId: '',
+                          thirdName: other.name,
+                          thirdId: other.id,
+                          thirdIsPet: '1',
+                          thirdPetType: (other as any).pet_type ?? 'autre',
+                          personalityTags: JSON.stringify((contact as any).personality_tags ?? []),
+                        },
+                      } as never);
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={{ fontSize: 24 }}>{oEmoji}</Text>
+                    <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#4C1D95' }}>{other.name}</Text>
+                    <Text style={{ color: '#7C3AED', fontSize: 20 }}>›</Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+            <TouchableOpacity onPress={() => setShowPetToPetPicker(false)} style={{ alignItems: 'center', paddingVertical: 8 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>Annuler</Text>
+            </TouchableOpacity>
           </TouchableOpacity>
         </TouchableOpacity>
       </Modal>
