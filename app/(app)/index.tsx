@@ -1096,7 +1096,7 @@ export default function HomeScreen() {
               { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', intro: t('home.modesFreeIntro'), full: false, tiles: [
                 { emoji: '✏️', label: t('home.tileManual'),   image: MODE_IMAGES.tileManual, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '📋', label: t('home.tileTemplate'), image: MODE_IMAGES.tileTemplate, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
-                { emoji: '😎', label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
+                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
                 { emoji: '✨', label: t('home.tileAi'),       image: MODE_IMAGES.tileAi, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1' } } as never) },
                 { emoji: '🎊', label: t('home.tileFestive'),  image: MODE_IMAGES.tileFestive, go: () => router.push('/(app)/cards/' as never) },
                 { emoji: '🔐', label: t('home.tileMorse'),    image: MODE_IMAGES.tileMorse, go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1' } } as never) },

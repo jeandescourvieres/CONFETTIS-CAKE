@@ -3145,7 +3145,7 @@ export default function CreateScreen() {
               { emoji: '✏️', label: t('home.tileManual'), image: MODE_IMAGES.tileManual, full: false, disabled: isCreatingManual, go: handleWriteManually },
               { emoji: '📋', label: t('home.tileTemplate'), image: MODE_IMAGES.tileTemplate, full: false, disabled: false, go: () => { setBirthdayCategory(null); setBirthdaySubGroupId(null); setStep(childFromName ? 'template-from-child' : 'template-occasion'); } },
               ...(Number(ageInput) >= 13 && Number(ageInput) <= 25 ? [
-                { emoji: '😎', label: t('home.tileYouth'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/mode-jeune', params: { preselectedContactId: effectiveContactId ?? '' } } as never) },
+                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'), full: false, disabled: false, go: () => router.push({ pathname: '/(app)/mode-jeune', params: { preselectedContactId: effectiveContactId ?? '' } } as never) },
               ] : []),
               { emoji: '✨', label: t('home.tileAi'), image: MODE_IMAGES.tileAi, full: false, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
               { emoji: '🎙️', label: t('home.tileVoice'), image: MODE_IMAGES.tileVoice, full: true, disabled: false, go: () => { setTtsMode(true); setWriteMode('ai'); setStep('ai-guide'); } },
