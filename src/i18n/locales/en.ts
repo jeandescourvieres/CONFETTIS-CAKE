@@ -261,7 +261,7 @@ const en = {
     notifTipTitle: "🔔 You get notified in time",
     notifTipBody: "As soon as you add a contact, the app notifies you before their birthday and name day: a week before, 3 days before, the day before and on the day. You will never forget again!",
     notifTipCta: "Set my notifications",
-    miniIntro: "Because small gestures make big happiness! 🎉\n\nWith Confettis & Cake, never let a birthday, a celebration or a chance to make someone happy slip by.\n\nSave the important dates of the people you love. Confettis & Cake reminds you of their birthdays and name days in time, and helps you find the right words to make them smile, move them or surprise them.\n\nReady to spread a little happiness around you?",
+    miniIntro: "With Confettis & Cake, never let a birthday, a celebration or a chance to make someone happy slip by.\nSave the important dates of the people you love. Confettis & Cake reminds you of their birthdays and name days in time, and helps you find the right words to make them smile, move them or surprise them.\n\nReady to spread a little happiness around you?",
     paintTip: "🎨 Little secret: you can repaint the app your way",
     tileAnimal: 'Your pet writes',
     tileChild: 'Your child writes',

@@ -261,7 +261,7 @@ const it = {
     notifTipTitle: "🔔 Sei avvisato/a per tempo",
     notifTipBody: "Appena aggiungi un contatto, l'app ti avvisa prima del suo compleanno e onomastico: una settimana prima, 3 giorni prima, la vigilia e il giorno stesso. Non lo dimenticherai più!",
     notifTipCta: "Imposta le mie notifiche",
-    miniIntro: "Perché le piccole attenzioni fanno la grande felicità! 🎉\n\nCon Confettis & Cake, non lasciar più passare un compleanno, una festa o un'occasione per fare un piacere.\n\nSalva le date importanti delle persone a cui tieni. Confettis & Cake ti ricorda in tempo i loro compleanni e i loro onomastici, e ti aiuta a trovare le parole giuste per farle sorridere, emozionarle o sorprenderle.\n\nPronto a spargere un po' di felicità intorno a te?",
+    miniIntro: "Con Confettis & Cake, non lasciar più passare un compleanno, una festa o un'occasione per fare un piacere.\nSalva le date importanti delle persone a cui tieni. Confettis & Cake ti ricorda in tempo i loro compleanni e i loro onomastici, e ti aiuta a trovare le parole giuste per farle sorridere, emozionarle o sorprenderle.\n\nPronto a spargere un po' di felicità intorno a te?",
     paintTip: "🎨 Piccolo segreto: puoi ridipingere l'app a modo tuo",
     tileAnimal: 'Scrive il tuo animale',
     tileChild: 'Scrive tuo figlio',

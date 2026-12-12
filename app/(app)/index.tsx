@@ -931,11 +931,11 @@ export default function HomeScreen() {
                 <Text style={{ fontSize: 20, color: 'rgba(255,255,255,0.9)' }}>{showSimpleWelcome ? '▲' : '▼'}</Text>
               </TouchableOpacity>
               {!showSimpleWelcome && (
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.8)', lineHeight: 18 }}>{t('home.welcomeTaglineShort').split('💌')[0]}<Text style={{ fontSize: 22, lineHeight: 26 }}>❤️</Text>{t('home.welcomeTaglineShort').split('💌')[1] ?? ''}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.8)', lineHeight: 18, textAlign: 'center' }}>{t('home.welcomeTaglineShort').split('💌')[0]}<Text style={{ fontSize: 15, lineHeight: 18 }}>❤️</Text>{t('home.welcomeTaglineShort').split('💌')[1] ?? ''}</Text>
               )}
               {showSimpleWelcome && (
                 <>
-                  <Text style={styles.welcomeTagline}>{t('home.welcomeTagline').replace('💌', '').trimEnd()} <Text style={{ fontSize: 24, lineHeight: 28 }}>❤️</Text></Text>
+                  <Text style={[styles.welcomeTagline, { textAlign: 'center' }]}>{t('home.welcomeTagline').replace('💌', '').trimEnd()} <Text style={{ fontSize: 16, lineHeight: 20 }}>❤️</Text></Text>
                   {introAccordion.map((item, i) => (
                     <TouchableOpacity key={i} style={styles.introAccItem} onPress={() => setFeatAccordionOpen(featAccordionOpen === i ? null : i)} activeOpacity={0.85}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -956,10 +956,10 @@ export default function HomeScreen() {
             {/* Note onboarding */}
             <View style={styles.onboardingNote}>
               <Text style={styles.onboardingNoteText}>
-                {t('home.onboardingNotePre')}{' '}<Text style={styles.onboardingNoteBold}>{t('home.onboardingNoteMode1')}</Text>{'.\n\n'}
-                {t('home.onboardingNoteModesIntro')}{'\n\n'}
-                <Text style={styles.onboardingNoteBold}>Starter</Text>{t('home.onboardingNoteStarterRest')}{'\n\n'}
-                <Text style={styles.onboardingNoteBold}>Premium</Text>{t('home.onboardingNotePremiumRest')}
+                {t('home.onboardingNoteModesIntro')}{'\n'}
+                <Text style={styles.onboardingNoteBold}>Starter</Text>{t('home.onboardingNoteStarterRest')}{'\n'}
+                <Text style={styles.onboardingNoteBold}>Premium</Text>{t('home.onboardingNotePremiumRest')}{'\n'}
+                {t('home.onboardingNotePre')}{' '}<Text style={styles.onboardingNoteBold}>{t('home.onboardingNoteMode1')}</Text>{'.'}
               </Text>
             </View>
             <View style={{ alignSelf: 'center', marginTop: Spacing[3] }}>
@@ -2754,7 +2754,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   introAccTitle: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' },
   introAccBodyText: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.9)', lineHeight: 22, marginTop: 6 },
   onboardingNote: { marginHorizontal: Spacing[4], marginTop: Spacing[4], backgroundColor: '#F3EFFF', borderRadius: Radii.lg, padding: Spacing[3], gap: 4 },
-  onboardingNoteText: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: '#4C1D95', lineHeight: 22 },
+  onboardingNoteText: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: '#4C1D95', lineHeight: 22, textAlign: 'center' },
   onboardingNoteBold: { fontFamily: 'BeVietnamPro_700Bold' },
   onboardingNoteFooter: { fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.xs, color: '#7C3AED' },
   modeSmallBtn: { alignSelf: 'center', marginTop: Spacing[3], backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: 24 },
