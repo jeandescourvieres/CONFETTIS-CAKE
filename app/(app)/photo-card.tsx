@@ -477,8 +477,10 @@ ${resultUrl}` });
                   <View style={s.tileGrid}>{tiles.map((x, i) => renderTile(x, `t${i}`))}</View>
                 )}
 
-                <TouchableOpacity onPress={() => setShowAll((v) => !v)} activeOpacity={0.8} style={s.linkBtn}>
-                  <Text style={s.linkBtnText}>{showAll ? '▲ ' : '▼ '}{showAll ? t('photoCard.hideAll') : t('photoCard.showAll')}</Text>
+                <TouchableOpacity onPress={() => setShowAll((v) => !v)} activeOpacity={0.85} style={[s.showAllBtn, showAll && s.showAllBtnOpen]}>
+                  <Text style={[s.showAllBtnText, showAll && { color: '#7C3AED' }]}>
+                    {showAll ? '▲ ' : '🎨 '}{showAll ? t('photoCard.hideAll') : `${t('photoCard.showAll')} (${CATALOG.length}) ▼`}
+                  </Text>
                 </TouchableOpacity>
                 {showAll && (
                   <View style={s.tileGrid}>
@@ -587,6 +589,9 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     themeTileOn: { backgroundColor: '#7C3AED' },
     themeTileText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' },
     linkBtn: { alignSelf: 'flex-start', paddingVertical: 6 },
+    showAllBtn: { alignSelf: 'stretch', alignItems: 'center', backgroundColor: '#7C3AED', borderRadius: 999, paddingVertical: 13, paddingHorizontal: 16, marginVertical: 6 },
+    showAllBtnOpen: { backgroundColor: '#F5F3FF', borderWidth: 1.5, borderColor: '#7C3AED' },
+    showAllBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' },
     linkBtnText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' },
     input: { borderWidth: 2, borderColor: '#C4B5FD', backgroundColor: '#fff', borderRadius: Radii.lg, paddingHorizontal: 14, paddingVertical: 12, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: '#1F1147' },
     bigBtn: { borderRadius: Radii.xl, paddingVertical: 20, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#FDE047', minHeight: 66 },
