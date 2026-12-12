@@ -97,7 +97,7 @@ export default function CardsOccasionScreen() {
               <Text style={{ fontSize: 34 }}>{isMorse ? '🔐' : '🎉'}</Text>
             </View>
             <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF', lineHeight: 26 }}>
-              {isMorse ? t('home.tileMorse') : t('cardsIndex.introTitle')}
+              {isMorse ? t('home.tileMorseTitle') : t('cardsIndex.introTitle')}
             </Text>
           </View>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, fontStyle: 'italic' }}>
