@@ -3234,6 +3234,46 @@ export default function CreateScreen() {
         )}
 
         {/* ── Carte animal de Sophie ── */}
+        {effectiveContactId && relation !== 'pet' && contactPets.length > 0 && (
+          <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginTop: Spacing[3], marginBottom: Spacing[3], backgroundColor: '#064E3B' }}>
+            {/* Hero */}
+            <View style={{ padding: 20, alignItems: 'center' as const, gap: 8 }}>
+              <Text style={{ fontSize: 52 }}>
+                {contactPets.length === 1 ? (({ chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', cochon_d_inde: '🐾', souris: '🐭', poisson: '🐠', tortue: '🐢', autre: '🐾' } as Record<string,string>)[(contactPets[0] as any).pet_type ?? ''] ?? '🐾') : '🐾'}
+              </Text>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', textAlign: 'center' as const, lineHeight: 24 }}>
+                {contactPets.length === 1
+                  ? `Et si ${contactPets[0].name}, un animal de ${firstNameInput || 'ce contact'}, lui écrivait ?`
+                  : `Et si un animal de ${firstNameInput || 'ce contact'} lui écrivait ?`}
+              </Text>
+              <View style={{ width: 40, height: 2, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 20 }}>
+                {'Jalousie, tendresse, réclamation de croquettes… L\'IA rédige un message comme si c\'était vraiment lui. Hilarant et attendrissant ! 💛'}
+              </Text>
+            </View>
+
+            {/* Bouton */}
+            <View style={{ paddingHorizontal: 16, paddingBottom: 16, gap: 8 }}>
+              <TouchableOpacity
+                style={{ borderRadius: Radii.full, backgroundColor: '#34D399', paddingVertical: 12, alignItems: 'center' as const }}
+                activeOpacity={0.85}
+                onPress={() => {
+                  if (contactPets.length === 1) {
+                    const p = contactPets[0];
+                    router.push({ pathname: '/(app)/animal-message', params: { petId: p.id, petName: p.name, petType: (p as any).pet_type ?? 'autre', breed: (p as any).breed ?? '', petGender: (p as any).pet_gender ?? '', direction: 'from', ownerName: firstNameInput.trim() || contactName, ownerId: contactId ?? '', personalityTags: JSON.stringify((p as any).personality_tags ?? []) } } as never);
+                  } else {
+                    setPetPickerDirection('from');
+                  }
+                }}
+              >
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#064E3B' }}>
+                  {contactPets.length === 1 ? `🐾 ${contactPets[0].name} écrit à ${firstNameInput || 'ce contact'}` : `🐾 Un animal de ${firstNameInput || 'ce contact'} lui écrit`}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
+
         {/* ── Carte enfants de Sophie ── */}
         {effectiveContactId && relation !== 'pet' && relation !== 'child_of' && !childFromName && hereChildren.length > 0 && (
           <View style={{ borderRadius: Radii.xl, overflow: 'hidden', marginTop: Spacing[3], marginBottom: Spacing[3], backgroundColor: '#7C2D12' }}>
