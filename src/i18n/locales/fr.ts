@@ -183,7 +183,7 @@ const fr = {
     notifTipTitle: "🔔 Tu es prévenu·e à temps",
     notifTipBody: "Dès que tu ajoutes un contact, l'appli te notifie avant son anniversaire et sa fête : une semaine avant, 3 jours avant, la veille et le jour J. Tu ne l'oublieras plus !",
     notifTipCta: "Régler mes notifications",
-    miniIntro: "Avec Confettis & Cake, ne laisse plus passer un anniversaire, une fête ou une occasion de faire plaisir.\nEnregistre les dates importantes de ceux qui te sont chers. Confettis & Cake te rappelle leurs anniversaires et leurs fêtes à temps, et t'aide à trouver les mots justes pour les faire sourire, les émouvoir ou les surprendre.\n\nPrêt à semer un peu de bonheur autour de toi ?",
+    miniIntro: "Avec Confettis & Cake, ne laisse plus passer un anniversaire, une fête ou une occasion de faire plaisir.\nEnregistre les dates importantes de ceux qui te sont chers. Confettis & Cake te rappelle leurs anniversaires et leurs fêtes à temps, et t'aide à trouver les mots justes pour leur envoyer un message (sans faute, en plus 😉) et les faire sourire, les émouvoir ou les surprendre.\n\nPrêt à semer un peu de bonheur autour de toi ?",
     paintTip: "🎨 Petit secret : tu peux repeindre l'appli à ta façon",
     tileAnimal: 'Ton animal écrit',
     tileChild: 'Ton enfant écrit',
