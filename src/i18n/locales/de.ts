@@ -261,7 +261,7 @@ const de = {
     notifTipTitle: "🔔 Du wirst rechtzeitig erinnert",
     notifTipBody: "Sobald du einen Kontakt hinzufügst, benachrichtigt dich die App vor dessen Geburtstag und Namenstag: eine Woche vorher, 3 Tage vorher, am Vortag und am Tag selbst. Du vergisst nichts mehr!",
     notifTipCta: "Meine Benachrichtigungen einstellen",
-    miniIntro: "Mit Confettis & Cake lässt du keinen Geburtstag, kein Fest und keine Gelegenheit mehr verstreichen, jemandem eine Freude zu machen.\nSpeichere die wichtigen Daten deiner Liebsten. Confettis & Cake erinnert dich rechtzeitig an ihre Geburtstage und Namenstage und hilft dir, die richtigen Worte zu finden, um sie zum Lächeln zu bringen, zu berühren oder zu überraschen.\n\nBereit, ein bisschen Glück um dich herum zu verteilen?",
+    miniIntro: "Mit Confettis & Cake lässt du keinen Geburtstag, kein Fest und keine Gelegenheit mehr verstreichen, jemandem eine Freude zu machen.\nSpeichere die wichtigen Daten deiner Liebsten. Confettis & Cake erinnert dich an ihre Geburtstage und Namenstage, rechtzeitig. Und hilft dir, die richtigen Worte für eine Nachricht zu finden (natürlich fehlerfrei 😉), um sie zum Lächeln zu bringen, zu berühren oder zu überraschen.\n\nBereit, ein bisschen Glück um dich herum zu verteilen?",
     paintTip: "🎨 Kleines Geheimnis: Du kannst die App nach deinem Geschmack umfärben",
     tileAnimal: 'Dein Tier schreibt',
     tileChild: 'Dein Kind schreibt',
