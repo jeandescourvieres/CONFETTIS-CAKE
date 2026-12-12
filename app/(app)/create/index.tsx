@@ -3149,7 +3149,7 @@ export default function CreateScreen() {
               { emoji: '✨', label: t('home.tileAi'), full: true, disabled: false, go: () => { setTtsMode(false); setWriteMode('ai'); setStep('ai-guide'); } },
               { emoji: '🎙️', label: t('home.tileVoice'), full: true, disabled: false, go: () => { setTtsMode(true); setWriteMode('ai'); setStep('ai-guide'); } },
               { emoji: '🎊', label: t('home.tileFestive'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { ...(contactId ? { contactId, contactName } : {}) } } as never) },
-              { emoji: '📸', label: t('home.tilePhoto'), full: true, disabled: false, go: () => router.push('/(app)/photo-card' as never) },
+              { emoji: '📸', label: t('home.tilePhoto'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/photo-card', params: { ...(effectiveContactId ? { contactId: effectiveContactId } : {}) } } as never) },
               { emoji: '🔐', label: t('home.tileMorse'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1', ...(contactId ? { contactId, contactName } : {}) } } as never) },
               { emoji: '🎈', label: t('home.tileUnbirthday'), full: true, disabled: false, go: () => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) },
             ]).map((tile) => (

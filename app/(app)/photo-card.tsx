@@ -4,7 +4,7 @@ import {
   ActivityIndicator, TextInput, Share, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
@@ -99,8 +99,16 @@ export default function PhotoCardScreen() {
   const { t, i18n } = useTranslation();
   const lang = (i18n.language ?? 'fr').slice(0, 2);
   const { data: contacts = [] } = useContacts();
+  const { contactId: contactIdParam } = useLocalSearchParams<{ contactId?: string }>();
 
   const [contact, setContact] = useState<Contact | null>(null);
+  // Contact déjà choisi avant d'arriver ici : on le présélectionne (inutile de le redemander)
+  useEffect(() => {
+    if (contactIdParam && !contact) {
+      const found = contacts.find((c) => c.id === contactIdParam);
+      if (found) setContact(found);
+    }
+  }, [contactIdParam, contacts]);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [occasion, setOccasion] = useState<string>('birthday');
