@@ -3155,16 +3155,11 @@ export default function CreateScreen() {
               { emoji: '🎈', label: t('home.tileUnbirthday'), image: MODE_IMAGES.tileUnbirthday, full: false, disabled: false, go: () => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) },
             ]).map((tile) => (
               <TouchableOpacity key={tile.label} onPress={tile.go} disabled={tile.disabled} activeOpacity={0.85}
-                style={{ width: '48%', minHeight: 84, backgroundColor: tile.full ? '#7C3AED18' : '#05966918', borderRadius: Radii.lg, borderWidth: 2, borderColor: tile.full ? '#7C3AED' : '#059669', padding: (tile as any).image ? 0 : 10, overflow: 'hidden', height: (tile as any).image ? 92 : undefined, alignItems: 'center', justifyContent: (tile as any).image ? 'flex-end' : 'center', gap: 4, opacity: tile.disabled ? 0.5 : 1 }}>
+                style={{ width: '48%', minHeight: 84, backgroundColor: tile.full ? '#7C3AED18' : '#05966918', borderRadius: Radii.lg, borderWidth: 2, borderColor: tile.full ? '#7C3AED' : '#059669', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4, opacity: tile.disabled ? 0.5 : 1 }}>
                 {(tile as any).image
-                  ? <Image source={(tile as any).image} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' }} resizeMode="cover" />
+                  ? <Image source={(tile as any).image} style={{ width: '100%', height: 64, borderRadius: Radii.md }} resizeMode="cover" />
                   : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-                <Text style={(tile as any).image ? { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center', width: '100%', paddingVertical: 4, paddingHorizontal: 4, backgroundColor: 'rgba(255,255,255,0.88)' } : { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
-                {tile.full && (
-                  <View style={{ backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 1, paddingHorizontal: 8 }}>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 10, color: '#fff' }}>{t('home.modesBadge')}</Text>
-                  </View>
-                )}
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
