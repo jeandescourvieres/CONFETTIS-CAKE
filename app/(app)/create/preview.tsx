@@ -38,6 +38,7 @@ import { markMessageSent, updateMessageContent, updateMessageStyle, updateMessag
 import { incrementContactInteraction } from '../../../src/services/contacts.service';
 import { buildSignatureText, getSignatureLabels } from '../../../src/utils/signature';
 import { extractFirstName } from '../../../src/utils/nameHelpers';
+import { MODE_IMAGES } from '../../../src/constants/modeImages';
 import { useCreateGroupMessage, useGroupMessage, formatSigners, groupShareUrl } from '../../../src/hooks/useGroupMessages';
 import { fetchMusicStatus } from '../../../src/services/music.service';
 import { useMusicGeneration } from '../../../src/hooks/useMusicGeneration';
@@ -1653,6 +1654,9 @@ export default function PreviewScreen() {
         </LinearGradient>
 
         {/* ── Pavé titre (parcours « À ta façon ») ───────── */}
+        {isManualEntry && (
+          <Image source={MODE_IMAGES.tileManual} style={{ width: '100%', height: 150, marginBottom: Spacing[3], borderRadius: 18 }} resizeMode="cover" />
+        )}
         {isManualEntry && (
           <View style={{ marginHorizontal: Spacing[4], marginBottom: Spacing[4], backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
             <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>

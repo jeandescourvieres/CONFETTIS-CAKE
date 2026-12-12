@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   View, Text, TouchableOpacity, ScrollView, StyleSheet,
-  Modal, TextInput, FlatList, Alert,
+  Modal, TextInput, FlatList, Alert, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -12,6 +12,7 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import type { Contact } from '../../src/types/models';
+import { MODE_IMAGES } from '../../src/constants/modeImages';
 
 // ── Catégories disponibles ────────────────────────────────────────────────────
 
@@ -335,6 +336,8 @@ export default function ModeJeuneScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <Image source={MODE_IMAGES.tileYouth} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
+
         {/* Hero */}
         <LinearGradient
           colors={['#4C1D95', '#7C3AED', '#A855F7']}

@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet, ActivityIndicator, Alert, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -8,6 +8,7 @@ import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme
 import { useColors } from '../../../src/hooks/useColors';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
+import { MODE_IMAGES } from '../../../src/constants/modeImages';
 
 const OCCASIONS = [
   { key: 'birthday',      emoji: '🎂', color: '#E91E63', bg: '#FCE4EC' },
@@ -92,6 +93,7 @@ export default function CardsOccasionScreen() {
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/* Intro */}
         <View style={{ gap: 12 }}>
+          <Image source={isMorse ? MODE_IMAGES.tileMorse : MODE_IMAGES.tileFestive} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
           <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
             <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ fontSize: 34 }}>{isMorse ? '🔐' : '🎉'}</Text>

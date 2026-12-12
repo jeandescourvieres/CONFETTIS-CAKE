@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, ActivityIndicator, Modal, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, ActivityIndicator, Modal, Alert, Image } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +18,7 @@ import { useRecordUnbirthdaySend } from '../../../src/hooks/useUnbirthdayHistory
 import { pickRandomMessage } from '../../../src/utils/pickRandomMessage';
 import { renderMessage } from '../../../src/utils/renderMessage';
 import { extractFirstName } from '../../../src/utils/nameHelpers';
+import { MODE_IMAGES } from '../../../src/constants/modeImages';
 import { shareViaChannel, SHARE_CHANNELS } from '../../../src/utils/shareText';
 import type { UnbirthdayInspiration, UnbirthdayLanguage, UnbirthdayMessage, UnbirthdayShareChannel } from '../../../src/types/unbirthday';
 import { useUIStore } from '../../../src/stores/uiStore';
@@ -228,6 +229,7 @@ export default function UnbirthdayScreen() {
 
         {step === 'inspiration' && (
           <>
+            <Image source={MODE_IMAGES.tileUnbirthday} style={{ width: '100%', height: 150, borderRadius: 18, marginBottom: Spacing[3] }} resizeMode="cover" />
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, marginBottom: Spacing[3] }}>
               {t('unbirthday.inspirationIntro')}
             </Text>

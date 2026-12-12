@@ -1154,6 +1154,10 @@ export default function CreateScreen() {
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }} keyboardShouldPersistTaps="handled">
 
+          {ttsMode && (
+            <Image source={MODE_IMAGES.tileVoice} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
+          )}
+
           {/* ── Bandeau mode vocal ── */}
           {ttsMode && (
             <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
@@ -1167,6 +1171,10 @@ export default function CreateScreen() {
                 </Text>
               </View>
             </View>
+          )}
+
+          {!ttsMode && (
+            <Image source={MODE_IMAGES.tileAi} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
           )}
 
           {/* ── Pavé titre (écriture avec l'IA) ── */}
@@ -1509,6 +1517,8 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }}>
+
+          <Image source={MODE_IMAGES.tileTemplate} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
 
           {/* ── Pavé titre ── */}
           <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
