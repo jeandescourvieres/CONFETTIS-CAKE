@@ -49,7 +49,7 @@ export default function NewContactScreen() {
   const router = useRouter();
   const C = useColors();
   const insets = useSafeAreaInsets();
-  const { editId, ownerName: ownerNameParam, resetKey } = useLocalSearchParams<{ editId?: string; ownerName?: string; resetKey?: string }>();
+  const { editId, ownerName: ownerNameParam, resetKey, myChild } = useLocalSearchParams<{ editId?: string; ownerName?: string; resetKey?: string; myChild?: string }>();
   const isEditing = !!editId;
 
   const SEND_TIMES: { value: 'morning' | 'afternoon' | 'evening' | 'anytime'; label: string; emoji: string }[] = [
@@ -110,7 +110,7 @@ export default function NewContactScreen() {
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [relation, setRelation] = useState<Relation>('friend');
+  const [relation, setRelation] = useState<Relation>(myChild === '1' ? 'family' : 'friend');
   const [familyLink, setFamilyLink] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');

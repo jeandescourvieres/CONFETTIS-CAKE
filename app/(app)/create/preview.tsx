@@ -1248,9 +1248,18 @@ export default function PreviewScreen() {
       if (lastNames.some((w) => body.includes(w))) return null;
       return petOwnerSignatureLine(i18n.language, petType, petBreed, petGender, displayFullName(petOwnerName));
     }
-    if (extras.childFromName && extras.childParentName) {
-      const key = extras.childGender === 'female' ? 'sigChildDaughter' : extras.childGender === 'male' ? 'sigChildSon' : 'sigChildOf';
-      return t(`createPreview.${key}`, { parent: displayFullName(extras.childParentName) });
+    if (extras.childFromName) {
+      const parts: string[] = [];
+      if (extras.childParentName) {
+        const key = extras.childGender === 'female' ? 'sigChildDaughter' : extras.childGender === 'male' ? 'sigChildSon' : 'sigChildOf';
+        parts.push(t(`createPreview.${key}`, { parent: displayFullName(extras.childParentName) }));
+      }
+      // Enfant de 12 ans ou moins (ou âge inconnu) : papa/maman l'a aidé — toujours, même s'il écrit à un tiers
+      if (extras.childFromAge === undefined || extras.childFromAge <= 12) {
+        const parentWord = profile?.civilite === 'Mme' ? 'Maman' : profile?.civilite === 'M.' ? 'Papa' : 'Mon parent';
+        parts.push(`(${parentWord} m'a aidé${extras.childGender === 'female' ? 'e' : ''})`);
+      }
+      return parts.length ? parts.join('\n') : null;
     }
     return null;
   })();

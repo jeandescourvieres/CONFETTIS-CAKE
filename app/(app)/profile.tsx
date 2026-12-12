@@ -382,7 +382,6 @@ export default function ProfileScreen() {
         {/* ── Mes enfants (liés au profil) ─────────── */}
         {(() => {
           const myChildren = contacts.filter((c) => c.relation === 'child_of' && (c as any).child_is_mine);
-          if (myChildren.length === 0) return null;
           return (
             <>
               <Text style={styles.sectionTitle}>{t('profile.myChildrenSection')}</Text>
@@ -407,6 +406,13 @@ export default function ProfileScreen() {
                     </TouchableOpacity>
                   );
                 })}
+                <TouchableOpacity
+                  style={{ borderWidth: 1.5, borderColor: C.primary, borderStyle: 'dashed', borderRadius: Radii.lg, paddingVertical: 12, alignItems: 'center' }}
+                  onPress={() => router.push({ pathname: '/(app)/contacts/new', params: { myChild: '1', resetKey: String(Date.now()) } } as never)}
+                  activeOpacity={0.85}
+                >
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: C.primary }}>👶 Ajouter un enfant</Text>
+                </TouchableOpacity>
               </View>
             </>
           );

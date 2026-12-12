@@ -1102,7 +1102,7 @@ export default function ContactDetailScreen() {
                     >
                       <Text style={styles.heroPetChipText}>👤 {`${extractFirstName(p.name)} ${extractLastName(p.name)}`.trim() || p.name}</Text>
                     </TouchableOpacity>
-                  )) : (contact as any).child_parent_name ? (
+                  )) : ((contact as any).child_parent_name && (contact as any).child_parent_name.trim().toLowerCase() !== mineName.toLowerCase()) ? (
                     <View style={styles.heroPetChip}>
                       <Text style={styles.heroPetChipText}>👤 {(contact as any).child_parent_name}</Text>
                     </View>
