@@ -258,7 +258,7 @@ const pt = {
     notifTipTitle: "🔔 És avisado/a a tempo",
     notifTipBody: "Assim que adicionas um contacto, a app avisa-te antes do aniversário e do dia do nome: uma semana antes, 3 dias antes, na véspera e no próprio dia. Nunca mais te esqueces!",
     notifTipCta: "Definir as minhas notificações",
-    miniIntro: "O Confettis & Cake é uma aplicação que te ajuda a nunca mais esquecer um aniversário ou uma festa, e a encontrar as palavras certas para cada ocasião. Adicionas os teus entes queridos, a app avisa-te a tempo e envias uma mensagem que dá alegria. O modo aprendizado é gratuito; o modo Premium é pago (assinatura) e desbloqueia a IA, as mensagens de voz, os cartões animados e muito mais. Leva o teu tempo: vamos passo a passo. 💛",
+    miniIntro: "Porque as pequenas atenções fazem a grande felicidade! 🎉\n\nCom o Confettis & Cake, não deixes passar um aniversário, uma festa ou uma ocasião de fazer alguém feliz.\n\nGuarda as datas importantes de quem te é querido. O Confettis & Cake lembra-te a tempo os aniversários e os dias do nome deles, e ajuda-te a encontrar as palavras certas para os fazer sorrir, emocionar ou surpreender.\n\nPronto para semear um pouco de felicidade à tua volta?",
     paintTip: "🎨 Pequeno segredo: podes repintar a app à tua maneira",
     tileAnimal: 'O teu animal escreve',
     tileChild: 'O teu filho escreve',
