@@ -4864,6 +4864,11 @@ Télécharge l'app et entre ce code à l'inscription !
       copy: 'Copier',
       share: 'Partager',
       personalize: 'Personnaliser (photo, image festive...)',
+      likeTitle: 'Ce message te plaît ?',
+      sendBtn: "📤 Clique ici pour l'envoyer",
+      customTitle: 'Tu veux le personnaliser ?',
+      customSub: "Ajoute une photo, une version vocale ou un fond festif avant de l'envoyer.",
+      customBtn: '🖼️ Clique ici pour personnaliser',
       hint: "👉 Ce message te plaît ? Envoie-le directement avec 📤 Partager, ou clique sur 🖼️ Personnaliser juste en dessous pour ajouter une photo, une version vocale ou un fond festif avant de l'envoyer.",
     },
     edit: {

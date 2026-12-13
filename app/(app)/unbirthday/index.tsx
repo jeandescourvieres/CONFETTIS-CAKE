@@ -308,15 +308,31 @@ function UnbirthdayScreenContent() {
               onCopy={handleCopy}
               onShare={() => setChannelPickerVisible(true)}
             />
-            <TouchableOpacity
-              style={styles.personalizeBtn}
-              onPress={handlePersonalize}
-              activeOpacity={0.85}
-              disabled={isPersonalizing}
-            >
-              <Text style={styles.personalizeBtnEmoji}>🖼️</Text>
-              <Text style={styles.personalizeBtnText}>{t('unbirthday.action.personalize')}</Text>
-            </TouchableOpacity>
+            {/* Zone 1 : envoyer tel quel */}
+            <View style={{ backgroundColor: '#ECFDF5', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#16A34A', padding: Spacing[4], gap: 10, marginTop: Spacing[3] }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#166534', textAlign: 'center' }}>{t('unbirthday.action.likeTitle')}</Text>
+              <TouchableOpacity
+                style={{ borderRadius: Radii.full, backgroundColor: '#16A34A', paddingVertical: 14, alignItems: 'center' }}
+                onPress={() => setChannelPickerVisible(true)}
+                activeOpacity={0.85}
+              >
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#FFFFFF' }}>{t('unbirthday.action.sendBtn')}</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Zone 2 : personnaliser avant d'envoyer */}
+            <View style={{ backgroundColor: '#F5F3FF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[4], gap: 10, marginTop: Spacing[3] }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#4C1D95', textAlign: 'center' }}>{t('unbirthday.action.customTitle')}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, textAlign: 'center', lineHeight: 20 }}>{t('unbirthday.action.customSub')}</Text>
+              <TouchableOpacity
+                style={{ borderRadius: Radii.full, backgroundColor: '#7C3AED', paddingVertical: 14, alignItems: 'center', opacity: isPersonalizing ? 0.6 : 1 }}
+                onPress={handlePersonalize}
+                activeOpacity={0.85}
+                disabled={isPersonalizing}
+              >
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#FFFFFF' }}>{t('unbirthday.action.customBtn')}</Text>
+              </TouchableOpacity>
+            </View>
           </>
         )}
       </ScrollView>

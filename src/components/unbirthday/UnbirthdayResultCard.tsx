@@ -68,11 +68,6 @@ export function UnbirthdayResultCard({
 
       {!isEditing && (
         <View style={styles.actionsBlock}>
-          <View style={styles.nextStepBanner}>
-            <Text style={styles.nextStepBannerText}>
-              {t('unbirthday.action.hint', '👉 Ce message te plaît ? Envoie-le directement avec 📤 Partager, ou clique sur 🖼️ Personnaliser juste en dessous pour ajouter une photo, une version vocale ou un fond festif avant de l\'envoyer.')}
-            </Text>
-          </View>
           <TouchableOpacity style={styles.anotherBtn} onPress={onAnother} activeOpacity={0.85}>
             <Text style={styles.anotherBtnEmoji}>🔄</Text>
             <Text style={styles.anotherBtnText}>{t('unbirthday.action.another')}</Text>

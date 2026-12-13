@@ -4766,6 +4766,11 @@ const de = {
       copy: 'Kopieren',
       share: 'Teilen',
       personalize: 'Personalisieren (Foto, Festbild...)',
+      likeTitle: "Gefällt dir diese Nachricht?",
+      sendBtn: "📤 Hier tippen, um sie zu senden",
+      customTitle: "Möchtest du sie personalisieren?",
+      customSub: "Füge vor dem Senden ein Foto, eine Sprachversion oder einen festlichen Hintergrund hinzu.",
+      customBtn: "🖼️ Hier tippen, um zu personalisieren",
       hint: '👉 Gefällt dir diese Nachricht? Sende sie direkt mit 📤 Teilen, oder tippe auf 🖼️ Personalisieren weiter unten, um vor dem Versenden ein Foto, eine Sprachversion oder einen festlichen Hintergrund hinzuzufügen.',
     },
     edit: {

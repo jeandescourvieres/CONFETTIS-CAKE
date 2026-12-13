@@ -4766,6 +4766,11 @@ const en = {
       copy: 'Copy',
       share: 'Share',
       personalize: 'Personalize (photo, festive image...)',
+      likeTitle: "Do you like this message?",
+      sendBtn: "📤 Tap here to send it",
+      customTitle: "Want to personalize it?",
+      customSub: "Add a photo, a voice version or a festive background before sending it.",
+      customBtn: "🖼️ Tap here to personalize",
       hint: "👉 Like this message? Send it right away with 📤 Share, or tap 🖼️ Personalize just below to add a photo, a voice version, or a festive background before sending it.",
     },
     edit: {

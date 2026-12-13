@@ -4764,6 +4764,11 @@ const es = {
       copy: 'Copiar',
       share: 'Compartir',
       personalize: 'Personalizar (foto, imagen festiva...)',
+      likeTitle: "¿Te gusta este mensaje?",
+      sendBtn: "📤 Pulsa aquí para enviarlo",
+      customTitle: "¿Quieres personalizarlo?",
+      customSub: "Añade una foto, una versión de voz o un fondo festivo antes de enviarlo.",
+      customBtn: "🖼️ Pulsa aquí para personalizar",
       hint: '👉 ¿Te gusta este mensaje? Envíalo directamente con 📤 Compartir, o toca 🖼️ Personalizar justo debajo para añadir una foto, una versión de voz o un fondo festivo antes de enviarlo.',
     },
     edit: {
