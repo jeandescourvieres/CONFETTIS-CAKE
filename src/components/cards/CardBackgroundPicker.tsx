@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, Image, ScrollView, StyleSheet, Modal, Act
 import * as ImagePicker from 'expo-image-picker';
 import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Radii } from '../../constants/theme';
-import { CARD_BACKGROUNDS, cardBackgroundUrl } from '../../constants/cardBackgrounds';
+import { CARD_BACKGROUNDS, THEME_BACKGROUNDS, BG_TABS, OCCASION_TAB, cardBackgroundUrl, type BgTab } from '../../constants/cardBackgrounds';
 import { uploadCardImage } from '../../services/cardImageUpload';
 
 interface Props {
@@ -12,12 +12,19 @@ interface Props {
   photoUrl?: string;                   // URL de « ma photo » une fois envoyée
   onPhotoChange?: (url: string) => void;
   horizontal?: boolean;                // true : bandeau défilant ; false : grille de 3 colonnes
+  occasion?: string;                   // occasion de la carte : ouvre l'onglet correspondant
 }
 
 const SELECTED = '#7C3AED';
 
-export function CardBackgroundPicker({ value, onChange, photoUrl = '', onPhotoChange, horizontal = false }: Props) {
+export function CardBackgroundPicker({ value, onChange, photoUrl = '', onPhotoChange, horizontal = false, occasion }: Props) {
   const { t } = useTranslation();
+  // Onglet : celui de l'occasion si un thème est choisi dedans, sinon celui de l'occasion, sinon Paysages
+  const [tab, setTab] = useState<BgTab>(() => {
+    const th = THEME_BACKGROUNDS.find((x) => x.slug === value);
+    if (th) return th.tab;
+    return (occasion && OCCASION_TAB[occasion]) || 'paysages';
+  });
   const [modalOpen, setModalOpen] = useState(false);
   const [consent, setConsent] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -35,7 +42,7 @@ export function CardBackgroundPicker({ value, onChange, photoUrl = '', onPhotoCh
       ? await ImagePicker.requestCameraPermissionsAsync()
       : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (perm.status !== 'granted') return;
-    const opts = { mediaTypes: ImagePicker.MediaTypeOptions.Images, allowsEditing: true, aspect: [9, 16] as [number, number], quality: 0.8 };
+    const opts = { mediaTypes: ImagePicker.MediaTypeOptions.Images, allowsEditing: false, quality: 0.8 };
     const result = source === 'camera' ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);
     if (result.canceled || !result.assets[0]) return;
     setUploading(true);
@@ -52,9 +59,12 @@ export function CardBackgroundPicker({ value, onChange, photoUrl = '', onPhotoCh
     }
   };
 
-  const items: { slug: string; emoji: string }[] = [{ slug: 'photo', emoji: '📷' }, { slug: '', emoji: '🚫' }, ...CARD_BACKGROUNDS];
+  const tabItems: { slug: string; emoji: string; label?: string }[] = tab === 'paysages'
+    ? CARD_BACKGROUNDS
+    : THEME_BACKGROUNDS.filter((x) => x.tab === tab);
+  const items: { slug: string; emoji: string; label?: string }[] = [{ slug: 'photo', emoji: '📷' }, { slug: '', emoji: '🚫' }, ...tabItems];
 
-  const renderItem = (it: { slug: string; emoji: string }) => {
+  const renderItem = (it: { slug: string; emoji: string; label?: string }) => {
     const active = value === it.slug;
     const isPhoto = it.slug === 'photo';
     return (
@@ -81,7 +91,7 @@ export function CardBackgroundPicker({ value, onChange, photoUrl = '', onPhotoCh
         )}
         <View style={styles.labelWrap}>
           <Text style={styles.label} numberOfLines={2}>
-            {isPhoto ? t('cardBackgrounds.photo') : it.slug ? `${it.emoji} ${t(`cardBackgrounds.${it.slug}`)}` : t('cardBackgrounds.none')}
+            {isPhoto ? t('cardBackgrounds.photo') : it.slug ? `${it.emoji} ${t(`cardBackgrounds.${it.slug}`, { defaultValue: it.label ?? it.slug })}` : t('cardBackgrounds.none')}
           </Text>
         </View>
         {active && (
@@ -93,6 +103,20 @@ export function CardBackgroundPicker({ value, onChange, photoUrl = '', onPhotoCh
 
   return (
     <>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 10 }}>
+        {BG_TABS.map((tb) => (
+          <TouchableOpacity
+            key={tb.id}
+            onPress={() => setTab(tb.id)}
+            activeOpacity={0.85}
+            style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: Radii.full, borderWidth: 1.5, borderColor: tab === tb.id ? SELECTED : Colors.outlineVariant, backgroundColor: tab === tb.id ? SELECTED : '#fff' }}
+          >
+            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 12, color: tab === tb.id ? '#fff' : Colors.onSurface }}>
+              {tb.emoji} {t(`cardBackgrounds.tab_${tb.id}`, { defaultValue: tb.label })}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
       {horizontal ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingVertical: 4 }}>
           {items.map(renderItem)}

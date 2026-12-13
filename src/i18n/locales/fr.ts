@@ -4415,6 +4415,7 @@ Télécharge l'app et entre ce code à l'inscription !
   festif: {
     cardBgImageLabel: "🖼️ Fond paysage ou thème (optionnel)",
     cardBgImageSub: "Une image d'ambiance placée derrière ta carte.",
+    optionsIntro: "Compose ta carte pas à pas : le prénom, le titre, ton message, puis le fond, la photo, la musique et l'animation. Tu vois le résultat en direct dans l'aperçu juste au-dessus.",
     swipeHint: 'Fais glisser pour voir les autres fonds',
     cardBgImageNone: "Choisis « Aucun fond » si tu veux un fond uniquement en couleur à choisir ci-dessous.",
     // États de chargement / erreur
@@ -4455,7 +4456,7 @@ Télécharge l'app et entre ce code à l'inscription !
 
     // Message personnel
     messageLabel: '💬 Message personnel (optionnel)',
-    messageSub: "Texte affiché dans un encadré en bas de la carte — max. 500 caractères (environ 5 lignes). Le fond s'adapte automatiquement à l'animation, ou choisis une couleur ci-dessous.",
+    messageSub: "Texte affiché dans un encadré en bas de la carte — max. 220 caractères (5 lignes maximum). Le fond s'adapte automatiquement à l'animation, ou choisis une couleur ci-dessous.",
     messagePlaceholder: "Ex : Je pense fort à toi aujourd'hui 💛\nMax. 500 caractères — environ 5 lignes.",
 
     // Fond de la carte
@@ -4533,6 +4534,7 @@ Télécharge l'app et entre ce code à l'inscription !
       balloons: 'Ballons',
       flowers: 'Pétales',
       fireworks: 'Feux d\'artifice',
+      none: 'Aucune animation',
     },
 
     // Musiques

@@ -95,7 +95,7 @@ const en = {
     shareMorseNoName: '📡 You have received a secret message in Morse code!\n\nCan you decode it? 🔐\n\n🔗 {{link}}\n\n— Created with Confettis & Cake 🎂',
     shareCardWithName: '🎉 An animated card for you, {{name}}!\n\n🔗 {{link}}\n\n— Created with Confettis & Cake 🎂',
     shareCardNoName: '🎉 An animated card for you!\n\n🔗 {{link}}\n\n— Created with Confettis & Cake 🎂',
-    anims: { confetti: 'Particles', hearts: 'Hearts', stars: 'Stars', snow: 'Snowflakes', balloons: 'Balloons', flowers: 'Petals', fireworks: 'Fireworks' },
+    anims: { confetti: 'Particles', hearts: 'Hearts', stars: 'Stars', snow: 'Snowflakes', balloons: 'Balloons', flowers: 'Petals', fireworks: 'Fireworks', none: 'No animation' },
     music: { aucune: 'None', festif: 'Festive', piano: 'Piano', guitare: 'Guitar', romantique: 'Romantic', tendre: 'Tender', jazz: 'Jazz', classique: 'Classical' },
     colors: { defaut: 'Default', auto: 'Auto', violet: 'Purple', bleu: 'Blue', rose: 'Pink', rouge: 'Red', vert: 'Forest', or: 'Gold', turquoise: 'Turquoise', jaune: 'Yellow', ardoise: 'Slate', noir: 'Black' },
     sizes: { sm: 'Small', md: 'Medium', lg: 'Large' },

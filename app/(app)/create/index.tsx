@@ -15,6 +15,7 @@ import {
   Image,
 } from 'react-native';
 import { MODE_IMAGES } from '../../../src/constants/modeImages';
+import { OCCASION_IMAGES } from '../../../src/constants/occasionImages';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
@@ -1683,6 +1684,7 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[3], paddingBottom: 120, gap: 10 }}>
+          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ width: '100%', height: 150, borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.bdIntroTitle')}
           </Text>
@@ -2033,6 +2035,7 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 12 }}>
+          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ width: '100%', height: 150, borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.feteIntroTitle')}
           </Text>
@@ -2258,6 +2261,7 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 10 }} showsVerticalScrollIndicator={false}>
+          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ width: '100%', height: 150, borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, marginBottom: 4 }}>
             {t('create.supportPageTitle')}
           </Text>
@@ -2299,6 +2303,7 @@ export default function CreateScreen() {
         </View>
 
         <ScrollView contentContainerStyle={{ paddingBottom: 160 }} showsVerticalScrollIndicator={false}>
+          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ height: 150, borderRadius: 18, marginHorizontal: 16, marginTop: 12, marginBottom: 4 }} resizeMode="cover" /> : null}
 
         {/* ── Intro spécifique par sous-type soutien ── */}
         {templateOccasion === 'support' && !!templateSupportType && (() => {

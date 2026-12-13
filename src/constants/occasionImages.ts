@@ -1,0 +1,23 @@
+// Photos des occasions (haut de la page d'écriture, une fois l'occasion choisie). 600×400 (3:2), source 1536×1024.
+export const OCCASION_IMAGES: Record<string, number> = {
+  birthday:   require('../../assets/occasions/birthday.jpg'),
+  nameday:    require('../../assets/occasions/nameday.jpg'),
+  wedding:    require('../../assets/occasions/wedding.jpg'),
+  engagement: require('../../assets/occasions/engagement.jpg'),
+  birth:      require('../../assets/occasions/birth.jpg'),
+  baptism:    require('../../assets/occasions/baptism.jpg'),
+  communion:  require('../../assets/occasions/communion.jpg'),
+  graduation: require('../../assets/occasions/graduation.jpg'),
+  promotion:  require('../../assets/occasions/promotion.jpg'),
+  thanks:     require('../../assets/occasions/thanks.jpg'),
+  newyear:    require('../../assets/occasions/newyear.jpg'),
+  christmas:  require('../../assets/occasions/christmas.jpg'),
+  easter:     require('../../assets/occasions/easter.jpg'),
+  valentines: require('../../assets/occasions/valentines.jpg'),
+  mothersday: require('../../assets/occasions/mothersday.jpg'),
+  fathersday: require('../../assets/occasions/fathersday.jpg'),
+  halloween:  require('../../assets/occasions/halloween.jpg'),
+  retirement: require('../../assets/occasions/retirement.jpg'),
+  support:    require('../../assets/occasions/support.jpg'),
+  greetings:  require('../../assets/occasions/greetings.jpg'),
+};

@@ -319,6 +319,7 @@
     var W = canvas.width, H = canvas.height;
     var ctx = canvas.getContext('2d');
     var cfg = theme.particles();
+    if (animKey === 'none') cfg = Object.assign({}, cfg, { count: 0 });
 
     // Gradient de fond
     var grad = ctx.createLinearGradient(0, 0, W, H);
@@ -648,7 +649,7 @@
       startParticles(canvas, theme);
 
       // ── Lottie (si disponible) ─────────────────────────
-      if (eff.lottie_url) {
+      if (eff.lottie_url && animKey !== 'none') {
         try {
           var lottieDiv = document.createElement('div');
           lottieDiv.style.cssText = 'position:absolute;inset:0;z-index:1;pointer-events:none;';

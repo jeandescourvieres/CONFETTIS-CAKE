@@ -95,7 +95,7 @@ const de = {
     shareMorseNoName: '📡 Du hast eine geheime Nachricht im Morsecode erhalten!\n\nKannst du sie entschlüsseln? 🔐\n\n🔗 {{link}}\n\n— Erstellt mit Confettis & Cake 🎂',
     shareCardWithName: '🎉 Eine animierte Karte für dich, {{name}}!\n\n🔗 {{link}}\n\n— Erstellt mit Confettis & Cake 🎂',
     shareCardNoName: '🎉 Eine animierte Karte für dich!\n\n🔗 {{link}}\n\n— Erstellt mit Confettis & Cake 🎂',
-    anims: { confetti: 'Partikel', hearts: 'Herzen', stars: 'Sterne', snow: 'Flocken', balloons: 'Ballons', flowers: 'Blütenblätter', fireworks: 'Feuerwerk' },
+    anims: { confetti: 'Partikel', hearts: 'Herzen', stars: 'Sterne', snow: 'Flocken', balloons: 'Ballons', flowers: 'Blütenblätter', fireworks: 'Feuerwerk', none: 'Keine Animation' },
     music: { aucune: 'Keine', festif: 'Festlich', piano: 'Klavier', guitare: 'Gitarre', romantique: 'Romantisch', tendre: 'Zärtlich', jazz: 'Jazz', classique: 'Klassik' },
     colors: { defaut: 'Standard', auto: 'Auto', violet: 'Violett', bleu: 'Blau', rose: 'Rosa', rouge: 'Rot', vert: 'Wald', or: 'Gold', turquoise: 'Türkis', jaune: 'Gelb', ardoise: 'Schiefer', noir: 'Schwarz' },
     sizes: { sm: 'Klein', md: 'Mittel', lg: 'Groß' },

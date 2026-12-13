@@ -573,29 +573,18 @@ export default function PreviewScreen() {
       { text: t('common.cancel'), style: 'cancel', onPress: () => onCancel?.() },
       {
         text: t('createPreview.photoPickSelfie'),
-        onPress: () => {
-          Alert.alert(
-            t('createPreview.photoCropTitle'),
-            t('createPreview.photoCropMsg'),
-            [{
-              text: t('createPreview.photoCropGo'),
-              onPress: async () => {
-                const { status } = await ImagePicker.requestCameraPermissionsAsync();
-                if (status !== 'granted') { onCancel?.(); return; }
-                const result = await ImagePicker.launchCameraAsync({
-                  cameraType: ImagePicker.CameraType.front,
-                  allowsEditing: true,
-                  aspect: [1, 1],
-                  quality: 0.8,
-                });
-                if (!result.canceled && result.assets[0]) {
-                  setSenderPhotoUri(result.assets[0].uri);
-                  setShowSenderPhoto(true);
-                } else { onCancel?.(); }
-              },
-            },
-            { text: t('common.cancel'), style: 'cancel', onPress: () => onCancel?.() }],
-          );
+        onPress: async () => {
+          const { status } = await ImagePicker.requestCameraPermissionsAsync();
+          if (status !== 'granted') { onCancel?.(); return; }
+          const result = await ImagePicker.launchCameraAsync({
+            cameraType: ImagePicker.CameraType.front,
+            allowsEditing: false,
+            quality: 0.8,
+          });
+          if (!result.canceled && result.assets[0]) {
+            setSenderPhotoUri(result.assets[0].uri);
+            setShowSenderPhoto(true);
+          } else { onCancel?.(); }
         },
       },
       {
@@ -605,8 +594,7 @@ export default function PreviewScreen() {
           if (status !== 'granted') { onCancel?.(); return; }
           const result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
-            allowsEditing: true,
-            aspect: [1, 1],
+            allowsEditing: false,
             quality: 0.8,
           });
           if (!result.canceled && result.assets[0]) {
@@ -891,7 +879,7 @@ export default function PreviewScreen() {
     }
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
+      allowsEditing: false,
       quality: 0.8,
     });
     if (!result.canceled && result.assets[0]) {

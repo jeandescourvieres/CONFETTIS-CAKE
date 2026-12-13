@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   View, Text, TextInput, TouchableOpacity, ScrollView,
@@ -80,6 +80,7 @@ function CardEditor() {
     { key: 'balloons',  emoji: '🎈', label: t('festif.anims.balloons')  },
     { key: 'flowers',   emoji: '🌸', label: t('festif.anims.flowers')   },
     { key: 'fireworks', emoji: '🎆', label: t('festif.anims.fireworks') },
+    { key: 'none',      emoji: '🚫', label: t('festif.anims.none')      },
   ];
   const profile = useAuthStore((s) => s.profile);
   const [cardPhotoUri,   setCardPhotoUri]   = useState<string | null>(null);
@@ -98,7 +99,17 @@ function CardEditor() {
     { key: 'classique',  emoji: '🎻', label: t('festif.music.classique')  },
   ];
 
+  const PERSONAL_MSG_MAX = 220; // ≈ 5 lignes sur la carte
   const { data: template, isLoading, isError } = useCardTemplate(id);
+  // Titre : pré-rempli avec l'en-tête par défaut du modèle (modifiable)
+  const titleInitDone = useRef(false);
+  useEffect(() => {
+    const prefix = template?.text_style?.config?.prefix;
+    if (!titleInitDone.current && prefix) {
+      titleInitDone.current = true;
+      setCardTitle(String(prefix).slice(0, 30));
+    }
+  }, [template]);
   const { data: contactData } = useContact(contactId ?? '');
   const [recipientName, setRecipientName] = useState(() => (noName ? '' : extractFirstName(paramName ?? '')));
   const [nameEditing, setNameEditing] = useState(false);
@@ -166,7 +177,7 @@ function CardEditor() {
         onPress: async () => {
           const { status } = await ImagePicker.requestCameraPermissionsAsync();
           if (status !== 'granted') return;
-          const result = await ImagePicker.launchCameraAsync({ cameraType: ImagePicker.CameraType.front, allowsEditing: true, aspect: [1, 1], quality: 0.8 });
+          const result = await ImagePicker.launchCameraAsync({ cameraType: ImagePicker.CameraType.front, allowsEditing: false, quality: 0.8 });
           if (!result.canceled && result.assets[0]) {
             setIsUploadingPhoto(true);
             try { const url = await uploadCardPhoto(result.assets[0].uri); setCardPhotoUri(url); }
@@ -180,7 +191,7 @@ function CardEditor() {
         onPress: async () => {
           const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
           if (status !== 'granted') return;
-          const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ImagePicker.MediaTypeOptions.Images, allowsEditing: true, aspect: [1, 1], quality: 0.8 });
+          const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ImagePicker.MediaTypeOptions.Images, allowsEditing: false, quality: 0.8 });
           if (!result.canceled && result.assets[0]) {
             setIsUploadingPhoto(true);
             try { const url = await uploadCardPhoto(result.assets[0].uri); setCardPhotoUri(url); }
@@ -355,7 +366,7 @@ function CardEditor() {
               </View>
             )}
             {!personalMessage.trim() && (
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 10, color: 'rgba(255,255,255,0.5)', textAlign: 'center' }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 14, color: 'rgba(255,255,255,0.95)', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.45)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 }}>
                 {t('festif.previewLiveHint')}
               </Text>
             )}
@@ -404,6 +415,11 @@ function CardEditor() {
             ))}
           </View>
         </LinearGradient>
+
+        {/* Mini intro : présente les options de la carte */}
+        <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, fontStyle: 'italic', textAlign: 'center', paddingHorizontal: Spacing[4] }}>
+          {t('festif.optionsIntro')}
+        </Text>
 
         {/* Champ prénom */}
         <View style={styles.nameRow}>
@@ -464,17 +480,21 @@ function CardEditor() {
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
             <Text style={styles.nameLabel}>{t('festif.messageLabel')}</Text>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 10, color: Colors.onSurfaceVariant }}>
-              {personalMessage.length}/500
+              {personalMessage.length}/{PERSONAL_MSG_MAX}
             </Text>
           </View>
           <Text style={styles.nameSub} numberOfLines={0}>{t('festif.messageSub')}</Text>
           <TextInput
             style={[styles.nameInput, { height: 100, textAlignVertical: 'top', paddingTop: 10, paddingBottom: 10 }]}
             value={personalMessage}
-            onChangeText={setPersonalMessage}
+            onChangeText={(v) => {
+              // Blocage au-delà de ~5 lignes (on autorise toujours d'effacer)
+              const ok = v.length <= PERSONAL_MSG_MAX && v.split('\n').length <= 5;
+              if (ok || v.length < personalMessage.length) setPersonalMessage(v);
+            }}
             placeholder={t('festif.messagePlaceholder')}
             placeholderTextColor={Colors.onSurfaceVariant}
-            maxLength={500}
+            maxLength={PERSONAL_MSG_MAX}
             multiline
           />
           {/* « De la part de » : suite naturelle du message personnel */}
@@ -498,7 +518,7 @@ function CardEditor() {
         <View style={[styles.nameRow, { gap: 8 }]}>
           <Text style={styles.nameLabel}>{t('festif.cardBgImageLabel')}</Text>
           <Text style={styles.nameSub}>{t('festif.cardBgImageSub')}</Text>
-          <CardBackgroundPicker value={cardBgImg} onChange={setCardBgImg} photoUrl={cardBgPhoto} onPhotoChange={setCardBgPhoto} horizontal />
+          <CardBackgroundPicker occasion={template.occasion} value={cardBgImg} onChange={setCardBgImg} photoUrl={cardBgPhoto} onPhotoChange={setCardBgPhoto} horizontal />
           <SwipeHint label={t('festif.swipeHint')} />
           <Text style={styles.nameSub}>{t('festif.cardBgImageNone')}</Text>
         </View>
