@@ -304,8 +304,13 @@ function CardEditor() {
               <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.28)' }]} />
             </>
           )}
-          <TouchableOpacity style={styles.backLink} onPress={() => router.back()} activeOpacity={0.8}>
-            <Text style={[styles.backLinkText, { color: '#fff' }]}>{t('festif.backLink')}</Text>
+          <TouchableOpacity
+            onPress={() => router.back()}
+            activeOpacity={0.8}
+            accessibilityLabel={t('festif.backLink')}
+            style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(0,0,0,0.45)', borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.85)', alignItems: 'center', justifyContent: 'center', marginTop: 6 }}
+          >
+            <Text style={{ fontSize: 22, lineHeight: 26, color: '#fff', fontFamily: 'PlusJakartaSans_800ExtraBold' }}>←</Text>
           </TouchableOpacity>
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 8 }}>
             {/* Photo ou emoji */}
