@@ -352,7 +352,6 @@ function ModeJeuneScreenContent() {
           start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
           style={styles.hero}
         >
-          <Text style={styles.heroEmoji}>😎</Text>
           <Text style={styles.heroTitle}>{t('modeJeune.title')}</Text>
           <Text style={styles.heroSub}>
             {t('modeJeune.heroSub', { count: totalMessages })}
