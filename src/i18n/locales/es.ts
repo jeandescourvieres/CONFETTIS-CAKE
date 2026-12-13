@@ -4725,7 +4725,7 @@ const es = {
     heroTitle: "El no-cumpleaños",
     heroSub: "Un mensaje para alegrarle el día a alguien, sin ninguna ocasión.",
     inspirationTitle: '¿Qué tono para este mensaje?',
-    inspirationIntro: "El No-cumpleaños es un mensaje para alegrarle el día a alguien sin ninguna ocasión: sin fecha que celebrar, solo las ganas de decir «pienso en ti». Elige ahora el tono que va contigo — humor, ternura, amistad, poesía… — y te propongo mensajes listos para enviar.",
+    inspirationIntro: "El No-cumpleaños es un mensaje para alegrarle el día a alguien sin ninguna ocasión: sin fecha que celebrar, solo las ganas de decir «pienso en ti». Elige ahora el tono que va contigo — humor, ternura, amistad, poesía… — y la app te propone mensajes listos para enviar.",
     listTitle: 'Elige tu mensaje',
     introText: '¡No necesitas una ocasión para hacer feliz a alguien! Envía una sorpresa a alguien, sin motivo particular, y celebra su No-Cumpleaños 🎉 Divertido, inesperado y siempre bien recibido.',
     modeEmploi: {
