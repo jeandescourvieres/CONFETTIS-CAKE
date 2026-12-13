@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { MODE_IMAGES } from '../../src/constants/modeImages';
 import * as SecureStore from '../../src/utils/storage';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTabScrollToTop } from '../../src/hooks/useTabScrollToTop';
 import { homeReturn } from '../../src/utils/scrollRegistry';
@@ -36,7 +36,7 @@ import { getNamesForDate } from '../../src/utils/namedays';
 import { extractFirstName } from '../../src/utils/nameHelpers';
 import { updateWidget } from '../../src/utils/widget';
 import { useContacts } from '../../src/hooks/useContacts';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
+import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useThemeStore } from '../../src/stores/themeStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTablet } from '../../src/hooks/useTablet';
@@ -491,15 +491,15 @@ export default function HomeScreen() {
   }, []);
 
   const [premiumGateVisible, setPremiumGateVisible] = useState(false);
+  const insets = useSafeAreaInsets();
+  // Aperçu Premium : un utilisateur gratuit peut VOIR l'accueil Premium, sans rien pouvoir toucher
+  const premiumPreview = homeMode === 'advanced' && profile?.plan !== 'premium';
 
   const toggleHomeMode = useCallback(async () => {
     const next = homeMode === 'simple' ? 'advanced' : 'simple';
-    if (next === 'advanced' && profile?.plan !== 'premium') {
-      setPremiumGateVisible(true);
-      return;
-    }
     setHomeMode(next);
-    await SecureStore.setItemAsync(HOME_MODE_KEY, next);
+    // L'aperçu (utilisateur gratuit) n'est jamais mémorisé : au prochain lancement, retour au mode Starter
+    await SecureStore.setItemAsync(HOME_MODE_KEY, next === 'advanced' && profile?.plan !== 'premium' ? 'simple' : next);
     // Toujours remonter en haut pour voir la carte de bienvenue
     setTimeout(() => scrollRef.current?.scrollTo({ y: 0, animated: true }), 50);
   }, [homeMode, profile?.plan]);
@@ -1183,7 +1183,7 @@ export default function HomeScreen() {
 
         {/* ══════════════════════ MODE COMPLET ════════════════════════ */}
         {homeMode === 'advanced' && (
-          <>
+          <View pointerEvents={premiumPreview ? 'none' : 'auto'}>
             {/* ── Hero ── */}
             <LinearGradient colors={appTheme.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
               <SnowOverlay />
@@ -1635,7 +1635,7 @@ export default function HomeScreen() {
             <View style={{ alignSelf: 'center', marginTop: Spacing[3], marginBottom: Spacing[3] }}>
               <Button3D label={t('home.backToLearningMode')} onPress={toggleHomeMode} color="#FFD600" shadowColor="#F57F17" textColor="#4A2000" />
             </View>
-          </>
+          </View>
         )}
 
         {/* ══ Ancien contenu v1 (masqué) ══ */}
@@ -1980,6 +1980,20 @@ export default function HomeScreen() {
 
         <View style={{ height: 60 }} />
       </ScrollView>
+
+      {/* Aperçu Premium : bandeau fixe (rien n'est cliquable dans la page) */}
+      {premiumPreview && (
+        <View style={{ position: 'absolute', left: 12, right: 12, bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom + 8, backgroundColor: '#1F1147', borderRadius: 18, borderWidth: 2, borderColor: '#FDE047', padding: 14, gap: 10, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 10 }}>
+          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#FDE047', textAlign: 'center' }}>👀 Aperçu du mode Premium</Text>
+          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#FFFFFF', textAlign: 'center', lineHeight: 20 }}>Tu peux découvrir le menu, mais rien n'est cliquable. Passe en Premium pour tout débloquer.</Text>
+          <TouchableOpacity onPress={() => router.push('/(app)/profile/premium' as never)} activeOpacity={0.85} style={{ borderRadius: Radii.full, backgroundColor: '#FDE047', paddingVertical: 12, alignItems: 'center' }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#4A2000' }}>Passer en Premium ⭐</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={toggleHomeMode} activeOpacity={0.85} style={{ paddingVertical: 6, alignItems: 'center' }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#C4B5FD' }}>← Revenir au mode Starter</Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
       {/* Modal info — Tes animaux peuvent écrire */}
       <Modal visible={animalInfoVisible} transparent animationType="fade" onRequestClose={() => setAnimalInfoVisible(false)}>
