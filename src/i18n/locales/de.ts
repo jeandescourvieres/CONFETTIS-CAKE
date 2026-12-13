@@ -24,6 +24,7 @@ const de = {
   festif: {
     cardBgImageLabel: "🖼️ Landschafts- oder Themenhintergrund (optional)",
     cardBgImageSub: "Ein Stimmungsbild hinter deiner Karte.",
+    swipeHint: "Wische, um weitere Hintergründe zu sehen",
     cardBgImageNone: "Wähle „Kein Hintergrund“, wenn du nur einen einfarbigen Hintergrund möchtest, den du unten auswählst.",
     loading: 'Karte wird geladen…',
     notFound: 'Karte nicht gefunden',

@@ -411,7 +411,7 @@ ${resultUrl}` });
                 {t('photoCard.heroTitle')}
               </Text>
             </View>
-            <Text style={s.hint}>{t('photoCard.intro')}</Text>
+            <Text style={[s.hint, { fontStyle: 'italic' }]}>{t('photoCard.intro')}</Text>
 
             {/* 1. Destinataire */}
             <Text style={s.step}>{t('photoCard.step1')}</Text>

@@ -1240,7 +1240,7 @@ export default function CreateScreen() {
               </>
             )}
 
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21, fontStyle: 'italic' }}>
               {t('create.aiIntroText')}
             </Text>
 
@@ -1560,7 +1560,7 @@ export default function CreateScreen() {
 
           {/* ── Intro ── */}
           <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant }}>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21, fontStyle: 'italic' }}>
               {t('create.templateIntroBody')}
             </Text>
 

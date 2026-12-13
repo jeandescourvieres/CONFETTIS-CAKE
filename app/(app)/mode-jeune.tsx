@@ -492,7 +492,7 @@ const styles = StyleSheet.create({
 
   introCard: { borderRadius: 16, padding: 16, gap: 10, borderWidth: 2, borderColor: '#7C3AED40' },
   introTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 18 },
-  introBody: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, lineHeight: 20 },
+  introBody: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, lineHeight: 20, fontStyle: 'italic' },
   introRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   introEmoji: { fontSize: 20, width: 28, textAlign: 'center' },
   introText: { flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, lineHeight: 20 },

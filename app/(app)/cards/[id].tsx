@@ -20,6 +20,7 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/consta
 import { useCreateStore } from '../../../src/stores/createStore';
 import { useColors } from '../../../src/hooks/useColors';
 import { CardBackgroundPicker } from '../../../src/components/cards/CardBackgroundPicker';
+import { SwipeHint } from '../../../src/components/ui/SwipeHint';
 import { cardBackgroundUrl } from '../../../src/constants/cardBackgrounds';
 import { extractFirstName } from '../../../src/utils/nameHelpers';
 
@@ -422,22 +423,6 @@ function CardEditor() {
           />
         </View>
 
-        {/* Champ "De la part de" */}
-        <View style={styles.nameRow}>
-          <Text style={styles.nameLabel}>{t('festif.senderLabel')}</Text>
-          <Text style={styles.nameSub}>{t('festif.senderSub')}</Text>
-          <TextInput
-            style={styles.nameInput}
-            value={senderName}
-            onChangeText={setSenderName}
-            placeholder={t('festif.senderPlaceholder')}
-            placeholderTextColor={Colors.onSurfaceVariant}
-            maxLength={40}
-            returnKeyType="done"
-            autoCorrect={false}
-          />
-        </View>
-
         {/* Titre personnalisé */}
         <View style={styles.nameRow}>
           <Text style={styles.nameLabel}>{t('festif.titleLabel')}</Text>
@@ -492,6 +477,21 @@ function CardEditor() {
             maxLength={500}
             multiline
           />
+          {/* « De la part de » : suite naturelle du message personnel */}
+          <View style={{ marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: Colors.outlineVariant }}>
+              <Text style={styles.nameLabel}>{t('festif.senderLabel')}</Text>
+              <Text style={styles.nameSub}>{t('festif.senderSub')}</Text>
+              <TextInput
+                style={styles.nameInput}
+                value={senderName}
+                onChangeText={setSenderName}
+                placeholder={t('festif.senderPlaceholder')}
+                placeholderTextColor={Colors.onSurfaceVariant}
+                maxLength={40}
+                returnKeyType="done"
+                autoCorrect={false}
+              />
+          </View>
         </View>
 
         {/* Fond paysage / thème (image) */}
@@ -499,6 +499,7 @@ function CardEditor() {
           <Text style={styles.nameLabel}>{t('festif.cardBgImageLabel')}</Text>
           <Text style={styles.nameSub}>{t('festif.cardBgImageSub')}</Text>
           <CardBackgroundPicker value={cardBgImg} onChange={setCardBgImg} photoUrl={cardBgPhoto} onPhotoChange={setCardBgPhoto} horizontal />
+          <SwipeHint label={t('festif.swipeHint')} />
           <Text style={styles.nameSub}>{t('festif.cardBgImageNone')}</Text>
         </View>
 

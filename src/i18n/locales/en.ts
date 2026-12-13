@@ -24,6 +24,7 @@ const en = {
   festif: {
     cardBgImageLabel: "🖼️ Landscape or theme background (optional)",
     cardBgImageSub: "A mood image placed behind your card.",
+    swipeHint: "Swipe to see more backgrounds",
     cardBgImageNone: "Pick “No background” if you want a plain color background, chosen below.",
     loading: 'Loading card…',
     notFound: 'Card not found',

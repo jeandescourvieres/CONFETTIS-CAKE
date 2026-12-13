@@ -247,7 +247,7 @@ function UnbirthdayScreenContent() {
                 <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{t('unbirthday.heroSub')}</Text>
               </View>
             </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, marginBottom: Spacing[3] }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, marginBottom: Spacing[3], fontStyle: 'italic' }}>
               {t('unbirthday.inspirationIntro')}
             </Text>
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, marginBottom: Spacing[2] }}>

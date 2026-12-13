@@ -24,6 +24,7 @@ const pt = {
   festif: {
     cardBgImageLabel: "🖼️ Fundo de paisagem ou tema (opcional)",
     cardBgImageSub: "Uma imagem de ambiente atrás do teu cartão.",
+    swipeHint: "Desliza para ver mais fundos",
     cardBgImageNone: "Escolhe «Sem fundo» se queres um fundo apenas de cor, a escolher abaixo.",
     loading: 'A carregar o cartão…',
     notFound: 'Cartão não encontrado',

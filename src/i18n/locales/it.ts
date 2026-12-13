@@ -24,6 +24,7 @@ const it = {
   festif: {
     cardBgImageLabel: "🖼️ Sfondo paesaggio o tema (facoltativo)",
     cardBgImageSub: "Un'immagine d'atmosfera dietro il tuo biglietto.",
+    swipeHint: "Scorri per vedere altri sfondi",
     cardBgImageNone: "Scegli «Nessuno sfondo» se vuoi uno sfondo in solo colore, da scegliere qui sotto.",
     loading: 'Caricamento della carta…',
     notFound: 'Carta non trovata',
