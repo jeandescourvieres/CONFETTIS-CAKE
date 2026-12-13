@@ -4,7 +4,7 @@ import {
   StyleSheet, ActivityIndicator, Alert,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { generateMessageContent } from '../../../src/services/messages.service';
@@ -236,7 +236,15 @@ const DEFAULT_STYLES: CardStyle[] = [
 
 type BirthdayDisplayOption = 'name' | 'age' | 'both' | 'none';
 
+// Écran déjà monté dans la navigation par onglets : on le reconstruit à neuf à chaque sortie,
+// pour ne jamais retrouver les saisies d'un contact précédent.
 export default function AICardCreateScreen() {
+  const [session, setSession] = useState(0);
+  useFocusEffect(useCallback(() => () => setSession((n) => n + 1), []));
+  return <AICardCreateScreenContent key={session} />;
+}
+
+function AICardCreateScreenContent() {
   const { t } = useTranslation();
   const C = useColors();
   const insets = useSafeAreaInsets();

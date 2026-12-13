@@ -1,10 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, ScrollView, Image, FlatList, Modal,
   ActivityIndicator, TextInput, Share, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
@@ -94,7 +94,15 @@ type Idea = { emoji: string; label: string; scene: string; suffix: string };
 
 const MAX_VERSIONS = 3;
 
+// Écran déjà monté dans la navigation par onglets : on le reconstruit à neuf à chaque sortie,
+// pour ne jamais retrouver les saisies d'un contact précédent.
 export default function PhotoCardScreen() {
+  const [session, setSession] = useState(0);
+  useFocusEffect(useCallback(() => () => setSession((n) => n + 1), []));
+  return <PhotoCardScreenContent key={session} />;
+}
+
+function PhotoCardScreenContent() {
   const C = useColors();
   const router = useRouter();
   const { t, i18n } = useTranslation();

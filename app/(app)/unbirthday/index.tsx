@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, ActivityIndicator, Modal, Alert, Image } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../src/i18n';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
@@ -35,7 +35,15 @@ type Step = 'contact' | 'inspiration' | 'list' | 'result';
 
 const MODE_EMPLOI_KEYS = [0, 1, 2, 3, 4];
 
+// Écran déjà monté dans la navigation par onglets : on le reconstruit à neuf à chaque sortie,
+// pour ne jamais retrouver les saisies d'un contact précédent.
 export default function UnbirthdayScreen() {
+  const [session, setSession] = useState(0);
+  useFocusEffect(useCallback(() => () => setSession((n) => n + 1), []));
+  return <UnbirthdayScreenContent key={session} />;
+}
+
+function UnbirthdayScreenContent() {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();

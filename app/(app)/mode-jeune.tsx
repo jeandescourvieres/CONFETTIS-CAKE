@@ -1,11 +1,11 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   View, Text, TouchableOpacity, ScrollView, StyleSheet,
   Modal, TextInput, FlatList, Alert, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useContacts } from '../../src/hooks/useContacts';
 import { getAge } from '../../src/utils/dateHelpers';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
@@ -224,7 +224,15 @@ function ContactPicker({
 
 // ── Main Screen ───────────────────────────────────────────────────────────────
 
+// Écran déjà monté dans la navigation par onglets : on le reconstruit à neuf à chaque sortie,
+// pour ne jamais retrouver les saisies d'un contact précédent.
 export default function ModeJeuneScreen() {
+  const [session, setSession] = useState(0);
+  useFocusEffect(useCallback(() => () => setSession((n) => n + 1), []));
+  return <ModeJeuneScreenContent key={session} />;
+}
+
+function ModeJeuneScreenContent() {
   const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();

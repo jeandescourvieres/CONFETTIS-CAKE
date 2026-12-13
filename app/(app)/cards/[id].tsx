@@ -11,7 +11,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { supabase } from '../../../src/services/supabase';
 import { Config } from '../../../src/constants/config';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useCardTemplate } from '../../../src/hooks/useCards';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { useContact } from '../../../src/hooks/useContacts';
@@ -32,7 +32,20 @@ const CARD_H = CARD_W * (16 / 9);
 // Tailles de photo — mêmes valeurs que docs/card.html (sizePx)
 const PHOTO_SIZE_PX: Record<'sm' | 'md' | 'lg', number> = { sm: 66, md: 90, lg: 140 };
 
+// Écran déjà monté dans la navigation par onglets : on le reconstruit à neuf à chaque sortie,
+// pour ne jamais retrouver les saisies (message, photo, musique…) d'un contact précédent.
 export default function CardPreviewScreen() {
+  const [session, setSession] = useState(0);
+  useFocusEffect(useCallback(() => {
+    return () => {
+      setSession((n) => n + 1);
+      useCreateStore.getState().setGeneratedContent('');
+    };
+  }, []));
+  return <CardEditor key={session} />;
+}
+
+function CardEditor() {
   const { t } = useTranslation();
   const C = useColors();
   const router = useRouter();
