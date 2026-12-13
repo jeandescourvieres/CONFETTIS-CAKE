@@ -198,7 +198,7 @@ function UnbirthdayScreenContent() {
     ? t('unbirthday.contactTitle')
     : step === 'list'
     ? t('unbirthday.listTitle', 'Choisis ton message')
-    : t('unbirthday.inspirationTitle');
+    : t('unbirthday.pageTitle');
   const handleBack = step === 'result'
     ? () => setStep('list')
     : step === 'list'
@@ -238,8 +238,20 @@ function UnbirthdayScreenContent() {
         {step === 'inspiration' && (
           <>
             <Image source={MODE_IMAGES.tileUnbirthday} style={{ width: '100%', height: 150, borderRadius: 18, marginBottom: Spacing[3] }} resizeMode="cover" />
+            <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: Spacing[3], shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
+              <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 34 }}>🎈</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>{t('unbirthday.heroTitle')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{t('unbirthday.heroSub')}</Text>
+              </View>
+            </View>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, marginBottom: Spacing[3] }}>
               {t('unbirthday.inspirationIntro')}
+            </Text>
+            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, marginBottom: Spacing[2] }}>
+              {t('unbirthday.inspirationTitle')}
             </Text>
             <InspirationPicker value={inspiration} onChange={setInspiration} />
             <View style={{ marginTop: Spacing[4] }}>

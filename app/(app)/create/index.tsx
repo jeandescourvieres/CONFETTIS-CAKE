@@ -598,7 +598,7 @@ export default function CreateScreen() {
     generationError, generatedContent, reset, bumpSessionKey,
   } = useCreateStore();
 
-  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, vocal, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates, childMode, childParentName: childParentNameParam, childGender: childGenderParam } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; vocal?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string; childMode?: string; childParentName?: string; childGender?: string }>();
+  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, vocal, startMode, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates, childMode, childParentName: childParentNameParam, childGender: childGenderParam } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; vocal?: string; startMode?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string; childMode?: string; childParentName?: string; childGender?: string }>();
 
   const effectiveContactId = contactId ?? contactIdParam ?? null;
   const contactPets = useMemo(() => {
@@ -705,6 +705,8 @@ export default function CreateScreen() {
   const [childOtherSearch, setChildOtherSearch] = useState('');
   const [ttsMode, setTtsMode] = useState(false);
   const ttsModeRef = useRef(false);
+  // Mode choisi sur l'accueil (« Avec l'IA », « Avec un modèle »…) : appliqué une fois le contact choisi, pour ne pas le redemander
+  const pendingStartMode = useRef<'ai' | 'template' | 'manual' | null>(null);
   ttsModeRef.current = ttsMode;
   // Si on arrive depuis une fiche contact, on va directement au formulaire
   const [step, setStep] = useState<'choose' | 'pick' | 'form' | 'ai-guide' | 'template-occasion' | 'template-birthday-category' | 'template-birthday-subgroup' | 'template-birthday-messages' | 'template-fete-subgroup' | 'template-fete-messages' | 'template-support-subtype' | 'template-list' | 'template-from-child' | 'child-start'>(
@@ -994,6 +996,7 @@ export default function CreateScreen() {
       setWriteMode('ai');
       setStep('ai-guide');
     } else {
+      if (startMode === 'ai' || startMode === 'template' || startMode === 'manual') pendingStartMode.current = startMode;
       setStep('form');
     }
   };
@@ -1063,6 +1066,25 @@ export default function CreateScreen() {
       setIsCreatingManual(false);
     }
   };
+
+  // Applique le mode choisi sur l'accueil dès que le formulaire du contact est prêt (une seule fois)
+  useEffect(() => {
+    const mode = pendingStartMode.current;
+    if (!mode || step !== 'form' || !contactId) return;
+    pendingStartMode.current = null;
+    if (mode === 'ai') {
+      setTtsMode(false);
+      setWriteMode('ai');
+      setStep('ai-guide');
+    } else if (mode === 'template') {
+      setBirthdayCategory(null);
+      setBirthdaySubGroupId(null);
+      setStep(childFromName ? 'template-from-child' : 'template-occasion');
+    } else if (mode === 'manual') {
+      handleWriteManually();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, contactId, firstNameInput]);
 
   if (step === 'child-start') {
     return (
