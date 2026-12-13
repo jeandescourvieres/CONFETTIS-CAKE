@@ -20,4 +20,7 @@ export const OCCASION_IMAGES: Record<string, number> = {
   retirement: require('../../assets/occasions/retirement.jpg'),
   support:    require('../../assets/occasions/support.jpg'),
   greetings:  require('../../assets/occasions/greetings.jpg'),
+  courage:    require('../../assets/occasions/courage.jpg'),
+  weekend:    require('../../assets/occasions/weekend.jpg'),
+  universal:  require('../../assets/occasions/universal.jpg'),
 };
