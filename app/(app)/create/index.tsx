@@ -1066,7 +1066,7 @@ export default function CreateScreen() {
 
   if (step === 'child-start') {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -1145,7 +1145,7 @@ export default function CreateScreen() {
   // ── Page dédiée IA (mode apprentissage) ─────────────────────────────────────
   if (step === 'ai-guide') {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -1420,7 +1420,7 @@ export default function CreateScreen() {
     const parentFirstName = firstNameInput.trim() || 'ce parent';
     const cardOccasion = isParentDay ? occasion : occasion === 'nameday' ? 'nameday' : 'birthday';
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -1509,7 +1509,7 @@ export default function CreateScreen() {
       return true;
     });
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -1652,7 +1652,7 @@ export default function CreateScreen() {
       { cat: 'ado_parent',  labelKey: 'create.bdCatAdoParent',   emoji: '🫂', subKey: 'create.bdCatAdoParentSub',   color: '#D97706' },
     ];
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -1803,7 +1803,7 @@ export default function CreateScreen() {
     const groups = BIRTHDAY_GROUPS[birthdayCategory];
     const meta = BIRTHDAY_CATEGORY_META[birthdayCategory];
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-birthday-category')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -1895,7 +1895,7 @@ export default function CreateScreen() {
     if (!group) return null;
     const firstName = firstNameInput.trim() || 'Prénom';
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-birthday-subgroup')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -2002,7 +2002,7 @@ export default function CreateScreen() {
   // ── Fête : choix du sous-groupe ─────────────────────────────────────────────
   if (step === 'template-fete-subgroup') {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -2139,7 +2139,7 @@ export default function CreateScreen() {
     if (!group) return null;
     const firstName = firstNameInput.trim() || 'Prénom';
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-fete-subgroup')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -2227,7 +2227,7 @@ export default function CreateScreen() {
       { value: 'encouragement',emoji: '💪', labelKey: 'create.supportEncouragement',   descKey: 'create.supportEncouragementDesc' },
     ];
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -2265,7 +2265,7 @@ export default function CreateScreen() {
   if (step === 'template-list') {
     const selectedOccasionData = OCCASIONS.find((o) => o.value === templateOccasion);
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => setStep(templateOccasion === 'support' ? 'template-support-subtype' : 'template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
@@ -2850,7 +2850,7 @@ export default function CreateScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
