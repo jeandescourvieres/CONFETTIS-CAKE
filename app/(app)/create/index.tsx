@@ -1075,6 +1075,7 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }}>
+          <Image source={MODE_IMAGES.tileChild} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
           <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
             <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ fontSize: 34 }}>🧒</Text>
