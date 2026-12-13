@@ -1635,20 +1635,6 @@ export default function PreviewScreen() {
 
       <ScrollView ref={scrollRef} contentContainerStyle={[styles.content, isTablet && styles.contentTablet]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
 
-        {/* ── Album cover ───────────────────────────────── */}
-        <LinearGradient
-          colors={C.gradient}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.albumCover}
-        >
-          <Text style={styles.albumEmoji}>{emoji}</Text>
-          <Text style={styles.albumTitle}>{title}</Text>
-          <Text style={styles.albumBrand}>by ConfettiCake</Text>
-          <Text style={styles.albumFormat}>
-            {format === 'song' ? t('createPreview.formatSong') : format === 'poem' ? t('createPreview.formatPoem') : format === 'joke' ? t('createPreview.formatJoke') : t('createPreview.formatMessage')}
-          </Text>
-        </LinearGradient>
 
         {/* ── Pavé titre (parcours « À ta façon ») ───────── */}
         {isManualEntry && (
