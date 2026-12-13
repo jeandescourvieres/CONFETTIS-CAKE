@@ -4414,7 +4414,8 @@ Télécharge l'app et entre ce code à l'inscription !
 
   festif: {
     cardBgImageLabel: "🖼️ Fond paysage ou thème (optionnel)",
-    cardBgImageSub: "Une image d'ambiance placée derrière ta carte. Choisis « Aucun fond » pour garder la couleur.",
+    cardBgImageSub: "Une image d'ambiance placée derrière ta carte.",
+    cardBgImageNone: "Choisis « Aucun fond » si tu veux un fond uniquement en couleur à choisir ci-dessous.",
     // États de chargement / erreur
     loading: 'Chargement de la carte…',
     notFound: 'Carte introuvable',

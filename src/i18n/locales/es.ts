@@ -23,7 +23,8 @@ const es = {
   },
   festif: {
     cardBgImageLabel: "🖼️ Fondo de paisaje o tema (opcional)",
-    cardBgImageSub: "Una imagen de ambiente detrás de tu tarjeta. Elige «Sin fondo» para conservar el color.",
+    cardBgImageSub: "Una imagen de ambiente detrás de tu tarjeta.",
+    cardBgImageNone: "Elige «Sin fondo» si quieres un fondo solo de color, que eliges más abajo.",
     loading: 'Cargando la tarjeta…',
     notFound: 'Tarjeta no encontrada',
     back: 'Volver',

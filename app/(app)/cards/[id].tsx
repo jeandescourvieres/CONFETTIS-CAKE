@@ -494,6 +494,7 @@ function CardEditor() {
           <Text style={styles.nameLabel}>{t('festif.cardBgImageLabel')}</Text>
           <Text style={styles.nameSub}>{t('festif.cardBgImageSub')}</Text>
           <CardBackgroundPicker value={cardBgImg} onChange={setCardBgImg} photoUrl={cardBgPhoto} onPhotoChange={setCardBgPhoto} horizontal />
+          <Text style={styles.nameSub}>{t('festif.cardBgImageNone')}</Text>
         </View>
 
         {/* Couleur du fond de la carte */}
@@ -805,6 +806,11 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     flex: 1,
     paddingHorizontal: Spacing[4],
     paddingBottom: Spacing[3],
+    // Coins arrondis : la carte est détachée des bords de l'écran
+    borderRadius: 24,
+    overflow: 'hidden',
+    marginHorizontal: Spacing[3],
+    marginBottom: Spacing[2],
   },
   topGradient: {
     position: 'absolute',
