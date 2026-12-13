@@ -52,6 +52,7 @@ import { useAuthStore } from '../../../src/stores/authStore';
 import { supabase } from '../../../src/services/supabase';
 import type { Relation } from '../../../src/types/models';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
+import { FunLoadingOverlay } from '../../../src/components/ui/FunLoadingOverlay';
 import { DOG_BREEDS, CAT_BREEDS } from '../../../src/constants/petData';
 
 // RELATION_LABELS moved inside component to support i18n — see below
@@ -4247,6 +4248,7 @@ export default function ContactDetailScreen() {
               </Text>
             </ScrollView>
           </View>
+          <FunLoadingOverlay visible={aiAvatarLoading} />
         </View>
       </Modal>
 

@@ -4705,6 +4705,19 @@ const de = {
     ],
   },
 
+  funLoading: {
+    phrase1: "Ich suche meine schönsten Pinsel… 🖌️",
+    phrase2: "Ich verhandle mit dem Konfetti… 🎉",
+    phrase3: "Die KI trinkt einen Kaffee, kommt aber gleich zurück ☕",
+    phrase4: "Ich stelle das Licht ein, das wird schön ✨",
+    phrase5: "Ein kleiner Schwung mit dem Zauberstab… 🪄",
+    phrase6: "Ich frage den Mond nach seiner Meinung 🌙",
+    phrase7: "Fast fertig, der letzte Schliff… 🎨",
+    phrase8: "Einen Moment noch, das Meisterwerk kommt! ⏳",
+    patience: "Gedulde dich kurz, es kommt gleich.",
+    elapsed: "{{s}} s",
+  },
+
   unbirthday: {
     title: 'Nicht-Geburtstag',
     subtitle: 'Heute gibt es nichts zu feiern… und genau das ist ein guter Grund, eine Nachricht zu schicken.',

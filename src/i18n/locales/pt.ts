@@ -4705,6 +4705,19 @@ const pt = {
     ],
   },
 
+  funLoading: {
+    phrase1: "Procuro os meus melhores pincéis… 🖌️",
+    phrase2: "Negoceio com os confetes… 🎉",
+    phrase3: "A IA está a tomar um café, mas já volta ☕",
+    phrase4: "Ajusto a luz, vai ficar lindo ✨",
+    phrase5: "Um toque de varinha mágica… 🪄",
+    phrase6: "Peço a opinião à lua 🌙",
+    phrase7: "Quase pronto, últimos retoques… 🎨",
+    phrase8: "Só mais um instante, a obra-prima está a chegar! ⏳",
+    patience: "Tem paciência, já chega.",
+    elapsed: "{{s}} s",
+  },
+
   unbirthday: {
     title: 'Não-Aniversário',
     subtitle: 'Hoje não há nada para celebrar… e essa é justamente uma ótima razão para enviar uma mensagem.',

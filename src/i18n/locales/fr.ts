@@ -4803,6 +4803,19 @@ Télécharge l'app et entre ce code à l'inscription !
     ],
   },
 
+  funLoading: {
+    phrase1: "Je cherche mes plus beaux pinceaux… 🖌️",
+    phrase2: "Je négocie avec les confettis… 🎉",
+    phrase3: "L'IA prend un café, mais elle revient ☕",
+    phrase4: "Je règle la lumière, ça va être joli ✨",
+    phrase5: "Un petit coup de baguette magique… 🪄",
+    phrase6: "Je demande à la lune son avis 🌙",
+    phrase7: "Presque terminé, je fais les finitions… 🎨",
+    phrase8: "Encore un instant, le chef-d'œuvre arrive ! ⏳",
+    patience: "Tu peux patienter, ça arrive.",
+    elapsed: "{{s}} s",
+  },
+
   unbirthday: {
     title: 'Non-Anniversaire',
     subtitle: "Il n'y a rien à fêter aujourd'hui… et c'est justement une excellente raison d'envoyer un message.",

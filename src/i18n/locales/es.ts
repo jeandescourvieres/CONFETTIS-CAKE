@@ -4703,6 +4703,19 @@ const es = {
     ],
   },
 
+  funLoading: {
+    phrase1: "Busco mis mejores pinceles… 🖌️",
+    phrase2: "Negocio con los confeti… 🎉",
+    phrase3: "La IA se toma un café, pero vuelve ☕",
+    phrase4: "Ajusto la luz, va a quedar precioso ✨",
+    phrase5: "Un toque de varita mágica… 🪄",
+    phrase6: "Le pido opinión a la luna 🌙",
+    phrase7: "Casi listo, últimos retoques… 🎨",
+    phrase8: "Un momento más, ¡la obra maestra llega! ⏳",
+    patience: "Ten paciencia, ya llega.",
+    elapsed: "{{s}} s",
+  },
+
   unbirthday: {
     title: 'No-Cumpleaños',
     subtitle: 'Hoy no hay nada que celebrar… y esa es justo una excelente razón para enviar un mensaje.',

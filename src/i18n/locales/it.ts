@@ -4705,6 +4705,19 @@ const it = {
     ],
   },
 
+  funLoading: {
+    phrase1: "Cerco i miei pennelli più belli… 🖌️",
+    phrase2: "Tratto con i coriandoli… 🎉",
+    phrase3: "L'IA si prende un caffè, ma torna subito ☕",
+    phrase4: "Regolo la luce, verrà bellissimo ✨",
+    phrase5: "Un colpetto di bacchetta magica… 🪄",
+    phrase6: "Chiedo un parere alla luna 🌙",
+    phrase7: "Quasi finito, gli ultimi ritocchi… 🎨",
+    phrase8: "Ancora un attimo, il capolavoro sta arrivando! ⏳",
+    patience: "Un po' di pazienza, sta arrivando.",
+    elapsed: "{{s}} s",
+  },
+
   unbirthday: {
     title: 'Non-Compleanno',
     subtitle: "Oggi non c'è nulla da festeggiare… ed è proprio un'ottima ragione per mandare un messaggio.",

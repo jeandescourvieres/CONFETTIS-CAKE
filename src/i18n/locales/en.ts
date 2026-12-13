@@ -4705,6 +4705,19 @@ const en = {
     ],
   },
 
+  funLoading: {
+    phrase1: "Looking for my best paintbrushes… 🖌️",
+    phrase2: "Negotiating with the confetti… 🎉",
+    phrase3: "The AI is having a coffee, but it'll be right back ☕",
+    phrase4: "Setting the light, this is going to look great ✨",
+    phrase5: "A little wave of the magic wand… 🪄",
+    phrase6: "Asking the moon for its opinion 🌙",
+    phrase7: "Almost done, adding the finishing touches… 🎨",
+    phrase8: "One more moment, the masterpiece is coming! ⏳",
+    patience: "Hang tight, it's on its way.",
+    elapsed: "{{s}} s",
+  },
+
   unbirthday: {
     title: 'Unbirthday',
     subtitle: "There's nothing to celebrate today… which is exactly a great reason to send a message.",
