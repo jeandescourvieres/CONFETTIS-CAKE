@@ -4403,6 +4403,8 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   cardsIndex: {
+    quotaFestif: "🎁 Mode Starter : 5 messages festifs par mois",
+    quotaMorse: "🎁 Mode Starter : 5 messages secrets par mois",
     aiCardSub: "Choisis l'occasion, un fond (paysage ou ta photo) et l'IA écrit le message pour toi.",
     aiCardBtn: "Créer ma carte IA",
     morseIntro: "Ton message sera envoyé en code secret : ton proche entend des bips, voit le code, et peut révéler le message d'un clic 🤫 Choisis d'abord l'occasion ci-dessous : le mode Morse sera déjà activé.",

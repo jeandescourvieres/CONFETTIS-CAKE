@@ -9,6 +9,7 @@ import { useColors } from '../../../src/hooks/useColors';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
 import { MODE_IMAGES } from '../../../src/constants/modeImages';
+import { useAuthStore } from '../../../src/stores/authStore';
 import { OCCASION_IMAGES } from '../../../src/constants/occasionImages';
 
 // Photos sur les boutons de ces trois occasions seulement
@@ -40,6 +41,7 @@ export default function CardsOccasionScreen() {
   const params = useLocalSearchParams<{ occasion?: string; contactName?: string; contactId?: string; morse?: string }>();
   const isMorse = params.morse === '1';
   const [loading, setLoading] = useState<string | null>(null);
+  const isPremium = useAuthStore((st) => st.profile?.plan === 'premium');
   const styles = useMemo(() => makeStyles(C), [C]);
 
   const handleOccasion = useCallback(async (occasionKey: string) => {
@@ -109,6 +111,13 @@ export default function CardsOccasionScreen() {
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, fontStyle: 'italic' }}>
             {isMorse ? t('cardsIndex.morseIntro') : t('cardsIndex.introText')}
           </Text>
+          {!isPremium && (
+            <View style={{ alignSelf: 'center', backgroundColor: '#F3E8FF', borderRadius: 999, borderWidth: 1.5, borderColor: '#C084FC', paddingVertical: 8, paddingHorizontal: 16 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#6B21A8', textAlign: 'center' }}>
+                {isMorse ? t('cardsIndex.quotaMorse') : t('cardsIndex.quotaFestif')}
+              </Text>
+            </View>
+          )}
         </View>
 
         {/* Explication hero */}

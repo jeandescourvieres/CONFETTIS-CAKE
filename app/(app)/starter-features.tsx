@@ -6,12 +6,12 @@ import { useRouter } from 'expo-router';
 import { Colors, Typography, Spacing, Radii } from '../../src/constants/theme';
 import { BackHeader } from '../../src/components/ui/BackHeader';
 
-const FEATURES: { emoji: string; title: string; desc: string; route: string }[] = [
+const FEATURES: { emoji: string; title: string; desc: string; route: string; quota?: string }[] = [
   { emoji: '💬', title: 'Messages', desc: "Des modèles pour chaque occasion : anniversaires, fêtes, naissances, mariages, Noël…", route: '/(app)/create' },
   { emoji: '👥', title: 'Contacts', desc: 'Ajoute tes proches avec leurs dates importantes : anniversaire, fête, enfants, partenaire.', route: '/(app)/contacts' },
   { emoji: '📅', title: 'Agenda', desc: "Retrouve en un coup d'œil les prochaines dates à ne pas oublier.", route: '/(app)/agenda' },
-  { emoji: '🎊', title: 'Message festif animé', desc: 'Un lien animé avec prénom, message et musique, à envoyer à ton proche.', route: '/(app)/cards' },
-  { emoji: '🔐', title: 'Message secret (Morse)', desc: 'Un message codé en Morse, pour surprendre.', route: '/(app)/cards?morse=1' },
+  { emoji: '🎊', title: 'Message festif animé', desc: 'Un lien animé avec prénom, message et musique, à envoyer à ton proche.', route: '/(app)/cards', quota: '🎁 5 messages par mois en mode Starter' },
+  { emoji: '🔐', title: 'Message secret (Morse)', desc: 'Un message codé en Morse, pour surprendre.', route: '/(app)/cards?morse=1', quota: '🎁 5 messages par mois en mode Starter' },
   { emoji: '⭐', title: 'Zodiaque', desc: 'Le signe du moment et les contacts concernés.', route: '/(app)/zodiac-season' },
 ];
 
@@ -28,6 +28,7 @@ export default function StarterFeaturesScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.cardTitle}>{f.title}</Text>
               <Text style={styles.cardDesc}>{f.desc}</Text>
+              {!!f.quota && <Text style={styles.cardQuota}>{f.quota}</Text>}
             </View>
             <Text style={styles.chevron}>›</Text>
           </TouchableOpacity>
@@ -48,6 +49,7 @@ const styles = StyleSheet.create({
   emoji: { fontSize: 28 },
   cardTitle: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.onSurface },
   cardDesc: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 18, marginTop: 2 },
+  cardQuota: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.primary, marginTop: 4 },
   chevron: { fontSize: 22, color: Colors.primary },
   helpLink: { alignSelf: 'center', marginTop: Spacing[4], paddingVertical: 10, paddingHorizontal: 16 },
   helpLinkText: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.primary },

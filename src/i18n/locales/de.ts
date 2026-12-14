@@ -4471,6 +4471,8 @@ const de = {
   },
 
   cardsIndex: {
+    quotaFestif: "🎁 Starter-Modus: 5 festliche Nachrichten pro Monat",
+    quotaMorse: "🎁 Starter-Modus: 5 geheime Nachrichten pro Monat",
     aiCardSub: 'Wähle den Anlass und einen Hintergrund (Landschaft oder dein Foto) – die KI schreibt die Nachricht für dich.',
     aiCardBtn: "Meine KI-Karte erstellen",
     morseIntro: "Deine Nachricht wird als Geheimcode verschickt: Dein Lieber hört die Pieptöne, sieht den Code und kann die Nachricht mit einem Klick enthüllen 🤫 Wähle unten zuerst den Anlass: Der Morse-Modus ist schon aktiviert.",

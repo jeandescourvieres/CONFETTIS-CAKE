@@ -4471,6 +4471,8 @@ const pt = {
   },
 
   cardsIndex: {
+    quotaFestif: "🎁 Modo Starter: 5 mensagens festivas por mês",
+    quotaMorse: "🎁 Modo Starter: 5 mensagens secretas por mês",
     aiCardSub: 'Escolhe a ocasião e um fundo (paisagem ou a tua foto) e a IA escreve a mensagem por ti.',
     aiCardBtn: "Criar o meu cartão IA",
     morseIntro: "A tua mensagem será enviada em código secreto: o teu ente querido ouve os bipes, vê o código e pode revelar a mensagem com um clique 🤫 Escolhe primeiro a ocasião abaixo: o modo Morse já estará ativado.",
