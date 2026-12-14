@@ -1626,7 +1626,7 @@ export default function PreviewScreen() {
 
         {/* ── Pavé titre (parcours « À ta façon ») ───────── */}
         {isManualEntry && (
-          <Image source={MODE_IMAGES.tileManual} style={{ width: '100%', height: 150, marginBottom: Spacing[3], borderRadius: 18 }} resizeMode="cover" />
+          <Image source={MODE_IMAGES.tileManual} style={{ width: '100%', aspectRatio: 3 / 2, marginBottom: Spacing[3], borderRadius: 18 }} resizeMode="cover" />
         )}
         {isManualEntry && (
           <View style={{ marginHorizontal: Spacing[4], marginBottom: Spacing[4], backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>

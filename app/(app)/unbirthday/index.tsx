@@ -237,7 +237,7 @@ function UnbirthdayScreenContent() {
 
         {step === 'inspiration' && (
           <>
-            <Image source={MODE_IMAGES.tileUnbirthday} style={{ width: '100%', height: 150, borderRadius: 18, marginBottom: Spacing[3] }} resizeMode="cover" />
+            <Image source={MODE_IMAGES.tileUnbirthday} style={{ width: '100%', aspectRatio: 3 / 2, borderRadius: 18, marginBottom: Spacing[3] }} resizeMode="cover" />
             <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: Spacing[3], shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
               <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ fontSize: 34 }}>🎈</Text>

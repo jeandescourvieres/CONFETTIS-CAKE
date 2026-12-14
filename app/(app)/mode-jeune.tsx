@@ -344,7 +344,7 @@ function ModeJeuneScreenContent() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Image source={MODE_IMAGES.tileYouth} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
+        <Image source={MODE_IMAGES.tileYouth} style={{ width: '100%', aspectRatio: 3 / 2, borderRadius: 18 }} resizeMode="cover" />
 
         {/* Hero */}
         <LinearGradient
