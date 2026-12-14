@@ -1561,9 +1561,9 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     fontStyle: 'italic',
   },
   sublabel: {
-    fontFamily: 'BeVietnamPro_400Regular',
-    fontSize: Typography.md,
-    lineHeight: 20,
+    fontFamily: 'BeVietnamPro_500Medium',
+    fontSize: Typography.lg,
+    lineHeight: 21,
     color: C.onBackgroundVariant,
     marginBottom: Spacing[3],
     marginTop: -Spacing[2],

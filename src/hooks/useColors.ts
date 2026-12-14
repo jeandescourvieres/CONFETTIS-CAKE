@@ -33,7 +33,8 @@ export function useColors() {
       // Texte lisible directement sur ce fond (pour les écrans qui n'enveloppent pas
       // tout dans des cartes blanches)
       onBackground: backgroundIsLight ? Colors.onSurface : '#FFFFFF',
-      onBackgroundVariant: backgroundIsLight ? Colors.onSurfaceVariant : 'rgba(255,255,255,0.75)',
+      // Texte secondaire : couleur pleine (jamais semi-transparente) pour rester lisible sur tout fond coloré
+      onBackgroundVariant: backgroundIsLight ? '#2E2B33' : '#FFFFFF',
     };
   }, [primary, primaryContainer, gradient]);
 }
