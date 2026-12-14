@@ -1103,6 +1103,7 @@ export default function HomeScreen() {
                 { emoji: '🎈', label: t('home.tileUnbirthday'), image: MODE_IMAGES.tileUnbirthday, go: () => router.push('/(app)/unbirthday' as never) },
               ] },
               { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), intro: t('home.modesFullIntro'), full: true, tiles: [
+                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
                 { emoji: '🐾', label: t('home.tileAnimal'),     image: MODE_IMAGES.tileAnimal, go: () => setAnimalInfoVisible(true) },
                 { emoji: '🧒', label: t('home.tileChild'),      image: MODE_IMAGES.tileChild, go: () => router.push({ pathname: '/(app)/create', params: { childMode: '1' } } as never) },
                 { emoji: '🎙️', label: t('home.tileVoice'),      image: MODE_IMAGES.tileVoice, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', vocal: '1' } } as never) },
@@ -1122,6 +1123,11 @@ export default function HomeScreen() {
                     <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#374151', marginTop: 6, lineHeight: 20 }}>{g.hook}</Text>
                   ) : null}
                 </TouchableOpacity>
+                {g.full ? (
+                  <View style={{ alignSelf: 'flex-start', backgroundColor: g.color + '22', borderRadius: Radii.full, paddingVertical: 4, paddingHorizontal: 12 }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.color }}>{t('home.modesFullPlus')}</Text>
+                  </View>
+                ) : null}
                 {g.open && g.intro ? (
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
                 ) : null}
