@@ -495,7 +495,7 @@ export default function NewContactScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>{t('contactNew.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{isEditing ? t('contacts.editContact') : t('contacts.newContact')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{isEditing ? t('contacts.editContact') : t('contacts.newContact')}</Text>
         <View style={styles.topbarRight}>
           <HelpModal
             title={t('contacts.detail.title')}
@@ -1412,7 +1412,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
   topbarTitle: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',
-    fontSize: Typography.xl,
+    fontSize: Typography['2xl'],
     color: Colors.onSurface,
     flex: 1,
     textAlign: 'center',

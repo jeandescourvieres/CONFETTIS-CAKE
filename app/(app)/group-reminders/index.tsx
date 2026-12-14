@@ -58,7 +58,7 @@ export default function GroupRemindersScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('groupReminders.headerTitle')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('groupReminders.headerTitle')}</Text>
         <TouchableOpacity
           style={styles.addBtn}
           onPress={() => router.push('/(app)/group-reminders/new' as never)}

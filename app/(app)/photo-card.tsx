@@ -369,7 +369,7 @@ ${resultUrl}` });
         <TouchableOpacity onPress={() => router.back()} style={s.backBtn} activeOpacity={0.8}>
           <Text style={s.back}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={s.topTitle}>{t('photoCard.topTitle')}</Text>
+        <Text style={s.topTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('photoCard.topTitle')}</Text>
         <View style={{ width: 70 }} />
       </View>
 
@@ -548,7 +548,7 @@ ${resultUrl}` });
             <TouchableOpacity onPress={() => setPickerOpen(false)} style={s.backBtn} activeOpacity={0.8}>
               <Text style={s.back}>‹ {t('common.back')}</Text>
             </TouchableOpacity>
-            <Text style={s.topTitle}>{t('photoCard.step1').replace(/^1\.\s*/, '')}</Text>
+            <Text style={s.topTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('photoCard.step1').replace(/^1\.\s*/, '')}</Text>
             <View style={{ width: 70 }} />
           </View>
           <TextInput
@@ -588,7 +588,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     },
     backBtn: { backgroundColor: '#7C3AED', borderRadius: 999, paddingVertical: 10, paddingHorizontal: 16 },
     back: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#fff' },
-    topTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: C.onSurface },
+    topTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: C.onSurface },
     title: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: C.onSurface, textAlign: 'center' },
     hint: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurfaceVariant, lineHeight: 20, textAlign: 'center' },
     step: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#7C3AED' },

@@ -72,7 +72,7 @@ export default function QRScreen() {
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
             <Text style={[styles.backLinkText, { color: C.primary }]}>{t('qrCode.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{t('qrCode.title')}</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('qrCode.title')}</Text>
           <View style={{ minWidth: 70 }} />
         </View>
         <PremiumWall
@@ -91,7 +91,7 @@ export default function QRScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>{t('qrCode.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('qrCode.title')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('qrCode.title')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 

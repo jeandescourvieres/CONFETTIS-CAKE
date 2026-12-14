@@ -234,7 +234,7 @@ export default function ReactionPage() {
           {/* Header */}
           <View style={styles.header}>
             <Text style={styles.headerEmoji}>🎊</Text>
-            <Text style={styles.headerTitle}>ConfettiCake</Text>
+            <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>ConfettiCake</Text>
             <Text style={styles.headerSub}>Tu as reçu un message !</Text>
           </View>
 
@@ -312,7 +312,7 @@ export default function ReactionPage() {
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <View style={styles.header}>
             <Text style={styles.headerEmoji}>{emoji}</Text>
-            <Text style={styles.headerTitle}>Super choix !</Text>
+            <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>Super choix !</Text>
             <Text style={styles.headerSub}>Ajoute un mot si tu veux 💛</Text>
           </View>
 
@@ -409,7 +409,7 @@ const styles = StyleSheet.create({
   headerEmoji: { fontSize: 52 },
   headerTitle: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',
-    fontSize: Typography['3xl'],
+    fontSize: Typography['2xl'],
     color: Colors.white,
     textAlign: 'center',
   },

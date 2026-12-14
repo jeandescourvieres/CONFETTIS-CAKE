@@ -332,7 +332,7 @@ export default function AnimalMessageScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{petEmoji} {headerTitle}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{petEmoji} {headerTitle}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -1015,7 +1015,7 @@ const styles = StyleSheet.create({
   topbar:      { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing[4], paddingVertical: 10, gap: 8 },
   backLink:     { justifyContent: 'center', minWidth: 70 },
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
-  topbarTitle: { flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, textAlign: 'center', color: Colors.onSurface },
+  topbarTitle: { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], textAlign: 'center', color: Colors.onSurface },
   content:     { padding: Spacing[4], gap: 12, paddingBottom: 80 },
   intro:       { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, marginBottom: 4 },
   backLink:    { marginBottom: 4 },

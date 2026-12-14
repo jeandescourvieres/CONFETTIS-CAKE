@@ -118,7 +118,7 @@ export default function YouthMessageLibraryScreen() {
         <TouchableOpacity onPress={handleBack} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>😎 {headerTitle}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>😎 {headerTitle}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -306,8 +306,8 @@ const styles = StyleSheet.create({
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
   topbarTitle: {
     flex: 1,
-    fontFamily: 'BeVietnamPro_700Bold',
-    fontSize: Typography.md,
+    fontFamily: 'PlusJakartaSans_800ExtraBold',
+    fontSize: Typography['2xl'],
     textAlign: 'center',
     color: Colors.onSurface,
   },

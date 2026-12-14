@@ -269,7 +269,7 @@ export default function CreationsScreen() {
             <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
               <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
             </TouchableOpacity>
-            <Text style={styles.headerTitle}>{t('creations.title')}</Text>
+            <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('creations.title')}</Text>
             <View style={styles.headerRight}>
               {messages.length > 0 && (
                 <TouchableOpacity onPress={() => setSelectionMode(true)} style={styles.selectBtn}>

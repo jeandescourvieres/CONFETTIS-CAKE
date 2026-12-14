@@ -159,7 +159,7 @@ export default function PostcardScreen() {
           <TouchableOpacity onPress={handleBack} style={styles.backLink}>
             <Text style={[styles.backLinkText, { color: C.primary }]}>{t('postcard.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{t('postcard.title')}</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('postcard.title')}</Text>
           <HelpModal
             title={t('postcard.helpTitle')}
             content={t('postcard.helpContent')}

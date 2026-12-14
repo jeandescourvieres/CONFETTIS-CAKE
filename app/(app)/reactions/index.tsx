@@ -107,7 +107,7 @@ export default function ReactionsScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>{t('reactions.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('reactions.title')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('reactions.title')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 

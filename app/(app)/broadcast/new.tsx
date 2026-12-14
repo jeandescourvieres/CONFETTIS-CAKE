@@ -194,7 +194,7 @@ export default function NewBroadcastScreen() {
         >
           <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
           {step === 1 ? t('broadcast.topbarStep1') : step === 2 ? t('broadcast.topbarStep2') : t('broadcast.topbarStep3')}
         </Text>
         <View style={{ minWidth: 70 }} />
@@ -505,7 +505,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     },
     backLink: { justifyContent: 'center', minWidth: 70 },
     backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
-    topbarTitle: { fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: Colors.onSurface, flex: 1, textAlign: 'center' },
+    topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, flex: 1, textAlign: 'center' },
 
     progressBar: { height: 3, backgroundColor: Colors.surfaceContainerHighest },
     progressFill: { height: 3, backgroundColor: C.primary },

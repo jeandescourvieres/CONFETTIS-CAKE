@@ -344,7 +344,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   backLink: { justifyContent: 'center', minWidth: 70 },
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
-  topbarTitle: { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center' },
+  topbarTitle: { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, textAlign: 'center' },
 
   content: { padding: Spacing[4], paddingBottom: 80 },
 

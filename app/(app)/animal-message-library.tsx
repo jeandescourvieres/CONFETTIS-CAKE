@@ -176,7 +176,7 @@ export default function AnimalMessageLibraryScreen() {
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
             <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{t('animalMsgLib.topbarUnavailable')}</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('animalMsgLib.topbarUnavailable')}</Text>
           <View style={{ width: 60 }} />
         </View>
         <View style={{ padding: Spacing[4] }}>
@@ -197,7 +197,7 @@ export default function AnimalMessageLibraryScreen() {
         <TouchableOpacity onPress={handleBack} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{petEmoji} {headerTitle}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{petEmoji} {headerTitle}</Text>
         <View style={{ width: 60 }} />
       </View>
 
@@ -368,8 +368,8 @@ const styles = StyleSheet.create({
   },
   topbarTitle: {
     flex: 1,
-    fontFamily: 'BeVietnamPro_700Bold',
-    fontSize: Typography.md,
+    fontFamily: 'PlusJakartaSans_800ExtraBold',
+    fontSize: Typography['2xl'],
     textAlign: 'center',
     color: Colors.onSurface,
   },

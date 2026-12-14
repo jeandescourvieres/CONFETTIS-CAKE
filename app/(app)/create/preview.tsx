@@ -1598,7 +1598,7 @@ export default function PreviewScreen() {
         >
           <Text style={[styles.backLinkText, { color: C.primary }]}>{t('createPreview.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{isWritingManually ? t('createPreview.titleManual') : isEditing ? t('createPreview.titleEdit') : t('createPreview.titlePreview')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{isWritingManually ? t('createPreview.titleManual') : isEditing ? t('createPreview.titleEdit') : t('createPreview.titlePreview')}</Text>
         <View style={styles.topbarActions}>
           {!isEditing && !isManualMode.current && (
             <TouchableOpacity

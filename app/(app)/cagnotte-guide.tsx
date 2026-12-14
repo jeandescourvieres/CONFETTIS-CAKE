@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   },
   backLink: { justifyContent: 'center', minWidth: 70 },
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
-  headerTitle: { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center' },
+  headerTitle: { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, textAlign: 'center' },
 
   scrollFlex: { flex: 1 },
   scroll: { padding: Spacing[4], gap: 16, paddingBottom: 40 },

@@ -140,7 +140,7 @@ export default function PotListScreen() {
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <View>
-          <Text style={styles.headerTitle}>{t('pot.list.title')}</Text>
+          <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('pot.list.title')}</Text>
           <Text style={styles.headerSub}>{t('pot.list.activeCount', { count: activePots.length })}</Text>
         </View>
         <TouchableOpacity

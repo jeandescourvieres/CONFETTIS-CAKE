@@ -171,7 +171,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     topbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing[4], paddingVertical: Spacing[3] },
     backLink: { paddingVertical: 4, paddingRight: 8, width: 60 },
     backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.base },
-    topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, flex: 1, textAlign: 'center' },
+    topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, flex: 1, textAlign: 'center' },
     scrollContent: { paddingHorizontal: Spacing[4], paddingBottom: 140 },
     section: { marginTop: Spacing[4] },
     sectionLabel: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, marginBottom: Spacing[2] },

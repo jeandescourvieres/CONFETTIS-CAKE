@@ -159,7 +159,7 @@ export default function AgendaScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('agenda.headerTitle')}</Text>
+        <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('agenda.headerTitle')}</Text>
         <TouchableOpacity
           onPress={() => router.push('/(app)/calendar' as never)}
           style={styles.calBtn}

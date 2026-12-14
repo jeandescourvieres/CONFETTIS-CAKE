@@ -412,7 +412,7 @@ function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: 
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('create.createMessageTitle')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('create.createMessageTitle')}</Text>
         <View style={{ width: 36 }} />
       </View>
       <View style={[styles.chooserContent, isTablet && styles.chooserContentTablet]}>
@@ -470,7 +470,7 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
         <TouchableOpacity onPress={onBack} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('create.chooseContact')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('create.chooseContact')}</Text>
         <View style={{ width: 32 }} />
       </View>
       <View style={[{ padding: Spacing[4] }, isTablet && styles.chooserContentTablet]}>
@@ -1173,7 +1173,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{ttsMode ? t('create.vocalModeTitle') : t('create.aiGuideTitle')}</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{ttsMode ? t('create.vocalModeTitle') : t('create.aiGuideTitle')}</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }} keyboardShouldPersistTaps="handled">
@@ -1537,7 +1537,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('form')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{t('create.templateOccasionTitle')}</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('create.templateOccasionTitle')}</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }}>
@@ -1682,7 +1682,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Anniversaire 🎁</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>Anniversaire 🎁</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[3], paddingBottom: 120, gap: 10 }}>
@@ -1834,7 +1834,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('template-birthday-category')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{meta.label} {meta.emoji}</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{meta.label} {meta.emoji}</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 10 }}>
@@ -2033,7 +2033,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Bonne Fête 🌸</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>Bonne Fête 🌸</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 12 }}>
@@ -2259,7 +2259,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>Soutien 🤍</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>Soutien 🤍</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 10 }} showsVerticalScrollIndicator={false}>
@@ -2298,7 +2298,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep(templateOccasion === 'support' ? 'template-support-subtype' : 'template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
             {selectedOccasionData ? t(`create.occasions.${selectedOccasionData.value}`, selectedOccasionData.label) : ''} {selectedOccasionData?.emoji}
           </Text>
           <View style={{ width: 36 }} />
@@ -2884,7 +2884,7 @@ export default function CreateScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('create.topbarTitle')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('create.topbarTitle')}</Text>
         <HelpModal
           title={t('create.helpModalTitle')}
           content={t('create.helpModalContent')}

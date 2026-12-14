@@ -172,7 +172,7 @@ export default function NewPetScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{isMyPet ? t('animauxNew.headerMy') : t('animauxNew.headerNew')}</Text>
+        <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{isMyPet ? t('animauxNew.headerMy') : t('animauxNew.headerNew')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -463,7 +463,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
     headerTitle: {
       flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold',
-      fontSize: Typography.xl, color: Colors.onSurface, textAlign: 'center',
+      fontSize: Typography['2xl'], color: Colors.onSurface, textAlign: 'center',
     },
 
     content: { padding: Spacing[5], gap: 14 },

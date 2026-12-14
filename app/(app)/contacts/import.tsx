@@ -152,7 +152,7 @@ export default function ImportContactsScreen() {
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
             <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{t('contactsImport.title')}</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('contactsImport.title')}</Text>
           <View style={{ minWidth: 70 }} />
         </View>
         <View style={styles.center}>
@@ -171,7 +171,7 @@ export default function ImportContactsScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('contactsImport.title')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('contactsImport.title')}</Text>
         <TouchableOpacity onPress={toggleAll} style={styles.selectAllBtn}>
           <Text style={styles.selectAllText}>{allSelected ? t('contactsImport.deselectAll') : t('contactsImport.selectAll')}</Text>
         </TouchableOpacity>

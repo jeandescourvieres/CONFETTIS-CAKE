@@ -73,7 +73,7 @@ export default function PotNewScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('potNew.title')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('potNew.title')}</Text>
         <View style={styles.topbarRight}>
           <HelpModal
             title={t('potNew.helpTitle')}

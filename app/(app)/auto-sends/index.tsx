@@ -60,7 +60,7 @@ export default function AutoSendsScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('autoSends.headerTitle')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('autoSends.headerTitle')}</Text>
         <TouchableOpacity
           style={styles.addBtn}
           onPress={() => router.push('/(app)/auto-sends/new' as never)}

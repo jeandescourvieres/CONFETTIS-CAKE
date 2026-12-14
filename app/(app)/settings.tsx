@@ -247,7 +247,7 @@ export default function SettingsScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('settings.title')}</Text>
+        <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('settings.title')}</Text>
         <View style={{ width: 40 }} />
       </View>
 
@@ -652,8 +652,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     backBtn: { justifyContent: 'center', minWidth: 70 },
     backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.onBackground },
     headerTitle: {
-      flex: 1, fontFamily: 'BeVietnamPro_700Bold',
-      fontSize: Typography.xl, color: C.onBackground, textAlign: 'center',
+      flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold',
+      fontSize: Typography['2xl'], color: C.onBackground, textAlign: 'center',
     },
     content: { paddingHorizontal: Spacing[4], gap: 16, paddingTop: Spacing[3], paddingBottom: 120 },
 

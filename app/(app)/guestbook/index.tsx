@@ -118,7 +118,7 @@ export default function GuestbookListScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>{t('guestbook.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('guestbook.title')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('guestbook.title')}</Text>
         <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
           <Text style={styles.helpBtnText}>ℹ️</Text>
         </TouchableOpacity>

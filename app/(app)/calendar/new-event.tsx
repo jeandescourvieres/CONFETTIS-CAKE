@@ -111,7 +111,7 @@ export default function NewEventScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
           {isEditing ? t('newEvent.titleEdit') : t('newEvent.titleCreate')}
         </Text>
         <TouchableOpacity

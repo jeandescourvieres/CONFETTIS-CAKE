@@ -110,7 +110,7 @@ export default function PremiumScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('premium.topbarTitle')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('premium.topbarTitle')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 

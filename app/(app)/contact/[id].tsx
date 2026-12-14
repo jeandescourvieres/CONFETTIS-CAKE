@@ -929,7 +929,7 @@ export default function ContactDetailScreen() {
         >
           <Text style={[styles.backLinkText, { color: C.primary }]}>{t('contacts.detail.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle}>{t('contacts.detail.title')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('contacts.detail.title')}</Text>
         <TouchableOpacity
           style={styles.editBtn}
           onPress={() =>

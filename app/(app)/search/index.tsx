@@ -212,7 +212,7 @@ export default function SearchScreen() {
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{t('search.title')}</Text>
+          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('search.title')}</Text>
           <View style={{ width: 40 }} />
         </View>
         <View style={styles.topbar}>
