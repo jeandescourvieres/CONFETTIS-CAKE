@@ -606,6 +606,7 @@ const fr = {
     petOwn_autre: "ton animal",
     childTileBody: 'Un petit mot tendre pour un anniversaire ou une fête, écrit comme si ton enfant l\'avait fait lui-même. Uniquement des messages adaptés aux enfants 💛',
     childTileBtn: 'Choisir l\'enfant qui écrit à {{name}}',
+    childTileBtnOne: "{{who}} {{name}} écrit à {{to}}",
     childFromBannerTitle: "💌 De la part de {{child}}",
     childFromBannerBody: "{{child}} écrit à {{name}}. Choisis ci-dessous comment écrire le message.",
     childPickTitle: 'Quel enfant écrit ?',

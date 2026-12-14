@@ -3333,7 +3333,9 @@ export default function CreateScreen() {
                 onPress={startChildToHere}
               >
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#7C2D12', textAlign: 'center' as const }}>
-                  {t('create.childTileBtn', { name: firstNameInput || '…' })}
+                  {hereChildren.length === 1
+                    ? ((txt: string) => txt.charAt(0).toUpperCase() + txt.slice(1))(t('create.childTileBtnOne', { who: t((hereChildren[0] as any).child_gender === 'male' ? 'create.childOwnMale' : (hereChildren[0] as any).child_gender === 'female' ? 'create.childOwnFemale' : 'create.childOwnNeutral'), name: extractFirstName(hereChildren[0].name ?? ''), to: firstNameInput || '…' }))
+                    : t('create.childTileBtn', { name: firstNameInput || '…' })}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -3342,14 +3344,14 @@ export default function CreateScreen() {
 
         {/* ── Bannière enfant → parent ─────────────────── */}
         {childFromName && (
-          <View style={{ backgroundColor: '#FDF4FF', borderRadius: 12, borderWidth: 1.5, borderColor: '#9333EA40', padding: 12, gap: 10 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Text style={{ fontSize: 22 }}>💌</Text>
+          <View style={{ marginTop: Spacing[5], backgroundColor: '#F3E8FF', borderRadius: 18, borderWidth: 3, borderColor: '#7C3AED', padding: 16, gap: 12, shadowColor: '#7C3AED', shadowOpacity: 0.35, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Text style={{ fontSize: 34 }}>💌</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, color: '#7C3AED' }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: '#5B21B6', lineHeight: 24 }}>
                   De la part de {childFromName}{childFromAge !== null ? ` (${childFromAge} an${childFromAge > 1 ? 's' : ''})` : ''}
                 </Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 12, color: '#6D28D9', marginTop: 2 }}>
+                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 14, color: '#6D28D9', marginTop: 3, lineHeight: 20 }}>
                   {childFromName} écrit à {firstNameInput || 'ce contact'} — pour quelle occasion ?
                 </Text>
               </View>

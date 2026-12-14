@@ -729,6 +729,7 @@ const en = {
     petOwn_autre: "your pet",
     childTileBody: 'A sweet little note for a birthday or a celebration, written as if your child had done it themselves. Only child-friendly messages 💛',
     childTileBtn: 'Choose the child who writes to {{name}}',
+    childTileBtnOne: "{{who}} {{name}} writes to {{to}}",
     childFromBannerTitle: "💌 From {{child}}",
     childFromBannerBody: "{{child}} is writing to {{name}}. Choose below how to write the message.",
     childPickTitle: 'Which child is writing?',

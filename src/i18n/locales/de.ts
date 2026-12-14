@@ -729,6 +729,7 @@ const de = {
     petOwn_autre: "dein Tier",
     childTileBody: 'Ein liebes kleines Wort zum Geburtstag oder Fest, geschrieben, als hätte dein Kind es selbst verfasst. Nur kindgerechte Nachrichten 💛',
     childTileBtn: 'Kind auswählen, das an {{name}} schreibt',
+    childTileBtnOne: "{{who}} {{name}} schreibt an {{to}}",
     childFromBannerTitle: "💌 Von {{child}}",
     childFromBannerBody: "{{child}} schreibt an {{name}}. Wähle unten, wie du die Nachricht schreiben möchtest.",
     childPickTitle: 'Welches Kind schreibt?',

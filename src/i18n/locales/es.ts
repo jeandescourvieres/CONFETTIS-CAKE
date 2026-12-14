@@ -728,6 +728,7 @@ const es = {
     petOwn_autre: "tu animal",
     childTileBody: 'Unas palabras tiernas para un cumpleaños o una fiesta, escritas como si tu hijo las hubiera escrito él mismo. Solo mensajes adaptados a los niños 💛',
     childTileBtn: 'Elegir al hijo que escribe a {{name}}',
+    childTileBtnOne: "{{who}} {{name}} escribe a {{to}}",
     childFromBannerTitle: "💌 De parte de {{child}}",
     childFromBannerBody: "{{child}} escribe a {{name}}. Elige abajo cómo escribir el mensaje.",
     childPickTitle: '¿Qué hijo escribe?',
