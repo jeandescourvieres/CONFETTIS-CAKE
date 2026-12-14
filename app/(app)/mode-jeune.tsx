@@ -4,7 +4,6 @@ import {
   Modal, TextInput, FlatList, Alert, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useContacts } from '../../src/hooks/useContacts';
 import { getAge } from '../../src/utils/dateHelpers';
@@ -347,16 +346,19 @@ function ModeJeuneScreenContent() {
         <Image source={MODE_IMAGES.tileYouth} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
 
         {/* Hero */}
-        <LinearGradient
-          colors={['#4C1D95', '#7C3AED', '#A855F7']}
-          start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-          style={styles.hero}
+        <View
+          style={[styles.hero, { backgroundColor: '#BE185D', borderWidth: 3, borderColor: '#F9A8D4', shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8, flexDirection: 'row', gap: 14, paddingVertical: 18 }]}
         >
-          <Text style={styles.heroTitle}>{t('modeJeune.title')}</Text>
-          <Text style={styles.heroSub}>
-            {t('modeJeune.heroSub', { count: totalMessages })}
-          </Text>
-        </LinearGradient>
+          <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 34 }}>😎</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.heroTitle, { textAlign: 'left' }]}>{t('modeJeune.title')}</Text>
+            <Text style={[styles.heroSub, { textAlign: 'left', marginTop: 4 }]}>
+              {t('modeJeune.heroSub', { count: totalMessages })}
+            </Text>
+          </View>
+        </View>
 
         {/* Intro : comment ça marche + présentation des thèmes */}
         <View style={[styles.introCard, { backgroundColor: C.surface }]}>
@@ -487,7 +489,7 @@ const styles = StyleSheet.create({
   hero: { borderRadius: 20, padding: 16, alignItems: 'center', gap: 6 },
   heroEmoji: { fontSize: 32 },
   heroTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 22, color: '#fff', textAlign: 'center' },
-  heroSub: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#E9D5FF', textAlign: 'center' },
+  heroSub: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FFFFFF', textAlign: 'center' },
   heroTagline: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#EDE9FE', textAlign: 'center', lineHeight: 20 },
 
   introCard: { borderRadius: 16, padding: 16, gap: 10, borderWidth: 2, borderColor: '#7C3AED40' },
