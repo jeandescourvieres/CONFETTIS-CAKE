@@ -2003,7 +2003,7 @@ export default function HomeScreen() {
           onPress={() => setAnimalInfoVisible(false)}
         >
           <View style={{ backgroundColor: '#064E3B', borderRadius: 20, overflow: 'hidden', borderWidth: 3, borderColor: '#FDE047' }}>
-            <Image source={MODE_IMAGES.tileAnimal} style={{ width: '100%', aspectRatio: 3 / 2 }} resizeMode="cover" />
+            <Image source={MODE_IMAGES.tileAnimal} style={{ width: '100%', height: 150 }} resizeMode="cover" />
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff', flex: 1, marginRight: 8 }}>{t('home.animalModalTitle')}</Text>
               <TouchableOpacity onPress={() => setAnimalInfoVisible(false)}>
