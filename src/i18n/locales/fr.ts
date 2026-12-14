@@ -190,6 +190,7 @@ const fr = {
     tileVoice: 'Avec un message vocal',
     tileFestive: 'Avec un message festif animé',
     tilePhoto: 'Avec une carte photo IA',
+    tileAiCard: "Avec une carte IA personnalisée",
     tileMorse: 'Avec un message secret',
     tileMorseTitle: 'Message secret (Morse)',
     tileUnbirthday: 'En mode non-anniversaire',
@@ -4612,7 +4613,8 @@ Télécharge l'app et entre ce code à l'inscription !
 
   photoCardPave: {
     title: "Carte photo IA",
-    sub: "Ta photo devient une carte illustrée par l'IA : choisis un thème, l'IA fait le reste.",
+    sub: "Ta photo devient une carte illustrée par l'IA. Choisis un thème et une occasion. Et l'IA fait le reste.",
+    new: "Nouveau !",
     before: "Ta photo",
     after: "Ta carte IA",
     btn: "Créer ma carte photo IA",

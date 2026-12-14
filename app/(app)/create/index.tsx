@@ -3193,6 +3193,7 @@ export default function CreateScreen() {
               { emoji: '📸', label: t('home.tilePhoto'), image: MODE_IMAGES.tilePhoto, full: true, disabled: false, go: () => router.push({ pathname: '/(app)/photo-card', params: { ...(effectiveContactId ? { contactId: effectiveContactId } : {}) } } as never) },
               { emoji: '🔐', label: t('home.tileMorse'), image: MODE_IMAGES.tileMorse, full: false, disabled: false, go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1', ...(contactId ? { contactId, contactName } : {}) } } as never) },
               { emoji: '🎈', label: t('home.tileUnbirthday'), image: MODE_IMAGES.tileUnbirthday, full: false, disabled: false, go: () => router.push({ pathname: '/(app)/unbirthday', params: { contactId: effectiveContactId ?? '' } } as never) },
+              { emoji: '🎨', label: t('home.tileAiCard'), full: true, disabled: false, go: () => router.push('/(app)/cards/ai-create' as never) },
             ]).map((tile) => (
               <TouchableOpacity key={tile.label} onPress={tile.go} disabled={tile.disabled} activeOpacity={0.85}
                 style={{ width: '48%', minHeight: 84, backgroundColor: tile.full ? '#7C3AED18' : '#05966918', borderRadius: Radii.lg, borderWidth: 2, borderColor: tile.full ? '#7C3AED' : '#059669', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4, opacity: tile.disabled ? 0.5 : 1 }}>

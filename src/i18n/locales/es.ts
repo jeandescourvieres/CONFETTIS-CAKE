@@ -271,6 +271,7 @@ const es = {
     tileVoice: "Con un mensaje de voz",
     tileFestive: "Con un mensaje festivo animado",
     tilePhoto: "Con una tarjeta foto IA",
+    tileAiCard: "Con una tarjeta IA personalizada",
     tileMorse: "Con un mensaje secreto",
     tileMorseTitle: 'Mensaje secreto (Morse)',
     tileUnbirthday: "En modo no-cumpleaños",
@@ -4511,7 +4512,8 @@ const es = {
 
   photoCardPave: {
     title: "Tarjeta foto IA",
-    sub: "Tu foto se convierte en una tarjeta ilustrada por la IA: elige un tema y la IA hace el resto.",
+    sub: "Tu foto se convierte en una tarjeta ilustrada por la IA. Elige un tema y una ocasión. Y la IA hace el resto.",
+    new: "¡Nuevo!",
     before: "Tu foto",
     after: "Tu tarjeta IA",
     btn: "Crear mi tarjeta foto IA",

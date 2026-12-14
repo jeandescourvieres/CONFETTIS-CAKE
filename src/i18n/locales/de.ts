@@ -271,6 +271,7 @@ const de = {
     tileVoice: "Mit einer Sprachnachricht",
     tileFestive: "Mit einer animierten Festnachricht",
     tilePhoto: "Mit einer KI-Fotokarte",
+    tileAiCard: "Mit einer personalisierten KI-Karte",
     tileMorse: "Mit einer geheimen Nachricht",
     tileMorseTitle: 'Geheime Nachricht (Morse)',
     tileUnbirthday: "Im Un-Geburtstag-Modus",
@@ -4513,7 +4514,8 @@ const de = {
 
   photoCardPave: {
     title: "KI-Fotokarte",
-    sub: "Dein Foto wird zu einer von der KI illustrierten Karte: Wähle ein Thema, den Rest macht die KI.",
+    sub: "Dein Foto wird zu einer von der KI illustrierten Karte. Wähle ein Thema und einen Anlass. Den Rest macht die KI.",
+    new: "Neu!",
     before: "Dein Foto",
     after: "Deine KI-Karte",
     btn: "Meine KI-Fotokarte erstellen",

@@ -271,6 +271,7 @@ const en = {
     tileVoice: "With a voice message",
     tileFestive: "With an animated festive message",
     tilePhoto: "With an AI photo card",
+    tileAiCard: "With a personalized AI card",
     tileMorse: "With a secret message",
     tileMorseTitle: 'Secret message (Morse)',
     tileUnbirthday: "In unbirthday mode",
@@ -4513,7 +4514,8 @@ const en = {
 
   photoCardPave: {
     title: "AI photo card",
-    sub: "Your photo becomes a card illustrated by AI: pick a theme and the AI does the rest.",
+    sub: "Your photo becomes a card illustrated by AI. Pick a theme and an occasion. And the AI does the rest.",
+    new: "New!",
     before: "Your photo",
     after: "Your AI card",
     btn: "Create my AI photo card",

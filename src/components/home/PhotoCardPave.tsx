@@ -12,9 +12,13 @@ export function PhotoCardPave() {
     <TouchableOpacity
       onPress={() => router.push('/(app)/photo-card' as never)}
       activeOpacity={0.85}
-      style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[4], gap: 10 }}
+      style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[4], gap: 10, overflow: 'hidden' }}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      {/* Bandeau « Nouveau ! » en travers du coin haut droit */}
+      <View pointerEvents="none" style={{ position: 'absolute', top: 20, right: -46, width: 170, paddingVertical: 5, backgroundColor: '#DC2626', transform: [{ rotate: '40deg' }], alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 4 }}>
+        <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: '#FFFFFF', letterSpacing: 0.5 }}>{t('photoCardPave.new')}</Text>
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingRight: 44 }}>
         <Text style={{ fontSize: 28 }}>📸</Text>
         <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#7C3AED' }}>{t('photoCardPave.title')}</Text>
       </View>
