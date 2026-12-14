@@ -1156,7 +1156,7 @@ const es = {
     childIsMine: 'Es mi hijo/a',
     childIsMineHint: 'Solo el padre o la madre de un niño puede escribir un mensaje en su nombre.',
     childSuggestAttach: "¿Vincular con {{name}}?",
-    adoptTitle: "👶 Hijos ya guardados",
+    adoptTitle: "👶 ¿Hijos ya guardados?",
     adoptHint: "Marca los que son sus hijos: se vincularán con el padre o la madre al guardar.",
     adoptSameName: "Mismo apellido",
     petTypeLabel: '🐾 Tipo de mascota',

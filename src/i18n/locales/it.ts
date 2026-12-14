@@ -1158,7 +1158,7 @@ const it = {
     childIsMine: 'È mio figlio/a',
     childIsMineHint: 'Solo il genitore di un bambino può scrivere un messaggio a suo nome.',
     childSuggestAttach: "Collegare a {{name}}?",
-    adoptTitle: "👶 Figli già salvati",
+    adoptTitle: "👶 Figli già salvati?",
     adoptHint: "Spunta quelli che sono i suoi figli: saranno collegati al genitore al salvataggio.",
     adoptSameName: "Stesso cognome",
     petTypeLabel: '🐾 Tipo di animale',
