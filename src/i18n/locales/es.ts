@@ -738,6 +738,8 @@ const es = {
     useThisTemplate: '✉️ Usar este modelo',
     templateOccasionTitle: 'Escribe con una plantilla',
     thousandsOfTemplates: 'Miles de modelos listos para enviar',
+    manualHeroTitle: "Escribes tú mismo",
+    manualHeroSub: "100 % a tu manera, 100 % tú",
     writtenWithCare: 'Escritos con cuidado, para cada ocasión',
     templateIntroBody: 'Una boda, un nacimiento, una promoción, una fiesta… cada momento cuenta. Hemos creado una biblioteca para cada uno, porque el mensaje correcto en el momento correcto marca la diferencia. 💛',
     forWhatOccasionBelow: '¿Para qué ocasión? 👇',

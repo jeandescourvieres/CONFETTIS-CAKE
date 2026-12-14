@@ -739,6 +739,8 @@ const de = {
     useThisTemplate: '✉️ Diese Vorlage verwenden',
     templateOccasionTitle: 'Schreib mit einer Vorlage',
     thousandsOfTemplates: 'Tausende von versandfertigen Vorlagen',
+    manualHeroTitle: "Du schreibst selbst",
+    manualHeroSub: "100 % auf deine Art, 100 % du",
     writtenWithCare: 'Sorgfältig geschrieben, für jeden Anlass',
     templateIntroBody: 'Eine Hochzeit, eine Geburt, eine Beförderung, ein Fest… jeder Moment zählt. Wir haben für jeden eine Bibliothek erstellt, weil die richtige Nachricht zur richtigen Zeit den Unterschied macht. 💛',
     chooseOccasionBelow: 'Wähle einen Anlass unten',

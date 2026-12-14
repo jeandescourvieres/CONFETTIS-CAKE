@@ -739,6 +739,8 @@ const en = {
     useThisTemplate: '✉️ Use this template',
     templateOccasionTitle: 'Write with a template',
     thousandsOfTemplates: 'Thousands of templates ready to send',
+    manualHeroTitle: "You write it yourself",
+    manualHeroSub: "100% your way, 100% you",
     writtenWithCare: 'Written with care, for every occasion',
     templateIntroBody: "A wedding, a birth, a promotion, a celebration… every moment matters. We've created a library for each one, because the right message at the right time makes a difference. 💛",
     chooseOccasionBelow: 'Choose an occasion below',

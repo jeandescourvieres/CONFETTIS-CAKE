@@ -400,12 +400,19 @@ function ExtraFields({ color }: { color: string }) {
 const OCCASIONS_WITH_EXTRAS = new Set(['wedding', 'engagement', 'birth', 'baptism', 'promotion', 'thanks', 'support', 'custom']);
 
 // ── Contact chooser (étape initiale) ─────────────────────────────────────────
-function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: () => void }) {
+type ModeHero = { image: any; emoji: string; title: string; sub?: string; boldSub?: string; body?: string };
+
+function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; onNew: () => void; hero?: ModeHero | null }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { t } = useTranslation();
   const { isTablet } = useTablet();
   const router = useRouter();
+  // Avec une photo de mode, la page peut dépasser l'écran : elle devient défilante
+  const Body: any = hero ? ScrollView : View;
+  const bodyProps = hero
+    ? { contentContainerStyle: [styles.chooserContent, { flex: undefined, flexGrow: 1, paddingBottom: 120 }, isTablet && styles.chooserContentTablet], showsVerticalScrollIndicator: false }
+    : { style: [styles.chooserContent, isTablet && styles.chooserContentTablet] };
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.topbar}>
@@ -415,12 +422,28 @@ function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: 
         <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('create.createMessageTitle')}</Text>
         <View style={{ width: 36 }} />
       </View>
-      <View style={[styles.chooserContent, isTablet && styles.chooserContentTablet]}>
-        {/* Hero */}
-        <LinearGradient colors={['#9b6bb5', '#7C3AED', '#4A148C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.chooserHero}>
-          <Text style={styles.chooserHeroEmoji}>✨</Text>
-          <Text style={styles.chooserHeroTagline}>{t('create.chooserTagline')}</Text>
-        </LinearGradient>
+      <Body {...bodyProps}>
+        {hero ? (
+          <>
+            <Image source={hero.image} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18 }} resizeMode="cover" />
+            <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
+              <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 34 }}>{hero.emoji}</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>{hero.title}</Text>
+                {hero.sub ? <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{hero.sub}</Text> : null}
+              </View>
+            </View>
+            {hero.boldSub ? <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.onSurface, textAlign: 'center', lineHeight: 22 }}>{hero.boldSub}</Text> : null}
+            {hero.body ? <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, textAlign: 'center', fontStyle: 'italic' }}>{hero.body}</Text> : null}
+          </>
+        ) : (
+          <LinearGradient colors={['#9b6bb5', '#7C3AED', '#4A148C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.chooserHero}>
+            <Text style={styles.chooserHeroEmoji}>✨</Text>
+            <Text style={styles.chooserHeroTagline}>{t('create.chooserTagline')}</Text>
+          </LinearGradient>
+        )}
 
         <Text style={styles.chooserTitle}>{t('create.whoIsMessage')}</Text>
         <Text style={styles.chooserSub}>{t('create.chooserContactSub')}</Text>
@@ -442,7 +465,7 @@ function ContactChooser({ onExisting, onNew }: { onExisting: () => void; onNew: 
           </View>
           <Text style={styles.chooserArrow}>›</Text>
         </TouchableOpacity>
-      </View>
+      </Body>
     </SafeAreaView>
   );
 }
@@ -1147,9 +1170,21 @@ export default function CreateScreen() {
     );
   }
 
+  // Quand on arrive depuis un mode d'envoi de l'accueil : la photo et le pavé du mode en haut de la page « Pour qui ? »
+  const modeHero: ModeHero | null = vocal === '1'
+    ? { image: MODE_IMAGES.tileVoice, emoji: '🎙️', title: t('create.vocalModeActive'), body: t('create.vocalModeDesc') }
+    : startMode === 'manual'
+    ? { image: MODE_IMAGES.tileManual, emoji: '✏️', title: t('create.manualHeroTitle'), sub: t('create.manualHeroSub') }
+    : startMode === 'template'
+    ? { image: MODE_IMAGES.tileTemplate, emoji: '📋', title: t('create.thousandsOfTemplates'), boldSub: t('create.writtenWithCare'), body: t('create.templateIntroBody') }
+    : startMode === 'ai'
+    ? { image: MODE_IMAGES.tileAi, emoji: '✨', title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub') }
+    : null;
+
   if (step === 'choose') {
     return (
       <ContactChooser
+        hero={modeHero}
         onExisting={() => setStep('pick')}
         onNew={() => router.push({ pathname: '/(app)/contacts/new', params: { resetKey: Date.now().toString() } } as never)}
       />
