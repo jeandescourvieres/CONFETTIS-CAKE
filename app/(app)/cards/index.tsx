@@ -104,9 +104,16 @@ export default function CardsOccasionScreen() {
             <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ fontSize: 34 }}>{isMorse ? '🔐' : '🎉'}</Text>
             </View>
-            <Text style={{ flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF', lineHeight: 26 }}>
-              {isMorse ? t('home.tileMorseTitle') : t('cardsIndex.introTitle')}
-            </Text>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF', lineHeight: 26 }}>
+                {isMorse ? t('cardsIndex.morseHeroTitle') : t('cardsIndex.introTitle')}
+              </Text>
+              {isMorse && (
+                <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>
+                  {t('cardsIndex.morseHeroSub')}
+                </Text>
+              )}
+            </View>
           </View>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, fontStyle: 'italic' }}>
             {isMorse ? t('cardsIndex.morseIntro') : t('cardsIndex.introText')}

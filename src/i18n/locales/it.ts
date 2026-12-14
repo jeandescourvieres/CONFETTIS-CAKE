@@ -4473,6 +4473,8 @@ const it = {
   },
 
   cardsIndex: {
+    morseHeroTitle: "Messaggio segreto",
+    morseHeroSub: "Invia il tuo messaggio in morse",
     quotaFestif: "🎁 Modalità Starter: 5 messaggi festivi al mese",
     quotaMorse: "🎁 Modalità Starter: 5 messaggi segreti al mese",
     aiCardSub: "Scegli l'occasione e uno sfondo (paesaggio o la tua foto) e l'IA scrive il messaggio per te.",

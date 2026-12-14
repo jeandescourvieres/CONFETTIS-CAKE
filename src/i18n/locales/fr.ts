@@ -4405,6 +4405,8 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   cardsIndex: {
+    morseHeroTitle: "Message secret",
+    morseHeroSub: "Envoie ton message en morse",
     quotaFestif: "🎁 Mode Starter : 5 messages festifs par mois",
     quotaMorse: "🎁 Mode Starter : 5 messages secrets par mois",
     aiCardSub: "Choisis l'occasion, un fond (paysage ou ta photo) et l'IA écrit le message pour toi.",
