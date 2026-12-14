@@ -239,11 +239,13 @@ function ModeJeuneScreenContent() {
   const { data: contacts = [] } = useContacts();
 
   const [introOpen, setIntroOpen] = useState(true);
-  const [pickerVisible, setPickerVisible] = useState(false);
+  // Sans contact imposé : on demande tout de suite à qui on écrit
+  const [pickerVisible, setPickerVisible] = useState(!preselectedContactId);
+  const [chosen, setChosen] = useState<Contact | null>(null);
   const [pendingAction, setPendingAction] = useState<null | ((c: Contact) => void)>(null);
   const [pendingRange, setPendingRange] = useState<[number, number] | null>(null);
 
-  const preselected = preselectedContactId ? contacts.find((c) => c.id === preselectedContactId) : null;
+  const preselected = (preselectedContactId ? contacts.find((c) => c.id === preselectedContactId) : null) ?? chosen;
 
   const navigate = (cat: CategoryConfig, c: Contact) => {
     router.push({ pathname: cat.route as never, params: cat.getParams(c) } as never);
@@ -313,6 +315,7 @@ function ModeJeuneScreenContent() {
 
   const handleContactSelect = (c: Contact) => {
     setPickerVisible(false);
+    if (!pendingAction) { setChosen(c); return; }
     if (pendingAction) {
       pendingAction(c);
       setPendingAction(null);
@@ -472,7 +475,7 @@ function ModeJeuneScreenContent() {
         visible={pickerVisible}
         ageRange={pendingRange}
         onSelect={handleContactSelect}
-        onClose={() => { setPickerVisible(false); setPendingAction(null); }}
+        onClose={() => { setPickerVisible(false); setPendingAction(null); if (!preselected) router.back(); }}
       />
     </SafeAreaView>
   );
