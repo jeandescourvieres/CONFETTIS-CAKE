@@ -271,6 +271,7 @@ const it = {
     tileVoice: "Con un messaggio vocale",
     tileFestive: "Con un messaggio festivo animato",
     tilePhoto: "Con una cartolina foto IA",
+    tilePhotoHome: "Con cartolina foto IA",
     tileAiCard: "Con una cartolina IA personalizzata",
     tileMorse: "Con un messaggio segreto",
     tileMorseTitle: 'Messaggio segreto (Morse)',

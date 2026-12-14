@@ -190,6 +190,7 @@ const fr = {
     tileVoice: 'Avec un message vocal',
     tileFestive: 'Avec un message festif animé',
     tilePhoto: 'Avec une carte photo IA',
+    tilePhotoHome: "Avec carte photo IA",
     tileAiCard: "Avec une carte IA personnalisée",
     tileMorse: 'Avec un message secret',
     tileMorseTitle: 'Message secret (Morse)',
