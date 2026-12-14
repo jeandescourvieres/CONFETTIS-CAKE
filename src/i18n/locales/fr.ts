@@ -284,7 +284,7 @@ const fr = {
     animalModalTitle: '🐾 Tes animaux peuvent écrire !',
     animalModalIntro: "C'est l'IA qui écrit — mais le résultat est bluffant 😄",
     animalModalBody: "Ton chien écrit à ta mère. Le chat de ta sœur lui souhaite bon anniversaire.\nEt ça marche dans les deux sens : tu peux aussi écrire directement à un animal.",
-    animalModalCta: "👉 Depuis la fiche d'un contact ou depuis le générateur de messages.",
+    animalModalCta: "👉 Pour l'essayer : ajoute ton animal dans tes contacts, puis ouvre sa fiche et clique sur « Écrire un message ».",
     animalModalPremium: '🌟 Disponible en mode Premium.',
     morseModalTitle: '📡 Un secret dans ton message ?',
     morseModalBody: "Tu peux envoyer un message en code Morse dans ton message festif animé ! 😄\nOuvre le lien et cherche l'icône 📡 en bas.",
