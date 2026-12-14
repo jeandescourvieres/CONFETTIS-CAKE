@@ -1344,7 +1344,7 @@ const de = {
   photoCard: {
     topTitle: 'KI-Fotokarte',
     heroTitle: 'Verschenke eine Karte, auf der DU der Star bist! 🌟',
-    intro: 'Wähle den Empfänger: Die KI erfindet eine passende Szene und setzt dich mit deinem Foto hinein.',
+    intro: "Verschicke eine wirklich originelle Karte: Du wählst den Empfänger, den Anlass und ein Thema, dann machst du (oder importierst du) ein Foto – dein eigenes, das des Empfängers, eines Angehörigen, eines Tieres, eines Gegenstands … Die KI erfindet daraus eine illustrierte Szene. Wenige Augenblicke später ist deine einzigartige Karte bereit zum Teilen. Für ein schönes Ergebnis wähle ein scharfes, gut beleuchtetes Foto, auf dem das Motiv gut zu sehen ist.",
     step1: '1. Für wen ist die Karte?',
     pickContact: '👤 Kontakt wählen',
     changeContact: 'Ändern',

@@ -1342,7 +1342,7 @@ const es = {
   photoCard: {
     topTitle: 'Tarjeta foto IA',
     heroTitle: '¡Regala una tarjeta donde la estrella eres TÚ! 🌟',
-    intro: 'Elige al destinatario: la IA inventa una escena que le va y te coloca en ella con tu foto.',
+    intro: "Envía una tarjeta realmente original: eliges el destinatario, la ocasión y un tema, y luego haces (o importas) una foto — la tuya, la del destinatario, la de un ser querido, la de un animal, la de un objeto… La IA imagina entonces una escena ilustrada a partir de esa foto. Unos instantes después, tu tarjeta única está lista para compartir. Para un buen resultado, elige una foto nítida y bien iluminada, donde el sujeto se vea bien.",
     step1: '1. ¿Para quién es la tarjeta?',
     pickContact: '👤 Elegir un contacto',
     changeContact: 'Cambiar',

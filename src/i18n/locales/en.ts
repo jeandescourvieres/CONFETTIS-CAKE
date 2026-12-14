@@ -1344,7 +1344,7 @@ const en = {
   photoCard: {
     topTitle: 'AI photo card',
     heroTitle: 'Give a card where YOU are the star! 🌟',
-    intro: 'Pick the recipient: the AI invents a scene that suits them and puts you in it using your photo.',
+    intro: "Send a truly original card: you pick the recipient, the occasion and a theme, then you take (or import) a photo — yours, the recipient's, a loved one's, a pet's, an object's… The AI then imagines an illustrated scene from that photo. A few moments later, your one-of-a-kind card is ready to share. For a great result, choose a sharp, well-lit photo where the subject is clearly visible.",
     step1: '1. Who is the card for?',
     pickContact: '👤 Choose a contact',
     changeContact: 'Change',

@@ -10,6 +10,7 @@ export const MODE_IMAGES: Record<string, number> = {
   tileMorse:       require('../../assets/modes/mode-morse-1.jpg'),
   tileUnbirthday:  require('../../assets/modes/mode-non-anniv.jpg'),
   tileYouth:       require('../../assets/modes/mode-jeune.jpg'),
+  tileAiCard:      require('../../assets/modes/mode-carte-ia.jpg'),
   tileAnimal:      require('../../assets/modes/mode-animal.jpg'),
   tileChild:       require('../../assets/modes/mode-enfant-g.jpg'),
 };

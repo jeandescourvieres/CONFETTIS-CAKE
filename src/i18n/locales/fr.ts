@@ -1263,7 +1263,7 @@ const fr = {
   photoCard: {
     topTitle: 'Carte photo IA',
     heroTitle: 'Offre une carte où la star, c\'est toi ! 🌟',
-    intro: 'Choisis le destinataire : l\'IA invente une scène qui lui ressemble et te place dedans avec ta photo.',
+    intro: "Envoie une carte vraiment originale : tu choisis le destinataire, l'occasion et un thème, puis tu prends (ou tu importes) une photo — la tienne, celle du destinataire, d'un proche, d'un animal, d'un objet… L'IA imagine alors une scène illustrée à partir de cette photo. Quelques instants plus tard, ta carte unique est prête à partager. Pour un beau résultat, choisis une photo nette et bien éclairée, où le sujet se voit bien.",
     step1: '1. Pour qui est la carte ?',
     pickContact: '👤 Choisir un contact',
     changeContact: 'Changer',

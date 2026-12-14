@@ -1344,7 +1344,7 @@ const it = {
   photoCard: {
     topTitle: 'Cartolina foto IA',
     heroTitle: 'Regala una cartolina dove la star sei TU! 🌟',
-    intro: 'Scegli il destinatario: l\'IA inventa una scena che gli somiglia e ti inserisce con la tua foto.',
+    intro: "Invia una cartolina davvero originale: scegli il destinatario, l'occasione e un tema, poi scatti (o importi) una foto — la tua, quella del destinatario, di una persona cara, di un animale, di un oggetto… L'IA immagina allora una scena illustrata a partire da quella foto. Pochi istanti dopo, la tua cartolina unica è pronta da condividere. Per un bel risultato, scegli una foto nitida e ben illuminata, in cui il soggetto si veda bene.",
     step1: '1. Per chi è la cartolina?',
     pickContact: '👤 Scegli un contatto',
     changeContact: 'Cambia',

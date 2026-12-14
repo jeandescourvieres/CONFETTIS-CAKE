@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback, useRef } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
-  StyleSheet, ActivityIndicator, Alert,
+  StyleSheet, ActivityIndicator, Alert, Image,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
@@ -19,6 +19,7 @@ import { CardBackgroundPicker } from '../../../src/components/cards/CardBackgrou
 import { CARD_BACKGROUNDS } from '../../../src/constants/cardBackgrounds';
 import { useTranslation } from 'react-i18next';
 import type { Contact } from '../../../src/types/models';
+import { MODE_IMAGES } from '../../../src/constants/modeImages';
 import type { Occasion } from '../../../src/stores/createStore';
 
 // ── Occasions ─────────────────────────────────────────────────────────────────
@@ -429,6 +430,9 @@ function AICardCreateScreenContent() {
         showsVerticalScrollIndicator={false}
       >
         {/* ── Intro (toujours visible) ─────────────────── */}
+        {step === 1 && (
+          <Image source={MODE_IMAGES.tileAiCard} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18 }} resizeMode="cover" />
+        )}
         {step === 1 && (
           <View style={[styles.introCard, { borderLeftColor: C.primary, backgroundColor: C.primaryContainer + '50' }]}>
             <Text style={[styles.introText, { color: Colors.onSurface }]}>
