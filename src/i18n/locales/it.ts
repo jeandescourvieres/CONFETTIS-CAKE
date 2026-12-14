@@ -4513,6 +4513,7 @@ const it = {
   },
 
   photoCardPave: {
+    premiumOnly: "⭐ Funzione riservata alla modalità Premium",
     title: "Cartolina foto IA",
     sub: "La tua foto diventa una cartolina illustrata dall'IA. Scegli un tema e un'occasione. E l'IA fa il resto.",
     new: "Novità!",

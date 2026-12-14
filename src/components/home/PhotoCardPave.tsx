@@ -3,14 +3,17 @@ import { Image, Text, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Colors, Radii, Spacing, Typography } from '../../constants/theme';
+import { useAuthStore } from '../../stores/authStore';
 
 /** Pavé d'accès à la Carte photo IA, affiché sur l'accueil (même style que le pavé Carte IA personnalisée). */
 export function PhotoCardPave() {
   const router = useRouter();
   const { t } = useTranslation();
+  // Fonction Premium : un compte gratuit voit le pavé, mais il mène à l'abonnement
+  const locked = useAuthStore((st) => st.profile?.plan !== 'premium');
   return (
     <TouchableOpacity
-      onPress={() => router.push('/(app)/photo-card' as never)}
+      onPress={() => router.push((locked ? '/(app)/profile/premium' : '/(app)/photo-card') as never)}
       activeOpacity={0.85}
       style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[4], gap: 10, overflow: 'hidden' }}
     >
@@ -39,9 +42,15 @@ export function PhotoCardPave() {
         </View>
       </View>
 
-      <View style={{ alignSelf: 'flex-start', backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: 18 }}>
-        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FFFFFF' }}>{t('photoCardPave.btn')}</Text>
-      </View>
+      {locked ? (
+        <View style={{ backgroundColor: '#FEF3C7', borderRadius: Radii.lg, borderWidth: 2, borderColor: '#F59E0B', paddingVertical: 10, paddingHorizontal: 14 }}>
+          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: '#92400E', textAlign: 'center' }}>{t('photoCardPave.premiumOnly')}</Text>
+        </View>
+      ) : (
+        <View style={{ alignSelf: 'flex-start', backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: 18 }}>
+          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FFFFFF' }}>{t('photoCardPave.btn')}</Text>
+        </View>
+      )}
     </TouchableOpacity>
   );
 }
