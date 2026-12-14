@@ -3231,7 +3231,7 @@ export default function CreateScreen() {
               <TouchableOpacity key={tile.label} onPress={tile.go} disabled={tile.disabled} activeOpacity={0.85}
                 style={{ width: '48%', minHeight: 84, backgroundColor: tile.full ? '#7C3AED18' : '#05966918', borderRadius: Radii.lg, borderWidth: 2, borderColor: tile.full ? '#7C3AED' : '#059669', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4, opacity: tile.disabled ? 0.5 : 1 }}>
                 {(tile as any).image
-                  ? <Image source={(tile as any).image} style={{ width: '100%', height: 64, borderRadius: Radii.md }} resizeMode="cover" />
+                  ? <Image source={(tile as any).image} style={{ width: '100%', height: 84, borderRadius: Radii.md }} resizeMode="cover" />
                   : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
               </TouchableOpacity>

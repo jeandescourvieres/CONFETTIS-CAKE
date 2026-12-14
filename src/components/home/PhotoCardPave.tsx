@@ -37,7 +37,7 @@ export function PhotoCardPave() {
         </View>
         <Text style={{ fontSize: 26, color: '#7C3AED' }}>➜</Text>
         <View style={{ alignItems: 'center', gap: 4 }}>
-          <Image source={require('../../../assets/photo-card/apres.jpg')} style={{ height: 270, aspectRatio: 487 / 723, borderRadius: 16 }} resizeMode="cover" />
+          <Image source={require('../../../assets/photo-card/apres-new.png')} style={{ height: 270, aspectRatio: 450 / 544, borderRadius: 16 }} resizeMode="cover" />
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' }}>{t('photoCardPave.after')}</Text>
         </View>
       </View>
