@@ -4525,6 +4525,7 @@ const de = {
     btn: "Meine KI-Fotokarte erstellen",
   },
   aiCards: {
+    heroSub: "Schluss mit den Standardkarten, die wir alle schon bekommen haben.",
     recapBg: "Hintergrund",
     bgTitle: "🖼️ Welcher Hintergrund für deine Karte?",
     bgSub: "Wähle eine Landschaft oder ein Thema: Es liegt hinter deinem Namen und deiner Nachricht.",

@@ -4525,6 +4525,7 @@ const it = {
     btn: "Crea la mia cartolina foto IA",
   },
   aiCards: {
+    heroSub: "Basta con le cartoline generiche che abbiamo già ricevuto tutti.",
     recapBg: "Sfondo",
     bgTitle: "🖼️ Quale sfondo per il tuo biglietto?",
     bgSub: "Scegli un paesaggio o un tema: sarà dietro il tuo nome e il tuo messaggio.",

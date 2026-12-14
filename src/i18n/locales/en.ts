@@ -4525,6 +4525,7 @@ const en = {
     btn: "Create my AI photo card",
   },
   aiCards: {
+    heroSub: "No more generic cards we've all received already.",
     recapBg: "Background",
     bgTitle: "🖼️ Which background for your card?",
     bgSub: "Pick a landscape or a theme: it will sit behind your name and message.",

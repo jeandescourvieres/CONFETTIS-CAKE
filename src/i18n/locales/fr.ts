@@ -4624,6 +4624,7 @@ Télécharge l'app et entre ce code à l'inscription !
     btn: "Créer ma carte photo IA",
   },
   aiCards: {
+    heroSub: "Fini les cartes génériques qu'on a déjà toutes reçues.",
     recapBg: "Fond",
     bgTitle: "🖼️ Quel fond pour ta carte ?",
     bgSub: "Choisis un paysage ou un thème : il sera incrusté derrière ton prénom et ton message.",

@@ -4523,6 +4523,7 @@ const es = {
     btn: "Crear mi tarjeta foto IA",
   },
   aiCards: {
+    heroSub: "Se acabaron las tarjetas genéricas que todos hemos recibido ya.",
     recapBg: "Fondo",
     bgTitle: "🖼️ ¿Qué fondo para tu tarjeta?",
     bgSub: "Elige un paisaje o un tema: se colocará detrás de tu nombre y tu mensaje.",
