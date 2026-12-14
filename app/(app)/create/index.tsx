@@ -400,7 +400,7 @@ function ExtraFields({ color }: { color: string }) {
 const OCCASIONS_WITH_EXTRAS = new Set(['wedding', 'engagement', 'birth', 'baptism', 'promotion', 'thanks', 'support', 'custom']);
 
 // ── Contact chooser (étape initiale) ─────────────────────────────────────────
-type ModeHero = { image: any; emoji: string; title: string; sub?: string; boldSub?: string; body?: string };
+type ModeHero = { image: any; emoji: string; topTitle?: string; title: string; sub?: string; boldSub?: string; body?: string };
 
 function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; onNew: () => void; hero?: ModeHero | null }) {
   const C = useColors();
@@ -419,7 +419,7 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('create.createMessageTitle')}</Text>
+        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{hero?.topTitle ?? t('create.createMessageTitle')}</Text>
         <View style={{ width: 36 }} />
       </View>
       <Body {...bodyProps}>
@@ -1172,13 +1172,13 @@ export default function CreateScreen() {
 
   // Quand on arrive depuis un mode d'envoi de l'accueil : la photo et le pavé du mode en haut de la page « Pour qui ? »
   const modeHero: ModeHero | null = vocal === '1'
-    ? { image: MODE_IMAGES.tileVoice, emoji: '🎙️', title: t('create.vocalModeActive'), body: t('create.vocalModeDesc') }
+    ? { image: MODE_IMAGES.tileVoice, emoji: '🎙️', topTitle: t('home.tileVoice'), title: t('create.vocalModeActive'), body: t('create.vocalModeDesc') }
     : startMode === 'manual'
-    ? { image: MODE_IMAGES.tileManual, emoji: '✏️', title: t('create.manualHeroTitle'), sub: t('create.manualHeroSub') }
+    ? { image: MODE_IMAGES.tileManual, emoji: '✏️', topTitle: t('home.tileManual'), title: t('create.manualHeroTitle'), sub: t('create.manualHeroSub') }
     : startMode === 'template'
-    ? { image: MODE_IMAGES.tileTemplate, emoji: '📋', title: t('create.thousandsOfTemplates'), boldSub: t('create.writtenWithCare'), body: t('create.templateIntroBody') }
+    ? { image: MODE_IMAGES.tileTemplate, emoji: '📋', topTitle: t('home.tileTemplate'), title: t('create.thousandsOfTemplates'), boldSub: t('create.writtenWithCare'), body: t('create.templateIntroBody') }
     : startMode === 'ai'
-    ? { image: MODE_IMAGES.tileAi, emoji: '✨', title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub') }
+    ? { image: MODE_IMAGES.tileAi, emoji: '✨', topTitle: t('home.tileAi'), title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub') }
     : null;
 
   if (step === 'choose') {

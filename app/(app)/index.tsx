@@ -405,7 +405,7 @@ export default function HomeScreen() {
       navigate: ((...args: any[]) => { remember(); return (rawRouter.navigate as any)(...args); }) as typeof rawRouter.navigate,
     };
   }, [rawRouter]);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const profile = useAuthStore((s) => s.profile);
   const appTheme = useThemeStore((s) => s.theme);
   const events = useUpcomingEvents(15);
@@ -725,12 +725,28 @@ export default function HomeScreen() {
                     <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#374151', marginTop: 6, lineHeight: 20 }}>{g.hook}</Text>
                   ) : null}
                 </TouchableOpacity>
-                {g.full ? (
+                {g.full && !i18n.exists('home.modesFullL1') ? (
                   <View style={{ alignSelf: 'flex-start', backgroundColor: g.color + '22', borderRadius: Radii.full, paddingVertical: 4, paddingHorizontal: 12 }}>
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.color }}>{t('home.modesFullPlus')}</Text>
                   </View>
                 ) : null}
-                {g.open && g.intro ? (
+                {g.open && i18n.exists(`home.modes${g.full ? 'Full' : 'Free'}L1`) ? (
+                  <View style={{ gap: 8 }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#1F1147' }}>{t(`home.modes${g.full ? 'Full' : 'Free'}Lead`)}</Text>
+                    {(g.full ? [1, 2, 3, 4] : [1, 2, 3]).map((n) => {
+                      const k = `home.modes${g.full ? 'Full' : 'Free'}L${n}`;
+                      return (
+                        <View key={n} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: g.color + '12', borderRadius: Radii.md, padding: 10 }}>
+                          <Text style={{ fontSize: 22 }}>{t(`${k}Emoji`)}</Text>
+                          <View style={{ flex: 1 }}>
+                            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.color }}>{t(`${k}Title`)}</Text>
+                            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 19 }}>{t(k)}</Text>
+                          </View>
+                        </View>
+                      );
+                    })}
+                  </View>
+                ) : g.open && g.intro ? (
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
                 ) : null}
                 {g.open && (
