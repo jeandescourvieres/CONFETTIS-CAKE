@@ -352,9 +352,6 @@ function ModeJeuneScreenContent() {
         <View
           style={[styles.hero, { backgroundColor: '#BE185D', borderWidth: 3, borderColor: '#F9A8D4', shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8, flexDirection: 'row', gap: 14, paddingVertical: 18 }]}
         >
-          <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ fontSize: 34 }}>😎</Text>
-          </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.heroTitle, { textAlign: 'left' }]}>{t('modeJeune.title')}</Text>
             <Text style={[styles.heroSub, { textAlign: 'left', marginTop: 4 }]}>

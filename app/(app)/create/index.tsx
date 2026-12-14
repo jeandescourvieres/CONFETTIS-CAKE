@@ -400,7 +400,7 @@ function ExtraFields({ color }: { color: string }) {
 const OCCASIONS_WITH_EXTRAS = new Set(['wedding', 'engagement', 'birth', 'baptism', 'promotion', 'thanks', 'support', 'custom']);
 
 // ── Contact chooser (étape initiale) ─────────────────────────────────────────
-type ModeHero = { image: any; emoji: string; topTitle?: string; title: string; sub?: string; boldSub?: string; body?: string };
+type ModeHero = { image: any; emoji: string; noIcon?: boolean; topTitle?: string; title: string; sub?: string; boldSub?: string; body?: string };
 
 function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; onNew: () => void; hero?: ModeHero | null }) {
   const C = useColors();
@@ -427,9 +427,11 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
           <>
             <Image source={hero.image} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18 }} resizeMode="cover" />
             <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
-              <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ fontSize: 34 }}>{hero.emoji}</Text>
-              </View>
+              {hero.noIcon ? null : (
+                <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ fontSize: 34 }}>{hero.emoji}</Text>
+                </View>
+              )}
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>{hero.title}</Text>
                 {hero.sub ? <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{hero.sub}</Text> : null}
@@ -1206,7 +1208,7 @@ export default function CreateScreen() {
     : startMode === 'template'
     ? { image: MODE_IMAGES.tileTemplate, emoji: '📋', topTitle: t('home.tileTemplate'), title: t('create.thousandsOfTemplates'), boldSub: t('create.writtenWithCare'), body: t('create.templateIntroBody') }
     : startMode === 'youth'
-    ? { image: MODE_IMAGES.tileYouth, emoji: '😎', topTitle: t('home.tileYouth'), title: t('modeJeune.title'), ...(i18n.exists('create.youthHeroSub') ? { sub: t('create.youthHeroSub') } : {}) }
+    ? { image: MODE_IMAGES.tileYouth, emoji: '😎', noIcon: true, topTitle: t('home.tileYouth'), title: t('modeJeune.title'), ...(i18n.exists('create.youthHeroSub') ? { sub: t('create.youthHeroSub') } : {}) }
     : startMode === 'ai'
     ? { image: MODE_IMAGES.tileAi, emoji: '✨', topTitle: t('home.tileAi'), title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub') }
     : null;
