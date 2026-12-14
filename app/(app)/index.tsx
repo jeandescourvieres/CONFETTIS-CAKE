@@ -689,6 +689,66 @@ export default function HomeScreen() {
     [router, t],
   );
 
+  // Modes d'envoi : pavé Starter (vert) + pavé Premium (violet) — affichés sur les deux accueils
+  const sendModesBlock = (
+    <>
+            {([
+              { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', intro: t('home.modesFreeIntro'), full: false, tiles: [
+                { emoji: '✏️', label: t('home.tileManual'),   image: MODE_IMAGES.tileManual, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'manual' } } as never) },
+                { emoji: '📋', label: t('home.tileTemplate'), image: MODE_IMAGES.tileTemplate, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'template' } } as never) },
+                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
+                { emoji: '✨', label: t('home.tileAi'),       image: MODE_IMAGES.tileAi, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'ai' } } as never) },
+                { emoji: '🎊', label: t('home.tileFestive'),  image: MODE_IMAGES.tileFestive, go: () => router.push('/(app)/cards/' as never) },
+                { emoji: '🔐', label: t('home.tileMorse'),    image: MODE_IMAGES.tileMorse, go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1' } } as never) },
+                { emoji: '🎈', label: t('home.tileUnbirthday'), image: MODE_IMAGES.tileUnbirthday, go: () => router.push('/(app)/unbirthday' as never) },
+              ] },
+              { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), intro: t('home.modesFullIntro'), full: true, tiles: [
+                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
+                { emoji: '🐾', label: t('home.tileAnimal'),     image: MODE_IMAGES.tileAnimal, go: () => setAnimalInfoVisible(true) },
+                { emoji: '🧒', label: t('home.tileChild'),      image: MODE_IMAGES.tileChild, go: () => router.push({ pathname: '/(app)/create', params: { childMode: '1' } } as never) },
+                { emoji: '🎙️', label: t('home.tileVoice'),      image: MODE_IMAGES.tileVoice, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', vocal: '1' } } as never) },
+                { emoji: '📸', label: t('home.tilePhotoHome'),      image: MODE_IMAGES.tilePhoto, go: () => router.push('/(app)/photo-card' as never) },
+              ] },
+            ]).map((g) => (
+              <View key={g.key} style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
+                <TouchableOpacity onPress={g.toggle} activeOpacity={0.85}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: g.color, flex: 1 }}>{g.title}</Text>
+                    <View style={{ backgroundColor: g.color, borderRadius: Radii.full, paddingVertical: 2, paddingHorizontal: 10 }}>
+                      <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 12, color: '#fff' }}>{g.full ? t('home.modesFullBadge') : t('home.modesFreeBadge')}</Text>
+                    </View>
+                    <Text style={{ color: g.color, fontSize: 18, fontWeight: '700' }}>{g.open ? '▲' : '▼'}</Text>
+                  </View>
+                  {!g.open && g.hook ? (
+                    <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#374151', marginTop: 6, lineHeight: 20 }}>{g.hook}</Text>
+                  ) : null}
+                </TouchableOpacity>
+                {g.full ? (
+                  <View style={{ alignSelf: 'flex-start', backgroundColor: g.color + '22', borderRadius: Radii.full, paddingVertical: 4, paddingHorizontal: 12 }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.color }}>{t('home.modesFullPlus')}</Text>
+                  </View>
+                ) : null}
+                {g.open && g.intro ? (
+                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
+                ) : null}
+                {g.open && (
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
+                    {g.tiles.map((tile) => (
+                      <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
+                        style={{ width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+                        {(tile as any).image
+                          ? <Image source={(tile as any).image} style={{ width: '100%', height: 64, borderRadius: Radii.md }} resizeMode="cover" />
+                          : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+              </View>
+            ))}
+    </>
+  );
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView
@@ -1093,61 +1153,7 @@ export default function HomeScreen() {
               )}
             </View>
 
-            {/* Modes d'envoi — 2 pavés repliables */}
-            {([
-              { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', intro: t('home.modesFreeIntro'), full: false, tiles: [
-                { emoji: '✏️', label: t('home.tileManual'),   image: MODE_IMAGES.tileManual, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'manual' } } as never) },
-                { emoji: '📋', label: t('home.tileTemplate'), image: MODE_IMAGES.tileTemplate, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'template' } } as never) },
-                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
-                { emoji: '✨', label: t('home.tileAi'),       image: MODE_IMAGES.tileAi, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'ai' } } as never) },
-                { emoji: '🎊', label: t('home.tileFestive'),  image: MODE_IMAGES.tileFestive, go: () => router.push('/(app)/cards/' as never) },
-                { emoji: '🔐', label: t('home.tileMorse'),    image: MODE_IMAGES.tileMorse, go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1' } } as never) },
-                { emoji: '🎈', label: t('home.tileUnbirthday'), image: MODE_IMAGES.tileUnbirthday, go: () => router.push('/(app)/unbirthday' as never) },
-              ] },
-              { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), intro: t('home.modesFullIntro'), full: true, tiles: [
-                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
-                { emoji: '🐾', label: t('home.tileAnimal'),     image: MODE_IMAGES.tileAnimal, go: () => setAnimalInfoVisible(true) },
-                { emoji: '🧒', label: t('home.tileChild'),      image: MODE_IMAGES.tileChild, go: () => router.push({ pathname: '/(app)/create', params: { childMode: '1' } } as never) },
-                { emoji: '🎙️', label: t('home.tileVoice'),      image: MODE_IMAGES.tileVoice, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', vocal: '1' } } as never) },
-                { emoji: '📸', label: t('home.tilePhotoHome'),      image: MODE_IMAGES.tilePhoto, go: () => router.push('/(app)/photo-card' as never) },
-              ] },
-            ]).map((g) => (
-              <View key={g.key} style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
-                <TouchableOpacity onPress={g.toggle} activeOpacity={0.85}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: g.color, flex: 1 }}>{g.title}</Text>
-                    <View style={{ backgroundColor: g.color, borderRadius: Radii.full, paddingVertical: 2, paddingHorizontal: 10 }}>
-                      <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 12, color: '#fff' }}>{g.full ? t('home.modesFullBadge') : t('home.modesFreeBadge')}</Text>
-                    </View>
-                    <Text style={{ color: g.color, fontSize: 18, fontWeight: '700' }}>{g.open ? '▲' : '▼'}</Text>
-                  </View>
-                  {!g.open && g.hook ? (
-                    <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#374151', marginTop: 6, lineHeight: 20 }}>{g.hook}</Text>
-                  ) : null}
-                </TouchableOpacity>
-                {g.full ? (
-                  <View style={{ alignSelf: 'flex-start', backgroundColor: g.color + '22', borderRadius: Radii.full, paddingVertical: 4, paddingHorizontal: 12 }}>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.color }}>{t('home.modesFullPlus')}</Text>
-                  </View>
-                ) : null}
-                {g.open && g.intro ? (
-                  <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
-                ) : null}
-                {g.open && (
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
-                    {g.tiles.map((tile) => (
-                      <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
-                        style={{ width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
-                        {(tile as any).image
-                          ? <Image source={(tile as any).image} style={{ width: '100%', height: 64, borderRadius: Radii.md }} resizeMode="cover" />
-                          : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
-                      </TouchableOpacity>
-                    ))}
-                  </View>
-                )}
-              </View>
-            ))}
+            {sendModesBlock}
 
             <PhotoCardPave />
 
@@ -1570,6 +1576,8 @@ export default function HomeScreen() {
                 )}
               </View>
             )}
+
+            {sendModesBlock}
 
             <PhotoCardPave />
 
