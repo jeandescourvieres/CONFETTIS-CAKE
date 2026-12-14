@@ -30,13 +30,16 @@ function SantaHat() {
 }
 
 // ── Salutation avec bonnet posé sur la première lettre ────────
+// Bonnet masqué (il cachait le bouton retour de l'accueil) — passer à true pour le remettre.
+const SHOW_SANTA_HAT = false;
+
 export function SantaGreeting({ text, style }: { text: string; style: StyleProp<TextStyle> }) {
   const season = isChristmasSeason();
   const fs = (StyleSheet.flatten(style)?.fontSize as number) ?? 40;
   const [x, setX] = useState<number | null>(null);
   const hatLeft = (x ?? 0) + fs * 0.34 - 18;
   const hatTop = fs * 0.2 - 26;
-  if (!season) return <Text style={style}>{text}</Text>;
+  if (!season || !SHOW_SANTA_HAT) return <Text style={style}>{text}</Text>;
   return (
     <View style={{ alignSelf: 'center', alignItems: 'center' }}>
       <Text
