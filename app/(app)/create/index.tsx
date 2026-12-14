@@ -486,6 +486,10 @@ function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string,
   const [tab, setTab] = useState<'humans' | 'pets' | null>(null);
   const [showAllAges, setShowAllAges] = useState(false);
   const youthFilter = !!youth && !showAllAges;
+  const rangeP = { min: YOUTH_RANGE[0], max: YOUTH_RANGE[1] };
+  const humansAll = contacts.filter((c) => c.relation !== 'pet');
+  const allHumansCount = humansAll.length;
+  const youthCount = humansAll.filter((c) => { const a = c.birthday ? getAge(c.birthday, false) : null; return a !== null && a >= YOUTH_RANGE[0] && a <= YOUTH_RANGE[1]; }).length;
   const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
   const filtered = contacts.filter((c) => c.name.toLowerCase().includes(search.toLowerCase()));
   const humans = filtered.filter((c) => {
@@ -518,15 +522,20 @@ function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string,
           autoFocus
         />
         {youth ? (
-          <View style={{ marginTop: 10, gap: 6 }}>
-            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#7C3AED' }}>
-              {youthFilter ? t('modeJeune.pickerFilteredHint', { range: t('modeJeune.ageRange', { min: YOUTH_RANGE[0], max: YOUTH_RANGE[1] }) }) : t('modeJeune.pickerAllHint')}
-            </Text>
-            <TouchableOpacity onPress={() => setShowAllAges((v) => !v)} activeOpacity={0.8}>
-              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: C.primary, textDecorationLine: 'underline' }}>
-                {youthFilter ? t('modeJeune.pickerShowAll') : t('modeJeune.ageRange', { min: YOUTH_RANGE[0], max: YOUTH_RANGE[1] })}
-              </Text>
-            </TouchableOpacity>
+          <View style={{ marginTop: 12, gap: 10 }}>
+            {([
+              { key: 'range', active: youthFilter, label: youthCount === 0 ? t('create.youthSeeNone', rangeP) : `${t('create.youthSeeRange', { ...rangeP, count: youthCount })} (${youthCount})` },
+              { key: 'all', active: !youthFilter, label: `${t('modeJeune.pickerShowAll')} (${allHumansCount})` },
+            ]).map((b) => (
+              <TouchableOpacity
+                key={b.key}
+                onPress={() => setShowAllAges(b.key === 'all')}
+                activeOpacity={0.85}
+                style={{ paddingVertical: 16, paddingHorizontal: 14, borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', backgroundColor: b.active ? '#7C3AED' : '#FFFFFF', alignItems: 'center' }}
+              >
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: b.active ? '#FFFFFF' : '#7C3AED', textAlign: 'center' }}>{b.label}</Text>
+              </TouchableOpacity>
+            ))}
           </View>
         ) : null}
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
