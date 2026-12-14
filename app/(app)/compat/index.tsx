@@ -94,7 +94,7 @@ export default function CompatIndexScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <BackHeader title={t('compat.headerTitle', { defaultValue: '' })} />
+      <BackHeader title="" />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

@@ -18,6 +18,7 @@ import { useTabScrollToTop } from '../../src/hooks/useTabScrollToTop';
 import { homeReturn } from '../../src/utils/scrollRegistry';
 import { Button3D } from '../../src/components/ui/Button3D';
 import { AiCardPave } from '../../src/components/home/AiCardPave';
+import { PhotoCardPave } from '../../src/components/home/PhotoCardPave';
 import { PremiumGateModal } from '../../src/components/ui/PremiumGateModal';
 import { useRelationBarometer } from '../../src/hooks/useRelationBarometer';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -1564,6 +1565,7 @@ export default function HomeScreen() {
             )}
 
             <AiCardPave />
+            <PhotoCardPave />
 
             {/* Grille navigation rapide */}
             <View style={{ alignSelf: 'center', marginTop: Spacing[5], marginBottom: Spacing[2] }}>

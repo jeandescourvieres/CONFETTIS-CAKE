@@ -4511,6 +4511,13 @@ const it = {
     },
   },
 
+  photoCardPave: {
+    title: "Cartolina foto IA",
+    sub: "La tua foto diventa una cartolina illustrata dall'IA: scegli un tema e l'IA fa il resto.",
+    before: "La tua foto",
+    after: "La tua cartolina IA",
+    btn: "Crea la mia cartolina foto IA",
+  },
   aiCards: {
     recapBg: "Sfondo",
     bgTitle: "🖼️ Quale sfondo per il tuo biglietto?",

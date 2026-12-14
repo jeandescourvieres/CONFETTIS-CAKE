@@ -4511,6 +4511,13 @@ const de = {
     },
   },
 
+  photoCardPave: {
+    title: "KI-Fotokarte",
+    sub: "Dein Foto wird zu einer von der KI illustrierten Karte: Wähle ein Thema, den Rest macht die KI.",
+    before: "Dein Foto",
+    after: "Deine KI-Karte",
+    btn: "Meine KI-Fotokarte erstellen",
+  },
   aiCards: {
     recapBg: "Hintergrund",
     bgTitle: "🖼️ Welcher Hintergrund für deine Karte?",

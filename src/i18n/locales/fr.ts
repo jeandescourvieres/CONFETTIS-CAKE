@@ -4610,6 +4610,13 @@ Télécharge l'app et entre ce code à l'inscription !
     },
   },
 
+  photoCardPave: {
+    title: "Carte photo IA",
+    sub: "Ta photo devient une carte illustrée par l'IA : choisis un thème, l'IA fait le reste.",
+    before: "Ta photo",
+    after: "Ta carte IA",
+    btn: "Créer ma carte photo IA",
+  },
   aiCards: {
     recapBg: "Fond",
     bgTitle: "🖼️ Quel fond pour ta carte ?",

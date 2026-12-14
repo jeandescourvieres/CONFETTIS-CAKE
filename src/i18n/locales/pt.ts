@@ -4511,6 +4511,13 @@ const pt = {
     },
   },
 
+  photoCardPave: {
+    title: "Cartão foto IA",
+    sub: "A tua foto torna-se um cartão ilustrado pela IA: escolhe um tema e a IA faz o resto.",
+    before: "A tua foto",
+    after: "O teu cartão IA",
+    btn: "Criar o meu cartão foto IA",
+  },
   aiCards: {
     recapBg: "Fundo",
     bgTitle: "🖼️ Que fundo para o teu cartão?",

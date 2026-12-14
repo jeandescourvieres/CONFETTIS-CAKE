@@ -4511,6 +4511,13 @@ const en = {
     },
   },
 
+  photoCardPave: {
+    title: "AI photo card",
+    sub: "Your photo becomes a card illustrated by AI: pick a theme and the AI does the rest.",
+    before: "Your photo",
+    after: "Your AI card",
+    btn: "Create my AI photo card",
+  },
   aiCards: {
     recapBg: "Background",
     bgTitle: "🖼️ Which background for your card?",
