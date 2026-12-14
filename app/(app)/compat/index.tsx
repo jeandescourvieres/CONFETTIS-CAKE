@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import {
   calcNumerology,
   getNumerologyProfile,
@@ -93,6 +94,7 @@ export default function CompatIndexScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
+      <BackHeader title={t('compat.headerTitle', { defaultValue: '' })} />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -291,13 +293,13 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     title: {
       fontFamily: 'PlusJakartaSans_800ExtraBold',
       fontSize: Typography['2xl'],
-      color: Colors.onSurface,
+      color: C.onBackground,
       textAlign: 'center',
     },
     subtitle: {
-      fontFamily: 'BeVietnamPro_400Regular',
-      fontSize: Typography.base,
-      color: Colors.onSurfaceVariant,
+      fontFamily: 'BeVietnamPro_500Medium',
+      fontSize: Typography.md,
+      color: C.onBackgroundVariant,
       textAlign: 'center',
       lineHeight: 22,
     },
@@ -473,7 +475,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     profilesTitle: {
       fontFamily: 'BeVietnamPro_700Bold',
       fontSize: Typography.base,
-      color: Colors.onSurface,
+      color: C.onBackground,
     },
     profileCard: {
       backgroundColor: Colors.white,

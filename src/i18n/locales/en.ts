@@ -332,7 +332,7 @@ const en = {
     quickCreateMessage: 'Create a message',
     quickNewPot: 'Create a gift pot',
     quickMyPots: 'My gift pots',
-    quickAutoSends: 'Automatic sends',
+    quickAutoSends: 'Automatic send',
     quickBroadcast: 'Group sending',
     quickGroupReminders: 'Group reminders',
     quickReminders: 'Personal reminders',
@@ -2631,7 +2631,7 @@ const en = {
   },
 
   autoSends: {
-    headerTitle: 'Automatic sends 🤖',
+    headerTitle: 'Automatic send 🤖',
     introText: "What if you could never miss a birthday again? 🎉 Set up an automatic send once, and the app takes care of everything every year, without you having to think about it — a message that goes out right on the day, even if you forget to check your calendar 💛",
     modeEmploi: {
       '0': "🤖 Tap « ＋ » to schedule your first automatic send",

@@ -332,7 +332,7 @@ const pt = {
     quickCreateMessage: 'Criar uma mensagem',
     quickNewPot: 'Criar uma vaquinha',
     quickMyPots: 'Minhas vaquinhas',
-    quickAutoSends: 'Envios automáticos',
+    quickAutoSends: 'Envio automático',
     quickBroadcast: 'Envio em grupo',
     quickGroupReminders: 'Lembretes em grupo',
     quickReminders: 'Lembretes pessoais',
@@ -2632,7 +2632,7 @@ const pt = {
   },
 
   autoSends: {
-    headerTitle: 'Envios automáticos 🤖',
+    headerTitle: 'Envio automático 🤖',
     introText: "E se nunca mais te esquecesses de um aniversário? 🎉 Configura um envio automático uma única vez, e a aplicação trata de tudo todos os anos, sem que tenhas de pensar nisso — uma mensagem que parte exatamente no dia certo, mesmo que te esqueças de olhar para o calendário 💛",
     modeEmploi: {
       '0': "🤖 Toca em « ＋ » para programar o teu primeiro envio automático",

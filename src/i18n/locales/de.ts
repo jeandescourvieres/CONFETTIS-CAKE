@@ -332,7 +332,7 @@ const de = {
     quickCreateMessage: 'Nachricht erstellen',
     quickNewPot: 'Geschenktopf erstellen',
     quickMyPots: 'Meine Geschenktöpfe',
-    quickAutoSends: 'Automatische Versendungen',
+    quickAutoSends: 'Automatischer Versand',
     quickBroadcast: 'Gruppenversand',
     quickGroupReminders: 'Gruppenerinnerungen',
     quickReminders: 'Persönliche Erinnerungen',

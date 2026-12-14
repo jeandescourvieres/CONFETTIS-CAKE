@@ -332,7 +332,7 @@ const es = {
     quickCreateMessage: 'Crear un mensaje',
     quickNewPot: 'Crear un bote regalo',
     quickMyPots: 'Mis botes regalo',
-    quickAutoSends: 'Envíos automáticos',
+    quickAutoSends: 'Envío automático',
     quickBroadcast: 'Envío grupal',
     quickGroupReminders: 'Recordatorios grupales',
     quickReminders: 'Recordatorios personales',
@@ -2629,7 +2629,7 @@ const es = {
   },
 
   autoSends: {
-    headerTitle: 'Envíos automáticos 🤖',
+    headerTitle: 'Envío automático 🤖',
     introText: "¿Y si no volvieras a olvidar nunca más un cumpleaños? 🎉 Configura un envío automático una sola vez, y la aplicación se encarga de todo cada año, sin que tengas que pensarlo — un mensaje que sale justo el día D, aunque se te olvide mirar el calendario 💛",
     modeEmploi: {
       '0': "🤖 Pulsa « ＋ » para programar tu primer envío automático",

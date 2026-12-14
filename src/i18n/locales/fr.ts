@@ -251,8 +251,8 @@ const fr = {
     quickCreateMessage: 'Créer un message',
     quickNewPot: 'Créer une cagnotte',
     quickMyPots: 'Mes cagnottes',
-    quickAutoSends: 'Envois automatiques',
-    quickBroadcast: 'Envois\ngroupés',
+    quickAutoSends: 'Envoi automatique',
+    quickBroadcast: 'Envoi\ngroupé',
     quickGroupReminders: 'Rappels collectifs',
     quickReminders: 'Rappels personnels',
     quickAnimalsWrite: 'Les animaux écrivent',
@@ -2564,7 +2564,7 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   autoSends: {
-    headerTitle: 'Envois automatiques 🤖',
+    headerTitle: 'Envoi automatique 🤖',
     introText: "Et si tu ne pouvais plus jamais rater un anniversaire ? 🎉 Configure un envoi automatique une seule fois, et l'application s'occupe de tout chaque année, sans que tu aies à y penser — un message qui part pile le jour J, même si tu oublies de regarder ton calendrier 💛",
     modeEmploi: {
       '0': "🤖 Appuie sur « ＋ » pour programmer ton premier envoi automatique",

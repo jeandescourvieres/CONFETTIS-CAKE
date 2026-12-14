@@ -332,7 +332,7 @@ const it = {
     quickCreateMessage: 'Crea un messaggio',
     quickNewPot: 'Crea una raccolta',
     quickMyPots: 'Le mie raccolte',
-    quickAutoSends: 'Invii automatici',
+    quickAutoSends: 'Invio automatico',
     quickBroadcast: 'Invio di gruppo',
     quickGroupReminders: 'Promemoria di gruppo',
     quickReminders: 'Promemoria personali',
@@ -2631,7 +2631,7 @@ const it = {
   },
 
   autoSends: {
-    headerTitle: 'Invii automatici 🤖',
+    headerTitle: 'Invio automatico 🤖',
     introText: "E se non potessi più dimenticare un compleanno? 🎉 Configura un invio automatico una sola volta, e l'app si occupa di tutto ogni anno, senza che tu debba pensarci — un messaggio che parte esattamente il giorno giusto, anche se ti dimentichi di guardare il calendario 💛",
     modeEmploi: {
       '0': "🤖 Tocca « ＋ » per programmare il tuo primo invio automatico",
