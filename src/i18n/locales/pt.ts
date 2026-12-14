@@ -4545,7 +4545,7 @@ const pt = {
   },
 
   photoCardPave: {
-    premiumOnly: "⭐ Função reservada ao modo Premium",
+    premiumOnly: "⭐ Reservado ao modo Premium",
     title: "Cartão foto IA",
     sub: "A tua foto torna-se um cartão ilustrado pela IA. Escolhe um tema e uma ocasião. E a IA faz o resto.",
     new: "Novo!",

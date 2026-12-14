@@ -4545,7 +4545,7 @@ const de = {
   },
 
   photoCardPave: {
-    premiumOnly: "⭐ Funktion des Premium-Modus",
+    premiumOnly: "⭐ Nur im Premium-Modus",
     title: "KI-Fotokarte",
     sub: "Dein Foto wird zu einer von der KI illustrierten Karte. Wähle ein Thema und einen Anlass. Den Rest macht die KI.",
     new: "Neu!",

@@ -43,11 +43,11 @@ export function PhotoCardPave() {
       </View>
 
       {locked ? (
-        <View style={{ backgroundColor: '#FEF3C7', borderRadius: Radii.lg, borderWidth: 2, borderColor: '#F59E0B', paddingVertical: 10, paddingHorizontal: 14 }}>
-          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: '#92400E', textAlign: 'center' }}>{t('photoCardPave.premiumOnly')}</Text>
+        <View style={{ alignSelf: 'center', backgroundColor: '#F59E0B', borderRadius: Radii.full, borderWidth: 2, borderColor: '#B45309', paddingVertical: 12, paddingHorizontal: 22, shadowColor: '#B45309', shadowOpacity: 0.4, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 5 }}>
+          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#1F1147', textAlign: 'center' }}>{t('photoCardPave.premiumOnly')}</Text>
         </View>
       ) : (
-        <View style={{ alignSelf: 'flex-start', backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: 18 }}>
+        <View style={{ alignSelf: 'center', backgroundColor: '#7C3AED', borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: 18 }}>
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FFFFFF' }}>{t('photoCardPave.btn')}</Text>
         </View>
       )}

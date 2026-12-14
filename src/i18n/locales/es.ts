@@ -4543,7 +4543,7 @@ const es = {
   },
 
   photoCardPave: {
-    premiumOnly: "⭐ Función reservada al modo Premium",
+    premiumOnly: "⭐ Reservado al modo Premium",
     title: "Tarjeta foto IA",
     sub: "Tu foto se convierte en una tarjeta ilustrada por la IA. Elige un tema y una ocasión. Y la IA hace el resto.",
     new: "¡Nuevo!",

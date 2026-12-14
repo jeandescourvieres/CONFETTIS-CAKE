@@ -4644,7 +4644,7 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   photoCardPave: {
-    premiumOnly: "⭐ Fonction réservée au mode Premium",
+    premiumOnly: "⭐ Réservé au mode Premium",
     title: "Carte photo IA",
     sub: "Ta photo devient une carte illustrée par l'IA. Choisis un thème et une occasion. Et l'IA fait le reste.",
     new: "Nouveau !",

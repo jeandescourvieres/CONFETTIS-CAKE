@@ -4545,7 +4545,7 @@ const en = {
   },
 
   photoCardPave: {
-    premiumOnly: "⭐ Premium mode feature",
+    premiumOnly: "⭐ Premium mode only",
     title: "AI photo card",
     sub: "Your photo becomes a card illustrated by AI. Pick a theme and an occasion. And the AI does the rest.",
     new: "New!",
