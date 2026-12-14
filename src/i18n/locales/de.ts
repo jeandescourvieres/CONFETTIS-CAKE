@@ -747,6 +747,7 @@ const de = {
     exploreStyles: 'Erkunde Stile: klassisch, BFF, Jugendmodus, unzensiert, Humor…',
     personalizeMessage: 'Personalisiere die Nachricht auf deine Weise vor dem Senden',
     forWhatOccasionBelow: 'Für welchen Anlass? 👇',
+    forWhatOccasionNamed: "Zu welchem Anlass schreibst du {{name}}?",
     andInNewSection: 'Und im neuen Abschnitt 👇',
     bdIntroTitle: 'Der Geburtstag — der einzige Tag im Jahr, an dem alle einen guten Grund haben, an dich zu denken',
     bdIntroBody: 'Ein Geburtstag ist viel mehr als eine sich ändernde Zahl. Es ist der perfekte Moment, jemandem zu sagen, was man nicht oft genug sagt — dass er zählt, dass man an ihn denkt, dass man froh ist, dass er da ist. ConfettiCake hilft dir, die richtigen Worte zu finden, im richtigen Ton, für die richtige Person.',
@@ -1369,6 +1370,7 @@ const de = {
   },
 
   photoCard: {
+    step2Named: "2. Zu welchem Anlass schreibst du {{name}}?",
     topTitle: 'KI-Fotokarte',
     heroTitle: 'Verschenke eine Karte, auf der DU der Star bist! 🌟',
     intro: "Verschicke eine wirklich originelle Karte: Du wählst den Empfänger, den Anlass und ein Thema, dann machst du (oder importierst du) ein Foto – dein eigenes, das des Empfängers, eines Angehörigen, eines Tieres, eines Gegenstands … Die KI erfindet daraus eine illustrierte Szene. Wenige Augenblicke später ist deine einzigartige Karte bereit zum Teilen. Für ein schönes Ergebnis wähle ein scharfes, gut beleuchtetes Foto, auf dem das Motiv gut zu sehen ist.",
@@ -4499,6 +4501,7 @@ const de = {
   },
 
   cardsIndex: {
+    sectionOccasionNamed: "Zu welchem Anlass schreibst du {{name}}?",
     morseHeroTitle: "Geheime Nachricht",
     morseHeroSub: "Sende deine Nachricht in Morsecode",
     quotaFestif: "🎁 Starter-Modus: 5 festliche Nachrichten pro Monat",
@@ -4551,6 +4554,7 @@ const de = {
     btn: "Meine KI-Fotokarte erstellen",
   },
   aiCards: {
+    step2TitleNamed: "🎉 Zu welchem Anlass schreibst du {{name}}?",
     heroSub: "Schluss mit den Standardkarten, die wir alle schon bekommen haben.",
     recapBg: "Hintergrund",
     bgTitle: "🖼️ Welcher Hintergrund für deine Karte?",

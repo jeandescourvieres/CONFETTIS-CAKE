@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import type { Contact } from '../../../src/types/models';
 import { MODE_IMAGES } from '../../../src/constants/modeImages';
 import type { Occasion } from '../../../src/stores/createStore';
+import { extractFirstName } from '../../../src/utils/nameHelpers';
 
 // ── Occasions ─────────────────────────────────────────────────────────────────
 type CardOccasion = Occasion | 'birthday_late' | 'weekend' | 'courage';
@@ -490,7 +491,7 @@ function AICardCreateScreenContent() {
         {/* ── Étape 2 — Occasion ───────────────────────── */}
         {step === 2 && (
           <>
-            <Text style={styles.stepTitle}>{t('aiCards.step2Title')}</Text>
+            <Text style={styles.stepTitle}>{selectedContact ? t('aiCards.step2TitleNamed', { name: extractFirstName(selectedContact.name) }) : t('aiCards.step2Title')}</Text>
             <View style={styles.occasionGrid}>
               {CARD_OCCASIONS.map((o) => {
                 const active = selectedOccasion === o.value;

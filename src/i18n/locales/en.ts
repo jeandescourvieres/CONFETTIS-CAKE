@@ -747,6 +747,7 @@ const en = {
     exploreStyles: 'Explore styles: classic, BFF, youth mode, unfiltered, humour…',
     personalizeMessage: 'Personalise the message your way before sending',
     forWhatOccasionBelow: 'For what occasion? 👇',
+    forWhatOccasionNamed: "What occasion are you writing to {{name}} for?",
     andInNewSection: 'And in the new section 👇',
     bdIntroTitle: "The birthday — the one day of the year when everyone has a good reason to think of you",
     bdIntroBody: "A birthday is much more than a changing number. It's the perfect moment to tell someone what we don't say enough — that they matter, that we think of them, that we're glad they're here. ConfettiCake helps you find the right words, in the right tone, for the right person.",
@@ -1369,6 +1370,7 @@ const en = {
   },
 
   photoCard: {
+    step2Named: "2. What occasion are you writing to {{name}} for?",
     topTitle: 'AI photo card',
     heroTitle: 'Give a card where YOU are the star! 🌟',
     intro: "Send a truly original card: you pick the recipient, the occasion and a theme, then you take (or import) a photo — yours, the recipient's, a loved one's, a pet's, an object's… The AI then imagines an illustrated scene from that photo. A few moments later, your one-of-a-kind card is ready to share. For a great result, choose a sharp, well-lit photo where the subject is clearly visible.",
@@ -4499,6 +4501,7 @@ const en = {
   },
 
   cardsIndex: {
+    sectionOccasionNamed: "What occasion are you writing to {{name}} for?",
     morseHeroTitle: "Secret message",
     morseHeroSub: "Send your message in Morse code",
     quotaFestif: "🎁 Starter mode: 5 festive messages per month",
@@ -4551,6 +4554,7 @@ const en = {
     btn: "Create my AI photo card",
   },
   aiCards: {
+    step2TitleNamed: "🎉 What occasion are you writing to {{name}} for?",
     heroSub: "No more generic cards we've all received already.",
     recapBg: "Background",
     bgTitle: "🖼️ Which background for your card?",

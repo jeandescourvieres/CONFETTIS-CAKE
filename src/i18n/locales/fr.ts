@@ -624,6 +624,7 @@ const fr = {
     exploreStyles: 'Explore les styles : classique, BFF, mode jeunes, sans filtre, humour…',
     personalizeMessage: 'Personnalise le message à ta façon avant d\'envoyer',
     forWhatOccasionBelow: 'Pour quelle occasion ? 👇',
+    forWhatOccasionNamed: "Pour quelle occasion veux-tu écrire à {{name}} ?",
     andInNewSection: 'Et dans la nouvelle section 👇',
     bdIntroTitle: "L'anniversaire — l'unique jour de l'année où tout le monde a une bonne raison de penser à toi",
     bdIntroBody: "Un anniversaire, c'est bien plus qu'un chiffre qui change. C'est le moment parfait pour dire à quelqu'un ce qu'on ne dit pas assez — qu'il compte, qu'on pense à lui, qu'on est heureux qu'il soit là. ConfettiCake t'aide à trouver les bons mots, dans le bon ton, pour la bonne personne.",
@@ -1288,6 +1289,7 @@ const fr = {
   },
 
   photoCard: {
+    step2Named: "2. Pour quelle occasion veux-tu écrire à {{name}} ?",
     topTitle: 'Carte photo IA',
     heroTitle: 'Offre une carte où la star, c\'est toi ! 🌟',
     intro: "Envoie une carte vraiment originale : tu choisis le destinataire, l'occasion et un thème, puis tu prends (ou tu importes) une photo — la tienne, celle du destinataire, d'un proche, d'un animal, d'un objet… L'IA imagine alors une scène illustrée à partir de cette photo. Quelques instants plus tard, ta carte unique est prête à partager. Pour un beau résultat, choisis une photo nette et bien éclairée, où le sujet se voit bien.",
@@ -4431,6 +4433,7 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   cardsIndex: {
+    sectionOccasionNamed: "Pour quelle occasion veux-tu écrire à {{name}} ?",
     morseHeroTitle: "Message secret",
     morseHeroSub: "Envoie ton message en morse",
     quotaFestif: "🎁 Mode Starter : 5 messages festifs par mois",
@@ -4650,6 +4653,7 @@ Télécharge l'app et entre ce code à l'inscription !
     btn: "Créer ma carte photo IA",
   },
   aiCards: {
+    step2TitleNamed: "🎉 Pour quelle occasion veux-tu écrire à {{name}} ?",
     heroSub: "Fini les cartes génériques qu'on a déjà toutes reçues.",
     recapBg: "Fond",
     bgTitle: "🖼️ Quel fond pour ta carte ?",

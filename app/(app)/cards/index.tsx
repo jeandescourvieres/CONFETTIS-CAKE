@@ -168,7 +168,7 @@ export default function CardsOccasionScreen() {
           </View>
         </LinearGradient>
 
-        <Text style={styles.sectionTitle}>{t('cardsIndex.sectionOccasion')}</Text>
+        <Text style={styles.sectionTitle}>{params.contactName ? t('cardsIndex.sectionOccasionNamed', { name: params.contactName }) : t('cardsIndex.sectionOccasion')}</Text>
 
         <View style={styles.grid}>
           {OCCASIONS.map((occ) => (

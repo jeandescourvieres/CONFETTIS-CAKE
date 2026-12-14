@@ -420,7 +420,7 @@ ${resultUrl}` });
             </TouchableOpacity>
 
             {/* 2. Occasion */}
-            <Text style={s.step}>{t('photoCard.step2')}</Text>
+            <Text style={s.step}>{contact ? t('photoCard.step2Named', { name: extractFirstName(contact.name) }) : t('photoCard.step2')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
               {PHOTO_OCCASIONS.filter(([v]) => !((v === 'mothersday' && contact?.civilite === 'M.') || (v === 'fathersday' && contact?.civilite === 'Mme'))).map(([v, e]) => (
                 <TouchableOpacity

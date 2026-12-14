@@ -747,6 +747,7 @@ const it = {
     exploreStyles: 'Esplora gli stili: classico, BFF, modalità giovane, senza filtri, umorismo…',
     personalizeMessage: 'Personalizza il messaggio a modo tuo prima di inviarlo',
     forWhatOccasionBelow: 'Per quale occasione? 👇',
+    forWhatOccasionNamed: "Per quale occasione scrivi a {{name}}?",
     andInNewSection: 'E nella nuova sezione 👇',
     bdIntroTitle: 'Il compleanno — l\'unico giorno dell\'anno in cui tutti hanno un buon motivo per pensare a te',
     bdIntroBody: 'Un compleanno è molto più di un numero che cambia. È il momento perfetto per dire a qualcuno quello che non si dice abbastanza — che conta, che ci pensi, che sei felice che sia qui. ConfettiCake ti aiuta a trovare le parole giuste, nel tono giusto, per la persona giusta.',
@@ -1369,6 +1370,7 @@ const it = {
   },
 
   photoCard: {
+    step2Named: "2. Per quale occasione scrivi a {{name}}?",
     topTitle: 'Cartolina foto IA',
     heroTitle: 'Regala una cartolina dove la star sei TU! 🌟',
     intro: "Invia una cartolina davvero originale: scegli il destinatario, l'occasione e un tema, poi scatti (o importi) una foto — la tua, quella del destinatario, di una persona cara, di un animale, di un oggetto… L'IA immagina allora una scena illustrata a partire da quella foto. Pochi istanti dopo, la tua cartolina unica è pronta da condividere. Per un bel risultato, scegli una foto nitida e ben illuminata, in cui il soggetto si veda bene.",
@@ -4499,6 +4501,7 @@ const it = {
   },
 
   cardsIndex: {
+    sectionOccasionNamed: "Per quale occasione scrivi a {{name}}?",
     morseHeroTitle: "Messaggio segreto",
     morseHeroSub: "Invia il tuo messaggio in morse",
     quotaFestif: "🎁 Modalità Starter: 5 messaggi festivi al mese",
@@ -4551,6 +4554,7 @@ const it = {
     btn: "Crea la mia cartolina foto IA",
   },
   aiCards: {
+    step2TitleNamed: "🎉 Per quale occasione scrivi a {{name}}?",
     heroSub: "Basta con le cartoline generiche che abbiamo già ricevuto tutti.",
     recapBg: "Sfondo",
     bgTitle: "🖼️ Quale sfondo per il tuo biglietto?",

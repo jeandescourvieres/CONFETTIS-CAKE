@@ -525,6 +525,7 @@ export default function HomeScreen() {
   const [voiceMoreOpen, setVoiceMoreOpen] = useState(false);
   const [modesFreeOpen, setModesFreeOpen] = useState(true);
   const [modesFullOpen, setModesFullOpen] = useState(false);
+  const [premiumModesOpen, setPremiumModesOpen] = useState(true);
   const [morseCardOpen, setMorseCardOpen] = useState(false);
   const [barometerCardOpenFull, setBarometerCardOpenFull] = useState(false);
   const toggleBarometerCardFull = () => {
@@ -690,9 +691,7 @@ export default function HomeScreen() {
   );
 
   // Modes d'envoi : pavé Starter (vert) + pavé Premium (violet) — affichés sur les deux accueils
-  const sendModesBlock = (
-    <>
-            {([
+  const sendModesGroups = [
               { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', intro: t('home.modesFreeIntro'), full: false, tiles: [
                 { emoji: '✏️', label: t('home.tileManual'),   image: MODE_IMAGES.tileManual, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'manual' } } as never) },
                 { emoji: '📋', label: t('home.tileTemplate'), image: MODE_IMAGES.tileTemplate, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'template' } } as never) },
@@ -709,7 +708,10 @@ export default function HomeScreen() {
                 { emoji: '🎙️', label: t('home.tileVoice'),      image: MODE_IMAGES.tileVoice, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', vocal: '1' } } as never) },
                 { emoji: '📸', label: t('home.tilePhotoHome'),      image: MODE_IMAGES.tilePhoto, go: () => router.push('/(app)/photo-card' as never) },
               ] },
-            ]).map((g) => (
+  ];
+  const sendModesBlock = (
+    <>
+            {sendModesGroups.map((g) => (
               <View key={g.key} style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
                 <TouchableOpacity onPress={g.toggle} activeOpacity={0.85}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -747,6 +749,37 @@ export default function HomeScreen() {
               </View>
             ))}
     </>
+  );
+
+  // Accueil Premium : un seul pavé — modes Starter (vert) puis modes réservés au Premium (violet)
+  const renderModeTiles = (tiles: any[], color: string) => (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
+      {tiles.map((tile) => (
+        <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
+          style={{ width: '48%', minHeight: 84, backgroundColor: color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+          {tile.image
+            ? <Image source={tile.image} style={{ width: '100%', height: 64, borderRadius: Radii.md }} resizeMode="cover" />
+            : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
+          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+  const premiumModesBlock = (
+    <View style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[3], gap: 12 }}>
+      <TouchableOpacity onPress={() => setPremiumModesOpen((v) => !v)} activeOpacity={0.85}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#7C3AED', flex: 1 }}>{t('home.modesFullTitle')}</Text>
+          <Text style={{ color: '#7C3AED', fontSize: 18, fontWeight: '700' }}>{premiumModesOpen ? '▲' : '▼'}</Text>
+        </View>
+      </TouchableOpacity>
+      {premiumModesOpen && (
+        <>
+          {renderModeTiles(sendModesGroups[0].tiles, sendModesGroups[0].color)}
+          {renderModeTiles(sendModesGroups[1].tiles.filter((x: any) => x.label !== t('home.tileYouth')), sendModesGroups[1].color)}
+        </>
+      )}
+    </View>
   );
 
   return (
@@ -1577,7 +1610,7 @@ export default function HomeScreen() {
               </View>
             )}
 
-            {sendModesBlock}
+            {premiumModesBlock}
 
             <PhotoCardPave />
 

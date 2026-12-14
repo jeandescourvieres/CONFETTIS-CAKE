@@ -743,6 +743,7 @@ const es = {
     writtenWithCare: 'Escritos con cuidado, para cada ocasión',
     templateIntroBody: 'Una boda, un nacimiento, una promoción, una fiesta… cada momento cuenta. Hemos creado una biblioteca para cada uno, porque el mensaje correcto en el momento correcto marca la diferencia. 💛',
     forWhatOccasionBelow: '¿Para qué ocasión? 👇',
+    forWhatOccasionNamed: "¿Para qué ocasión le escribes a {{name}}?",
     andInNewSection: 'Y en la nueva sección 👇',
     chooseOccasionBelow: 'Elige una ocasión abajo',
     exploreStyles: 'Explora los estilos: clásico, BFF, modo jóvenes, sin filtros, humor…',
@@ -1367,6 +1368,7 @@ const es = {
   },
 
   photoCard: {
+    step2Named: "2. ¿Para qué ocasión le escribes a {{name}}?",
     topTitle: 'Tarjeta foto IA',
     heroTitle: '¡Regala una tarjeta donde la estrella eres TÚ! 🌟',
     intro: "Envía una tarjeta realmente original: eliges el destinatario, la ocasión y un tema, y luego haces (o importas) una foto — la tuya, la del destinatario, la de un ser querido, la de un animal, la de un objeto… La IA imagina entonces una escena ilustrada a partir de esa foto. Unos instantes después, tu tarjeta única está lista para compartir. Para un buen resultado, elige una foto nítida y bien iluminada, donde el sujeto se vea bien.",
@@ -4497,6 +4499,7 @@ const es = {
   },
 
   cardsIndex: {
+    sectionOccasionNamed: "¿Para qué ocasión le escribes a {{name}}?",
     morseHeroTitle: "Mensaje secreto",
     morseHeroSub: "Envía tu mensaje en morse",
     quotaFestif: "🎁 Modo Starter: 5 mensajes festivos al mes",
@@ -4549,6 +4552,7 @@ const es = {
     btn: "Crear mi tarjeta foto IA",
   },
   aiCards: {
+    step2TitleNamed: "🎉 ¿Para qué ocasión le escribes a {{name}}?",
     heroSub: "Se acabaron las tarjetas genéricas que todos hemos recibido ya.",
     recapBg: "Fondo",
     bgTitle: "🖼️ ¿Qué fondo para tu tarjeta?",

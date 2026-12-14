@@ -1311,7 +1311,7 @@ export default function CreateScreen() {
 
           {/* Occasion */}
           <View>
-            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 10 }}>{t('create.forWhatOccasion')}</Text>
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 10 }}>{firstNameInput ? t('create.forWhatOccasionNamed', { name: firstNameInput }) : t('create.forWhatOccasion')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {OCCASIONS.slice(0, 8).map((o) => (
                 <TouchableOpacity
@@ -1622,7 +1622,7 @@ export default function CreateScreen() {
 
           <View style={{ borderLeftWidth: 4, borderLeftColor: C.primary, paddingLeft: 10 }}>
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: Colors.onSurface }}>
-              {t('create.forWhatOccasionBelow')}
+              {firstNameInput ? `${t('create.forWhatOccasionNamed', { name: firstNameInput })} 👇` : t('create.forWhatOccasionBelow')}
             </Text>
           </View>
 
@@ -3432,7 +3432,7 @@ export default function CreateScreen() {
         )}
 
         {/* ── Occasion ─────────────────────────────────── */}
-        {!childName && !childFromName && <SectionLabel text={t('create.sectionOccasion')} large />}
+        {!childName && !childFromName && <SectionLabel text={firstNameInput ? t('create.forWhatOccasionNamed', { name: firstNameInput }) : t('create.sectionOccasion')} large />}
         {/* Grille 2 colonnes — ExtraFields s'insère inline après la rangée sélectionnée */}
         {!childName && !childFromName && (() => {
           const NON_ANNIVERSAIRE_TILE = { value: '__non_anniversaire__' as const, label: 'Non-Anniversaire', emoji: '🎉', color: '#DB2777' };

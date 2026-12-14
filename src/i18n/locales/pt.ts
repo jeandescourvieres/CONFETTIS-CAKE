@@ -747,6 +747,7 @@ const pt = {
     exploreStyles: 'Explora os estilos: clássico, BFF, modo jovem, sem filtro, humor…',
     personalizeMessage: 'Personaliza a mensagem à tua maneira antes de enviar',
     forWhatOccasionBelow: 'Para que ocasião? 👇',
+    forWhatOccasionNamed: "Para que ocasião vais escrever a {{name}}?",
     andInNewSection: 'E na nova secção 👇',
     bdIntroTitle: 'O aniversário — o único dia do ano em que todos têm uma boa razão para pensar em ti',
     bdIntroBody: 'Um aniversário é muito mais do que um número que muda. É o momento perfeito para dizer a alguém o que não se diz suficientemente — que conta, que pensas nele/nela, que estás feliz por ele/ela existir. O ConfettiCake ajuda-te a encontrar as palavras certas, no tom certo, para a pessoa certa.',
@@ -1369,6 +1370,7 @@ const pt = {
   },
 
   photoCard: {
+    step2Named: "2. Para que ocasião vais escrever a {{name}}?",
     topTitle: 'Cartão foto IA',
     heroTitle: 'Oferece um cartão onde a estrela és TU! 🌟',
     intro: "Envia um cartão verdadeiramente original: escolhes o destinatário, a ocasião e um tema, depois tiras (ou importas) uma foto — a tua, a do destinatário, de uma pessoa próxima, de um animal, de um objeto… A IA imagina então uma cena ilustrada a partir dessa foto. Alguns instantes depois, o teu cartão único está pronto para partilhar. Para um bom resultado, escolhe uma foto nítida e bem iluminada, onde o sujeito se veja bem.",
@@ -4499,6 +4501,7 @@ const pt = {
   },
 
   cardsIndex: {
+    sectionOccasionNamed: "Para que ocasião vais escrever a {{name}}?",
     morseHeroTitle: "Mensagem secreta",
     morseHeroSub: "Envia a tua mensagem em morse",
     quotaFestif: "🎁 Modo Starter: 5 mensagens festivas por mês",
@@ -4551,6 +4554,7 @@ const pt = {
     btn: "Criar o meu cartão foto IA",
   },
   aiCards: {
+    step2TitleNamed: "🎉 Para que ocasião vais escrever a {{name}}?",
     heroSub: "Chega de cartões genéricos que todos já recebemos.",
     recapBg: "Fundo",
     bgTitle: "🖼️ Que fundo para o teu cartão?",
