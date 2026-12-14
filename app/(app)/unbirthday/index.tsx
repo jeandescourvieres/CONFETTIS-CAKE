@@ -194,11 +194,29 @@ function UnbirthdayScreenContent() {
     }
   };
 
-  const headerTitle = step === 'contact'
-    ? t('unbirthday.contactTitle')
-    : step === 'list'
+  const headerTitle = step === 'list'
     ? t('unbirthday.listTitle', 'Choisis ton message')
     : t('unbirthday.pageTitle');
+  // Numérotation « 1) / 2) » seulement si l'utilisateur doit aussi choisir le contact
+  const num = (n: number) => (cameWithContact ? '' : `${n}) `);
+  const heroBlock = (
+    <>
+            <Image source={MODE_IMAGES.tileUnbirthday} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginBottom: Spacing[3] }} resizeMode="cover" />
+            <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: Spacing[3], shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
+              <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 34 }}>🎈</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>{t('unbirthday.heroTitle')}</Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{t('unbirthday.heroSub')}</Text>
+              </View>
+            </View>
+            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, marginBottom: Spacing[3], fontStyle: 'italic' }}>
+              {t('unbirthday.inspirationIntro')}
+            </Text>
+    </>
+  );
+
   const handleBack = step === 'result'
     ? () => setStep('list')
     : step === 'list'
@@ -213,6 +231,7 @@ function UnbirthdayScreenContent() {
       <ScrollView ref={scrollRef} contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
         {step === 'contact' && (
           <>
+            {heroBlock}
             <FeatureIntroCard
               introText={t('unbirthday.introText')}
               modeEmploiLines={MODE_EMPLOI_KEYS.map((i) => t(`unbirthday.modeEmploi.${i}`))}
@@ -220,6 +239,9 @@ function UnbirthdayScreenContent() {
               backgroundColor="#FCE7F3"
               containerStyle={{ marginBottom: Spacing[3] }}
             />
+            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, marginBottom: Spacing[2] }}>
+              {num(1)}{t('unbirthday.contactTitle')}
+            </Text>
             <TextInput
               style={styles.search}
               placeholder={t('contacts.search')}
@@ -237,21 +259,9 @@ function UnbirthdayScreenContent() {
 
         {step === 'inspiration' && (
           <>
-            <Image source={MODE_IMAGES.tileUnbirthday} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginBottom: Spacing[3] }} resizeMode="cover" />
-            <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: Spacing[3], shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
-              <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ fontSize: 34 }}>🎈</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>{t('unbirthday.heroTitle')}</Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{t('unbirthday.heroSub')}</Text>
-              </View>
-            </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, marginBottom: Spacing[3], fontStyle: 'italic' }}>
-              {t('unbirthday.inspirationIntro')}
-            </Text>
+            {heroBlock}
             <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: Colors.onSurface, marginBottom: Spacing[2] }}>
-              {t('unbirthday.inspirationTitle')}
+              {num(2)}{t('unbirthday.inspirationTitle')}
             </Text>
             <InspirationPicker value={inspiration} onChange={setInspiration} />
             <View style={{ marginTop: Spacing[4] }}>
