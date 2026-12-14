@@ -1093,8 +1093,13 @@ export default function PreviewScreen() {
         isManualMode.current = true;
         setLocalContent('');
         setIsEditing(true);
+        // Arrivée : toujours en haut de la page (l'écran peut garder l'ancienne position de défilement)
+        const toTop = () => scrollRef.current?.scrollTo({ y: 0, animated: false });
+        toTop();
         InteractionManager.runAfterInteractions(() => {
-          setTimeout(() => editInputRef.current?.focus(), 300);
+          toTop();
+          setTimeout(() => { toTop(); editInputRef.current?.focus(); }, 300);
+          setTimeout(toTop, 700);
         });
         return;
       }
@@ -1102,6 +1107,7 @@ export default function PreviewScreen() {
       // Template DB — arrive directement en zone de saisie avec contenu formaté
       if (fromTemplate === '1' && generatedContent.trim() && !appliedPrefillRef.current) {
         appliedPrefillRef.current = 'template';
+        scrollRef.current?.scrollTo({ y: 0, animated: false });
         const normalized = resolveGender(normalizeTemplateContent(generatedContent), senderGender);
         isContentReplaceRef.current = true;
         setGeneratedContent(normalized);
