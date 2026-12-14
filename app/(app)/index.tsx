@@ -695,14 +695,14 @@ export default function HomeScreen() {
               { key: 'free', title: t('home.modesFreeTitle'), color: '#059669', open: modesFreeOpen, toggle: () => setModesFreeOpen(v => !v), hook: '', intro: t('home.modesFreeIntro'), full: false, tiles: [
                 { emoji: '✏️', label: t('home.tileManual'),   image: MODE_IMAGES.tileManual, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'manual' } } as never) },
                 { emoji: '📋', label: t('home.tileTemplate'), image: MODE_IMAGES.tileTemplate, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'template' } } as never) },
-                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
+                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'youth' } } as never) },
                 { emoji: '✨', label: t('home.tileAi'),       image: MODE_IMAGES.tileAi, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'ai' } } as never) },
                 { emoji: '🎊', label: t('home.tileFestive'),  image: MODE_IMAGES.tileFestive, go: () => router.push('/(app)/cards/' as never) },
                 { emoji: '🔐', label: t('home.tileMorse'),    image: MODE_IMAGES.tileMorse, go: () => router.push({ pathname: '/(app)/cards', params: { morse: '1' } } as never) },
                 { emoji: '🎈', label: t('home.tileUnbirthday'), image: MODE_IMAGES.tileUnbirthday, go: () => router.push('/(app)/unbirthday' as never) },
               ] },
               { key: 'full', title: t('home.modesFullTitle'), color: '#7C3AED', open: modesFullOpen, toggle: () => setModesFullOpen(v => !v), hook: t('home.modesFullHook'), intro: t('home.modesFullIntro'), full: true, tiles: [
-                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push('/(app)/mode-jeune' as never) },
+                { emoji: '😎', image: MODE_IMAGES.tileYouth, label: t('home.tileYouth'),    go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', startMode: 'youth' } } as never) },
                 { emoji: '🐾', label: t('home.tileAnimal'),     image: MODE_IMAGES.tileAnimal, go: () => setAnimalInfoVisible(true) },
                 { emoji: '🧒', label: t('home.tileChild'),      image: MODE_IMAGES.tileChild, go: () => router.push({ pathname: '/(app)/create', params: { childMode: '1' } } as never) },
                 { emoji: '🎙️', label: t('home.tileVoice'),      image: MODE_IMAGES.tileVoice, go: () => router.push({ pathname: '/(app)/create', params: { fromGuide: '1', vocal: '1' } } as never) },

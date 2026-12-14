@@ -471,7 +471,10 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
 }
 
 // ── Contact list picker ───────────────────────────────────────────────────────
-function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: string, rel: Relation) => void; onBack: () => void }) {
+// Mode jeune : tranche d'âge couverte par les messages (13-25 ans)
+const YOUTH_RANGE: [number, number] = [13, 25];
+
+function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string, name: string, rel: Relation) => void; onBack: () => void; youth?: boolean }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { t } = useTranslation();
@@ -479,10 +482,17 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
   const { data: contacts = [] } = useContacts();
   const [search, setSearch] = useState('');
   const [tab, setTab] = useState<'humans' | 'pets' | null>(null);
+  const [showAllAges, setShowAllAges] = useState(false);
+  const youthFilter = !!youth && !showAllAges;
   const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
   const filtered = contacts.filter((c) => c.name.toLowerCase().includes(search.toLowerCase()));
-  const humans = filtered.filter((c) => c.relation !== 'pet').sort(byName);
-  const pets = filtered.filter((c) => c.relation === 'pet').sort(byName);
+  const humans = filtered.filter((c) => {
+    if (c.relation === 'pet') return false;
+    if (!youthFilter) return true;
+    const a = c.birthday ? getAge(c.birthday, false) : null;
+    return a !== null && a >= YOUTH_RANGE[0] && a <= YOUTH_RANGE[1];
+  }).sort(byName);
+  const pets = youth ? [] : filtered.filter((c) => c.relation === 'pet').sort(byName);
   // Par défaut : les humains, sauf s'il n'y en a aucun (alors les animaux)
   const activeTab = tab ?? (humans.length === 0 && pets.length > 0 ? 'pets' : 'humans');
   const shown = activeTab === 'pets' ? pets : humans;
@@ -505,11 +515,23 @@ function ContactListPicker({ onSelect, onBack }: { onSelect: (id: string, name: 
           placeholderTextColor={Colors.outlineVariant}
           autoFocus
         />
+        {youth ? (
+          <View style={{ marginTop: 10, gap: 6 }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#7C3AED' }}>
+              {youthFilter ? t('modeJeune.pickerFilteredHint', { range: t('modeJeune.ageRange', { min: YOUTH_RANGE[0], max: YOUTH_RANGE[1] }) }) : t('modeJeune.pickerAllHint')}
+            </Text>
+            <TouchableOpacity onPress={() => setShowAllAges((v) => !v)} activeOpacity={0.8}>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: C.primary, textDecorationLine: 'underline' }}>
+                {youthFilter ? t('modeJeune.pickerShowAll') : t('modeJeune.ageRange', { min: YOUTH_RANGE[0], max: YOUTH_RANGE[1] })}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : null}
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
           {([
             { key: 'humans' as const, label: `👥 ${t('create.pickerHumans')} (${humans.length})` },
             { key: 'pets' as const, label: `🐾 ${t('create.pickerAnimals')} (${pets.length})` },
-          ]).map((b) => {
+          ]).filter((b) => !youth || b.key === 'humans').map((b) => {
             const active = activeTab === b.key;
             return (
               <TouchableOpacity
@@ -971,6 +993,12 @@ export default function CreateScreen() {
   };
 
   const handleContactSelect = (id: string, name: string, rel: Relation) => {
+    // Mode jeune : on part directement vers les catégories de messages avec ce contact
+    if (startMode === 'youth') {
+      setShowContactPicker(false);
+      router.replace({ pathname: '/(app)/mode-jeune', params: { preselectedContactId: id } } as never);
+      return;
+    }
     // Animal → renvoyer vers la fiche contact qui affiche les 3 options animal
     if (rel === 'pet') {
       setShowContactPicker(false);
@@ -1177,6 +1205,8 @@ export default function CreateScreen() {
     ? { image: MODE_IMAGES.tileManual, emoji: '✏️', topTitle: t('home.tileManual'), title: t('create.manualHeroTitle'), sub: t('create.manualHeroSub') }
     : startMode === 'template'
     ? { image: MODE_IMAGES.tileTemplate, emoji: '📋', topTitle: t('home.tileTemplate'), title: t('create.thousandsOfTemplates'), boldSub: t('create.writtenWithCare'), body: t('create.templateIntroBody') }
+    : startMode === 'youth'
+    ? { image: MODE_IMAGES.tileYouth, emoji: '😎', topTitle: t('home.tileYouth'), title: t('modeJeune.title'), ...(i18n.exists('create.youthHeroSub') ? { sub: t('create.youthHeroSub') } : {}) }
     : startMode === 'ai'
     ? { image: MODE_IMAGES.tileAi, emoji: '✨', topTitle: t('home.tileAi'), title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub') }
     : null;
@@ -1196,6 +1226,7 @@ export default function CreateScreen() {
       <ContactListPicker
         onSelect={handleContactSelect}
         onBack={() => setStep('choose')}
+        youth={startMode === 'youth'}
       />
     );
   }

@@ -639,6 +639,7 @@ const fr = {
     useThisTemplate: '✉️ Utiliser ce modèle',
     templateOccasionTitle: 'Écris avec un modèle',
     thousandsOfTemplates: 'Des milliers de modèles prêts à l\'envoi',
+    youthHeroSub: "Des messages pour les 13 à 25 ans, écrits avec leurs mots, leur humour et leurs références. Au-delà de cet âge, le ton ne conviendrait plus : on te prévient si ton contact n'est pas dans cette tranche.",
     manualHeroTitle: "Tu écris toi-même",
     manualHeroSub: "100 % à ta façon, 100 % toi",
     writtenWithCare: 'Écrits avec soin, pour chaque occasion',
