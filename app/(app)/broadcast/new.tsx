@@ -15,6 +15,7 @@ import { useBroadcastTemplates, useSendBroadcast } from '../../../src/hooks/useB
 import { useContacts } from '../../../src/hooks/useContacts';
 import type { CardTemplate } from '../../../src/services/autoSends.service';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
+import { useTabBarOffset } from '../../../src/hooks/useTabBarOffset';
 
 type Step = 1 | 2 | 3;
 type TplSubStep = 'occasion' | 'ton' | 'longueur' | 'list';
@@ -62,6 +63,7 @@ export default function NewBroadcastScreen() {
   const { t } = useTranslation();
   const C = useColors();
   const insets = useSafeAreaInsets();
+  const tabBarOffset = useTabBarOffset();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
 
@@ -465,7 +467,7 @@ export default function NewBroadcastScreen() {
 
       {/* Bottom CTA — masquée pendant les sous-étapes de filtre (occasion/ton/longueur) */}
       {(step !== 1 || tplSubStep === 'list') && (
-        <View style={[styles.bottomBar, { bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
+        <View style={[styles.bottomBar, { bottom: tabBarOffset }]}>
           {step < 3 ? (
             <Button3D
               label={step === 2 && selectedContactIds.size > 0

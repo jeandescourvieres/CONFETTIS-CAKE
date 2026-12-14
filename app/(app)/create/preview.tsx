@@ -49,6 +49,7 @@ import { Config } from '../../../src/constants/config';
 import * as SecureStore from '../../../src/utils/storage';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
+import { useTabBarStore } from '../../../src/stores/tabBarStore';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTablet } from '../../../src/hooks/useTablet';
 import { supabase } from '../../../src/services/supabase';
@@ -417,6 +418,7 @@ function displayFullName(raw: string): string {
 
 export default function PreviewScreen() {
   const bottomInsets = useSafeAreaInsets();
+  const measuredTabBar = useTabBarStore((st) => st.height);
   const router = useRouter();
   const C = useColors();
   const { isTablet } = useTablet();
@@ -3663,7 +3665,7 @@ export default function PreviewScreen() {
 
       {/* ── Barre fixe en bas : toujours visible, indique l'étape en cours ── */}
       {!isEditing && (
-        <View style={[styles.stickyBar, { paddingBottom: 10 + TAB_BAR_CONTENT_HEIGHT + bottomInsets.bottom }]}>
+        <View style={[styles.stickyBar, { paddingBottom: 10 + Math.max(measuredTabBar, TAB_BAR_CONTENT_HEIGHT + bottomInsets.bottom) }]}>
           {!messageValidated ? (
             <>
               <Text style={styles.stickyCaption}>{t('createPreview.stickyValidateCaption')}</Text>

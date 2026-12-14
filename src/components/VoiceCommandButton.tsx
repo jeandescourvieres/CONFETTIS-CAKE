@@ -4,13 +4,15 @@ import { Colors, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../constants/the
 import { useVoiceCommandStore } from '../stores/voiceCommandStore';
 import { useVoiceCommandSeen } from '../hooks/useVoiceCommandSeen';
 import { useVoiceCommandCollapsed } from '../hooks/useVoiceCommandCollapsed';
+import { useTabBarOffset } from '../hooks/useTabBarOffset';
 
 export function VoiceCommandButton() {
   const insets = useSafeAreaInsets();
   const open = useVoiceCommandStore((s) => s.open);
   const { hasUsedOnce } = useVoiceCommandSeen();
   const { collapsed, toggle } = useVoiceCommandCollapsed();
-  const bottom = TAB_BAR_CONTENT_HEIGHT + insets.bottom + 14;
+  const tabBarOffset = useTabBarOffset();
+  const bottom = tabBarOffset + 14;
 
   if (collapsed) {
     return (

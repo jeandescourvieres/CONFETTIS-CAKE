@@ -21,6 +21,7 @@ import { supabase } from '../../../src/services/supabase';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
+import { useTabBarOffset } from '../../../src/hooks/useTabBarOffset';
 
 export default function ImportContactsScreen() {
   const { t } = useTranslation();
@@ -29,6 +30,7 @@ export default function ImportContactsScreen() {
   const userId = useAuthStore((s) => s.user?.id);
   const queryClient = useQueryClient();
   const insets = useSafeAreaInsets();
+  const tabBarOffset = useTabBarOffset();
 
   const [candidates, setCandidates] = useState<PhoneContactCandidate[]>([]);
   const [existingNames, setExistingNames] = useState<Set<string>>(new Set());
@@ -217,7 +219,7 @@ export default function ImportContactsScreen() {
       />
 
       {/* Bouton importer */}
-      <View style={[styles.footer, { bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom, paddingBottom: Spacing[4] }]}>
+      <View style={[styles.footer, { bottom: tabBarOffset, paddingBottom: Spacing[4] }]}>
         <TouchableOpacity
           style={[styles.importBtn, (selected.size === 0 || importing) && { opacity: 0.45 }]}
           onPress={handleImport}

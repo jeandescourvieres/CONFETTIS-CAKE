@@ -3220,8 +3220,8 @@ export default function CreateScreen() {
                 </Text>
                 <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', textAlign: 'center' as const, lineHeight: 24 }}>
                   {myPets.length === 1
-                    ? `Et si ${myPets[0].name} prenait le clavier ?`
-                    : `Et si l'un de tes animaux prenait le clavier ?`}
+                    ? t('create.petTileTitleOne', { name: myPets[0].name, who: ((pt: string, f: boolean) => (f ? t(`create.petOwn_${pt}F`, { defaultValue: t(`create.petOwn_${pt}`, { defaultValue: t('create.petOwn_autre') }) }) : t(`create.petOwn_${pt}`, { defaultValue: t('create.petOwn_autre') })))(((myPets[0] as any).pet_type ?? 'autre') as string, (myPets[0] as any).pet_gender === 'female') })
+                    : t('create.petTileTitleMany')}
                 </Text>
                 <View style={{ width: 40, height: 2, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
                 <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 20 }}>
@@ -3317,7 +3317,9 @@ export default function CreateScreen() {
             <View style={{ padding: 20, alignItems: 'center' as const, gap: 8 }}>
               <Text style={{ fontSize: 52 }}>🧒</Text>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#fff', textAlign: 'center' as const, lineHeight: 24 }}>
-                {t('create.childTileTitle')}
+                {hereChildren.length === 1
+                  ? t('create.childTileTitleOne', { name: extractFirstName(hereChildren[0].name ?? ''), who: t((hereChildren[0] as any).child_gender === 'male' ? 'create.childOwnMale' : (hereChildren[0] as any).child_gender === 'female' ? 'create.childOwnFemale' : 'create.childOwnNeutral') })
+                  : t('create.childTileTitle')}
               </Text>
               <View style={{ width: 40, height: 2, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.md, color: 'rgba(255,255,255,0.80)', textAlign: 'center' as const, lineHeight: 22 }}>

@@ -44,6 +44,7 @@ import { SantaGreeting, SnowOverlay, useChristmasJingle } from '../../src/compon
 import { useWeather } from '../../src/hooks/useWeather';
 import { useVoiceCommandStore } from '../../src/stores/voiceCommandStore';
 import type { UpcomingEvent } from '../../src/types/models';
+import { useTabBarOffset } from '../../src/hooks/useTabBarOffset';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -492,6 +493,7 @@ export default function HomeScreen() {
 
   const [premiumGateVisible, setPremiumGateVisible] = useState(false);
   const insets = useSafeAreaInsets();
+  const tabBarOffset = useTabBarOffset();
   // Aperçu Premium : un utilisateur gratuit peut VOIR l'accueil Premium, sans rien pouvoir toucher
   const premiumPreview = homeMode === 'advanced' && profile?.plan !== 'premium';
 
@@ -1989,7 +1991,7 @@ export default function HomeScreen() {
 
       {/* Aperçu Premium : bandeau fixe (rien n'est cliquable dans la page) */}
       {premiumPreview && (
-        <View style={{ position: 'absolute', left: 12, right: 12, bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom + 8, backgroundColor: '#1F1147', borderRadius: 18, borderWidth: 2, borderColor: '#FDE047', padding: 14, gap: 10, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 10 }}>
+        <View style={{ position: 'absolute', left: 12, right: 12, bottom: tabBarOffset + 8, backgroundColor: '#1F1147', borderRadius: 18, borderWidth: 2, borderColor: '#FDE047', padding: 14, gap: 10, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 10 }}>
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#FDE047', textAlign: 'center' }}>👀 Aperçu du mode Premium</Text>
           <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#FFFFFF', textAlign: 'center', lineHeight: 20 }}>Tu peux découvrir le menu, mais rien n'est cliquable. Passe en Premium pour tout débloquer.</Text>
           <TouchableOpacity onPress={() => router.push('/(app)/profile/premium' as never)} activeOpacity={0.85} style={{ borderRadius: Radii.full, backgroundColor: '#FDE047', paddingVertical: 12, alignItems: 'center' }}>

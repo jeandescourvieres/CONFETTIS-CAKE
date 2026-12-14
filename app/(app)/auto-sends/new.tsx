@@ -14,6 +14,7 @@ import { alertMissing } from '../../../src/utils/alertMissing';
 import { useTemplates, useCreateScheduledSend, useCreateCustomTemplate } from '../../../src/hooks/useAutoSends';
 import { useContacts } from '../../../src/hooks/useContacts';
 import type { CardTemplate } from '../../../src/services/autoSends.service';
+import { useTabBarOffset } from '../../../src/hooks/useTabBarOffset';
 
 type Step = 1 | 2 | 3;
 type TplSubStep = 'occasion' | 'ton' | 'longueur' | 'style' | 'list';
@@ -66,6 +67,7 @@ export default function NewAutoSendScreen() {
   const { t } = useTranslation();
   const C = useColors();
   const insets = useSafeAreaInsets();
+  const tabBarOffset = useTabBarOffset();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
   const { contactId: prefillContactId } = useLocalSearchParams<{ contactId?: string }>();
@@ -549,7 +551,7 @@ export default function NewAutoSendScreen() {
 
       {/* Bottom CTA — masquée pendant les sous-étapes de filtre (occasion/ton/longueur/style) */}
       {(step !== 1 || tplSubStep === 'list') && (
-        <View style={[styles.bottomBar, { bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
+        <View style={[styles.bottomBar, { bottom: tabBarOffset }]}>
           {step < 3 ? (
             <Button3D
               label={step === 2 && selectedContactIds.size > 0

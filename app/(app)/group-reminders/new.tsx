@@ -14,6 +14,7 @@ import { alertMissing } from '../../../src/utils/alertMissing';
 import { useContacts } from '../../../src/hooks/useContacts';
 import { useCreateGroupReminder } from '../../../src/hooks/useGroupReminders';
 import { extractFirstName } from '../../../src/utils/nameHelpers';
+import { useTabBarOffset } from '../../../src/hooks/useTabBarOffset';
 
 type Step = 1 | 2 | 3;
 type TriggerEvent = 'birthday' | 'nameday';
@@ -48,6 +49,7 @@ function NewGroupReminderScreen() {
   const { t, i18n } = useTranslation();
   const C = useColors();
   const insets = useSafeAreaInsets();
+  const tabBarOffset = useTabBarOffset();
   const styles = useMemo(() => makeStyles(C), [C]);
   const router = useRouter();
 
@@ -364,7 +366,7 @@ function NewGroupReminderScreen() {
         <View style={{ height: 120 }} />
       </ScrollView>
 
-      <View style={[styles.bottomBar, { bottom: TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
+      <View style={[styles.bottomBar, { bottom: tabBarOffset }]}>
         {step < 3 ? (
           <Button3D
             label={t('groupReminders.continueBtn')}

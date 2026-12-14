@@ -5,6 +5,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Typography, Radii, Spacing, TAB_BAR_CONTENT_HEIGHT } from '@constants/theme';
 import { useThemeStore } from '../../src/stores/themeStore';
+import { useTabBarStore } from '../../src/stores/tabBarStore';
 import { scrollToTopRegistry, homeReturn } from '../../src/utils/scrollRegistry';
 import { useTablet } from '../../src/hooks/useTablet';
 import { useTranslation } from 'react-i18next';
@@ -50,7 +51,10 @@ function PersistentTabBar() {
   const seg1 = (segments[1] ?? '') as string;
 
   return (
-    <View style={[tabStyles.container, { paddingBottom: insets.bottom }]}>
+    <View
+      style={[tabStyles.container, { paddingBottom: insets.bottom }]}
+      onLayout={(e) => useTabBarStore.getState().setHeight(e.nativeEvent.layout.height)}
+    >
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

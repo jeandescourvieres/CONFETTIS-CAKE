@@ -28,6 +28,7 @@ import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import type { Relation } from '../../../src/types/models';
 import { DOG_BREEDS, CAT_BREEDS } from '../../../src/constants/petData';
+import { useTabBarOffset } from '../../../src/hooks/useTabBarOffset';
 
 const PET_TYPE_EMOJIS: Record<string, string> = {
   chien: '🐶', chat: '🐱', lapin: '🐰', perroquet: '🦜',
@@ -49,6 +50,7 @@ export default function NewContactScreen() {
   const router = useRouter();
   const C = useColors();
   const insets = useSafeAreaInsets();
+  const tabBarOffset = useTabBarOffset();
   const { editId, ownerName: ownerNameParam, resetKey, myChild } = useLocalSearchParams<{ editId?: string; ownerName?: string; resetKey?: string; myChild?: string }>();
   const isEditing = !!editId;
 
@@ -1175,7 +1177,7 @@ export default function NewContactScreen() {
       </ScrollView>
 
       {/* Bouton enregistrer — fixé en bas */}
-      <View style={[styles.submitBar, { paddingBottom: Spacing[3] + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]}>
+      <View style={[styles.submitBar, { paddingBottom: Spacing[3] + tabBarOffset }]}>
         <Button3D
           label={isPending ? t('contactNew.saving') : isEditing ? t('contactNew.saveEditBtn') : t('contactNew.saveNewBtn')}
           onPress={handleSave}
