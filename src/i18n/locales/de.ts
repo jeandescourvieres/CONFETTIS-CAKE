@@ -1159,7 +1159,7 @@ const de = {
     childIsMineHint: 'Nur die Eltern eines Kindes dürfen in seinem Namen schreiben.',
     childSuggestAttach: "Mit {{name}} verknüpfen?",
     adoptTitle: "👶 Bereits gespeicherte Kinder",
-    adoptHint: "Hake die an, die ihre Kinder sind: Sie werden beim Speichern verknüpft.",
+    adoptHint: "Hake die an, die ihre Kinder sind: Sie werden beim Speichern mit dem Elternteil verknüpft.",
     adoptSameName: "Gleicher Nachname",
     petTypeLabel: '🐾 Tierart',
     petTypeDog: 'Hund',

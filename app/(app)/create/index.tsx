@@ -1553,11 +1553,13 @@ export default function CreateScreen() {
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>
                 {t('create.thousandsOfTemplates')}
               </Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>
-                {t('create.writtenWithCare')}
-              </Text>
             </View>
           </View>
+
+          {/* Phrase d'introduction, sous le pavé titre */}
+          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 17, color: Colors.onSurface, lineHeight: 24, textAlign: 'center' }}>
+            {t('create.writtenWithCare')}
+          </Text>
 
           {/* ── Intro ── */}
           <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant }}>
@@ -1680,15 +1682,15 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>🎁 Anniversaire</Text>
+          <Text style={styles.topbarTitle}>Anniversaire 🎁</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[3], paddingBottom: 120, gap: 10 }}>
           {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
-          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+          <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.bdIntroTitle')}
           </Text>
-          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
+          <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
             {t('create.bdIntroBody')}
           </Text>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, textAlign: 'center', marginBottom: 4 }}>
@@ -1832,7 +1834,7 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('template-birthday-category')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>{meta.emoji} {meta.label}</Text>
+          <Text style={styles.topbarTitle}>{meta.label} {meta.emoji}</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 10 }}>
@@ -2031,21 +2033,21 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>🌸 Bonne Fête</Text>
+          <Text style={styles.topbarTitle}>Bonne Fête 🌸</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 12 }}>
           {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
-          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+          <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.feteIntroTitle')}
           </Text>
-          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+          <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
             {t('create.feteIntroBody1')}
           </Text>
-          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+          <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
             {t('create.feteIntroTuVous')}
           </Text>
-          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
+          <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
             {t('create.feteIntroSize')}
           </Text>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 16, color: Colors.onSurface, textAlign: 'center' }}>
@@ -2257,15 +2259,15 @@ export default function CreateScreen() {
           <TouchableOpacity onPress={() => setStep('template-occasion')} style={styles.backBtn}>
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.topbarTitle}>🤍 Soutien</Text>
+          <Text style={styles.topbarTitle}>Soutien 🤍</Text>
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 10 }} showsVerticalScrollIndicator={false}>
           {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
-          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, marginBottom: 4 }}>
+          <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, marginBottom: 4 }}>
             {t('create.supportPageTitle')}
           </Text>
-          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 8 }}>
+          <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 8 }}>
             {t('create.supportPageBody')}
           </Text>
           {SUPPORT_PAGES.map((sp) => (
@@ -2297,7 +2299,7 @@ export default function CreateScreen() {
             <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle}>
-            {selectedOccasionData?.emoji} {selectedOccasionData ? t(`create.occasions.${selectedOccasionData.value}`, selectedOccasionData.label) : ''}
+            {selectedOccasionData ? t(`create.occasions.${selectedOccasionData.value}`, selectedOccasionData.label) : ''} {selectedOccasionData?.emoji}
           </Text>
           <View style={{ width: 36 }} />
         </View>
@@ -2337,10 +2339,10 @@ export default function CreateScreen() {
           if (!intro) return null;
           return (
             <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>{intro.title}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{intro.body}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{t('create.theTone')} {intro.tone}</Text>
-              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{t('create.theSize')} {intro.size}</Text>
+              <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>{intro.title}</Text>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{intro.body}</Text>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{t('create.theTone')} {intro.tone}</Text>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>{t('create.theSize')} {intro.size}</Text>
             </View>
           );
         })()}
@@ -2348,32 +2350,32 @@ export default function CreateScreen() {
         {/* ── Intro personnalisation ── */}
         {templateOccasion === 'thanks' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {t('create.intro_thanks_title')}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {t('create.intro_thanks_body')}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {t('create.intro_thanks_tone')}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {t('create.intro_thanks_size')}
             </Text>
           </View>
         )}
         {templateOccasion === 'promotion' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {t('create.intro_promotion_title')}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {t('create.intro_promotion_body')}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {t('create.intro_promotion_tone')}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {t('create.intro_promotion_size')}
             </Text>
             {/* Mode Jeune pour premier job 18-25 */}
@@ -2413,16 +2415,16 @@ export default function CreateScreen() {
         )}
         {templateOccasion === 'graduation' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Parce que les efforts méritent d\'être célébrés'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Des années de travail, de doutes et de persévérance qui aboutissent à ce moment. Un diplôme, c\'est bien plus qu\'un bout de papier — c\'est une victoire personnelle qui mérite d\'être reconnue.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour quelqu\'un de proche, "Vous" pour un message plus formel ou respectueux.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour des félicitations spontanées, Moyen pour quelque chose de plus sincère, Long pour exprimer toute ta fierté et ton admiration.'}
             </Text>
             {/* Mode Jeune pour diplôme ados */}
@@ -2462,112 +2464,112 @@ export default function CreateScreen() {
         )}
         {templateOccasion === 'communion' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Un grand jour dans un jeune cœur'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La communion, c\'est un moment de foi et de partage qui restera gravé longtemps dans la mémoire de l\'enfant et de sa famille. Ton message fait partie de ce souvenir.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour l\'enfant ou la famille proche, "Vous" pour un message adressé aux parents ou plus formel.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un message joyeux et léger, Moyen pour quelque chose de plus chaleureux, Long pour un texte qui accompagnera durablement ce jour.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'baptism' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Un prénom, une lumière, un jour béni'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le baptême, c\'est l\'un des premiers grands moments de la vie d\'un enfant. Ton message accompagne cette célébration avec toute la tendresse qu\'elle mérite.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour la famille proche ou les parents que tu connais bien, "Vous" pour un message plus solennel ou respectueux.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un vœu simple et sincère, Moyen pour quelque chose de plus personnel, Long pour un message qui marquera ce jour mémorable.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'birth' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Bienvenue au monde, petit·e nouveau·elle !'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Un bébé qui arrive, c\'est une émotion à part entière. Ton message va accueillir cette nouvelle vie et entourer les parents dans ce moment inoubliable.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour des parents proches de toi, "Vous" pour un message plus formel ou si vous ne vous connaissez pas très bien.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un message doux et spontané, Moyen pour quelque chose de plus chaleureux, Long pour exprimer toute la joie que tu ressens.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'engagement' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Le début de la plus belle des aventures'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Les fiançailles, c\'est le moment où tout commence officiellement. Ton message peut être le premier à célébrer ce "oui" qui précède tous les autres.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" si tu les connais intimement, "Vous" pour un message plus élégant ou si vous n\'êtes pas si proches.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un message pétillant et spontané, Moyen pour quelque chose de plus touchant, Long pour leur dire vraiment ce que tu ressens.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'wedding' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Pour les mots qui durent toute une vie'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Un mariage, c\'est bien plus qu\'une fête — c\'est deux personnes qui choisissent de construire quelque chose ensemble. Ton message mérite d\'être à la hauteur de ce moment.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" si tu les connais bien, "Vous" pour un message plus solennel ou si tu ne les connais que d\'un côté.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour une attention sincère, Moyen pour quelque chose de plus personnel, Long pour un message qui restera dans les mémoires.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'greetings' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Parce que donner des nouvelles, ça compte'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Pas besoin d\'attendre un anniversaire ou une grande occasion pour penser à quelqu\'un. Un simple "coucou" peut faire toute la différence dans la journée de l\'autre.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour quelqu\'un de proche, "Vous" pour une relation plus formelle.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un petit signe de vie, Moyen pour un message plus chaleureux, Long pour une vraie prise de nouvelles.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'nameday' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Personnalise ton message de fête'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Deux réglages pour que le message soit vraiment le tien :'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — tu tutoies cette personne ? Choisis "Tu". Tu la vouvoies ? Choisis "Vous".'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un message rapide, Moyen pour quelque chose de chaleureux, Long pour une attention particulièrement soignée.'}
             </Text>
           </View>
@@ -2575,123 +2577,123 @@ export default function CreateScreen() {
 
         {templateOccasion === 'birthday' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'6 ambiances pour un anniversaire parfait'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Choisis l\'ambiance qui correspond le mieux à ta relation et à la personne. Chaque style existe en version Moyen ou Long.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour quelqu\'un de proche, "Vous" pour une relation plus formelle ou distante.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'retirement' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {"Des années de boulot — et maintenant c'est enfin son heure !"}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour un collègue devenu ami, "Vous" pour marquer le respect et la reconnaissance.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un message qui va droit au but, Moyen pour une pensée chaleureuse, Long pour lui rendre hommage comme il le mérite.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'halloween' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {"La nuit la plus effrayante de l'année — autant l'assumer jusqu'au bout"}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour les proches avec qui tu vas frissonner, "Vous" pour une ambiance plus mystérieuse et théâtrale.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {"La taille — Court pour un message qui fait son effet, Moyen pour mettre dans l'ambiance, Long pour une histoire qui fait vraiment peur."}
             </Text>
           </View>
         )}
         {templateOccasion === 'fathersday' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Pour celui qui est là depuis le début — trouve les mots à la hauteur'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour ton papa, "Vous" pour un beau-père ou une relation plus respectueuse.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {"La taille — Court pour un message percutant qui dit l'essentiel, Moyen pour lui montrer à quel point il compte, Long pour lui écrire ce qu'on ne dit jamais à voix haute."}
             </Text>
           </View>
         )}
         {templateOccasion === 'mothersday' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Pour la femme qui a tout donné — trouve les mots à la hauteur'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour ta maman, "Vous" pour une belle-mère ou une relation plus respectueuse.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {"La taille — Court pour un mot du cœur simple et sincère, Moyen pour lui dire tout ce qu'elle représente, Long pour une déclaration qui restera."}
             </Text>
           </View>
         )}
         {templateOccasion === 'valentines' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {"Parce que l'amour mérite les bons mots"}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour la personne qui partage ta vie, "Vous" pour une déclaration plus romanesque et intemporelle.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {"La taille — Court pour un mot tendre et percutant, Moyen pour exprimer ce que tu ressens vraiment, Long pour une lettre d'amour qui marque."}
             </Text>
           </View>
         )}
         {templateOccasion === 'easter' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {"Pâques — des œufs, du chocolat, et l'occasion rêvée de penser à quelqu'un"}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Pâques, c\'est la fête qui sent bon le printemps, les retrouvailles en famille et les kilos de chocolat qu\'on assume complètement. C\'est aussi une occasion souvent sous-estimée pour envoyer un message chaleureux — parce que tout le monde aime recevoir une pensée inattendue au milieu des lapins en folie.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour tes proches, "Vous" pour les relations plus formelles.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un petit mot festif et spontané, Moyen pour une pensée douce, Long pour un message qui va droit au cœur.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'christmas' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {"Noël — parce que certains mots méritent d'être dits, et pas seulement en décembre"}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Noël, c\'est la fête qui réchauffe même les cœurs les plus froids. C\'est le moment de l\'année où l\'on se dit les choses qu\'on reporte depuis trop longtemps. Un message sincère peut faire plus qu\'un cadeau emballé — il reste, lui.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour tes proches, "Vous" pour les collègues ou les relations plus formelles.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un vœu chaleureux et spontané, Moyen pour une pensée sincère et bien tournée, Long pour un message qui vient vraiment du cœur et restera.'}
             </Text>
           </View>
         )}
         {templateOccasion === 'newyear' && (
           <View style={{ paddingHorizontal: Spacing[4], paddingTop: 12, gap: 6 }}>
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Une nouvelle année commence — à toi de choisir comment la commencer'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour tes proches, "Vous" pour les collègues ou les relations plus formelles.'}
             </Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'La taille — Court pour un vœu rapide, Moyen pour une pensée équilibrée, Long pour un message vraiment personnel.'}
             </Text>
           </View>

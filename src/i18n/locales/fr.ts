@@ -1078,7 +1078,7 @@ const fr = {
     childIsMineHint: "Seul le parent d'un enfant peut écrire un message en son nom.",
     childSuggestAttach: "Rattacher à {{name}} ?",
     adoptTitle: "👶 Ses enfants déjà enregistrés",
-    adoptHint: "Coche ceux qui sont ses enfants : ils seront rattachés dès l'enregistrement.",
+    adoptHint: "Coche ceux qui sont ses enfants : ils seront rattachés au parent dès l'enregistrement.",
     adoptSameName: "Même nom de famille",
     petTypeLabel: "🐾 Type d'animal",
     petTypeDog: 'Chien',

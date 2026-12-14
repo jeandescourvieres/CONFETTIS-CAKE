@@ -1159,7 +1159,7 @@ const en = {
     childIsMineHint: 'Only a child’s parent can write a message in their name.',
     childSuggestAttach: "Link to {{name}}?",
     adoptTitle: "👶 Children already saved",
-    adoptHint: "Tick the ones who are their children: they will be linked as soon as you save.",
+    adoptHint: "Tick the ones who are their children: they will be linked to the parent as soon as you save.",
     adoptSameName: "Same last name",
     petTypeLabel: '🐾 Pet type',
     petTypeDog: 'Dog',
