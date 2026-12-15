@@ -3784,7 +3784,13 @@ export default function ContactDetailScreen() {
           <View style={styles.modalSheet}>
             <View style={styles.modalHandle} />
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>🎁 Idées cadeaux pour {contact.name}</Text>
+              <Text style={styles.modalTitle}>🎁 Idées cadeaux pour {(() => {
+                const parts = contact.name.trim().split(/\s+/);
+                const isUp = (w: string) => w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w);
+                const last = parts.filter(isUp).join(' ');
+                const first = parts.filter((w) => !isUp(w)).join(' ');
+                return [first, last].filter(Boolean).join(' ') || contact.name;
+              })()}</Text>
               <TouchableOpacity onPress={() => setGiftModalVisible(false)} style={styles.modalCloseBtn}>
                 <Text style={styles.modalCloseText}>✕</Text>
               </TouchableOpacity>
