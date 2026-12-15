@@ -169,17 +169,21 @@ function UnbirthdayScreenContent() {
   };
 
   const handlePersonalize = async () => {
-    if (!user || !contact || !currentMessage) return;
+    if (isPersonalizing) return;
+    if (!user || !contact || !currentMessage) {
+      Alert.alert(t('common.error'), !contact ? 'Contact introuvable (diagnostic : contact)' : !currentMessage ? 'Message introuvable (diagnostic : message)' : 'Session introuvable (diagnostic : user)');
+      return;
+    }
     setIsPersonalizing(true);
     try {
-      const saved = await saveMessage(user.id, {
+      const saved = await Promise.race([saveMessage(user.id, {
         contact_id: contact.id,
         contact_name: contact.name,
         format: 'message',
         tone: 'playful',
         content: displayedText,
         relation: contact.relation,
-      });
+      }), new Promise<never>((_, rej) => setTimeout(() => rej(new Error('Délai dépassé lors de l\'enregistrement (diagnostic : saveMessage)')), 15000))]);
       resetCreateStore();
       setContact(contact.id, contact.name, contact.relation, contact.phone ?? null, contact.email ?? null, contact.civilite ?? null);
       setOccasion('unbirthday');

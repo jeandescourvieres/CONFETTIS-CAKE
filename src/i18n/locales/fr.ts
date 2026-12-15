@@ -4928,7 +4928,7 @@ Télécharge l'app et entre ce code à l'inscription !
     contactTitle: 'À qui veux-tu écrire ?',
     pageTitle: 'Le mode non-anniversaire',
     heroTitle: "Le non-anniversaire",
-    heroSub: "Un message pour faire plaisir, sans aucune occasion particulière.",
+    heroSub: "Un message sans occasion particulière, juste pour faire plaisir.",
     inspirationTitle: 'Quel ton souhaites-tu pour ce message ?',
     inspirationIntro: "Le Non-Anniversaire, c'est un message pour faire plaisir sans aucune occasion : pas de date à fêter, juste l'envie de dire « je pense à toi ». Choisis maintenant le ton qui te ressemble — humour, tendresse, amitié, poésie… — et l'appli te propose des messages prêts à envoyer.",
     listTitle: 'Choisis ton message',
