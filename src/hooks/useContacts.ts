@@ -36,10 +36,14 @@ export function useUpcomingEvents(limitDays = 365) {
 // ── Détail d'un contact ────────────────────────
 
 export function useContact(id: string) {
+  const queryClient = useQueryClient();
+  const userId = useAuthStore((s) => s.user?.id);
   return useQuery({
     queryKey: [CONTACTS_KEY, id],
     queryFn: () => fetchContact(id),
     enabled: !!id,
+    // Affichage immédiat depuis la liste déjà chargée (la fiche ne reste plus bloquée sur le sablier)
+    placeholderData: () => queryClient.getQueryData<Contact[]>([CONTACTS_KEY, userId])?.find((c) => c.id === id),
   });
 }
 

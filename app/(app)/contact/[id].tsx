@@ -80,7 +80,7 @@ export default function ContactDetailScreen() {
     child_of: `👶 ${t('contacts.detail.childOfNeutral')}`,
     other: `👤 ${t('contacts.relations.other')}`,
   };
-  const { data: contact, isLoading } = useContact(id);
+  const { data: contact, isLoading, isError: contactError, refetch: refetchContact } = useContact(id);
   const { mutateAsync: deleteContact, isPending: isDeleting } = useDeleteContact();
   const { mutateAsync: updateContact } = useUpdateContact();
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -815,7 +815,15 @@ export default function ContactDetailScreen() {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.center}>
-          <ActivityIndicator color={C.primary} size="large" />
+          {contactError && !contact ? (
+            <>
+              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 15, color: C.onSurface, marginBottom: 12 }}>{t('common.error')}</Text>
+              <TouchableOpacity onPress={() => refetchContact()} activeOpacity={0.8}><Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: C.primary, marginBottom: 12 }}>↻</Text></TouchableOpacity>
+              <TouchableOpacity onPress={() => router.back()} activeOpacity={0.8}><Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 15, color: C.primary }}>‹ {t('common.back')}</Text></TouchableOpacity>
+            </>
+          ) : (
+            <ActivityIndicator color={C.primary} size="large" />
+          )}
         </View>
       </SafeAreaView>
     );
