@@ -189,7 +189,7 @@ export default function NewPetScreen() {
           placeholder={t('animauxNew.namePlaceholder')}
           placeholderTextColor={Colors.onSurfaceVariant}
           value={name}
-          onChangeText={(v) => { setName(v); if (v.trim()) setErrors((e) => ({ ...e, name: false })); }}
+          onChangeText={(v) => { setName(v.split(/(-| )/).map((p) => (p === '-' || p === ' ' ? p : p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())).join('')); if (v.trim()) setErrors((e) => ({ ...e, name: false })); }}
           autoCapitalize="words"
         />
         {errors.name && <Text style={styles.errorMsg}>{t('animauxNew.nameError')}</Text>}

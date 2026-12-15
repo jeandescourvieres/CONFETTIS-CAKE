@@ -4467,7 +4467,7 @@ Télécharge l'app et entre ce code à l'inscription !
     quotaMorse: "🎁 Mode Starter : 5 messages secrets par mois",
     aiCardSub: "Choisis l'occasion, un fond (paysage ou ta photo) et l'IA écrit le message pour toi.",
     aiCardBtn: "Créer ma carte IA",
-    morseIntro: "Ton message sera envoyé en code secret : ton proche entend des bips, voit le code, et peut révéler le message d'un clic 🤫 Choisis d'abord l'occasion ci-dessous : le mode Morse sera déjà activé.",
+    morseIntro: "Ton message est envoyé en code secret : ton proche entend des bips, voit le code, et peut révéler le message d'un clic 🤫 Choisis d'abord l'occasion ci-dessous, puis écris ton message : il est transformé en code Morse automatiquement.",
     title: 'Message festif animé 🎴',
     introTitle: "Surprends tes proches avec un message qui s'anime !",
     introText: "Imagine : tu envoies un lien à quelqu'un. Il clique. Sur son téléphone s'ouvre une page toute colorée, avec son prénom en grand, une animation festive, une musique, et ton message personnel.\n\nPas besoin que le destinataire ait l'appli. Un simple lien, et c'est la fête.\n\nC'est ça, le Message Festif Animé — bien plus sympa qu'un SMS ou un mail, et une attention dont on se souvient.",

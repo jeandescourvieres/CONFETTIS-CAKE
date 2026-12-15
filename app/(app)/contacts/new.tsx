@@ -549,7 +549,7 @@ export default function NewContactScreen() {
         <TextInput
           style={styles.input}
           value={lastName}
-          onChangeText={(v) => setLastName(relation === 'pet' ? v : formatLastName(v))}
+          onChangeText={(v) => setLastName(relation === 'pet' ? formatFirstName(v) : formatLastName(v))}
           placeholder={relation === 'pet' ? t('contactNew.petNamePlaceholder') : t('contactNew.lastNamePlaceholder')}
           placeholderTextColor={Colors.outlineVariant}
           autoCapitalize={relation === 'pet' ? 'words' : 'characters'}
