@@ -1077,13 +1077,11 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     marginTop: 8,
     paddingVertical: 10,
     paddingHorizontal: 28,
-    backgroundColor: C.primary,
-    borderRadius: Radii.full,
   },
   backButtonText: {
     fontFamily: 'BeVietnamPro_700Bold',
     fontSize: Typography.md,
-    color: Colors.white,
+    color: C.primary,
   },
   });
 }

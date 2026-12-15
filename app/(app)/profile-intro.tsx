@@ -44,8 +44,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: C.background },
     topbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing[4], paddingVertical: 12 },
-    backBtn: { backgroundColor: '#7C3AED', borderRadius: 999, paddingVertical: 10, paddingHorizontal: 18 },
-    back: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#fff' },
+    backBtn: { paddingVertical: 10, paddingHorizontal: 4 },
+    back: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.onSurface },
     title: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: C.primary, textAlign: 'center' },
     intro: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: C.onSurface, lineHeight: 24, textAlign: 'center' },
     card: { backgroundColor: '#EDE9FE', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 3, borderColor: '#7C3AED', gap: 12 },
