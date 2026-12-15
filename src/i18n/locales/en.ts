@@ -4829,7 +4829,7 @@ const en = {
     contactTitle: 'Who is this for?',
     pageTitle: "The un-birthday mode",
     heroTitle: "The un-birthday",
-    heroSub: "A message to brighten someone's day, with no particular occasion at all.",
+    heroSub: "A message with no particular occasion, just to brighten someone's day.",
     inspirationTitle: 'What tone for this message?',
     inspirationIntro: "The Un-birthday is a message to brighten someone's day with no occasion at all: no date to celebrate, just the wish to say “I'm thinking of you”. Now pick the tone that suits you — humor, tenderness, friendship, poetry… — and the app will suggest ready-to-send messages.",
     listTitle: 'Choose your message',

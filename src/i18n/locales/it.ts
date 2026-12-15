@@ -4829,7 +4829,7 @@ const it = {
     contactTitle: 'Per chi?',
     pageTitle: "La modalità non-compleanno",
     heroTitle: "Il non-compleanno",
-    heroSub: "Un messaggio per fare piacere, senza alcuna occasione particolare.",
+    heroSub: "Un messaggio senza alcuna occasione particolare, solo per fare piacere.",
     inspirationTitle: 'Che tono per questo messaggio?',
     inspirationIntro: "Il Non-compleanno è un messaggio per far piacere a qualcuno senza alcuna occasione: nessuna data da festeggiare, solo la voglia di dire «penso a te». Scegli ora il tono che ti somiglia — umorismo, tenerezza, amicizia, poesia… — e l'app ti propone messaggi pronti da inviare.",
     listTitle: 'Scegli il tuo messaggio',

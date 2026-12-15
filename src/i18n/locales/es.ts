@@ -4827,7 +4827,7 @@ const es = {
     contactTitle: '¿Para quién?',
     pageTitle: "El modo no-cumpleaños",
     heroTitle: "El no-cumpleaños",
-    heroSub: "Un mensaje para alegrarle el día a alguien, sin ninguna ocasión en particular.",
+    heroSub: "Un mensaje sin ninguna ocasión en particular, solo para alegrar el día.",
     inspirationTitle: '¿Qué tono para este mensaje?',
     inspirationIntro: "El No-cumpleaños es un mensaje para alegrarle el día a alguien sin ninguna ocasión: sin fecha que celebrar, solo las ganas de decir «pienso en ti». Elige ahora el tono que va contigo — humor, ternura, amistad, poesía… — y la app te propone mensajes listos para enviar.",
     listTitle: 'Elige tu mensaje',

@@ -4829,7 +4829,7 @@ const de = {
     contactTitle: 'Für wen?',
     pageTitle: "Der Nicht-Geburtstag-Modus",
     heroTitle: "Der Nicht-Geburtstag",
-    heroSub: "Eine Nachricht, um jemandem eine Freude zu machen, ganz ohne besonderen Anlass.",
+    heroSub: "Eine Nachricht ohne besonderen Anlass, einfach um jemandem eine Freude zu machen.",
     inspirationTitle: 'Welchen Ton für diese Nachricht?',
     inspirationIntro: "Der Nicht-Geburtstag ist eine Nachricht, um jemandem ohne jeden Anlass eine Freude zu machen: kein Datum zu feiern, nur der Wunsch zu sagen „Ich denke an dich“. Wähle jetzt den Ton, der zu dir passt — Humor, Zärtlichkeit, Freundschaft, Poesie … — und die App schlägt dir versandfertige Nachrichten vor.",
     listTitle: 'Wähle deine Nachricht',

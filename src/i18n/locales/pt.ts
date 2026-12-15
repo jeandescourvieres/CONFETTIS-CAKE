@@ -4829,7 +4829,7 @@ const pt = {
     contactTitle: 'Para quem?',
     pageTitle: "O modo não-aniversário",
     heroTitle: "O não-aniversário",
-    heroSub: "Uma mensagem para fazer alguém feliz, sem nenhuma ocasião em particular.",
+    heroSub: "Uma mensagem sem nenhuma ocasião em particular, só para fazer alguém feliz.",
     inspirationTitle: 'Que tom para esta mensagem?',
     inspirationIntro: "O Não-aniversário é uma mensagem para alegrar alguém sem nenhuma ocasião: sem data para celebrar, só a vontade de dizer «penso em ti». Escolhe agora o tom que combina contigo — humor, ternura, amizade, poesia… — e a app propõe-te mensagens prontas a enviar.",
     listTitle: 'Escolhe a tua mensagem',
