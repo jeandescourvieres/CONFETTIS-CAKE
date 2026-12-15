@@ -55,7 +55,7 @@ export function FeatureIntroCard({
         onPress={() => setExpanded((v) => !v)}
         activeOpacity={0.75}
       >
-        <Text style={[styles.toggleBtnText, { color }]}>
+        <Text style={styles.toggleBtnText}>
           {expanded ? 'Fermer ▲' : "Mode d'emploi 📖"}
         </Text>
       </TouchableOpacity>
@@ -64,7 +64,7 @@ export function FeatureIntroCard({
       {expanded && (
         <View style={styles.modeEmploiWrap}>
           {modeEmploiLines.map((line, i) => (
-            <Text key={i} style={[styles.modeEmploiLine, { color: color + 'DD' }]}>
+            <Text key={i} style={styles.modeEmploiLine}>
               {line}
             </Text>
           ))}
@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
   toggleBtnText: {
     fontFamily: 'BeVietnamPro_600SemiBold',
     fontSize: Typography.xs,
+    color: Colors.onSurface,
   },
   modeEmploiWrap: {
     gap: 4,
@@ -105,5 +106,6 @@ const styles = StyleSheet.create({
     fontFamily: 'BeVietnamPro_400Regular',
     fontSize: 12,
     lineHeight: 18,
+    color: Colors.onSurface,
   },
 });
