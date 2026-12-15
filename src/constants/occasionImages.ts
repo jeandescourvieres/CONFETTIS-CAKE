@@ -1,6 +1,7 @@
 // Photos des occasions (haut de la page d'écriture, une fois l'occasion choisie). 600×400 (3:2), source 1536×1024.
 export const OCCASION_IMAGES: Record<string, number> = {
   birthday:   require('../../assets/occasions/birthday.jpg'),
+  birthday_late: require('../../assets/occasions/birthday_late.jpg'),
   nameday:    require('../../assets/occasions/nameday.jpg'),
   wedding:    require('../../assets/occasions/wedding.jpg'),
   engagement: require('../../assets/occasions/engagement.jpg'),

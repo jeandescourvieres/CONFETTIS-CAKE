@@ -12,8 +12,6 @@ import { MODE_IMAGES } from '../../../src/constants/modeImages';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { OCCASION_IMAGES } from '../../../src/constants/occasionImages';
 
-// Photos sur les boutons de ces trois occasions seulement
-const TILE_PHOTO_KEYS = ['courage', 'weekend', 'universal'];
 
 const OCCASIONS = [
   { key: 'birthday',      emoji: '🎂', color: '#E91E63', bg: '#FCE4EC' },
@@ -182,7 +180,7 @@ export default function CardsOccasionScreen() {
             >
               {loading === occ.key ? (
                 <ActivityIndicator size="small" color={occ.color} />
-              ) : TILE_PHOTO_KEYS.includes(occ.key) && OCCASION_IMAGES[occ.key] ? (
+              ) : OCCASION_IMAGES[occ.key] ? (
                 <Image source={OCCASION_IMAGES[occ.key]} style={{ width: '100%', height: 52, borderRadius: 10 }} resizeMode="cover" />
               ) : (
                 <Text style={styles.tileEmoji}>{occ.emoji}</Text>
