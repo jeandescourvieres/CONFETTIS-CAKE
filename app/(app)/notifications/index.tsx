@@ -209,11 +209,11 @@ export default function NotificationsScreen() {
         ] as { key: Tab; label: string }[]).map((tab_item) => (
           <TouchableOpacity
             key={tab_item.key}
-            style={[styles.tab, tab === tab_item.key && styles.tabActive]}
+            style={[styles.tab, tab === tab_item.key && [styles.tabActive, { backgroundColor: C.primary }]]}
             onPress={() => setTab(tab_item.key)}
+            activeOpacity={0.85}
           >
-            <Text style={[styles.tabText, tab === tab_item.key && { color: C.primary }]}>{tab_item.label}</Text>
-            {tab === tab_item.key && <View style={[styles.tabUnderline, { backgroundColor: C.primary }]} />}
+            <Text style={[styles.tabText, tab === tab_item.key && { color: Colors.white }]}>{tab_item.label}</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -395,15 +395,17 @@ function makeStyles(C: ReturnType<typeof useColors>) {
 
     tabs: {
       flexDirection: 'row',
-      borderBottomWidth: 0.5,
-      borderBottomColor: Colors.surfaceContainerHighest,
-      paddingHorizontal: Spacing[4],
-      backgroundColor: Colors.white,
+      marginHorizontal: Spacing[4],
+      marginTop: Spacing[4],
+      marginBottom: Spacing[1],
+      padding: 5,
+      gap: 6,
+      borderRadius: Radii.full,
+      backgroundColor: C.primary + '1A',
     },
-    tab:       { flex: 1, alignItems: 'center', paddingVertical: 12, gap: 4 },
-    tabActive: {},
-    tabText:   { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurfaceVariant },
-    tabUnderline: { height: 2, width: '60%', borderRadius: 1 },
+    tab:       { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 12, borderRadius: Radii.full },
+    tabActive: { ...Shadows.sm },
+    tabText:   { fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.base, color: C.primary },
 
     content: { padding: Spacing[4], gap: 10 },
     center:  { alignItems: 'center', paddingVertical: 32 },
