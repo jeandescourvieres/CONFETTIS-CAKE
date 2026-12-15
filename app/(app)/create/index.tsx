@@ -484,8 +484,9 @@ function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string,
   const { data: contacts = [] } = useContacts();
   const [search, setSearch] = useState('');
   const [tab, setTab] = useState<'humans' | 'pets' | null>(null);
-  const [showAllAges, setShowAllAges] = useState(false);
-  const youthFilter = !!youth && !showAllAges;
+  // Mode jeune : aucune liste tant qu'on n'a pas touché l'un des deux boutons
+  const [youthMode, setYouthMode] = useState<'range' | 'all' | null>(null);
+  const youthFilter = !!youth && youthMode !== 'all';
   const rangeP = { min: YOUTH_RANGE[0], max: YOUTH_RANGE[1] };
   const humansAll = contacts.filter((c) => c.relation !== 'pet');
   const allHumansCount = humansAll.length;
@@ -501,7 +502,7 @@ function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string,
   const pets = youth ? [] : filtered.filter((c) => c.relation === 'pet').sort(byName);
   // Par défaut : les humains, sauf s'il n'y en a aucun (alors les animaux)
   const activeTab = tab ?? (humans.length === 0 && pets.length > 0 ? 'pets' : 'humans');
-  const shown = activeTab === 'pets' ? pets : humans;
+  const shown = youth && youthMode === null ? [] : activeTab === 'pets' ? pets : humans;
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -524,12 +525,12 @@ function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string,
         {youth ? (
           <View style={{ marginTop: 12, gap: 10 }}>
             {([
-              { key: 'range', active: youthFilter, label: youthCount === 0 ? t('create.youthSeeNone', rangeP) : `${t('create.youthSeeRange', { ...rangeP, count: youthCount })} (${youthCount})` },
-              { key: 'all', active: !youthFilter, label: `${t('modeJeune.pickerShowAll')} (${allHumansCount})` },
+              { key: 'range', active: youthMode === 'range', label: youthCount === 0 ? t('create.youthSeeNone', rangeP) : `${t('create.youthSeeRange', { ...rangeP, count: youthCount })} (${youthCount})` },
+              { key: 'all', active: youthMode === 'all', label: `${t('modeJeune.pickerShowAll')} (${allHumansCount})` },
             ]).map((b) => (
               <TouchableOpacity
                 key={b.key}
-                onPress={() => setShowAllAges(b.key === 'all')}
+                onPress={() => setYouthMode(b.key as 'range' | 'all')}
                 activeOpacity={0.85}
                 style={{ paddingVertical: 16, paddingHorizontal: 14, borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', backgroundColor: b.active ? '#7C3AED' : '#FFFFFF', alignItems: 'center' }}
               >
@@ -558,7 +559,7 @@ function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string,
         </View>
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={isTablet ? styles.chooserContentTablet : undefined}>
-        {shown.length === 0 && (
+        {shown.length === 0 && !(youth && youthMode === null) && (
           <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.sm, color: Colors.onSurfaceVariant, textAlign: 'center', padding: Spacing[4] }}>
             {activeTab === 'pets' ? t('create.pickerNoAnimals') : t('create.pickerNoHumans')}
           </Text>
