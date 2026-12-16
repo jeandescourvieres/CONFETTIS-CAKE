@@ -323,7 +323,7 @@ const fr = {
     animalModalIntro: "C'est l'IA qui écrit — mais le résultat est bluffant 😄",
     animalModalBody: "Ton chien écrit à ta mère. Le chat de ta sœur lui souhaite bon anniversaire.\nEt ça marche dans les deux sens : tu peux aussi écrire directement à un animal.",
     animalModalCta: "👉 Pour l'essayer : ajoute ton animal dans tes contacts, puis ouvre sa fiche et clique sur « Écrire un message ».",
-    animalModalPremium: '🌟 Disponible en mode Premium.',
+    animalModalPremium: '🌟 Réservé au mode Premium.',
     premiumInfoVoiceTitle: '🎙️ Un message vocal',
     premiumInfoVoiceBody: "L'IA rédige ton message. Avant de l'envoyer, tu l'écoutes, lu par la voix de ton choix : Père Noël, pirate, robot…",
     premiumInfoAiCardTitle: '🎨 Une carte IA personnalisée',

@@ -715,6 +715,27 @@ export default function HomeScreen() {
                 { emoji: '🐾', label: t('home.tileAnimal'),     image: MODE_IMAGES.tileAnimal, go: () => setAnimalInfoVisible(true) },
               ] },
   ];
+  // Grille de pavés de modes : lignes de 2 explicites (espace fixe entre colonnes), dernier pavé impair centré
+  const renderModeGrid = (tiles: any[], bg: string, onTile: (tile: any) => void) => {
+    const rows: any[][] = [];
+    for (let i = 0; i < tiles.length; i += 2) rows.push(tiles.slice(i, i + 2));
+    const btn = (tile: any, lone: boolean) => (
+      <TouchableOpacity key={tile.label} onPress={() => onTile(tile)} activeOpacity={0.85}
+        style={[lone ? { width: '48%' } : { flex: 1, minWidth: 0 }, { minHeight: 84, backgroundColor: bg, borderRadius: Radii.lg, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }]}>
+        {tile.image
+          ? <Image source={tile.image} style={{ width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} resizeMode="cover" />
+          : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
+        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: textOnBg(bg), textAlign: 'center', paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 }}>{tile.label}</Text>
+      </TouchableOpacity>
+    );
+    return (
+      <View style={{ gap: 12 }}>
+        {rows.map((row, ri) => row.length === 2
+          ? <View key={ri} style={{ flexDirection: 'row', gap: 12 }}>{row.map((tl) => btn(tl, false))}</View>
+          : <View key={ri} style={{ flexDirection: 'row', justifyContent: 'center' }}>{btn(row[0], true)}</View>)}
+      </View>
+    );
+  };
   // Starter : un clic sur une tuile du bloc Premium ouvre une fenêtre qui décrit la fonction (au lieu d'ouvrir le mode)
   const openPremiumInfo = (tile: any) => {
     if (tile.label === t('home.tileAnimal')) { setAnimalInfoVisible(true); return; }
@@ -785,17 +806,8 @@ export default function HomeScreen() {
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
                 ) : null}
                 {g.open && (
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12, backgroundColor: g.key === 'free' ? modesBg : premiumBg, borderRadius: Radii.lg, padding: 10 }}>
-                    {g.tiles.map((tile, idx) => (
-                      <TouchableOpacity key={tile.label} onPress={g.key === 'full' ? () => openPremiumInfo(tile) : tile.go} activeOpacity={0.85}
-                        style={[g.tiles.length % 2 === 1 && idx === g.tiles.length - 1 ? { marginLeft: 'auto', marginRight: 'auto' } : null, true ? { width: '48%', minHeight: 84, backgroundColor: g.key === 'free' ? modesBg : premiumBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }
-                          : { width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }]}>
-                        {(tile as any).image
-                          ? <Image source={(tile as any).image} style={{ width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} resizeMode="cover" />
-                          : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: textOnBg(g.key === 'free' ? modesBg : premiumBg), textAlign: 'center', paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 }}>{tile.label}</Text>
-                      </TouchableOpacity>
-                    ))}
+                  <View style={{ backgroundColor: g.key === 'free' ? modesBg : premiumBg, borderRadius: Radii.lg, padding: 10 }}>
+                    {renderModeGrid(g.tiles, g.key === 'free' ? modesBg : premiumBg, (tile) => (g.key === 'full' ? openPremiumInfo(tile) : tile.go()))}
                   </View>
                 )}
               </View>
@@ -804,19 +816,7 @@ export default function HomeScreen() {
   );
 
   // Accueil Premium : un seul pavé — modes Starter (vert) puis modes réservés au Premium (violet)
-  const renderModeTiles = (tiles: any[]) => (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 }}>
-      {tiles.map((tile) => (
-        <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
-          style={{ width: '48%', minHeight: 84, backgroundColor: premiumBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
-          {tile.image
-            ? <Image source={tile.image} style={{ width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} resizeMode="cover" />
-            : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: textOnBg(premiumBg), textAlign: 'center', paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 }}>{tile.label}</Text>
-        </TouchableOpacity>
-      ))}
-    </View>
-  );
+  const renderModeTiles = (tiles: any[]) => renderModeGrid(tiles, premiumBg, (tile) => tile.go());
   const premiumModesBlock = (
     <View style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[3], gap: 12 }}>
       <TouchableOpacity onPress={() => setPremiumModesOpen((v) => !v)} activeOpacity={0.85}>
