@@ -762,7 +762,7 @@ export default function HomeScreen() {
                         {(tile as any).image
                           ? <Image source={(tile as any).image} style={g.key === 'free' ? { width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 } : { width: '100%', height: 84, borderRadius: Radii.md }} resizeMode="cover" />
                           : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.key === 'free' ? '#FFFFFF' : '#1F1147', textAlign: 'center', ...(g.key === 'free' ? { paddingVertical: 8, paddingHorizontal: 6 } : {}) }}>{tile.label}</Text>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: g.key === 'free' ? Typography.base : Typography.sm, color: g.key === 'free' ? '#FFFFFF' : '#1F1147', textAlign: 'center', ...(g.key === 'free' ? { paddingVertical: 8, paddingHorizontal: 6 } : {}) }}>{tile.label}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>

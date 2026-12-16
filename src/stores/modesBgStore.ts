@@ -4,6 +4,12 @@ import * as SecureStore from '../utils/storage';
 const STORAGE_KEY = 'modes_bg_color';
 
 export const MODES_BG_PRESETS: { label: string; color: string }[] = [
+  { label: 'Rose bonbon', color: '#FBCFE8' },
+  { label: 'Jaune soleil', color: '#FEF3C7' },
+  { label: 'Menthe', color: '#BBF7D0' },
+  { label: 'Ciel', color: '#BAE6FD' },
+  { label: 'Lavande', color: '#DDD6FE' },
+  { label: 'Crème', color: '#FFF7ED' },
   { label: 'Noir', color: '#000000' },
   { label: 'Anthracite', color: '#1F2937' },
   { label: 'Bleu nuit', color: '#0F172A' },
