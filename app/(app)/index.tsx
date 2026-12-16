@@ -716,7 +716,7 @@ export default function HomeScreen() {
   const sendModesBlock = (
     <>
             {sendModesGroups.map((g) => (
-              <View key={g.key} style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: g.key === 'free' ? modesBg : '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
+              <View key={g.key} style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: g.color, padding: Spacing[3], gap: 8 }}>
                 <TouchableOpacity onPress={g.toggle} activeOpacity={0.85}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: g.color, flex: 1 }}>{g.title}</Text>
@@ -754,7 +754,7 @@ export default function HomeScreen() {
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
                 ) : null}
                 {g.open && (
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: g.key === 'free' ? 6 : 10, ...(g.key === 'free' ? { padding: 0 } : {}) }}>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: g.key === 'free' ? 12 : 10, ...(g.key === 'free' ? { backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10 } : {}) }}>
                     {g.tiles.map((tile) => (
                       <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
                         style={g.key === 'free'
@@ -763,7 +763,7 @@ export default function HomeScreen() {
                         {(tile as any).image
                           ? <Image source={(tile as any).image} style={g.key === 'free' ? { width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 } : { width: '100%', height: 84, borderRadius: Radii.md }} resizeMode="cover" />
                           : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: g.key === 'free' ? 15 : Typography.sm, color: g.key === 'free' ? modesText : '#1F1147', textAlign: 'center', ...(g.key === 'free' ? { paddingVertical: 8, paddingHorizontal: 6 } : {}) }}>{tile.label}</Text>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: g.key === 'free' ? 13 : Typography.sm, color: g.key === 'free' ? modesText : '#1F1147', textAlign: 'center', ...(g.key === 'free' ? { paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 } : {}) }}>{tile.label}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>
