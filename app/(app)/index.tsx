@@ -756,11 +756,13 @@ export default function HomeScreen() {
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10, ...(g.key === 'free' ? { backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10 } : {}) }}>
                     {g.tiles.map((tile) => (
                       <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
-                        style={{ width: '48%', minHeight: 84, backgroundColor: g.key === 'free' ? '#FFFFFF' : g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+                        style={g.key === 'free'
+                          ? { width: '48%', minHeight: 84, backgroundColor: '#000000', borderRadius: Radii.lg, borderWidth: 2, borderColor: '#000000', padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }
+                          : { width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
                         {(tile as any).image
-                          ? <Image source={(tile as any).image} style={{ width: '100%', height: 84, borderRadius: Radii.md }} resizeMode="cover" />
+                          ? <Image source={(tile as any).image} style={g.key === 'free' ? { width: '100%', height: 104 } : { width: '100%', height: 84, borderRadius: Radii.md }} resizeMode="cover" />
                           : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.key === 'free' ? '#FFFFFF' : '#1F1147', textAlign: 'center', ...(g.key === 'free' ? { paddingVertical: 8, paddingHorizontal: 6 } : {}) }}>{tile.label}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>
