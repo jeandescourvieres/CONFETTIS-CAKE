@@ -4677,6 +4677,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   stickyBar: {
     backgroundColor: Colors.white,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
     paddingHorizontal: Spacing[4],
     paddingTop: 8,
     paddingBottom: 10,
@@ -4685,8 +4687,9 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     borderTopColor: Colors.outlineVariant,
   },
   stickyCaption: {
-    fontFamily: 'BeVietnamPro_600SemiBold',
-    fontSize: Typography.sm,
+    fontFamily: 'PlusJakartaSans_800ExtraBold',
+    fontSize: 17,
+    lineHeight: 23,
     color: Colors.onSurface,
     textAlign: 'center',
   },
