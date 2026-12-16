@@ -20,7 +20,7 @@ import { useMessages } from '../../src/hooks/useAIGenerate';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { AppThemePicker } from '../../src/components/ui/AppThemePicker';
-import { useModesBgStore, MODES_BG_PRESETS } from '../../src/stores/modesBgStore';
+import { useModesBgStore, MODES_BG_PRESETS, PREMIUM_BG_PRESETS } from '../../src/stores/modesBgStore';
 import { supabase } from '../../src/services/supabase';
 import { SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY, setLanguage, type AppLanguageOrSystem } from '../../src/i18n';
 
@@ -114,6 +114,7 @@ export default function SettingsScreen() {
   const { section } = useLocalSearchParams<{ section?: string }>();
   const scrollRef = useRef<ScrollView>(null);
   const modesBg = useModesBgStore((s) => s.color);
+  const premiumBg = useModesBgStore((s) => s.premiumColor);
   useEffect(() => { useModesBgStore.getState().load(); }, []);
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -413,6 +414,16 @@ export default function SettingsScreen() {
               {MODES_BG_PRESETS.map((p) => (
                 <TouchableOpacity key={p.color} onPress={() => useModesBgStore.getState().setColor(p.color)} activeOpacity={0.8} style={{ alignItems: 'center', gap: 4 }}>
                   <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: p.color, borderWidth: modesBg === p.color ? 4 : 1, borderColor: modesBg === p.color ? '#FF6B9D' : '#D1D5DB' }} />
+                  <Text style={{ fontSize: 11 }}>{p.label}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </SectionCard>
+          <SectionCard title="Fond du bloc Premium">
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, padding: 4 }}>
+              {PREMIUM_BG_PRESETS.map((p) => (
+                <TouchableOpacity key={p.color} onPress={() => useModesBgStore.getState().setPremiumColor(p.color)} activeOpacity={0.8} style={{ alignItems: 'center', gap: 4 }}>
+                  <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: p.color, borderWidth: premiumBg === p.color ? 4 : 1, borderColor: premiumBg === p.color ? '#FF6B9D' : '#D1D5DB' }} />
                   <Text style={{ fontSize: 11 }}>{p.label}</Text>
                 </TouchableOpacity>
               ))}

@@ -38,7 +38,7 @@ import { updateWidget } from '../../src/utils/widget';
 import { useContacts } from '../../src/hooks/useContacts';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useThemeStore } from '../../src/stores/themeStore';
-import { useModesBgStore } from '../../src/stores/modesBgStore';
+import { useModesBgStore, textOnBg } from '../../src/stores/modesBgStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTablet } from '../../src/hooks/useTablet';
 import { SantaGreeting, SnowOverlay, useChristmasJingle } from '../../src/components/ui/ChristmasHero';
@@ -410,6 +410,7 @@ export default function HomeScreen() {
   const profile = useAuthStore((s) => s.profile);
   const appTheme = useThemeStore((s) => s.theme);
   const modesBg = useModesBgStore((s) => s.color);
+  const premiumBg = useModesBgStore((s) => s.premiumColor);
   const modesText = (() => { const h = modesBg.replace('#', ''); const n = parseInt(h, 16); const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)); return lum > 140 ? '#1F1147' : '#FFFFFF'; })();
   useEffect(() => { useModesBgStore.getState().load(); }, []);
   const events = useUpcomingEvents(15);
@@ -763,16 +764,15 @@ export default function HomeScreen() {
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
                 ) : null}
                 {g.open && (
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: g.key === 'free' ? 12 : 10, ...(g.key === 'free' ? { backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10 } : {}) }}>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12, backgroundColor: g.key === 'free' ? modesBg : premiumBg, borderRadius: Radii.lg, padding: 10 }}>
                     {g.tiles.map((tile, idx) => (
                       <TouchableOpacity key={tile.label} onPress={g.key === 'full' ? () => openPremiumInfo(tile) : tile.go} activeOpacity={0.85}
-                        style={[g.tiles.length % 2 === 1 && idx === g.tiles.length - 1 ? { marginLeft: 'auto', marginRight: 'auto' } : null, g.key === 'free'
-                          ? { width: '49%', minHeight: 84, backgroundColor: modesBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }
+                        style={[g.tiles.length % 2 === 1 && idx === g.tiles.length - 1 ? { marginLeft: 'auto', marginRight: 'auto' } : null, true ? { width: '49%', minHeight: 84, backgroundColor: g.key === 'free' ? modesBg : premiumBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }
                           : { width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }]}>
                         {(tile as any).image
-                          ? <Image source={(tile as any).image} style={g.key === 'free' ? { width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 } : { width: '100%', height: 84, borderRadius: Radii.md }} resizeMode="cover" />
+                          ? <Image source={(tile as any).image} style={{ width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} resizeMode="cover" />
                           : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: g.key === 'free' ? 13 : Typography.sm, color: g.key === 'free' ? modesText : '#1F1147', textAlign: 'center', ...(g.key === 'free' ? { paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 } : {}) }}>{tile.label}</Text>
+                        <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: textOnBg(g.key === 'free' ? modesBg : premiumBg), textAlign: 'center', paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 }}>{tile.label}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>
@@ -787,11 +787,11 @@ export default function HomeScreen() {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 }}>
       {tiles.map((tile) => (
         <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
-          style={{ width: '49%', minHeight: 84, backgroundColor: modesBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+          style={{ width: '49%', minHeight: 84, backgroundColor: premiumBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
           {tile.image
             ? <Image source={tile.image} style={{ width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} resizeMode="cover" />
             : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: modesText, textAlign: 'center', paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 }}>{tile.label}</Text>
+          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: textOnBg(premiumBg), textAlign: 'center', paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 }}>{tile.label}</Text>
         </TouchableOpacity>
       ))}
     </View>
@@ -805,7 +805,7 @@ export default function HomeScreen() {
         </View>
       </TouchableOpacity>
       {premiumModesOpen && (
-        <View style={{ backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10, gap: 12 }}>
+        <View style={{ backgroundColor: premiumBg, borderRadius: Radii.lg, padding: 10, gap: 12 }}>
           {(() => {
             const byLabel = (k: string) => sendModesGroups[1].tiles.find((x: any) => x.label === t(k));
             const aiCard = { emoji: '🎨', label: t('home.tileAiCard'), image: MODE_IMAGES.tileAiCard, go: () => router.push('/(app)/cards/ai-create' as never) };
