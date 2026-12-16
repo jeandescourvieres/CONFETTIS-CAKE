@@ -38,6 +38,7 @@ import { updateWidget } from '../../src/utils/widget';
 import { useContacts } from '../../src/hooks/useContacts';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useThemeStore } from '../../src/stores/themeStore';
+import { useModesBgStore } from '../../src/stores/modesBgStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTablet } from '../../src/hooks/useTablet';
 import { SantaGreeting, SnowOverlay, useChristmasJingle } from '../../src/components/ui/ChristmasHero';
@@ -408,6 +409,8 @@ export default function HomeScreen() {
   const { t, i18n } = useTranslation();
   const profile = useAuthStore((s) => s.profile);
   const appTheme = useThemeStore((s) => s.theme);
+  const modesBg = useModesBgStore((s) => s.color);
+  useEffect(() => { useModesBgStore.getState().load(); }, []);
   const events = useUpcomingEvents(15);
   const partnerEvents = usePartnerUpcomingEvents(15);
   const partnerName = usePartnerName();
@@ -750,10 +753,10 @@ export default function HomeScreen() {
                   <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{g.intro}</Text>
                 ) : null}
                 {g.open && (
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10, ...(g.key === 'free' ? { backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10 } : {}) }}>
                     {g.tiles.map((tile) => (
                       <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
-                        style={{ width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+                        style={{ width: '48%', minHeight: 84, backgroundColor: g.key === 'free' ? '#FFFFFF' : g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
                         {(tile as any).image
                           ? <Image source={(tile as any).image} style={{ width: '100%', height: 84, borderRadius: Radii.md }} resizeMode="cover" />
                           : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
@@ -1202,9 +1205,7 @@ export default function HomeScreen() {
               )}
             </View>
 
-            <View style={{ marginTop: 12, marginHorizontal: 8, backgroundColor: '#000000', borderRadius: Radii.xl, paddingTop: 4, paddingBottom: 16 }}>
-              {sendModesBlock}
-            </View>
+            {sendModesBlock}
 
             <PhotoCardPave />
 
