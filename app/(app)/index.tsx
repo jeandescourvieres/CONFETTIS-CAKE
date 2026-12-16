@@ -774,15 +774,15 @@ export default function HomeScreen() {
   );
 
   // Accueil Premium : un seul pavé — modes Starter (vert) puis modes réservés au Premium (violet)
-  const renderModeTiles = (tiles: any[], color: string) => (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>
+  const renderModeTiles = (tiles: any[]) => (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 }}>
       {tiles.map((tile) => (
         <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
-          style={{ width: '48%', minHeight: 84, backgroundColor: color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+          style={{ width: '49%', minHeight: 84, backgroundColor: modesBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
           {tile.image
-            ? <Image source={tile.image} style={{ width: '100%', height: 84, borderRadius: Radii.md }} resizeMode="cover" />
+            ? <Image source={tile.image} style={{ width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} resizeMode="cover" />
             : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
-          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', textAlign: 'center' }}>{tile.label}</Text>
+          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: modesText, textAlign: 'center', paddingTop: 3, paddingBottom: 1, paddingHorizontal: 6 }}>{tile.label}</Text>
         </TouchableOpacity>
       ))}
     </View>
@@ -796,10 +796,10 @@ export default function HomeScreen() {
         </View>
       </TouchableOpacity>
       {premiumModesOpen && (
-        <>
-          {renderModeTiles(sendModesGroups[0].tiles, sendModesGroups[0].color)}
-          {renderModeTiles(sendModesGroups[1].tiles.filter((x: any) => x.label !== t('home.tileYouth')), sendModesGroups[1].color)}
-        </>
+        <View style={{ backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10, gap: 12 }}>
+          {renderModeTiles(sendModesGroups[0].tiles)}
+          {renderModeTiles(sendModesGroups[1].tiles.filter((x: any) => x.label !== t('home.tileYouth')))}
+        </View>
       )}
     </View>
   );
