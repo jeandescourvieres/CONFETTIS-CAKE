@@ -17,6 +17,7 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { useTabScrollToTop } from '../../src/hooks/useTabScrollToTop';
 import { homeReturn } from '../../src/utils/scrollRegistry';
 import { Button3D } from '../../src/components/ui/Button3D';
+import { AiCardPave } from '../../src/components/home/AiCardPave';
 import { PhotoCardPave } from '../../src/components/home/PhotoCardPave';
 import { PremiumGateModal } from '../../src/components/ui/PremiumGateModal';
 import { useRelationBarometer } from '../../src/hooks/useRelationBarometer';
@@ -797,8 +798,13 @@ export default function HomeScreen() {
       </TouchableOpacity>
       {premiumModesOpen && (
         <View style={{ backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10, gap: 12 }}>
-          {renderModeTiles(sendModesGroups[0].tiles)}
-          {renderModeTiles(sendModesGroups[1].tiles.filter((x: any) => x.label !== t('home.tileYouth')))}
+          {renderModeTiles(sendModesGroups[0].tiles.filter((x: any) => x.label !== t('home.tileYouth')))}
+          {(() => {
+            const byLabel = (k: string) => sendModesGroups[1].tiles.find((x: any) => x.label === t(k));
+            const aiCard = { emoji: '🎨', label: t('home.tileAiCard'), image: MODE_IMAGES.tileAiCard, go: () => router.push('/(app)/cards/ai-create' as never) };
+            const ordered = [aiCard, byLabel('home.tileVoice'), byLabel('home.tilePhotoHome'), byLabel('home.tileChild'), byLabel('home.tileAnimal')].filter(Boolean);
+            return renderModeTiles(ordered as any[]);
+          })()}
         </View>
       )}
     </View>
@@ -1210,6 +1216,7 @@ export default function HomeScreen() {
 
             {sendModesBlock}
 
+            <AiCardPave />
             <PhotoCardPave />
 
             <View style={{ alignSelf: 'center', marginTop: Spacing[4] }}>
