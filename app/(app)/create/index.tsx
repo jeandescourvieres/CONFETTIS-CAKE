@@ -1192,7 +1192,7 @@ export default function CreateScreen() {
               <Text style={{ fontSize: 34 }}>🧒</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF' }}>{t('home.tileChild')}</Text>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.xl, color: '#FFFFFF' }}>{i18n.exists('create.childStartHeroTitle') ? t('create.childStartHeroTitle') : t('home.tileChild')}</Text>
               <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{t('create.childStartIntro')}</Text>
             </View>
           </View>

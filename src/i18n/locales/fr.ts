@@ -607,6 +607,7 @@ const fr = {
     fromChildTitle: '💌 De la part de {{name}}',
     childTakesThePen: '💌 {{name}} prend la plume',
     childStartIntro: "Un petit mot tendre, écrit comme si ton enfant l'avait fait lui-même.",
+    childStartHeroTitle: "Comme s'il tenait le stylo",
     childStartToWho: 'À qui ton enfant {{name}} veut écrire ?',
     childStartWhich: 'Lequel de tes enfants écrit ?',
     childStartPick: "Choisis le parent à qui l'enfant écrit :",
