@@ -798,12 +798,11 @@ export default function HomeScreen() {
       </TouchableOpacity>
       {premiumModesOpen && (
         <View style={{ backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10, gap: 12 }}>
-          {renderModeTiles(sendModesGroups[0].tiles)}
           {(() => {
             const byLabel = (k: string) => sendModesGroups[1].tiles.find((x: any) => x.label === t(k));
             const aiCard = { emoji: '🎨', label: t('home.tileAiCard'), image: MODE_IMAGES.tileAiCard, go: () => router.push('/(app)/cards/ai-create' as never) };
             const ordered = [aiCard, byLabel('home.tileVoice'), byLabel('home.tilePhotoHome'), byLabel('home.tileChild'), byLabel('home.tileAnimal')].filter(Boolean);
-            return renderModeTiles(ordered as any[]);
+            return renderModeTiles([...sendModesGroups[0].tiles, ...ordered] as any[]);
           })()}
         </View>
       )}
