@@ -316,7 +316,7 @@ const fr = {
     premiumInfoPhotoTitle: '📸 Une carte photo IA',
     premiumInfoPhotoBody: "Ta photo devient une carte illustrée par l'IA. Choisis un thème et une occasion, et l'IA fait le reste.",
     premiumInfoChildTitle: '🧒 Ton enfant écrit',
-    premiumInfoChildBody: "Un petit mot tendre, écrit comme si ton enfant l'avait fait lui-même. Tu choisis le parent à qui l'enfant écrit (maman, papa…) après avoir ajouté l'enfant sur sa fiche.",
+    premiumInfoChildBody: "Un petit mot tendre, écrit comme si ton enfant l'avait fait lui-même. Il peut écrire à Maman, à Papa, ou à n'importe quel contact de ton choix. Il suffit d'avoir ajouté ton enfant dans tes contacts.",
     morseModalTitle: '📡 Un secret dans ton message ?',
     morseModalBody: "Tu peux envoyer un message en code Morse dans ton message festif animé ! 😄\nOuvre le lien et cherche l'icône 📡 en bas.",
     reminderModalTitle: '🔔 Partager un rappel',
