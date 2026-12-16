@@ -798,7 +798,7 @@ export default function HomeScreen() {
       </TouchableOpacity>
       {premiumModesOpen && (
         <View style={{ backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10, gap: 12 }}>
-          {renderModeTiles(sendModesGroups[0].tiles.filter((x: any) => x.label !== t('home.tileYouth')))}
+          {renderModeTiles(sendModesGroups[0].tiles)}
           {(() => {
             const byLabel = (k: string) => sendModesGroups[1].tiles.find((x: any) => x.label === t(k));
             const aiCard = { emoji: '🎨', label: t('home.tileAiCard'), image: MODE_IMAGES.tileAiCard, go: () => router.push('/(app)/cards/ai-create' as never) };
