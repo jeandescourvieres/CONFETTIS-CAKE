@@ -6,7 +6,7 @@ import { Colors, Radii, Spacing, Typography } from '../../constants/theme';
 import { useAuthStore } from '../../stores/authStore';
 
 // Largeur disponible pour les 2 images : écran moins marges, bordure, padding, flèche et espaces
-const PAIR_W = Dimensions.get('window').width - 32 - 6 - 32 - 26 - 20 - 8;
+const PAIR_W = Dimensions.get('window').width - 32 - 6 - 32 - 26 - 20 - 8 - 40;
 
 /** Pavé d'accès à la Carte photo IA, affiché sur l'accueil (même style que le pavé Carte IA personnalisée). */
 export function PhotoCardPave() {
@@ -33,14 +33,14 @@ export function PhotoCardPave() {
       </Text>
 
       {/* Avant / après : photo réelle → carte transformée par l'IA */}
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
-        <View style={{ alignItems: 'center', gap: 4 }}>
-          <Image source={require('../../../assets/photo-card/avant.jpg')} style={{ width: PAIR_W * 0.26, aspectRatio: 308 / 391, borderRadius: 12 }} resizeMode="cover" />
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%' }}>
+        <View style={{ alignItems: 'center', gap: 4, flexShrink: 1, minWidth: 0 }}>
+          <Image source={require('../../../assets/photo-card/avant.jpg')} style={{ width: PAIR_W * 0.22, aspectRatio: 308 / 391, borderRadius: 12 }} resizeMode="cover" />
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>{t('photoCardPave.before')}</Text>
         </View>
         <Text style={{ fontSize: 26, color: '#7C3AED' }}>➜</Text>
-        <View style={{ alignItems: 'center', gap: 4 }}>
-          <Image source={require('../../../assets/photo-card/apres-new.png')} style={{ width: PAIR_W * 0.55, aspectRatio: 450 / 544, borderRadius: 16 }} resizeMode="cover" />
+        <View style={{ alignItems: 'center', gap: 4, flexShrink: 1, minWidth: 0 }}>
+          <Image source={require('../../../assets/photo-card/apres-new.png')} style={{ width: PAIR_W * 0.45, aspectRatio: 450 / 544, borderRadius: 16 }} resizeMode="cover" />
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' }}>{t('photoCardPave.after')}</Text>
         </View>
       </View>
