@@ -287,7 +287,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       flex: 1,
       fontFamily: 'PlusJakartaSans_800ExtraBold',
       fontSize: Typography['2xl'],
-      color: Colors.onSurface,
+      color: C.onBackground,
       textAlign: 'center',
     },
     calBtn: { padding: 4 },

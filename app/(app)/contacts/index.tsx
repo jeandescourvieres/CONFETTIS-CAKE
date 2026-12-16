@@ -268,14 +268,14 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   title: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',
     fontSize: Typography['2xl'],
-    color: Colors.onSurface,
+    color: C.onBackground,
     marginBottom: 2,
     textAlign: 'center',
   },
   subtitle: {
     fontFamily: 'BeVietnamPro_400Regular',
     fontSize: Typography.base,
-    color: Colors.onSurfaceVariant,
+    color: C.onBackgroundVariant,
   },
   addIconBtn: {
     height: 42,
