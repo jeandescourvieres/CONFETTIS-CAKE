@@ -1202,7 +1202,9 @@ export default function HomeScreen() {
               )}
             </View>
 
-            {sendModesBlock}
+            <View style={{ marginTop: 12, marginHorizontal: 8, backgroundColor: '#000000', borderRadius: Radii.xl, paddingTop: 4, paddingBottom: 16 }}>
+              {sendModesBlock}
+            </View>
 
             <PhotoCardPave />
 
