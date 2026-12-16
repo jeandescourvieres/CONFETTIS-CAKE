@@ -1643,7 +1643,7 @@ export default function PreviewScreen() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>
-                {(() => { const _p = (contactName ?? '').trim().split(/\s+/); const _f = _p.filter((w) => !(w === w.toUpperCase() && /[A-Z]/.test(w))).join(' ') || _p[0] || ''; return _f ? `Tu écris toi-même à ${_f}` : 'Tu écris toi-même'; })()}
+                {(() => { const _p = (contactName ?? '').trim().split(/\s+/); const _f = _p.filter((w) => !(w === w.toUpperCase() && /[A-Z]/.test(w))).join(' ') || _p[0] || ''; return _f ? `C'est toi qui écris à ${_f}` : "C'est toi qui écris"; })()}
               </Text>
               <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>
                 100 % à ta façon, 100 % toi

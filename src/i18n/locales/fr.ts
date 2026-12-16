@@ -654,7 +654,7 @@ const fr = {
     youthSeeRange_other: "Voir les contacts de {{min}}-{{max}} ans",
     youthSeeNone: "Aucun contact de {{min}}-{{max}} ans",
     youthHeroSub: "Des messages pour les 13 à 25 ans, écrits avec leurs mots, leur humour et leurs références. Au-delà de cet âge, le ton ne conviendrait plus : on te prévient si ton contact n'est pas dans cette tranche.",
-    manualHeroTitle: "Tu écris toi-même",
+    manualHeroTitle: "C'est toi qui écris",
     manualHeroSub: "100 % à ta façon, 100 % toi",
     writtenWithCare: 'Écrits avec soin, pour chaque occasion',
     templateIntroBody: "Un mariage, une naissance, une promotion, une fête… chaque moment compte. On a créé une bibliothèque pour chacun, parce que le bon message au bon moment fait la différence. 💛",
