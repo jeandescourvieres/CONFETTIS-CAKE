@@ -516,6 +516,7 @@ export default function HomeScreen() {
   const startScrollRef = useRef<ScrollView>(null);
   const [horoscopeHelpVisible, setHoroscopeHelpVisible] = useState(false);
   const [animalInfoVisible, setAnimalInfoVisible] = useState(false);
+  const [premiumInfo, setPremiumInfo] = useState<null | { title: string; body: string; image: any }>(null);
   const [morseInfoVisible, setMorseInfoVisible] = useState(false);
   const [reminderInfoVisible, setReminderInfoVisible] = useState(false);
   const [weatherOpen, setWeatherOpen] = useState(false);
@@ -713,6 +714,14 @@ export default function HomeScreen() {
                 { emoji: '🐾', label: t('home.tileAnimal'),     image: MODE_IMAGES.tileAnimal, go: () => setAnimalInfoVisible(true) },
               ] },
   ];
+  // Starter : un clic sur une tuile du bloc Premium ouvre une fenêtre qui décrit la fonction (au lieu d'ouvrir le mode)
+  const openPremiumInfo = (tile: any) => {
+    if (tile.label === t('home.tileAnimal')) { setAnimalInfoVisible(true); return; }
+    const map: Record<string, string> = { [t('home.tileVoice')]: 'Voice', [t('home.tileAiCard')]: 'AiCard', [t('home.tilePhotoHome')]: 'Photo', [t('home.tileChild')]: 'Child' };
+    const k = map[tile.label];
+    if (!k) { tile.go(); return; }
+    setPremiumInfo({ title: t('home.premiumInfo' + k + 'Title'), body: t('home.premiumInfo' + k + 'Body'), image: tile.image });
+  };
   const sendModesBlock = (
     <>
             {sendModesGroups.map((g) => (
@@ -756,7 +765,7 @@ export default function HomeScreen() {
                 {g.open && (
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: g.key === 'free' ? 12 : 10, ...(g.key === 'free' ? { backgroundColor: modesBg, borderRadius: Radii.lg, padding: 10 } : {}) }}>
                     {g.tiles.map((tile) => (
-                      <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
+                      <TouchableOpacity key={tile.label} onPress={g.key === 'full' ? () => openPremiumInfo(tile) : tile.go} activeOpacity={0.85}
                         style={g.key === 'free'
                           ? { width: '49%', minHeight: 84, backgroundColor: modesBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }
                           : { width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
@@ -2069,6 +2078,25 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
       )}
+
+      {/* Modal info — tuiles du bloc Premium (Starter) */}
+      <Modal visible={!!premiumInfo} transparent animationType="fade" onRequestClose={() => setPremiumInfo(null)}>
+        <TouchableOpacity style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', padding: 20 }} activeOpacity={1} onPress={() => setPremiumInfo(null)}>
+          <View style={{ backgroundColor: '#4C1D95', borderRadius: 20, overflow: 'hidden', borderWidth: 3, borderColor: '#FDE047' }}>
+            {premiumInfo?.image ? <Image source={premiumInfo.image} style={{ width: '100%', height: Math.round((SCREEN_WIDTH - 46) * 2 / 3) }} resizeMode="contain" /> : null}
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12 }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#fff', flex: 1, marginRight: 8 }}>{premiumInfo?.title}</Text>
+              <TouchableOpacity onPress={() => setPremiumInfo(null)}>
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#fff' }}>{t('contacts.close')}</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={{ paddingHorizontal: 16, paddingBottom: 20, gap: 8 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: 'rgba(255,255,255,0.88)', lineHeight: 22 }}>{premiumInfo?.body}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FDE047', marginTop: 4 }}>{t('home.animalModalPremium')}</Text>
+            </View>
+          </View>
+        </TouchableOpacity>
+      </Modal>
 
       {/* Modal info — Tes animaux peuvent écrire */}
       <Modal visible={animalInfoVisible} transparent animationType="fade" onRequestClose={() => setAnimalInfoVisible(false)}>
