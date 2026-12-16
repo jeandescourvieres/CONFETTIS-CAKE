@@ -476,7 +476,7 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
 // Mode jeune : tranche d'âge couverte par les messages (13-25 ans)
 const YOUTH_RANGE: [number, number] = [13, 25];
 
-function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string, name: string, rel: Relation) => void; onBack: () => void; youth?: boolean }) {
+function ContactListPicker({ onSelect, onBack, youth, heading }: { onSelect: (id: string, name: string, rel: Relation) => void; onBack: () => void; youth?: boolean; heading?: string }) {
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { t } = useTranslation();
@@ -514,6 +514,7 @@ function ContactListPicker({ onSelect, onBack, youth }: { onSelect: (id: string,
         <View style={{ width: 32 }} />
       </View>
       <View style={[{ padding: Spacing[4] }, isTablet && styles.chooserContentTablet]}>
+        {heading ? <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#BE185D', marginBottom: 12 }}>{heading}</Text> : null}
         <TextInput
           style={styles.input}
           value={search}
@@ -765,6 +766,7 @@ export default function CreateScreen() {
   const ttsModeRef = useRef(false);
   // Mode choisi sur l'accueil (« Avec l'IA », « Avec un modèle »…) : appliqué une fois le contact choisi, pour ne pas le redemander
   const pendingStartMode = useRef<'ai' | 'template' | 'manual' | null>(null);
+  const [childPicked, setChildPicked] = useState<any | null>(null);
   ttsModeRef.current = ttsMode;
   // Si on arrive depuis une fiche contact, on va directement au formulaire
   const [step, setStep] = useState<'choose' | 'pick' | 'form' | 'ai-guide' | 'template-occasion' | 'template-birthday-category' | 'template-birthday-subgroup' | 'template-birthday-messages' | 'template-fete-subgroup' | 'template-fete-messages' | 'template-support-subtype' | 'template-list' | 'template-from-child' | 'child-start'>(
@@ -1151,6 +1153,29 @@ export default function CreateScreen() {
   }, [step, contactId, firstNameInput]);
 
   if (step === 'child-start') {
+    // Mes enfants liés au profil : un seul → on passe directement au choix du destinataire
+    const activeChild: any = myChildren.length === 1 ? myChildren[0] : childPicked;
+    if (activeChild) {
+      const kidName = extractFirstName(activeChild.name);
+      return (
+        <ContactListPicker
+          heading={t('create.childStartToWho', { name: kidName })}
+          onBack={() => (myChildren.length === 1 ? router.back() : setChildPicked(null))}
+          onSelect={(targetId) => {
+            const b = activeChild.birthday && !activeChild.birthday.startsWith('0000-') ? new Date(activeChild.birthday) : null;
+            let age: number | null = null;
+            if (b) { const now = new Date(); age = now.getFullYear() - b.getFullYear(); if (now < new Date(now.getFullYear(), b.getMonth(), b.getDate())) age--; if (age < 0) age = null; }
+            const parentId = activeChild.child_parent_contact_id as string | null;
+            if (parentId && targetId === parentId) {
+              router.push({ pathname: '/(app)/create', params: { contactId: targetId, childFromName: kidName, ...(age !== null ? { childFromAge: String(age) } : {}) } } as never);
+            } else {
+              const parentContact = contacts.find((x) => x.id === parentId);
+              router.push({ pathname: '/(app)/create', params: { contactId: targetId, childFromName: kidName, childToOther: '1', childParentName: parentContact?.name ?? activeChild.child_parent_name ?? '', childGender: activeChild.child_gender ?? '', ...(age !== null ? { childFromAge: String(age) } : {}) } } as never);
+            }
+          }}
+        />
+      );
+    }
     return (
       <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
         <View style={styles.topbar}>
@@ -1171,23 +1196,18 @@ export default function CreateScreen() {
               <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{t('create.childStartIntro')}</Text>
             </View>
           </View>
-          {childParents.length > 0 ? (
+          {myChildren.length > 1 ? (
             <>
-              <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: Colors.onSurface }}>{t('create.childStartPick')}</Text>
-              {childParents.map(({ parent, kids }) => (
+              <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: Colors.onSurface }}>{t('create.childStartWhich')}</Text>
+              {myChildren.map((ch: any) => (
                 <TouchableOpacity
-                  key={parent.id}
+                  key={ch.id}
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FFFFFF', borderRadius: Radii.lg, borderWidth: 2, borderColor: '#BE185D', padding: 14 }}
                   activeOpacity={0.85}
-                  onPress={() => router.push({ pathname: '/(app)/create', params: { contactId: parent.id } } as never)}
+                  onPress={() => setChildPicked(ch)}
                 >
-                  <Text style={{ fontSize: 28 }}>{parent.civilite === 'M.' ? '👨' : parent.civilite === 'Mme' ? '👩' : '👤'}</Text>
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.onSurface }}>{parent.name}</Text>
-                    <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>
-                      {t('create.childStartKids', { names: kids.map((k) => extractFirstName(k.name)).join(', ') })}
-                    </Text>
-                  </View>
+                  <Text style={{ fontSize: 28 }}>{ch.child_gender === 'female' ? '👧' : ch.child_gender === 'male' ? '👦' : '🧒'}</Text>
+                  <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.onSurface }}>{extractFirstName(ch.name)}</Text>
                   <Text style={{ fontSize: 20, color: '#BE185D' }}>›</Text>
                 </TouchableOpacity>
               ))}
