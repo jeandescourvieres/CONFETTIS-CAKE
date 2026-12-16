@@ -516,7 +516,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     stepHint: {
       fontFamily: 'BeVietnamPro_400Regular',
       fontSize: Typography.sm,
-      color: Colors.onSurfaceVariant,
+      color: C.onBackgroundVariant,
       marginBottom: Spacing[4],
       lineHeight: 20,
     },
@@ -650,7 +650,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       fontSize: Typography.md,
       textTransform: 'uppercase',
       letterSpacing: 0.5,
-      color: C.primary,
+      color: C.onBackground,
       marginTop: Spacing[4],
       marginBottom: Spacing[2],
     },
