@@ -31,14 +31,14 @@ export function PhotoCardPave() {
       </Text>
 
       {/* Avant / après : photo réelle → carte transformée par l'IA */}
-      <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: 6 }}>
-        <View style={{ flex: 32, minWidth: 0, alignItems: 'center', gap: 4 }}>
-          <Image source={require('../../../assets/photo-card/avant.jpg')} style={{ width: '100%', aspectRatio: 308 / 391, borderRadius: 12 }} resizeMode="cover" />
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+        <View style={{ alignItems: 'center', gap: 4 }}>
+          <Image source={require('../../../assets/photo-card/avant.jpg')} style={{ height: 80, aspectRatio: 308 / 391, borderRadius: 12 }} resizeMode="cover" />
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>{t('photoCardPave.before')}</Text>
         </View>
-        <Text style={{ width: 26, textAlign: 'center', fontSize: 22, color: '#7C3AED' }}>➜</Text>
-        <View style={{ flex: 68, minWidth: 0, alignItems: 'center', gap: 4 }}>
-          <Image source={require('../../../assets/photo-card/apres-new.png')} style={{ width: '100%', aspectRatio: 450 / 544, borderRadius: 16 }} resizeMode="cover" />
+        <Text style={{ fontSize: 22, color: '#7C3AED' }}>➜</Text>
+        <View style={{ alignItems: 'center', gap: 4 }}>
+          <Image source={require('../../../assets/photo-card/apres-new.png')} style={{ height: 200, aspectRatio: 450 / 544, borderRadius: 16 }} resizeMode="cover" />
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' }}>{t('photoCardPave.after')}</Text>
         </View>
       </View>
