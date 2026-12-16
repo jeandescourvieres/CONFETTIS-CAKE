@@ -333,7 +333,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     pageTitle: {
       fontFamily: 'PlusJakartaSans_800ExtraBold',
       fontSize: Typography['2xl'],
-      color: Colors.onSurface,
+      color: C.onBackground,
       marginTop: 8,
       marginBottom: 20,
     },
@@ -341,13 +341,13 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     label: {
       fontFamily: 'PlusJakartaSans_700Bold',
       fontSize: Typography.md,
-      color: Colors.onSurface,
+      color: C.onBackground,
       marginBottom: 8,
     },
     optional: {
       fontFamily: 'BeVietnamPro_400Regular',
       fontSize: Typography.sm,
-      color: Colors.onSurfaceVariant,
+      color: C.onBackgroundVariant,
     },
 
     input: {

@@ -173,14 +173,14 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     heroTitle: {
       fontFamily: 'PlusJakartaSans_800ExtraBold',
       fontSize: Typography['2xl'],
-      color: Colors.onSurface,
+      color: C.onBackground,
       textAlign: 'center',
       marginTop: 4,
     },
     heroSub: {
       fontFamily: 'BeVietnamPro_400Regular',
       fontSize: Typography.sm,
-      color: Colors.onSurfaceVariant,
+      color: C.onBackgroundVariant,
     },
 
     introCard: {
