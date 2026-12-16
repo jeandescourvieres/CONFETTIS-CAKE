@@ -196,7 +196,7 @@ const fr = {
     modesFullNewTitle: 'Le mode Premium, c\'est tout le mode Starter, et en plus :',
     modesFullNewList: '🎙️ le message vocal, 🎨 la carte IA personnalisée, 📸 la carte photo IA.',
     modesFullNewFun: 'Et pour le fun : ton enfant ou ton animal peuvent écrire ! 🐾',
-    modesFullNewHint: '👇 Clique sur un mode.',
+    modesFullNewHint: '👇 Clique sur un mode pour en savoir plus.',
     modesFullLead: "➕ Tout le mode Starter, et en plus :",
     modesFullL1Emoji: '🐾',
     modesFullL1Title: 'Fais écrire ton animal ou ton enfant',

@@ -783,7 +783,7 @@ export default function HomeScreen() {
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#1F1147', lineHeight: 22 }}>{t('home.modesFullNewTitle')}</Text>
                     <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{t('home.modesFullNewList')}</Text>
                     <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{t('home.modesFullNewFun')}</Text>
-                    <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#6B7280', lineHeight: 20, fontStyle: 'italic' }}>{t('home.modesFullNewHint')}</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: '#059669', lineHeight: 20 }}>{t('home.modesFullNewHint')}</Text>
                   </View>
                 ) : g.open && i18n.exists(`home.modes${g.full ? 'Full' : 'Free'}L1`) ? (
                   <View style={{ gap: 8 }}>
