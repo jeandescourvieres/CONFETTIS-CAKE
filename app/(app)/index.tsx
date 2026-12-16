@@ -788,7 +788,7 @@ export default function HomeScreen() {
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: g.key === 'free' ? 12 : 16, backgroundColor: g.key === 'free' ? modesBg : premiumBg, borderRadius: Radii.lg, padding: g.key === 'free' ? 10 : 16 }}>
                     {g.tiles.map((tile, idx) => (
                       <TouchableOpacity key={tile.label} onPress={g.key === 'full' ? () => openPremiumInfo(tile) : tile.go} activeOpacity={0.85}
-                        style={[g.tiles.length % 2 === 1 && idx === g.tiles.length - 1 ? { marginLeft: 'auto', marginRight: 'auto' } : null, true ? { width: g.key === 'free' ? '49%' : '47%', minHeight: 84, backgroundColor: g.key === 'free' ? modesBg : premiumBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }
+                        style={[g.tiles.length % 2 === 1 && idx === g.tiles.length - 1 ? { marginLeft: 'auto', marginRight: 'auto' } : null, true ? { width: g.key === 'free' ? '48%' : '47%', minHeight: 84, backgroundColor: g.key === 'free' ? modesBg : premiumBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }
                           : { width: '48%', minHeight: 84, backgroundColor: g.color + '18', borderRadius: Radii.lg, borderWidth: 2, borderColor: g.color, padding: 10, alignItems: 'center', justifyContent: 'center', gap: 4 }]}>
                         {(tile as any).image
                           ? <Image source={(tile as any).image} style={{ width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} resizeMode="cover" />
