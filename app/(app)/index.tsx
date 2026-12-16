@@ -744,7 +744,21 @@ export default function HomeScreen() {
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.color }}>{t('home.modesFullPlus')}</Text>
                   </View>
                 ) : null}
-                {g.open && g.full && i18n.exists('home.modesFullNewTitle') ? (
+                {g.open && !g.full && i18n.exists('home.modesFreeNewTitle') ? (
+                  <View style={{ gap: 8 }}>
+                    <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.base, color: g.color, lineHeight: 23 }}>{t('home.modesFreeNewTitle')}</Text>
+                    {[1, 2, 3].map((n) => (
+                      <View key={n} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: g.color + '12', borderRadius: Radii.md, padding: 10 }}>
+                        <Text style={{ fontSize: 22 }}>{t(`home.modesFreeNew${n}Emoji`)}</Text>
+                        <View style={{ flex: 1 }}>
+                          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', lineHeight: 19 }}>{t(`home.modesFreeNew${n}Title`)}</Text>
+                          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 19 }}>{t(`home.modesFreeNew${n}`)}</Text>
+                        </View>
+                      </View>
+                    ))}
+                    <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: g.color, lineHeight: 20 }}>{t('home.modesFreeNewHint')}</Text>
+                  </View>
+                ) : g.open && g.full && i18n.exists('home.modesFullNewTitle') ? (
                   <View style={{ gap: 4 }}>
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#1F1147', lineHeight: 22 }}>{t('home.modesFullNewTitle')}</Text>
                     <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{t('home.modesFullNewList')}</Text>
