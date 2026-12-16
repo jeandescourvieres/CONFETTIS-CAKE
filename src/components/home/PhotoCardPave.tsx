@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Dimensions, Image, Text, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -10,9 +10,6 @@ import { useAuthStore } from '../../stores/authStore';
 export function PhotoCardPave() {
   const router = useRouter();
   const { t } = useTranslation();
-  // Largeur réellement disponible pour la paire d'images (mesurée) : jamais de débordement
-  const [rowW, setRowW] = useState(0);
-  const PAIR_W = Math.max(0, rowW - 26 - 20);
   // Fonction Premium : un compte gratuit voit le pavé, mais il mène à l'abonnement
   const locked = useAuthStore((st) => st.profile?.plan !== 'premium');
   return (
@@ -34,14 +31,14 @@ export function PhotoCardPave() {
       </Text>
 
       {/* Avant / après : photo réelle → carte transformée par l'IA */}
-      <View onLayout={(e) => setRowW(e.nativeEvent.layout.width)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
-        <View style={{ alignItems: 'center', gap: 4 }}>
-          <Image source={require('../../../assets/photo-card/avant.jpg')} style={{ width: PAIR_W * 0.32, aspectRatio: 308 / 391, borderRadius: 12 }} resizeMode="cover" />
+      <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: 6 }}>
+        <View style={{ flex: 32, minWidth: 0, alignItems: 'center', gap: 4 }}>
+          <Image source={require('../../../assets/photo-card/avant.jpg')} style={{ width: '100%', aspectRatio: 308 / 391, borderRadius: 12 }} resizeMode="cover" />
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: Colors.onSurfaceVariant }}>{t('photoCardPave.before')}</Text>
         </View>
-        <Text style={{ fontSize: 26, color: '#7C3AED' }}>➜</Text>
-        <View style={{ alignItems: 'center', gap: 4 }}>
-          <Image source={require('../../../assets/photo-card/apres-new.png')} style={{ width: PAIR_W * 0.68, aspectRatio: 450 / 544, borderRadius: 16 }} resizeMode="cover" />
+        <Text style={{ width: 26, textAlign: 'center', fontSize: 22, color: '#7C3AED' }}>➜</Text>
+        <View style={{ flex: 68, minWidth: 0, alignItems: 'center', gap: 4 }}>
+          <Image source={require('../../../assets/photo-card/apres-new.png')} style={{ width: '100%', aspectRatio: 450 / 544, borderRadius: 16 }} resizeMode="cover" />
           <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#7C3AED' }}>{t('photoCardPave.after')}</Text>
         </View>
       </View>
