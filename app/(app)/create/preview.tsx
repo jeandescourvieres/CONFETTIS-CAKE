@@ -1707,7 +1707,7 @@ export default function PreviewScreen() {
 
             <View style={{ gap: 8 }}>
               {[
-                { emoji: '💬', text: 'Tape ton message dans la zone de texte ci-dessous' },
+                { emoji: '💬', text: 'Saisis ton message dans la zone de texte ci-dessous' },
                 { emoji: '✨', text: 'Le bouton « Améliorer » peut te donner un coup de pouce si besoin' },
                 { emoji: '💡', text: 'Pas d\'inspiration ? Utilise le bouton « Voir les modèles » ci-dessous' },
               ].map((item) => (
