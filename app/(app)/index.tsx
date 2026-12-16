@@ -744,7 +744,14 @@ export default function HomeScreen() {
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: g.color }}>{t('home.modesFullPlus')}</Text>
                   </View>
                 ) : null}
-                {g.open && i18n.exists(`home.modes${g.full ? 'Full' : 'Free'}L1`) ? (
+                {g.open && g.full && i18n.exists('home.modesFullNewTitle') ? (
+                  <View style={{ gap: 4 }}>
+                    <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#1F1147', lineHeight: 22 }}>{t('home.modesFullNewTitle')}</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{t('home.modesFullNewList')}</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 20 }}>{t('home.modesFullNewFun')}</Text>
+                    <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#6B7280', lineHeight: 20, fontStyle: 'italic' }}>{t('home.modesFullNewHint')}</Text>
+                  </View>
+                ) : g.open && i18n.exists(`home.modes${g.full ? 'Full' : 'Free'}L1`) ? (
                   <View style={{ gap: 8 }}>
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#1F1147' }}>{t(`home.modes${g.full ? 'Full' : 'Free'}Lead`)}</Text>
                     {(g.full ? [1, 2, 3, 4] : [1, 2, 3]).map((n) => {
