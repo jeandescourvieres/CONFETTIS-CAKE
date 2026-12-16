@@ -771,10 +771,9 @@ export default function HomeScreen() {
                     {[1, 2, 3].map((n) => (
                       <View key={n} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: g.color + '12', borderRadius: Radii.md, padding: 10 }}>
                         <Text style={{ fontSize: 22 }}>{t(`home.modesFreeNew${n}Emoji`)}</Text>
-                        <View style={{ flex: 1 }}>
-                          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#1F1147', lineHeight: 19 }}>{t(`home.modesFreeNew${n}Title`)}</Text>
-                          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 19 }}>{t(`home.modesFreeNew${n}`)}</Text>
-                        </View>
+                        <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: '#374151', lineHeight: 19 }}>
+                          <Text style={{ fontFamily: 'BeVietnamPro_700Bold', color: '#1F1147' }}>{t(`home.modesFreeNew${n}Title`)}</Text>{' '}{t(`home.modesFreeNew${n}`)}
+                        </Text>
                       </View>
                     ))}
                     <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: g.color, lineHeight: 20 }}>{t('home.modesFreeNewHint')}</Text>
