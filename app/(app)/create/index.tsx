@@ -435,9 +435,9 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>{hero.title}</Text>
                 {hero.sub ? <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{hero.sub}</Text> : null}
+                {hero.boldSub ? <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{hero.boldSub}</Text> : null}
               </View>
             </View>
-            {hero.boldSub ? <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.onSurface, textAlign: 'center', lineHeight: 22 }}>{hero.boldSub}</Text> : null}
             {hero.body ? <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, textAlign: 'center', fontStyle: 'italic' }}>{hero.body}</Text> : null}
           </>
         ) : (
