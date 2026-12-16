@@ -1223,6 +1223,11 @@ export default function CreateScreen() {
     ? { image: MODE_IMAGES.tileAi, emoji: '✨', topTitle: t('home.tileAi'), title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub') }
     : null;
 
+  // Évite d'afficher une seconde le formulaire « Générateur magique » quand un mode de départ est déjà choisi : il bascule tout seul
+  if (step === 'form' && (pendingStartMode.current || (startMode === 'manual' && isCreatingManual))) {
+    return (<SafeAreaView style={styles.container} edges={['top']}><View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator size="large" color={Colors.primary} /></View></SafeAreaView>);
+  }
+
   if (step === 'choose') {
     return (
       <ContactChooser
