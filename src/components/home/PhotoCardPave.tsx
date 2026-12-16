@@ -7,13 +7,16 @@ import { useAuthStore } from '../../stores/authStore';
 
 
 /** Pavé d'accès à la Carte photo IA, affiché sur l'accueil (même style que le pavé Carte IA personnalisée). */
-export function PhotoCardPave() {
+export function PhotoCardPave({ starter = false }: { starter?: boolean }) {
   const router = useRouter();
   const { t } = useTranslation();
   // Fonction Premium : un compte gratuit voit le pavé, mais il mène à l'abonnement
-  const locked = useAuthStore((st) => st.profile?.plan !== 'premium');
+  const planLocked = useAuthStore((st) => st.profile?.plan !== 'premium');
+  // Accueil Starter : le pavé est une vitrine, réservée au mode Premium (non cliquable)
+  const locked = starter || planLocked;
   return (
     <TouchableOpacity
+      disabled={starter}
       onPress={() => router.push((locked ? '/(app)/profile/premium' : '/(app)/photo-card') as never)}
       activeOpacity={0.85}
       style={{ marginTop: 12, marginHorizontal: 16, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[4], gap: 10, overflow: 'hidden' }}

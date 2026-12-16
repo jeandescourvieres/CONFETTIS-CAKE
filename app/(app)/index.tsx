@@ -1243,7 +1243,7 @@ export default function HomeScreen() {
 
             {sendModesBlock}
 
-            <PhotoCardPave />
+            <PhotoCardPave starter />
 
             <View style={{ alignSelf: 'center', marginTop: Spacing[4] }}>
               <Button3D label={t('home.goToAdvancedMode')} onPress={toggleHomeMode} color="#7C3AED" shadowColor="#5B21B6" />
