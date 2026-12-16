@@ -808,7 +808,7 @@ export default function HomeScreen() {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 }}>
       {tiles.map((tile) => (
         <TouchableOpacity key={tile.label} onPress={tile.go} activeOpacity={0.85}
-          style={{ width: '49%', minHeight: 84, backgroundColor: premiumBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+          style={{ width: '48%', minHeight: 84, backgroundColor: premiumBg, borderRadius: Radii.lg, borderWidth: 0, padding: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
           {tile.image
             ? <Image source={tile.image} style={{ width: '100%', height: 104, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} resizeMode="cover" />
             : <Text style={{ fontSize: 26 }}>{tile.emoji}</Text>}
