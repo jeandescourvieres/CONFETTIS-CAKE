@@ -10,6 +10,7 @@ import { supabase } from '../../src/services/supabase';
 import { useAuthStore } from '../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { useTabScrollToTop } from '../../src/hooks/useTabScrollToTop';
 
 type Note = { id: string; content: string; created_at: string; updated_at: string };
@@ -97,11 +98,8 @@ export default function NotesScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
-        </TouchableOpacity>
-        <Text style={[styles.title, { color: C.onSurface }]}>📝 Mes notes</Text>
+      <BackHeader title="📝 Mes notes" onBack={() => router.back()} />
+      <View style={{ paddingHorizontal: Spacing[4], paddingTop: Spacing[3], alignItems: 'flex-end' }}>
         <TouchableOpacity style={[styles.addBtn, { backgroundColor: C.primary }]} onPress={openNew} activeOpacity={0.85}>
           <Text style={styles.addBtnText}>+ Nouvelle note</Text>
         </TouchableOpacity>

@@ -19,6 +19,7 @@ import { useContacts } from '../../src/hooks/useContacts';
 import { useMessages } from '../../src/hooks/useAIGenerate';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { AppThemePicker } from '../../src/components/ui/AppThemePicker';
 import { useModesBgStore, MODES_BG_PRESETS, PREMIUM_BG_PRESETS } from '../../src/stores/modesBgStore';
 import { supabase } from '../../src/services/supabase';
@@ -247,13 +248,7 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('settings.title')}</Text>
-        <View style={{ width: 40 }} />
-      </View>
+      <BackHeader title={t('settings.title')} onBack={() => router.back()} />
 
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 

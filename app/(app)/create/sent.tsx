@@ -12,6 +12,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useCreateStore } from '../../../src/stores/createStore';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 
 export default function SentScreen() {
   const router = useRouter();
@@ -68,6 +69,7 @@ export default function SentScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      <BackHeader title="Message envoyé" onBack={handleGoHome} />
       <LinearGradient
         colors={['#faf4fc', '#f0e4fa']}
         style={styles.gradient}

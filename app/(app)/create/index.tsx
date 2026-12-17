@@ -420,7 +420,7 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{hero?.topTitle ?? t('create.createMessageTitle')}</Text>
-        <View style={{ width: 36 }} />
+        <View style={{ minWidth: 70 }} />
       </View>
       <Body {...bodyProps}>
         {hero ? (
@@ -511,7 +511,7 @@ function ContactListPicker({ onSelect, onBack, youth, heading }: { onSelect: (id
           <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('create.chooseContact')}</Text>
-        <View style={{ width: 32 }} />
+        <View style={{ minWidth: 70 }} />
       </View>
       <View style={[{ padding: Spacing[4] }, isTablet && styles.chooserContentTablet]}>
         {heading ? <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#BE185D', marginBottom: 12 }}>{heading}</Text> : null}
@@ -4012,8 +4012,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     backgroundColor: Colors.surfaceContainerLow,
   },
   backBtn: { justifyContent: 'center', minWidth: 70 },
-  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
-  topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurface },
+  topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, flex: 1, textAlign: 'center' },
 
   content: { padding: Spacing[4], paddingBottom: 80 },
   contentTablet: { maxWidth: 720, width: '100%', alignSelf: 'center' },

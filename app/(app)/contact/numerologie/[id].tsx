@@ -11,6 +11,7 @@ import { useContact } from '../../../../src/hooks/useContacts';
 import { useAuthStore } from '../../../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, Shadows, Gradients } from '../../../../src/constants/theme';
 import { useColors } from '../../../../src/hooks/useColors';
+import { BackHeader } from '../../../../src/components/ui/BackHeader';
 import { extractFirstName, extractLastName } from '../../../../src/utils/nameHelpers';
 import {
   calcNumerology,
@@ -56,16 +57,10 @@ export default function ContactNumerologieScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <View style={styles.topbar}>
-        <TouchableOpacity
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/list' as never)}
-          style={styles.backLink}
-        >
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1}>La numérologie de {contactFirstName} :</Text>
-        <View style={{ width: 60 }} />
-      </View>
+      <BackHeader
+        title={`La numérologie de ${contactFirstName} :`}
+        onBack={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/list' as never)}
+      />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <FeatureIntroCard

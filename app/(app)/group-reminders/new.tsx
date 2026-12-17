@@ -151,7 +151,7 @@ function NewGroupReminderScreen() {
           onPress={() => (step > 1 ? setStep((s) => (s - 1) as Step) : router.back())}
           style={styles.backLink}
         >
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: Colors.onSurface }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
           {step === 1 ? t('groupReminders.topbarStep1') : step === 2 ? t('groupReminders.topbarStep2') : t('groupReminders.topbarStep3')}

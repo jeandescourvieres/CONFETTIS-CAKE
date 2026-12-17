@@ -9,10 +9,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useMyPots } from '../../../src/hooks/usePot';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { PotGuideSection } from '../../../src/components/pot/PotGuideSection';
 import type { Pot } from '../../../src/types/models';
 
@@ -131,26 +131,22 @@ export default function PotListScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <LinearGradient
-        colors={['#9b6bb5', '#7a4d99']}
-        start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
-        style={styles.header}
-      >
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <View>
-          <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('pot.list.title')}</Text>
-          <Text style={styles.headerSub}>{t('pot.list.activeCount', { count: activePots.length })}</Text>
-        </View>
-        <TouchableOpacity
-          style={styles.createBtn}
-          onPress={() => router.push('/(app)/pot/new' as never)}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.createBtnText}>{t('pot.list.newBtn')}</Text>
-        </TouchableOpacity>
-      </LinearGradient>
+      <BackHeader
+        title={t('pot.list.title')}
+        onBack={() => router.back()}
+        rightElement={
+          <TouchableOpacity
+            style={[styles.createBtn, { backgroundColor: C.primary, paddingVertical: 8, paddingHorizontal: 12 }]}
+            onPress={() => router.push('/(app)/pot/new' as never)}
+            activeOpacity={0.85}
+          >
+            <Text style={[styles.createBtnText, { color: Colors.white }]}>{t('pot.list.newBtn')}</Text>
+          </TouchableOpacity>
+        }
+      />
+      <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: C.onBackgroundVariant, textAlign: 'center', marginTop: 8 }}>
+        {t('pot.list.activeCount', { count: activePots.length })}
+      </Text>
 
       <FlatList
         ref={scrollRef}

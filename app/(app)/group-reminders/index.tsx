@@ -171,10 +171,10 @@ function makeStyles(C: ReturnType<typeof useColors>) {
       backgroundColor: Colors.surfaceContainerLow,
     },
     backBtn: { justifyContent: 'center', minWidth: 70 },
-    backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
-    topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface },
+    backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurface },
+    topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, flex: 1, textAlign: 'center' },
     addBtn: {
-      width: 36, height: 36, borderRadius: 18,
+      marginLeft: 34, width: 36, height: 36, borderRadius: 18,
       backgroundColor: C.primary, alignItems: 'center', justifyContent: 'center',
     },
     addBtnText: { fontSize: 22, color: Colors.white, lineHeight: 28 },

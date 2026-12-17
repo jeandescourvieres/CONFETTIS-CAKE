@@ -26,6 +26,7 @@ import { useCreateStore } from '../../../src/stores/createStore';
 import { buildSignatureText, getSignatureLabels } from '../../../src/utils/signature';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import type { MusicStatus } from '../../../src/types/models';
 
 const FORMAT_EMOJI: Record<string, string> = { song: '🎵', poem: '✍️', message: '💬', joke: '✨' };
@@ -210,6 +211,7 @@ export default function MessageDetailScreen() {
   if (isLoading || !message) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
+        <BackHeader title="Message" />
         <View style={styles.loadingCenter}>
           <Text style={styles.loadingText}>{t('common.loading')}</Text>
         </View>
@@ -233,7 +235,7 @@ export default function MessageDetailScreen() {
       {/* Topbar */}
       <View style={styles.topbar}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: Colors.onSurface }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1}>
           {t('message.forContact', { name: message.contact_name })}
@@ -467,7 +469,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     color: Colors.onSurface,
     textAlign: 'center',
   },
-  deleteBtn: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  deleteBtn: { minWidth: 70, height: 32, alignItems: 'flex-end', justifyContent: 'center' },
   deleteBtnText: { fontSize: 20 },
 
   content: { paddingBottom: 80 },

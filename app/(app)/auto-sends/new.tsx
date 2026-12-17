@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import { alertMissing } from '../../../src/utils/alertMissing';
 import { useTemplates, useCreateScheduledSend, useCreateCustomTemplate } from '../../../src/hooks/useAutoSends';
@@ -217,25 +218,17 @@ export default function NewAutoSendScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <View style={styles.topbar}>
-        <TouchableOpacity
-          onPress={() => {
-            if (step === 1) {
-              const prev = tplBackStep();
-              if (prev) { setTplSubStep(prev); return; }
-            }
-            if (step > 1) { setStep((s) => (s - 1) as Step); return; }
-            router.back();
-          }}
-          style={styles.backLink}
-        >
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-          {step === 1 ? t('autoSends.topbarStep1') : step === 2 ? t('autoSends.topbarStep2') : t('autoSends.topbarStep3')}
-        </Text>
-        <View style={{ minWidth: 70 }} />
-      </View>
+      <BackHeader
+        title={step === 1 ? t('autoSends.topbarStep1') : step === 2 ? t('autoSends.topbarStep2') : t('autoSends.topbarStep3')}
+        onBack={() => {
+          if (step === 1) {
+            const prev = tplBackStep();
+            if (prev) { setTplSubStep(prev); return; }
+          }
+          if (step > 1) { setStep((s) => (s - 1) as Step); return; }
+          router.back();
+        }}
+      />
 
       {/* Progress bar */}
       <View style={styles.progressBar}>

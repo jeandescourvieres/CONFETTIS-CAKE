@@ -5,6 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing } from '@constants/theme';
 import { useColors } from '../../hooks/useColors';
 
+/** Barre du haut claire : si la couleur du thème est claire, on utilise le texte foncé pour rester lisible */
+function backColor(primary: string): string {
+  const h = primary.replace('#', '');
+  const lum = (0.2126 * parseInt(h.substring(0, 2), 16) + 0.7152 * parseInt(h.substring(2, 4), 16) + 0.0722 * parseInt(h.substring(4, 6), 16)) / 255;
+  return lum > 0.45 ? Colors.onSurface : primary;
+}
+
 interface Props {
   title: string;
   onBack?: () => void;
@@ -31,7 +38,7 @@ export function BackHeader({ title, onBack, rightElement, fallback = '/(app)/' }
   return (
     <View style={styles.topbar}>
       <TouchableOpacity onPress={handleBack} style={styles.backBtn}>
-        <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
+        <Text style={[styles.backLinkText, { color: backColor(C.primary) }]}>‹ {t('common.back')}</Text>
       </TouchableOpacity>
       <Text style={styles.title}>{title}</Text>
       {rightElement ?? <View style={styles.placeholder} />}
@@ -56,7 +63,7 @@ export function BackButton({ onPress, fallback = '/(app)/' }: { onPress?: () => 
 
   return (
     <TouchableOpacity onPress={handleBack} style={styles.backBtn}>
-      <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
+      <Text style={[styles.backLinkText, { color: backColor(C.primary) }]}>‹ {t('common.back')}</Text>
     </TouchableOpacity>
   );
 }

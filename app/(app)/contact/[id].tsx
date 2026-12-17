@@ -32,6 +32,7 @@ import { Avatar } from '../../../src/components/ui/Avatar';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Colors, Typography, Spacing, Radii, Gradients, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import {
   daysUntilBirthday,
   daysUntilNextOccurrence,
@@ -814,6 +815,10 @@ export default function ContactDetailScreen() {
   if (isLoading || !contact) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
+        <BackHeader
+          title={t('contacts.detail.title')}
+          onBack={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/list' as never)}
+        />
         <View style={styles.center}>
           {contactError && !contact ? (
             <>
@@ -930,23 +935,22 @@ export default function ContactDetailScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/list' as never)}
-          style={styles.backLink}
-        >
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('contacts.detail.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('contacts.detail.title')}</Text>
-        <TouchableOpacity
-          style={styles.editBtn}
-          onPress={() =>
-            router.push({ pathname: '/(app)/contacts/new', params: { editId: id } } as never)
-          }
-        >
-          <Text style={styles.editBtnText}>{t('contacts.detail.editBtn')}</Text>
-        </TouchableOpacity>
-      </View>
+      <BackHeader
+        title={t('contacts.detail.title')}
+        onBack={() => router.canGoBack() ? router.back() : router.replace('/(app)/contacts/list' as never)}
+        rightElement={
+          <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
+            <TouchableOpacity
+              style={styles.editBtn}
+              onPress={() =>
+                router.push({ pathname: '/(app)/contacts/new', params: { editId: id } } as never)
+              }
+            >
+              <Text style={styles.editBtnText}>{t('contacts.detail.editBtn')}</Text>
+            </TouchableOpacity>
+          </View>
+        }
+      />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         {/* Hero */}

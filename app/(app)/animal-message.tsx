@@ -20,6 +20,7 @@ import { feminizePetSpeech } from '../../src/utils/petGrammar';
 import { alertMissing } from '../../src/utils/alertMissing';
 import { useTranslation } from 'react-i18next';
 import { useCreateStore } from '../../src/stores/createStore';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -328,13 +329,7 @@ export default function AnimalMessageScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ Retour</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{petEmoji} {headerTitle}</Text>
-        <View style={{ minWidth: 70 }} />
-      </View>
+      <BackHeader title={`${petEmoji} ${headerTitle}`} onBack={() => router.back()} />
 
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 

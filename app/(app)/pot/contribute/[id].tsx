@@ -20,6 +20,7 @@ import { useAuthStore } from '../../../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../../src/constants/theme';
 import { useColors } from '../../../../src/hooks/useColors';
 import { HelpModal } from '../../../../src/components/ui/HelpModal';
+import { BackHeader } from '../../../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
 
 // Montants suggérés rapides
@@ -37,6 +38,7 @@ function SuccessView({ contributorName, amount, email, onClose }: {
   const styles = useMemo(() => makeStyles(C), [C]);
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      <BackHeader title={t('contribute.defaultTitle')} onBack={onClose} />
       <ScrollView contentContainerStyle={[styles.successScroll, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT }]}>
         <LinearGradient
           colors={['#4CAF50', '#2E7D32']}
@@ -178,18 +180,18 @@ export default function ContributeScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('contribute.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1}>
-          {pot?.title ?? t('contribute.defaultTitle')}
-        </Text>
-        <HelpModal
-          title={t('contribute.helpModalTitle')}
-          content={t('contribute.helpContent')}
-        />
-      </View>
+      <BackHeader
+        title={pot?.title ?? t('contribute.defaultTitle')}
+        onBack={() => router.back()}
+        rightElement={
+          <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
+            <HelpModal
+              title={t('contribute.helpModalTitle')}
+              content={t('contribute.helpContent')}
+            />
+          </View>
+        }
+      />
 
       <KeyboardAvoidingView
         style={{ flex: 1 }}

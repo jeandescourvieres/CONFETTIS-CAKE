@@ -21,6 +21,7 @@ import {
 import { getPetImageUrl } from '../../src/utils/petImageUrl';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { useAuthStore } from '../../src/stores/authStore';
 import { useContacts } from '../../src/hooks/useContacts';
 import { useTranslation } from 'react-i18next';
@@ -172,13 +173,7 @@ export default function AnimalMessageLibraryScreen() {
   if (!library) {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
-        <View style={styles.topbar}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
-          </TouchableOpacity>
-          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('animalMsgLib.topbarUnavailable')}</Text>
-          <View style={{ width: 60 }} />
-        </View>
+        <BackHeader title={t('animalMsgLib.topbarUnavailable')} onBack={() => router.back()} />
         <View style={{ padding: Spacing[4] }}>
           <Text style={{ color: C.onSurface, fontFamily: 'BeVietnamPro_400Regular' }}>
             {t('animalMsgLib.unavailableText')}
@@ -193,13 +188,7 @@ export default function AnimalMessageLibraryScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{petEmoji} {headerTitle}</Text>
-        <View style={{ width: 60 }} />
-      </View>
+      <BackHeader title={`${petEmoji} ${headerTitle}`} onBack={handleBack} />
 
       {/* Subtitle */}
       <View style={styles.subtitleBox}>

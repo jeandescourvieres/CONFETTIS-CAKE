@@ -20,6 +20,7 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/consta
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import type { Contribution } from '../../../src/types/models';
 
 // ── Suggestions de cadeaux par tranche de budget ─────────────────────────────
@@ -430,6 +431,7 @@ export default function PotDetailScreen() {
   if (isLoading || !pot) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
+        <BackHeader title={t('pot.list.title')} onBack={() => router.back()} />
         <View style={styles.loadingCenter}>
           <Text style={styles.loadingText}>{t('potDetail.loading')}</Text>
         </View>
@@ -440,11 +442,11 @@ export default function PotDetailScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1}>{pot.title}</Text>
+      <BackHeader
+        title={pot.title}
+        onBack={() => router.back()}
+        rightElement={
+        <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
         <HelpModal
           title={t('potDetail.helpTitleOrganizer')}
           content={
@@ -475,7 +477,9 @@ export default function PotDetailScreen() {
               )
           }
         />
-      </View>
+        </View>
+        }
+      />
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
 

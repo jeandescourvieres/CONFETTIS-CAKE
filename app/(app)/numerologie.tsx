@@ -546,11 +546,11 @@ function CalcDetail({ label, text }: { label: string; text: string }) {
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
     container:    { flex: 1, backgroundColor: C.background },
-    header:       { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: 8 },
+    header:       { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing[4], paddingVertical: Spacing[3], gap: 8, borderBottomWidth: 0.5, borderBottomColor: C.primaryContainer, backgroundColor: Colors.surfaceContainerLow },
     backBtn:      { justifyContent: 'center', minWidth: 70 },
-    backBtnText:  { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.onBackground },
-    headerTitle:  { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: C.onBackground, textAlign: 'center' },
-    helpBtn:      { padding: 4 },
+    backBtnText:  { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurface },
+    headerTitle:  { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, textAlign: 'center' },
+    helpBtn:      { padding: 4, minWidth: 70, alignItems: 'flex-end' },
     helpBtnText:  { fontSize: 20 },
     content:      { paddingHorizontal: Spacing[4], gap: 16, paddingTop: Spacing[2], paddingBottom: 40 },
 

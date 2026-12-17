@@ -9,6 +9,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { PotGuideSection } from '../../src/components/pot/PotGuideSection';
 
 const STEP_EMOJIS = ['1️⃣', '2️⃣', '3️⃣'] as const;
@@ -21,13 +22,7 @@ export default function CagnotteGuideScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top', 'bottom']}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: C.onBackground }]}>{t('cagnotteGuide.headerTitle')}</Text>
-        <View style={{ minWidth: 70 }} />
-      </View>
+      <BackHeader title={t('cagnotteGuide.headerTitle')} onBack={() => router.back()} />
 
       <ScrollView style={styles.scrollFlex} contentContainerStyle={[styles.scroll, { paddingBottom: 40 + TAB_BAR_CONTENT_HEIGHT }]} showsVerticalScrollIndicator={false}>
         {/* Carte intro */}

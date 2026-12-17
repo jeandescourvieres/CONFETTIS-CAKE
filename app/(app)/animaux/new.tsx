@@ -14,6 +14,7 @@ import { createContact } from '../../../src/services/contacts.service';
 import { useQueryClient } from '@tanstack/react-query';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Avatar } from '../../../src/components/ui/Avatar';
 import type { Contact } from '../../../src/types/models';
 import { Button3D } from '../../../src/components/ui/Button3D';
@@ -168,13 +169,7 @@ export default function NewPetScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{isMyPet ? t('animauxNew.headerMy') : t('animauxNew.headerNew')}</Text>
-        <View style={{ minWidth: 70 }} />
-      </View>
+      <BackHeader title={isMyPet ? t('animauxNew.headerMy') : t('animauxNew.headerNew')} onBack={() => router.back()} />
 
       <ScrollView
         style={{ flex: 1 }}

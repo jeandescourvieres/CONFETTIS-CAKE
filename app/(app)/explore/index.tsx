@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 
 export default function ExploreIndex() {
   const { t } = useTranslation();
@@ -14,7 +15,8 @@ export default function ExploreIndex() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <Text style={styles.title}>{t('explore.title')}</Text>
+      <BackHeader title={t('explore.title')} />
+      <View style={styles.body}>
       <Text style={styles.subtitle}>{t('explore.subtitle')}</Text>
 
       <View style={styles.cards}>
@@ -40,13 +42,15 @@ export default function ExploreIndex() {
           <Text style={[styles.cardCta, { color: C.primary }]}>{t('explore.discover')}</Text>
         </TouchableOpacity>
       </View>
+      </View>
     </SafeAreaView>
   );
 }
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: C.background, paddingHorizontal: Spacing[5], paddingTop: Spacing[4] },
+    container: { flex: 1, backgroundColor: C.background },
+    body: { paddingHorizontal: Spacing[5], paddingTop: Spacing[4] },
     title: {
       fontFamily: 'PlusJakartaSans_800ExtraBold',
       fontSize: Typography['2xl'],

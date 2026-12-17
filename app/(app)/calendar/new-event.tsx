@@ -13,6 +13,7 @@ import { scheduleCustomEventReminders } from '../../../src/services/notification
 import Constants from 'expo-constants';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import { alertMissing } from '../../../src/utils/alertMissing';
@@ -107,21 +108,21 @@ export default function NewEventScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-          {isEditing ? t('newEvent.titleEdit') : t('newEvent.titleCreate')}
-        </Text>
-        <TouchableOpacity
-          onPress={handleSave}
-          disabled={isPending}
-          style={[styles.saveBtn, isPending && { opacity: 0.4 }]}
-        >
-          <Text style={styles.saveBtnText}>{t('newEvent.save')}</Text>
-        </TouchableOpacity>
-      </View>
+      <BackHeader
+        title={isEditing ? t('newEvent.titleEdit') : t('newEvent.titleCreate')}
+        onBack={() => router.back()}
+        rightElement={
+          <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
+            <TouchableOpacity
+              onPress={handleSave}
+              disabled={isPending}
+              style={[styles.saveBtn, isPending && { opacity: 0.4 }]}
+            >
+              <Text style={styles.saveBtnText}>{t('newEvent.save')}</Text>
+            </TouchableOpacity>
+          </View>
+        }
+      />
 
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
 

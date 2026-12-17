@@ -24,6 +24,7 @@ import { getNameDayForName, getCompoundNameDays, type CompoundNameDay } from '..
 import { petSexLabels } from '../../../src/utils/petGrammar';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import type { Relation } from '../../../src/types/models';
@@ -493,19 +494,19 @@ export default function NewContactScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('contactNew.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{isEditing ? t('contacts.editContact') : t('contacts.newContact')}</Text>
-        <View style={styles.topbarRight}>
-          <HelpModal
-            title={t('contacts.detail.title')}
-            content={t('contactNew.helpContent')}
-          />
-          <Button3D label={t('contactNew.save')} onPress={handleSave} disabled={isPending} size="sm" />
-        </View>
-      </View>
+      <BackHeader
+        title={isEditing ? t('contacts.editContact') : t('contacts.newContact')}
+        onBack={() => router.back()}
+        rightElement={
+          <View style={styles.topbarRight}>
+            <HelpModal
+              title={t('contacts.detail.title')}
+              content={t('contactNew.helpContent')}
+            />
+            <Button3D label={t('contactNew.save')} onPress={handleSave} disabled={isPending} size="sm" />
+          </View>
+        }
+      />
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {/* Carte intro photo/avatar */}

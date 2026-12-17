@@ -20,6 +20,7 @@ import { useAuthStore } from '../../../src/stores/authStore';
 import { supabase } from '../../../src/services/supabase';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
 import { useTabBarOffset } from '../../../src/hooks/useTabBarOffset';
 
@@ -139,6 +140,7 @@ export default function ImportContactsScreen() {
   if (loading) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
+        <BackHeader title={t('contactsImport.title')} onBack={() => router.back()} />
         <View style={styles.center}>
           <ActivityIndicator color={C.primary} size="large" />
           <Text style={styles.loadingText}>{t('contactsImport.loading')}</Text>
@@ -150,13 +152,7 @@ export default function ImportContactsScreen() {
   if (error) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
-        <View style={styles.topbar}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
-          </TouchableOpacity>
-          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('contactsImport.title')}</Text>
-          <View style={{ minWidth: 70 }} />
-        </View>
+        <BackHeader title={t('contactsImport.title')} onBack={() => router.back()} />
         <View style={styles.center}>
           <Text style={styles.errorText}>{error}</Text>
         </View>
@@ -169,15 +165,17 @@ export default function ImportContactsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ Retour</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('contactsImport.title')}</Text>
-        <TouchableOpacity onPress={toggleAll} style={styles.selectAllBtn}>
-          <Text style={styles.selectAllText}>{allSelected ? t('contactsImport.deselectAll') : t('contactsImport.selectAll')}</Text>
-        </TouchableOpacity>
-      </View>
+      <BackHeader
+        title={t('contactsImport.title')}
+        onBack={() => router.back()}
+        rightElement={
+          <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
+            <TouchableOpacity onPress={toggleAll} style={styles.selectAllBtn}>
+              <Text style={styles.selectAllText}>{allSelected ? t('contactsImport.deselectAll') : t('contactsImport.selectAll')}</Text>
+            </TouchableOpacity>
+          </View>
+        }
+      />
 
       {/* Sous-titre */}
       <View style={styles.subHeader}>

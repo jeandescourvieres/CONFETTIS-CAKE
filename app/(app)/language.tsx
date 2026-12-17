@@ -6,6 +6,7 @@ import { Colors, Typography, Radii, Spacing } from '@constants/theme';
 import { SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY, setLanguage, type AppLanguageOrSystem } from '../../src/i18n';
 import * as SecureStore from '../../src/utils/storage';
 import { useColors } from '../../src/hooks/useColors';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 
 export default function LanguageScreen() {
   const { t } = useTranslation();
@@ -25,8 +26,8 @@ export default function LanguageScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: C.background }]}>
+      <BackHeader title={`🌐 ${t('settings.sections.language')}`} fallback="/(app)/settings" />
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[styles.title, { color: C.onBackground }]}>🌐 {t('settings.sections.language')}</Text>
         <Text style={[styles.sub, { color: C.onSurfaceVariant }]}>
           {t('settings.language.explainText')}
         </Text>

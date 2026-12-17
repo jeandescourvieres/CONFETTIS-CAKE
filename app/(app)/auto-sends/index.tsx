@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useScheduledSends, useToggleScheduledSend, useDeleteScheduledSend } from '../../../src/hooks/useAutoSends';
 import { renderTemplate } from '../../../src/services/autoSends.service';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
@@ -56,19 +57,21 @@ export default function AutoSendsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('autoSends.headerTitle')}</Text>
-        <TouchableOpacity
-          style={styles.addBtn}
-          onPress={() => router.push('/(app)/auto-sends/new' as never)}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.addBtnText}>＋</Text>
-        </TouchableOpacity>
-      </View>
+      <BackHeader
+        title={t('autoSends.headerTitle')}
+        onBack={() => router.back()}
+        rightElement={
+          <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
+            <TouchableOpacity
+              style={styles.addBtn}
+              onPress={() => router.push('/(app)/auto-sends/new' as never)}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.addBtnText}>＋</Text>
+            </TouchableOpacity>
+          </View>
+        }
+      />
 
       {isLoading ? (
         <View style={styles.center}>

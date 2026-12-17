@@ -13,6 +13,7 @@ import type { CardMode } from '../../../src/services/cards.service';
 import { useCreateStore } from '../../../src/stores/createStore';
 import { Avatar } from '../../../src/components/ui/Avatar';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { CardBackgroundPicker } from '../../../src/components/cards/CardBackgroundPicker';
@@ -399,19 +400,19 @@ function AICardCreateScreenContent() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={goBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <View style={styles.headerCenter}>
-          <Text style={styles.title}>{t('aiCards.title')}</Text>
-          <Text style={styles.stepIndicator}>{t('aiCards.step', { step })}</Text>
-        </View>
+      <BackHeader
+        title={t('aiCards.title')}
+        onBack={goBack}
+        rightElement={
+        <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
         <HelpModal
           title={t('aiCards.helpTitle')}
           content={"🎨 Clique sur Créer une carte IA depuis l'écran de composition du message\n\n👤 Étape 1 — Choisis le contact à qui tu veux envoyer la carte\n\n🎉 Étape 2 — Sélectionne l'occasion parmi la liste complète — chaque occasion propose ses propres styles visuels\n\n🖼️ Étape 3 — Parcours les vignettes d'aperçu et choisis le style qui te plaît\n\n✍️ Étape 4 — Claude AI génère automatiquement le message adapté à l'occasion et au contact — modifie-le si tu veux\n\n📲 Étape 5 — Choisis comment envoyer ta carte — WhatsApp, SMS, email ou autre — et c'est parti !\n\n🔄 Le résultat ne te convient pas ? Clique sur Regénérer pour une nouvelle carte unique 💛✨"}
         />
-      </View>
+        </View>
+        }
+      />
+      <Text style={[styles.stepIndicator, { textAlign: 'center', marginTop: 6 }]}>{t('aiCards.step', { step })}</Text>
 
       {/* Barre de progression */}
       <View style={styles.progressBar}>

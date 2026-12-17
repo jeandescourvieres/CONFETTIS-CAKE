@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
 import { supabase } from '../../src/services/supabase';
 import { useColors } from '../../src/hooks/useColors';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { useContacts } from '../../src/hooks/useContacts';
 import { extractFirstName } from '../../src/utils/nameHelpers';
 import { saveMessage, updateMessagePhoto, markMessageSent } from '../../src/services/messages.service';
@@ -352,6 +353,7 @@ ${resultUrl}` });
     const msg = elapsed < 10 ? t('photoCard.wait1') : elapsed < 25 ? t('photoCard.wait2') : elapsed < 45 ? t('photoCard.wait3') : t('photoCard.wait4');
     return (
       <SafeAreaView style={s.container} edges={['top']}>
+        <BackHeader title={t('photoCard.topTitle')} onBack={() => router.back()} />
         <View style={s.loadingBox}>
           <Text style={s.title}>{t('photoCard.loadingTitle')}</Text>
           {photoUri && <Image source={{ uri: photoUri }} style={s.loadingPhoto} blurRadius={18} />}
@@ -365,13 +367,7 @@ ${resultUrl}` });
 
   return (
     <SafeAreaView style={s.container} edges={['top']}>
-      <View style={s.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={s.backBtn} activeOpacity={0.8}>
-          <Text style={s.back}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={s.topTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('photoCard.topTitle')}</Text>
-        <View style={{ width: 70 }} />
-      </View>
+      <BackHeader title={t('photoCard.topTitle')} onBack={() => router.back()} />
 
       <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 80, gap: 14 }}>
         {resultUrl ? (
@@ -544,13 +540,7 @@ ${resultUrl}` });
       {/* Sélecteur de contact */}
       <Modal visible={pickerOpen} animationType="slide" onRequestClose={() => setPickerOpen(false)}>
         <SafeAreaView style={s.container} edges={['top']}>
-          <View style={s.topbar}>
-            <TouchableOpacity onPress={() => setPickerOpen(false)} style={s.backBtn} activeOpacity={0.8}>
-              <Text style={s.back}>‹ {t('common.back')}</Text>
-            </TouchableOpacity>
-            <Text style={s.topTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('photoCard.step1').replace(/^1\.\s*/, '')}</Text>
-            <View style={{ width: 70 }} />
-          </View>
+          <BackHeader title={t('photoCard.step1').replace(/^1\.\s*/, '')} onBack={() => setPickerOpen(false)} />
           <TextInput
             value={search}
             onChangeText={setSearch}

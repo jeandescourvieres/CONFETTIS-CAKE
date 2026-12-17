@@ -16,6 +16,7 @@ import { humanDaysUntil, isUrgent } from '../../src/utils/dateHelpers';
 import { useCreateStore } from '../../src/stores/createStore';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { extractFirstName } from '../../src/utils/nameHelpers';
 import type { Occasion } from '../../src/stores/createStore';
 
@@ -155,18 +156,20 @@ export default function AgendaScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('agenda.headerTitle')}</Text>
-        <TouchableOpacity
-          onPress={() => router.push('/(app)/calendar' as never)}
-          style={styles.calBtn}
-        >
-          <Text style={styles.calBtnText}>📆</Text>
-        </TouchableOpacity>
-      </View>
+      <BackHeader
+        title={t('agenda.headerTitle')}
+        onBack={() => router.back()}
+        rightElement={
+          <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
+            <TouchableOpacity
+              onPress={() => router.push('/(app)/calendar' as never)}
+              style={styles.calBtn}
+            >
+              <Text style={styles.calBtnText}>📆</Text>
+            </TouchableOpacity>
+          </View>
+        }
+      />
 
       {/* Filtres — 2 lignes */}
       <View style={styles.filterGrid}>

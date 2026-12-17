@@ -23,6 +23,7 @@ import {
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { useCreateStore } from '../../src/stores/createStore';
 
 type ViewMode = 'age_groups' | 'subcategories' | 'messages';
@@ -114,13 +115,7 @@ export default function YouthMessageLibraryScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>😎 {headerTitle}</Text>
-        <View style={{ minWidth: 70 }} />
-      </View>
+      <BackHeader title={`😎 ${headerTitle}`} onBack={handleBack} />
 
       {/* Rappel vers la page Mode Jeune (toutes les vues) */}
       <TouchableOpacity

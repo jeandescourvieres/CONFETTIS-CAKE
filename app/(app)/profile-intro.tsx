@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useColors } from '../../src/hooks/useColors';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { Typography, Spacing, Radii } from '../../src/constants/theme';
 
 export default function ProfileIntroScreen() {
@@ -14,15 +15,9 @@ export default function ProfileIntroScreen() {
 
   return (
     <SafeAreaView style={s.container} edges={['top']}>
-      <View style={s.topbar}>
-        <TouchableOpacity onPress={() => router.replace('/(app)' as never)} style={s.backBtn} activeOpacity={0.8}>
-          <Text style={s.back}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <View style={{ width: 70 }} />
-      </View>
+      <BackHeader title={t('profileIntro.title')} onBack={() => router.replace('/(app)' as never)} />
 
       <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 60, gap: 16 }}>
-        <Text style={s.title}>{t('profileIntro.title')}</Text>
         <Text style={s.intro}>{t('profileIntro.intro')}</Text>
 
         <View style={s.card}>
@@ -47,7 +42,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     backBtn: { paddingVertical: 10, paddingHorizontal: 4 },
     back: { fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: C.onSurface },
     title: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: C.primary, textAlign: 'center' },
-    intro: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: C.onSurface, lineHeight: 24, textAlign: 'center' },
+    intro: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: C.onBackground, lineHeight: 24, textAlign: 'center' },
     card: { backgroundColor: '#EDE9FE', borderRadius: Radii.xl, padding: Spacing[4], borderWidth: 3, borderColor: '#7C3AED', gap: 12 },
     cardTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#5B21B6' },
     line: { fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.base, color: '#1F1147', lineHeight: 23 },

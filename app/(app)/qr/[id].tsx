@@ -14,6 +14,7 @@ import { useMessage } from '../../../src/hooks/useAIGenerate';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
 import { useQrQuota, QR_FREE_QUOTA } from '../../../src/hooks/useQrQuota';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { PremiumWall } from '../../../src/components/ui/PremiumWall';
 import { useTranslation } from 'react-i18next';
 
@@ -58,6 +59,7 @@ export default function QRScreen() {
   if (isLoading || !message || isQuotaLoading) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
+        <BackHeader title={t('qrCode.title')} onBack={() => router.back()} />
         <View style={styles.center}>
           <Text style={styles.loadingText}>{t('qrCode.loading')}</Text>
         </View>
@@ -68,13 +70,7 @@ export default function QRScreen() {
   if (isLocked) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
-        <View style={styles.topbar}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>{t('qrCode.back')}</Text>
-          </TouchableOpacity>
-          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('qrCode.title')}</Text>
-          <View style={{ minWidth: 70 }} />
-        </View>
+        <BackHeader title={t('qrCode.title')} onBack={() => router.back()} />
         <PremiumWall
           emoji="⬛"
           title={t('qrCode.premiumTitle', { quota: QR_FREE_QUOTA })}
@@ -87,13 +83,7 @@ export default function QRScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('qrCode.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('qrCode.title')}</Text>
-        <View style={{ minWidth: 70 }} />
-      </View>
+      <BackHeader title={t('qrCode.title')} onBack={() => router.back()} />
 
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
         {!alreadyGenerated && (() => {

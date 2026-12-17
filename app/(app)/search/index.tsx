@@ -21,6 +21,7 @@ import { daysUntilBirthday, daysUntilNextOccurrence } from '../../../src/utils/d
 import { getNameDayForName } from '../../../src/utils/namedays';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
 
 // ── Résultat de recherche ─────────────────────────────────────
@@ -208,14 +209,8 @@ export default function SearchScreen() {
 
       {/* Topbar */}
       <View style={styles.topbarWrap}>
-        <View style={styles.topbarTitleRow}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
-          </TouchableOpacity>
-          <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('search.title')}</Text>
-          <View style={{ width: 40 }} />
-        </View>
-        <View style={styles.topbar}>
+        <BackHeader title={t('search.title')} onBack={() => router.back()} />
+        <View style={[styles.topbar, { paddingTop: 10 }]}>
         <View style={styles.searchBarWrap}>
           <Text style={styles.searchIcon}>🔍</Text>
           <TextInput

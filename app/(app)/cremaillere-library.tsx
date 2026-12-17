@@ -60,7 +60,7 @@ export default function CremaillereLibraryScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: C.background }]} edges={['top']}>
       <View style={styles.topbar}>
         <TouchableOpacity onPress={handleBack} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>{t('msgLib.back')}</Text>
+          <Text style={[styles.backLinkText, { color: Colors.onSurface }]}>{t('msgLib.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('cremaillereLib.topbarTitle')}</Text>
         <View style={{ minWidth: 70 }} />
@@ -162,7 +162,7 @@ export default function CremaillereLibraryScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  topbar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing[4], paddingVertical: 10, gap: 8 },
+  topbar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing[4], paddingVertical: 12, gap: 8, borderBottomWidth: 0.5, borderBottomColor: Colors.outlineVariant, backgroundColor: Colors.surfaceContainerLow },
   backLink: { justifyContent: 'center', minWidth: 70 },
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
   topbarTitle: { flex: 1, fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], textAlign: 'center', color: Colors.onSurface },

@@ -21,6 +21,7 @@ import { Config } from '../../../src/constants/config';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { FeatureIntroCard } from '../../../src/components/ui/FeatureIntroCard';
 import { useTranslation } from 'react-i18next';
 
@@ -103,13 +104,7 @@ export default function ReactionsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('reactions.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('reactions.title')}</Text>
-        <View style={{ minWidth: 70 }} />
-      </View>
+      <BackHeader title={t('reactions.title')} onBack={() => router.back()} />
 
       {isLoading ? (
         <View style={styles.loadingCenter}>

@@ -20,6 +20,7 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../../src/consta
 import { useCreateStore } from '../../../src/stores/createStore';
 import { useColors } from '../../../src/hooks/useColors';
 import { CardBackgroundPicker } from '../../../src/components/cards/CardBackgroundPicker';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { SwipeHint } from '../../../src/components/ui/SwipeHint';
 import { cardBackgroundUrl } from '../../../src/constants/cardBackgrounds';
 import { extractFirstName } from '../../../src/utils/nameHelpers';
@@ -265,6 +266,9 @@ function CardEditor() {
   if (isLoading) {
     return (
       <SafeAreaView style={styles.centered}>
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
+          <BackHeader title="Carte animée" onBack={() => router.back()} />
+        </View>
         <ActivityIndicator color={C.primary} size="large" />
         <Text style={styles.loadingText}>{t('festif.loading')}</Text>
       </SafeAreaView>
@@ -274,6 +278,9 @@ function CardEditor() {
   if (isError || !template) {
     return (
       <SafeAreaView style={styles.centered}>
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
+          <BackHeader title="Carte animée" onBack={() => router.back()} />
+        </View>
         <Text style={styles.errorEmoji}>😕</Text>
         <Text style={styles.errorTitle}>{t('festif.notFound')}</Text>
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
@@ -285,8 +292,11 @@ function CardEditor() {
 
   return (
     <View style={styles.root}>
+      <SafeAreaView edges={['top']} style={{ backgroundColor: Colors.surfaceContainerLow }}>
+        <BackHeader title="Carte animée" onBack={() => router.back()} />
+      </SafeAreaView>
       {/* ── Aperçu thématique ─────────────────────────────────────────────── */}
-      <SafeAreaView style={styles.cardContainer} edges={['top']}>
+      <SafeAreaView style={styles.cardContainer} edges={[]}>
         <LinearGradient
           colors={(() => {
             if (cardBg === 'violet')    return ['#4A148C','#7B1FA2'];
@@ -316,14 +326,6 @@ function CardEditor() {
               <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.28)' }]} />
             </>
           )}
-          <TouchableOpacity
-            onPress={() => router.back()}
-            activeOpacity={0.8}
-            accessibilityLabel={t('festif.backLink')}
-            style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(0,0,0,0.45)', borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.85)', alignItems: 'center', justifyContent: 'center', marginTop: 6 }}
-          >
-            <Text style={{ fontSize: 22, lineHeight: 26, color: '#fff', fontFamily: 'PlusJakartaSans_800ExtraBold' }}>←</Text>
-          </TouchableOpacity>
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 8 }}>
             {/* Photo ou emoji */}
             {cardPhotoUri ? (

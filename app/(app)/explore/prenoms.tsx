@@ -148,7 +148,7 @@ export default function ExplorePrenoms() {
         {/* Topbar */}
         <View style={styles.topbar}>
           <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-            <Text style={[styles.backLinkText, { color: C.primary }]}>{t('explorePrenoms.back')}</Text>
+            <Text style={[styles.backLinkText, { color: Colors.onSurface }]}>{t('explorePrenoms.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('explorePrenoms.title')}</Text>
           <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
@@ -551,8 +551,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   backLink: { justifyContent: 'center', minWidth: 70 },
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },
-  topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface },
-  helpBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
+  topbarTitle: { fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography['2xl'], color: Colors.onSurface, flex: 1, textAlign: 'center' },
+  helpBtn: { marginLeft: 34, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: C.primaryContainer },
   helpBtnText: { fontSize: 18 },
 
   content: { padding: Spacing[4], gap: Spacing[3] },

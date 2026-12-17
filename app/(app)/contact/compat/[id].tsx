@@ -19,6 +19,7 @@ import { useContact } from '../../../../src/hooks/useContacts';
 import { useAuthStore } from '../../../../src/stores/authStore';
 import { Colors, Typography, Spacing, Radii, TAB_BAR_CONTENT_HEIGHT } from '../../../../src/constants/theme';
 import { useColors } from '../../../../src/hooks/useColors';
+import { BackHeader } from '../../../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
 import { FeatureIntroCard } from '../../../../src/components/ui/FeatureIntroCard';
 import {
@@ -121,15 +122,17 @@ export default function CompatScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('msgLib.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('contactCompat.topbarTitle')}</Text>
-        <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
-          <Text style={styles.helpBtnText}>ℹ️</Text>
-        </TouchableOpacity>
-      </View>
+      <BackHeader
+        title={t('contactCompat.topbarTitle')}
+        onBack={() => router.back()}
+        rightElement={
+          <View style={{ minWidth: 70, alignItems: 'flex-end' }}>
+            <TouchableOpacity onPress={() => setHelpVisible(true)} style={styles.helpBtn}>
+              <Text style={styles.helpBtnText}>ℹ️</Text>
+            </TouchableOpacity>
+          </View>
+        }
+      />
 
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} showsVerticalScrollIndicator={false}>
 

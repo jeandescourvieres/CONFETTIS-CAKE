@@ -366,31 +366,37 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   container: { flex: 1, backgroundColor: Colors.background },
 
   backBtn: { justifyContent: 'center', minWidth: 70 },
-  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.primary },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurface },
 
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: Spacing[4],
-    paddingTop: Spacing[4],
-    paddingBottom: Spacing[2],
+    paddingVertical: 12,
+    borderBottomWidth: 0.5,
+    borderBottomColor: C.primaryContainer,
+    backgroundColor: Colors.surfaceContainerLow,
   },
   headerTitle: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',
     fontSize: Typography['2xl'],
     color: Colors.onSurface,
+    flex: 1,
+    textAlign: 'center',
   },
   headerCount: {
     fontFamily: 'BeVietnamPro_600SemiBold',
     fontSize: Typography.base,
     color: Colors.onSurface,
+    flex: 1,
+    textAlign: 'center',
   },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  headerRight: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8, minWidth: 70 },
   headerAction: {
     fontFamily: 'BeVietnamPro_600SemiBold',
     fontSize: Typography.base,
-    color: C.primary,
+    color: Colors.onSurface,
   },
   selectBtn: {
     paddingVertical: 6,

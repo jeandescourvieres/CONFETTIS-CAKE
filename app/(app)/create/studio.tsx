@@ -1,6 +1,9 @@
 import React from 'react';
 import { View, Image, Text, StyleSheet, Dimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Colors } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 
 const { width, height } = Dimensions.get('window');
 
@@ -14,6 +17,9 @@ export default function StudioScreen() {
         style={styles.image}
         resizeMode="cover"
       />
+      <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: Colors.surfaceContainerLow }}>
+        <BackHeader title="Studio" />
+      </SafeAreaView>
       <View style={styles.overlay}>
         <Text style={styles.title}>ConfettiCake</Text>
         <Text style={styles.brand}>by Confettis & Cake</Text>

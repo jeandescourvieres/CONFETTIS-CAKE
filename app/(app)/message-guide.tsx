@@ -36,9 +36,9 @@ export default function MessageGuideScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.onBackground }]}>‹ {t('common.back')}</Text>
+          <Text style={[styles.backLinkText, { color: Colors.onSurface }]}>‹ {t('common.back')}</Text>
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: C.onBackground }]}>{t('messageGuide.headerTitle')}</Text>
+        <Text style={[styles.headerTitle, { color: Colors.onSurface }]}>{t('messageGuide.headerTitle')}</Text>
         <View style={{ minWidth: 70 }} />
       </View>
 
@@ -71,7 +71,8 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row', alignItems: 'center',
     paddingHorizontal: Spacing[4], paddingVertical: 12,
-    borderBottomWidth: 0.5, borderBottomColor: Colors.surfaceContainerHighest,
+    borderBottomWidth: 0.5, borderBottomColor: Colors.outlineVariant,
+    backgroundColor: Colors.surfaceContainerLow,
   },
   backLink: { justifyContent: 'center', minWidth: 70 },
   backLinkText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm },

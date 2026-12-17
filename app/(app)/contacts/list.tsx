@@ -23,6 +23,7 @@ import {
 import { ContactRow } from '../../../src/components/ContactRow';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
 import { useColors } from '../../../src/hooks/useColors';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useTablet } from '../../../src/hooks/useTablet';
 import { usePartnerContacts } from '../../../src/hooks/useCouple';
 import { daysUntilBirthday } from '../../../src/utils/dateHelpers';
@@ -173,6 +174,7 @@ export default function ContactsListScreen() {
   if (isLoading) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
+        <BackHeader title={t('contacts.title')} onBack={() => router.back()} />
         <View style={styles.center}>
           <ActivityIndicator color={C.primary} size="large" />
         </View>
@@ -518,11 +520,14 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: Spacing[4],
-    paddingTop: Spacing[5],
+    paddingTop: Spacing[3],
     paddingBottom: Spacing[3],
+    borderBottomWidth: 0.5,
+    borderBottomColor: C.primaryContainer,
+    backgroundColor: Colors.surfaceContainerLow,
   },
   backBtn: { justifyContent: 'center', minWidth: 70 },
-  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: C.onBackground },
+  backBtnText: { fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurface },
   headerCenter: { flex: 1, alignItems: 'center' },
   title: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',

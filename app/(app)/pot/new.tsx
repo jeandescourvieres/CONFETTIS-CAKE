@@ -18,6 +18,7 @@ import { Colors, Typography, Spacing, Radii, Shadows, TAB_BAR_CONTENT_HEIGHT } f
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from 'react-i18next';
 import { HelpModal } from '../../../src/components/ui/HelpModal';
+import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { Button3D } from '../../../src/components/ui/Button3D';
 import { alertMissing } from '../../../src/utils/alertMissing';
 import { PotGuideSection } from '../../../src/components/pot/PotGuideSection';
@@ -69,11 +70,10 @@ export default function PotNewScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Topbar */}
-      <View style={styles.topbar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-          <Text style={[styles.backLinkText, { color: C.primary }]}>‹ {t('common.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('potNew.title')}</Text>
+      <BackHeader
+        title={t('potNew.title')}
+        onBack={() => router.back()}
+        rightElement={
         <View style={styles.topbarRight}>
           <HelpModal
             title={t('potNew.helpTitle')}
@@ -99,7 +99,8 @@ export default function PotNewScreen() {
             <Text style={styles.saveBtnText}>{t('potNew.saveBtn')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+        }
+      />
 
       <ScrollView style={styles.scrollFlex} contentContainerStyle={[styles.content, { paddingBottom: 80 + TAB_BAR_CONTENT_HEIGHT + insets.bottom }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 

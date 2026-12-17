@@ -28,6 +28,7 @@ import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants
 import { SUPPORTED_LANGUAGES, type AppLanguage } from '../../src/i18n';
 import { useColors } from '../../src/hooks/useColors';
 import { extractFirstName } from '../../src/utils/nameHelpers';
+import { BackHeader } from '../../src/components/ui/BackHeader';
 import { AppThemePicker } from '../../src/components/ui/AppThemePicker';
 import { schedulePetBirthdayReminders } from '../../src/services/notifications.service';
 import Constants from 'expo-constants';
@@ -232,6 +233,7 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
+      <BackHeader title="Mon profil" onBack={() => router.back()} />
       <ScrollView ref={scrollRef} showsVerticalScrollIndicator={false} style={{ flex: 1 }} contentContainerStyle={styles.scroll}>
 
         {/* ── Hero profil ───────────────────────────── */}
@@ -240,12 +242,6 @@ export default function ProfileScreen() {
           start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
           style={styles.hero}
         >
-          <TouchableOpacity onPress={() => router.back()} style={{ position: 'absolute', top: 14, left: 16 }} activeOpacity={0.75}>
-            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 15, color: 'rgba(255,255,255,0.9)' }}>{t('profile.back')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => router.back()} style={{ position: 'absolute', top: 10, right: 16, borderRadius: 20, width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }} activeOpacity={0.75}>
-            <Text style={{ fontSize: 18, color: '#fff', fontWeight: '700' }}>✕</Text>
-          </TouchableOpacity>
           <View style={styles.avatarCircle}>
             <Text style={styles.avatarText}>{initials}</Text>
           </View>

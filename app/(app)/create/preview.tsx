@@ -1604,7 +1604,7 @@ export default function PreviewScreen() {
           }}
           style={styles.backLink}
         >
-          <Text style={[styles.backLinkText, { color: C.primary }]}>{t('createPreview.back')}</Text>
+          <Text style={[styles.backLinkText, { color: Colors.onSurface }]}>{t('createPreview.back')}</Text>
         </TouchableOpacity>
         <Text style={styles.topbarTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{isWritingManually ? t('createPreview.titleManual') : isEditing ? t('createPreview.titleEdit') : t('createPreview.titlePreview')}</Text>
         <View style={styles.topbarActions}>
@@ -3964,10 +3964,14 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     fontFamily: 'PlusJakartaSans_800ExtraBold',
     fontSize: Typography['2xl'],
     color: Colors.onSurface,
+    flex: 1,
+    textAlign: 'center',
   },
   topbarActions: {
     flexDirection: 'row',
     gap: 8,
+    minWidth: 70,
+    justifyContent: 'flex-end',
   },
   topbarBtn: {
     width: 36,
