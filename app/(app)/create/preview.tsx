@@ -1100,7 +1100,7 @@ export default function PreviewScreen() {
         toTop();
         InteractionManager.runAfterInteractions(() => {
           toTop();
-          setTimeout(toTop, 300);
+          setTimeout(() => { toTop(); editInputRef.current?.focus(); }, 300);
           setTimeout(toTop, 700);
         });
         return;
