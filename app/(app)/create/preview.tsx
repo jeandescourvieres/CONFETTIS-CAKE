@@ -508,6 +508,7 @@ export default function PreviewScreen() {
   const sigSectionY                                    = useRef<number>(0);
   const readySectionY                                  = useRef<number>(0); // bloc « Ton message est prêt ? / valider »
   const sendSectionY                                   = useRef<number>(0); // bloc « choisir comment l'envoyer »
+  const optionsSectionY                                = useRef<number>(0); // titre « Personnalise ton message »
   const ttsSectionY                                    = useRef<number>(0); // bloc « Message vocal »
   const editInputRef                                   = useRef<import('react-native').TextInput>(null);
   const messageCardRef                                 = useRef<View>(null);
@@ -1483,11 +1484,16 @@ export default function PreviewScreen() {
   };
 
   // ── Validation / envoi : repères clairs pour l'utilisateur ───────────────
+  const scrollToPersonalize = () => scrollRef.current?.scrollTo({ y: Math.max(0, optionsSectionY.current - 12), animated: true });
   const scrollToSend     = () => scrollRef.current?.scrollTo({ y: Math.max(0, sendSectionY.current - 12), animated: true });
   const scrollToValidate = () => scrollRef.current?.scrollTo({ y: Math.max(0, readySectionY.current - 12), animated: true });
   // Parcours « À ta façon » : tant que le message n'est pas écrit, la page sert à l'écrire
   const isWritingManually = isManualEntry && (isEditing || !generatedContent.trim());
-  const handleValidateMessage = () => { setMessageValidated(true); };
+  const handleValidateMessage = () => {
+    setMessageValidated(true);
+    // On amène tout de suite l'utilisateur sur la personnalisation (facultative), qu'il ne penserait pas à chercher plus haut
+    if (!isNoEdit) setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(0, optionsSectionY.current - 12), animated: true }), 450);
+  };
 
   const handleOpenAccordion = async (section: 'bg' | 'sig') => {
     const trimmed = localContent.trim();
@@ -2537,7 +2543,10 @@ export default function PreviewScreen() {
           </View>
         )}
         {!isEditing && !isNoEdit && (
-          <Text style={styles.optionsHeading}>{t('createPreview.optionsHeading')}</Text>
+          <View onLayout={(e) => { optionsSectionY.current = e.nativeEvent.layout.y; }}>
+            <Text style={styles.optionsHeading}>{t('createPreview.optionsHeading')}</Text>
+            {i18n.exists('createPreview.optionsSub') ? <Text style={[styles.optionsSub, { color: C.onBackgroundVariant }]}>{t('createPreview.optionsSub')}</Text> : null}
+          </View>
         )}
 
         {/* ── Badge no-fautes ──────────────────────────── */}
@@ -3710,6 +3719,11 @@ export default function PreviewScreen() {
           ) : (
             <>
               <Text style={[styles.stickyCaption, { color: '#15803D' }]}>{t('createPreview.messageValidatedBadge')}</Text>
+              {!isNoEdit && i18n.exists('createPreview.stickyPersonalizeBtn') && (
+                <TouchableOpacity style={[styles.editValidateBtn, { alignSelf: 'stretch', backgroundColor: '#EDE9FE', borderWidth: 2, borderColor: '#7C3AED' }]} onPress={scrollToPersonalize} activeOpacity={0.85}>
+                  <Text style={[styles.editValidateBtnText, { color: '#5B21B6' }]}>{t('createPreview.stickyPersonalizeBtn')}</Text>
+                </TouchableOpacity>
+              )}
               <TouchableOpacity style={[styles.editValidateBtn, { alignSelf: 'stretch', backgroundColor: '#E53935' }]} onPress={scrollToSend} activeOpacity={0.85}>
                 <Text style={[styles.editValidateBtnText, { color: '#fff' }]}>{t('createPreview.stickySendBtn')}</Text>
               </TouchableOpacity>
@@ -4765,6 +4779,13 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   stepsGoBtnText: {
     fontFamily: 'BeVietnamPro_700Bold',
     fontSize: Typography.sm,
+  },
+  optionsSub: {
+    fontFamily: 'BeVietnamPro_500Medium',
+    fontSize: Typography.sm,
+    lineHeight: 20,
+    marginHorizontal: Spacing[4],
+    marginTop: 4,
   },
   optionsHeading: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',

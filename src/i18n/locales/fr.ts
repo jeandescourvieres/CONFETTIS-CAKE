@@ -3877,6 +3877,8 @@ Télécharge l'app et entre ce code à l'inscription !
     stickySendBtn: "📲 Choisir comment l'envoyer",
     messageValidatedPopupBody: "Ton message est confirmé.\nChoisis maintenant comment l'envoyer : WhatsApp, SMS, e-mail…",
     messageValidatedPopupBtn: "👇 Choisir comment l'envoyer",
+    optionsSub: 'Photo, signature, retouches… ajoute ce qui rend ton message unique.',
+    stickyPersonalizeBtn: '✨ Personnaliser (photo, signature…)',
     messageValidatedBadge: '✅ Message validé',
     sendChannelHint: 'Choisis ton canal ci-dessous — WhatsApp, SMS, e-mail…',
     sigChildDaughter: 'la fille de {{parent}}',
