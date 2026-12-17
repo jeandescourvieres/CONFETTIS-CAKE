@@ -1872,6 +1872,19 @@ export default function PreviewScreen() {
 
           {isEditing && !isNoEdit ? (
             <View style={styles.editCard}>
+              {/* ── Photo de l'expéditeur : visuel final dès la saisie ── */}
+              {showSenderPhoto && !!senderPhotoUri && (
+                <View style={{ alignItems: 'center', marginBottom: 4 }}>
+                  <Image
+                    source={{ uri: senderPhotoUri }}
+                    style={photoShape === 'square'
+                      ? { width: '100%', aspectRatio: 1, borderRadius: 14, borderWidth: 3, borderColor: '#fff' }
+                      : { width: 110, height: 110, borderRadius: 55, borderWidth: 3, borderColor: '#fff' }
+                    }
+                    resizeMode="cover"
+                  />
+                </View>
+              )}
               {/* ── Bouton micro ─────────────────────── */}
               <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginBottom: 4 }}>
                 <TouchableOpacity
@@ -4216,7 +4229,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     fontSize: Typography.md,
     color: Colors.onSurface,
     lineHeight: 26,
-    minHeight: 160,
+    minHeight: 260,
     borderWidth: 1,
     borderColor: C.primaryContainer,
     borderRadius: Radii.lg,
