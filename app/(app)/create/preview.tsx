@@ -2547,7 +2547,7 @@ export default function PreviewScreen() {
                 )}
               </View>
               <View style={styles.accordionRight}>
-                <Text style={[styles.accordionArrow, { color: C.primary }]}>{recipientOpen ? '▾' : '▸'}</Text>
+                <Text style={styles.accordionArrow}>{recipientOpen ? '▾' : '▸'}</Text>
               </View>
             </TouchableOpacity>
 
@@ -2610,7 +2610,7 @@ export default function PreviewScreen() {
                 <Text style={styles.sigSectionTitle}>{t('createPreview.textGroupTitle')}</Text>
                 <Text style={styles.accordionSub}>{t('createPreview.textGroupSub')}</Text>
               </View>
-              <Text style={[styles.accordionArrow, { color: C.primary }]}>{textGroupOpen ? '▾' : '▸'}</Text>
+              <Text style={styles.accordionArrow}>{textGroupOpen ? '▾' : '▸'}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -2639,7 +2639,7 @@ export default function PreviewScreen() {
                   <Text style={[styles.accordionBadge, { color: Colors.onSurface, marginTop: 2 }]}>{t('createPreview.chooseFormula')}</Text>
                 )}
               </View>
-              <Text style={[styles.accordionArrow, { color: '#7C3AED', marginTop: 2 }]}>{openingOpen ? '▾' : '▸'}</Text>
+              <Text style={styles.accordionArrow}>{openingOpen ? '▾' : '▸'}</Text>
             </TouchableOpacity>
             {openingOpen && (
               <>
@@ -2697,7 +2697,7 @@ export default function PreviewScreen() {
                   <Text style={[styles.accordionBadge, { color: Colors.onSurface, marginTop: 2 }]}>{t('createPreview.chooseFormula')}</Text>
                 )}
               </View>
-              <Text style={[styles.accordionArrow, { color: '#5C8FA8', marginTop: 2 }]}>{closingOpen ? '▾' : '▸'}</Text>
+              <Text style={styles.accordionArrow}>{closingOpen ? '▾' : '▸'}</Text>
             </TouchableOpacity>
             {closingOpen && (
               <>
@@ -2781,7 +2781,7 @@ export default function PreviewScreen() {
                 )}
               </View>
               <View style={styles.accordionRight}>
-                <Text style={[styles.accordionArrow, { color: C.primary }]}>{sigOpen ? '▾' : '▸'}</Text>
+                <Text style={styles.accordionArrow}>{sigOpen ? '▾' : '▸'}</Text>
               </View>
             </TouchableOpacity>
             {sigOpen && (
@@ -2871,7 +2871,7 @@ export default function PreviewScreen() {
                 )}
               </View>
               <View style={styles.accordionRight}>
-                <Text style={[styles.accordionArrow, { color: '#D97706' }]}>{latePSOpen ? '▾' : '▸'}</Text>
+                <Text style={styles.accordionArrow}>{latePSOpen ? '▾' : '▸'}</Text>
               </View>
             </TouchableOpacity>
             {latePSOpen && (
@@ -2936,7 +2936,7 @@ export default function PreviewScreen() {
                 )}
               </View>
               <View style={styles.accordionRight}>
-                <Text style={[styles.accordionArrow, { color: C.primary }]}>{multiOpen ? '▾' : '▸'}</Text>
+                <Text style={styles.accordionArrow}>{multiOpen ? '▾' : '▸'}</Text>
               </View>
             </TouchableOpacity>
             {multiOpen && (
@@ -3091,7 +3091,7 @@ export default function PreviewScreen() {
                 )}
               </View>
               <View style={styles.accordionRight}>
-                <Text style={[styles.accordionArrow, { color: C.primary }]}>{photoOpen ? '▾' : '▸'}</Text>
+                <Text style={styles.accordionArrow}>{photoOpen ? '▾' : '▸'}</Text>
               </View>
             </TouchableOpacity>
             {photoOpen && (
@@ -4734,8 +4734,8 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
   optionsHeading: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',
-    fontSize: Typography.lg,
-    color: Colors.onSurface,
+    fontSize: Typography.xl,
+    color: C.onBackground,
     marginHorizontal: Spacing[4],
     marginTop: Spacing[5],
   },
@@ -6058,7 +6058,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   // ── Accordion shared styles ────────────────────────────────────────────────
   accordionLeft: { flex: 1, gap: 4 },
   accordionRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  accordionArrow: { fontSize: 18, fontWeight: 'bold' },
+  accordionArrow: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', backgroundColor: '#1F1147', color: '#FFFFFF', fontSize: 18, lineHeight: 30, fontWeight: 'bold', textAlign: 'center' },
   accordionBadge: {
     fontFamily: 'BeVietnamPro_500Medium',
     fontSize: 12,
