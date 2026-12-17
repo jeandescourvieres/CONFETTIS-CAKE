@@ -1565,6 +1565,9 @@ export default function PreviewScreen() {
             {senderFirstName && !!signatureSub && (
               <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: '#555', textAlign: 'right', paddingRight: 8 }}>{signatureSub}</Text>
             )}
+            {!!photoUri && (
+              <Image source={{ uri: photoUri }} style={{ width: '100%', height: 100, borderRadius: 10, marginTop: 8 }} resizeMode="cover" />
+            )}
           </View>
           <View style={{ alignItems: 'center', marginTop: 10, gap: 2 }}>
             <Text style={{ fontSize: 10, color: '#9b6bb5', fontFamily: 'BeVietnamPro_700Bold', letterSpacing: 0.8 }}>
@@ -1874,10 +1877,6 @@ export default function PreviewScreen() {
 
           {isEditing && !isNoEdit ? (
             <View style={styles.editCard}>
-              {/* ── Photo attachée (pavé « Ajouter une photo ») : visible dans la zone de saisie ── */}
-              {!!photoUri && (
-                <Image source={{ uri: photoUri }} style={{ width: '100%', height: photoH, borderRadius: Radii.lg }} resizeMode="cover" />
-              )}
               {/* ── Photo de l'expéditeur : visuel final dès la saisie ── */}
               {showSenderPhoto && !!senderPhotoUri && (
                 <View style={{ alignItems: 'center', marginBottom: 4 }}>
@@ -1957,6 +1956,11 @@ export default function PreviewScreen() {
               )}
 
 
+
+              {/* ── Photo en signature (pavé « Ajouter une photo »), en bas du message ── */}
+              {!!photoUri && (
+                <Image source={{ uri: photoUri }} style={{ width: '100%', height: photoH, borderRadius: Radii.lg, marginTop: 4 }} resizeMode="cover" />
+              )}
 
               {/* ── Suggestion de complétion (hors mode modèle) ── */}
               {!isFromTemplate && !isManualEntry && assist.completion && !assist.improved && (
@@ -2384,6 +2388,9 @@ export default function PreviewScreen() {
                     )}
                     {senderFirstName && !!signatureSub && (
                       <Text style={[styles.messageSender, { fontFamily: mFont, fontSize: fSizeObj.size - 2, lineHeight: fSizeObj.lineHeight, textAlign: 'right', fontStyle: isItalic ? 'italic' : 'normal' }]}>{signatureSub}</Text>
+                    )}
+                    {!!photoUri && (
+                      <Image source={{ uri: photoUri }} style={{ width: '100%', height: photoH, borderRadius: 14, marginTop: 14 }} resizeMode="cover" />
                     )}
                     {showLatePS && (
                       <>
