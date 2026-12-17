@@ -6071,7 +6071,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   // ── Accordion shared styles ────────────────────────────────────────────────
   accordionLeft: { flex: 1, gap: 4 },
   accordionRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  accordionArrow: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', backgroundColor: '#1F1147', color: '#FFFFFF', fontSize: 18, lineHeight: 30, fontWeight: 'bold', textAlign: 'center' },
+  accordionArrow: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', backgroundColor: '#7C3AED', color: '#FFFFFF', fontSize: 18, lineHeight: 30, fontWeight: 'bold', textAlign: 'center' },
   accordionBadge: {
     fontFamily: 'BeVietnamPro_500Medium',
     fontSize: 12,
