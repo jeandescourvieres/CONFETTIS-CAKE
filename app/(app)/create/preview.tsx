@@ -870,6 +870,8 @@ export default function PreviewScreen() {
 
   // ── Photo attachée à la carte ────────────────────────────────────────────────
   const [photoUri,       setPhotoUri]       = useState<string | null>(null);
+  const [photoSize,      setPhotoSize]      = useState<'sm' | 'md' | 'lg'>('sm');
+  const photoH = photoSize === 'sm' ? 110 : photoSize === 'md' ? 170 : 240;
   const [photoUploading, setPhotoUploading] = useState(false);
   const [photoMode,      setPhotoMode]      = useState<'under' | 'overlay'>('under');
 
@@ -1872,6 +1874,10 @@ export default function PreviewScreen() {
 
           {isEditing && !isNoEdit ? (
             <View style={styles.editCard}>
+              {/* ── Photo attachée (pavé « Ajouter une photo ») : visible dans la zone de saisie ── */}
+              {!!photoUri && (
+                <Image source={{ uri: photoUri }} style={{ width: '100%', height: photoH, borderRadius: Radii.lg }} resizeMode="cover" />
+              )}
               {/* ── Photo de l'expéditeur : visuel final dès la saisie ── */}
               {showSenderPhoto && !!senderPhotoUri && (
                 <View style={{ alignItems: 'center', marginBottom: 4 }}>
@@ -3134,17 +3140,25 @@ export default function PreviewScreen() {
                   <View style={styles.photoPreviewWrapper}>
                     {photoMode === 'overlay' ? (
                       <View style={styles.photoOverlayContainer}>
-                        <Image source={{ uri: photoUri }} style={{ width: '100%', height: 200, borderRadius: Radii.lg }} resizeMode="cover" />
+                        <Image source={{ uri: photoUri }} style={{ width: '100%', height: photoH, borderRadius: Radii.lg }} resizeMode="cover" />
                         <View style={[styles.photoOverlayTextBox, { borderBottomLeftRadius: Radii.lg, borderBottomRightRadius: Radii.lg }]}>
                           <Text style={styles.photoOverlayText} numberOfLines={4}>{generatedContent}</Text>
                         </View>
                       </View>
                     ) : (
                       <View style={styles.photoUnderContainer}>
-                        <Image source={{ uri: photoUri }} style={styles.photoUnderImg} resizeMode="cover" />
+                        <Image source={{ uri: photoUri }} style={[styles.photoUnderImg, { height: photoH }]} resizeMode="cover" />
                         <Text style={styles.photoUnderText} numberOfLines={3}>{generatedContent}</Text>
                       </View>
                     )}
+                    <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                      <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurface }}>Taille :</Text>
+                      {([['sm', 'Petite'], ['md', 'Moyenne'], ['lg', 'Grande']] as const).map(([k, label]) => (
+                        <TouchableOpacity key={k} onPress={() => setPhotoSize(k)} activeOpacity={0.8} style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: Radii.lg, borderWidth: 1.5, borderColor: photoSize === k ? C.primary : Colors.outlineVariant, backgroundColor: photoSize === k ? C.primaryContainer : Colors.white }}>
+                          <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: photoSize === k ? C.primary : Colors.onSurfaceVariant }}>{label}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
                     <TouchableOpacity
                       style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6], marginBottom: Spacing[3] }]}
                       onPress={() => setPhotoOpen(false)}
