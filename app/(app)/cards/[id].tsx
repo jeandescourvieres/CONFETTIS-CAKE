@@ -823,7 +823,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#0a0a1a',
+    backgroundColor: Colors.background,
   },
 
   // ── Aperçu ──
