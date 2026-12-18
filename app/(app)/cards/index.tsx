@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { supabase } from '../../../src/services/supabase';
 import { Colors, Typography, Spacing, Radii } from '../../../src/constants/theme';
+import i18n from '../../../src/i18n';
 import { useColors } from '../../../src/hooks/useColors';
 import { BackHeader } from '../../../src/components/ui/BackHeader';
 import { useTranslation } from 'react-i18next';
@@ -114,9 +115,16 @@ export default function CardsOccasionScreen() {
               )}
             </View>
           </View>
-          <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, fontStyle: 'italic' }}>
-            {isMorse ? t('cardsIndex.morseIntro') : t('cardsIndex.introText')}
-          </Text>
+          <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+              {isMorse ? t('cardsIndex.morseIntro') : t('cardsIndex.introText')}
+            </Text>
+          </View>
+          {i18n.language === 'fr' ? (
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22 }}>
+              {isMorse ? t('cardsIndex.morseIntroMore') : t('cardsIndex.introTextMore')}
+            </Text>
+          ) : null}
           {!isPremium && (
             <View style={{ alignSelf: 'center', backgroundColor: '#F3E8FF', borderRadius: 999, borderWidth: 1.5, borderColor: '#C084FC', paddingVertical: 8, paddingHorizontal: 16 }}>
               <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: '#6B21A8', textAlign: 'center' }}>
