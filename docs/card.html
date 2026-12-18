@@ -196,6 +196,9 @@
   var morseMode   = p.get('morse') === '1';
   var msgBgKey    = p.get('msg_bg')  || '';
   var customTitle = p.get('title')   || '';
+  // Tailles réglables des textes : s (petit) / m (normal) / l (grand)
+  var SZ = { s: 0.8, m: 1, l: 1.3 };
+  function sz(k) { return SZ[p.get(k)] || 1; }
   var cardBgKey   = p.get('card_bg') || '';
   var cardBgImg   = (p.get('bg_img') || '').replace(/[^a-z_]/g, '');
   var cardBgPhoto = p.get('bg_photo') || '';   // photo perso en fond (uniquement depuis notre stockage)
@@ -507,6 +510,8 @@
     var msgFrom = document.getElementById('message-from');
     msgText.textContent = document.getElementById('morse-text').textContent || message;
     if (sender) msgFrom.textContent = sender;
+    msgText.style.fontSize = Math.round(16 * sz('ms')) + 'px';
+    msgFrom.style.fontSize = Math.round(13 * sz('fs')) + 'px';
     var resolvedBg = (msgBgKey && MSG_BG[msgBgKey]) ? MSG_BG[msgBgKey] : MSG_BG.violet;
     msgBox.style.background = resolvedBg;
     msgBox.style.display = 'block';
@@ -592,7 +597,7 @@
         var nameEl = document.getElementById('name-text');
         nameEl.textContent   = name;
         nameEl.style.color   = '#ffffff';
-        nameEl.style.fontSize = '52px';
+        nameEl.style.fontSize = Math.round(52 * sz('ns')) + 'px';
         var overlay = document.getElementById('text-overlay');
         overlay.style.opacity = '1';
         overlay.style.bottom  = '240px';
@@ -701,14 +706,14 @@
       var suffix = cfg.suffix || '';
 
       prefixEl.style.color      = color;
-      prefixEl.style.fontSize   = (cfg.prefix_size || 18) + 'px';
+      prefixEl.style.fontSize   = Math.round((cfg.prefix_size || 18) * sz('ts')) + 'px';
       prefixEl.textContent      = prefix;
       if (!prefix) prefixEl.style.display = 'none';
 
       // Coller le suffix au prénom sur la même ligne
       var nameWithSuffix = displayName ? (displayName + (suffix || '')) : '';
       nameEl.style.color        = color;
-      nameEl.style.fontSize     = (cfg.name_size || 44) + 'px';
+      nameEl.style.fontSize     = Math.round((cfg.name_size || 44) * sz('ns')) + 'px';
       nameEl.textContent        = nameWithSuffix;
       if (!nameWithSuffix) nameEl.style.display = 'none';
 
@@ -749,6 +754,8 @@
         var msgFrom = document.getElementById('message-from');
         msgText.textContent = message;
         if (sender) msgFrom.textContent = sender;
+    msgText.style.fontSize = Math.round(16 * sz('ms')) + 'px';
+    msgFrom.style.fontSize = Math.round(13 * sz('fs')) + 'px';
         var resolvedBg = (msgBgKey && MSG_BG[msgBgKey])
           ? MSG_BG[msgBgKey]
           : (THEME_MSG_BG[animKey] || THEME_MSG_BG[eff.effect_type || ''] || MSG_BG.violet);

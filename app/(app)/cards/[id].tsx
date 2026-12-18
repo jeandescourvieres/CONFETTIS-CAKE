@@ -36,6 +36,24 @@ const PHOTO_SIZE_PX: Record<'sm' | 'md' | 'lg', number> = { sm: 66, md: 90, lg: 
 
 // Écran déjà monté dans la navigation par onglets : on le reconstruit à neuf à chaque sortie,
 // pour ne jamais retrouver les saisies (message, photo, musique…) d'un contact précédent.
+// Réglage simple de la taille d'un texte : petit / normal / grand
+function SizeRow({ value, onChange }: { value: 's' | 'm' | 'l'; onChange: (v: 's' | 'm' | 'l') => void }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }}>
+      {([['s', 13], ['m', 17], ['l', 22]] as const).map(([k, fs]) => (
+        <TouchableOpacity
+          key={k}
+          onPress={() => onChange(k)}
+          activeOpacity={0.8}
+          style={{ width: 44, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: value === k ? '#7C3AED' : Colors.outlineVariant, backgroundColor: value === k ? '#EDE9FE' : Colors.white }}
+        >
+          <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: fs, color: value === k ? '#7C3AED' : Colors.onSurfaceVariant }}>A</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+}
+
 export default function CardPreviewScreen() {
   const [session, setSession] = useState(0);
   useFocusEffect(useCallback(() => {
@@ -63,6 +81,13 @@ function CardEditor() {
   }>();
   const noName = paramNoName === '1'; // carte sans prénom ni âge
   const [senderName, setSenderName] = useState(paramSender ?? '');
+  // Tailles des textes : s / m / l
+  type TxtSize = 's' | 'm' | 'l';
+  const [nameSize, setNameSize] = useState<TxtSize>('m');
+  const [titleSize, setTitleSize] = useState<TxtSize>('m');
+  const [msgSize, setMsgSize] = useState<TxtSize>('m');
+  const [fromSize, setFromSize] = useState<TxtSize>('m');
+  const SZ_MULT: Record<TxtSize, number> = { s: 0.8, m: 1, l: 1.3 };
   const [cardMusic, setCardMusic] = useState<string>('aucune');
   const [cardAnim, setCardAnim]   = useState<string>('confetti');
   const [morseMode,    setMorseMode]    = useState<boolean>(paramMorse === '1');
@@ -232,6 +257,10 @@ function CardEditor() {
     if (cardBgImg === 'photo' && cardBgPhoto) params.set('bg_photo', cardBgPhoto);
     else if (cardBgImg && cardBgImg !== 'photo') params.set('bg_img', cardBgImg);
     if (cardTitle.trim()) params.set('title', cardTitle.trim());
+    if (nameSize !== 'm') params.set('ns', nameSize);
+    if (titleSize !== 'm') params.set('ts', titleSize);
+    if (msgSize !== 'm') params.set('ms', msgSize);
+    if (fromSize !== 'm') params.set('fs', fromSize);
     const cardLink = `https://cartes.confetticake.fr/card.html?${params.toString()}`;
     if (morseMode) {
       return recipientName
@@ -241,7 +270,7 @@ function CardEditor() {
     return recipientName
       ? t('festif.shareCardWithName', { name: recipientName, link: cardLink })
       : t('festif.shareCardNoName', { link: cardLink });
-  }, [recipientName, recipientAge, id, generatedMessage, senderName, cardPhotoUri, cardPhotoSize, cardPhotoShape, cardMusic, cardAnim, morseMode, personalMessage, cardMsgBg, cardTitle, cardBg, cardBgImg, cardBgPhoto, t]);
+  }, [nameSize, titleSize, msgSize, fromSize, recipientName, recipientAge, id, generatedMessage, senderName, cardPhotoUri, cardPhotoSize, cardPhotoShape, cardMusic, cardAnim, morseMode, personalMessage, cardMsgBg, cardTitle, cardBg, cardBgImg, cardBgPhoto, t]);
 
   const handleShare = useCallback(async () => {
     try {
@@ -346,22 +375,22 @@ function CardEditor() {
             )}
             {/* Titre perso, sinon prefix du template */}
             {!!(cardTitle.trim() || template.text_style?.config?.prefix) && (
-              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 16, color: 'rgba(255,255,255,0.95)', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6 }}>
+              <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Math.round(16 * SZ_MULT[titleSize]), color: 'rgba(255,255,255,0.95)', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6 }}>
                 {cardTitle.trim() || template.text_style?.config?.prefix}
               </Text>
             )}
             {/* Prénom en grand */}
-            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: recipientName ? 34 : 18, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 8 }}>
+            <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Math.round((recipientName ? 34 : 18) * SZ_MULT[nameSize]), color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 8 }}>
               {recipientName || t('festif.previewNamePlaceholder')}
             </Text>
             {/* Message personnel en direct */}
             {!!personalMessage.trim() && (
               <View style={{ backgroundColor: ({ violet:'rgba(74,20,140,0.78)', bleu:'rgba(13,71,161,0.78)', rose:'rgba(136,14,79,0.78)', rouge:'rgba(183,28,28,0.78)', vert:'rgba(27,94,32,0.78)', or:'rgba(230,81,0,0.78)', turquoise:'rgba(0,105,92,0.78)', jaune:'rgba(251,192,45,0.78)', ardoise:'rgba(55,71,79,0.78)', noir:'rgba(26,26,26,0.82)' } as Record<string,string>)[cardMsgBg] ?? 'rgba(0,0,0,0.3)', borderRadius: 12, padding: 12, marginTop: 6, maxWidth: '100%' }}>
-                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: '#fff', textAlign: 'center', lineHeight: 19 }} numberOfLines={7}>
+                <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Math.round(13 * SZ_MULT[msgSize]), color: '#fff', textAlign: 'center', lineHeight: Math.round(19 * SZ_MULT[msgSize]) }} numberOfLines={7}>
                   {personalMessage.trim()}
                 </Text>
                 {!!senderName.trim() && (
-                  <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 10, color: 'rgba(255,255,255,0.6)', textAlign: 'right', marginTop: 4 }}>
+                  <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Math.round(10 * SZ_MULT[fromSize]), color: 'rgba(255,255,255,0.6)', textAlign: 'right', marginTop: 4 }}>
                     — {senderName.trim()}
                   </Text>
                 )}
@@ -439,6 +468,7 @@ function CardEditor() {
             returnKeyType="done"
             autoCorrect={false}
           />
+          <SizeRow value={nameSize} onChange={setNameSize} />
         </View>
 
         {/* Titre personnalisé */}
@@ -458,6 +488,7 @@ function CardEditor() {
           {cardTitle.length >= 30 && (
             <Text style={styles.titleWarning}>{t('festif.titleWarning')}</Text>
           )}
+          <SizeRow value={titleSize} onChange={setTitleSize} />
         </View>
 
         {/* Champ âge */}
@@ -499,6 +530,7 @@ function CardEditor() {
             maxLength={PERSONAL_MSG_MAX}
             multiline
           />
+          <SizeRow value={msgSize} onChange={setMsgSize} />
           {/* « De la part de » : suite naturelle du message personnel */}
           <View style={{ marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: Colors.outlineVariant }}>
               <Text style={styles.nameLabel}>{t('festif.senderLabel')}</Text>
@@ -513,6 +545,7 @@ function CardEditor() {
                 returnKeyType="done"
                 autoCorrect={false}
               />
+            <SizeRow value={fromSize} onChange={setFromSize} />
           </View>
         </View>
 
@@ -796,6 +829,10 @@ function CardEditor() {
                 }
                 if (cardMsgBg) urlParams.set('msg_bg', cardMsgBg);
                 if (cardTitle.trim()) urlParams.set('title', cardTitle.trim());
+                if (nameSize !== 'm') urlParams.set('ns', nameSize);
+                if (titleSize !== 'm') urlParams.set('ts', titleSize);
+                if (msgSize !== 'm') urlParams.set('ms', msgSize);
+                if (fromSize !== 'm') urlParams.set('fs', fromSize);
                 if (morseMode) urlParams.set('morse', '1');
                 if (cardBg) urlParams.set('card_bg', cardBg);
                 if (cardBgImg === 'photo' && cardBgPhoto) urlParams.set('bg_photo', cardBgPhoto);
