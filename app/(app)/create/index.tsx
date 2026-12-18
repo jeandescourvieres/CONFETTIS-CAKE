@@ -2597,9 +2597,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Un grand jour dans un jeune cœur'}
             </Text>
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'La communion, c\'est un moment de foi et de partage qui restera gravé longtemps dans la mémoire de l\'enfant et de sa famille. Ton message fait partie de ce souvenir.'}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {'La communion, c\'est un moment de foi et de partage qui restera gravé longtemps dans la mémoire de l\'enfant et de sa famille. Ton message fait partie de ce souvenir.'}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour l\'enfant ou la famille proche, "Vous" pour un message adressé aux parents ou plus formel.'}
             </Text>
