@@ -439,7 +439,7 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
                 {hero.boldSub ? <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{hero.boldSub}</Text> : null}
               </View>
             </View>
-            {hero.intro && i18n.language === 'fr' ? (
+            {hero.intro ? (
               <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
                 <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
                   {hero.intro}
@@ -1820,22 +1820,16 @@ export default function CreateScreen() {
           <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.bdIntroTitle')}
           </Text>
-          {i18n.language === 'fr' ? (
-            <>
-              <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
-                <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
-                  {t('create.bdIntroBody')}
-                </Text>
-              </View>
-              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 21, marginTop: 14, marginBottom: 8 }}>
-                {t('create.bdIntroHelp')}
+          <>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {t('create.bdIntroBody')}
               </Text>
-            </>
-          ) : (
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
-              {t('create.bdIntroBody')}
+            </View>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 21, marginTop: 14, marginBottom: 8 }}>
+              {t('create.bdIntroHelp')}
             </Text>
-          )}
+          </>
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, textAlign: 'center', marginBottom: 4 }}>
             {t('create.whatMessageType')}
           </Text>
@@ -2853,7 +2847,7 @@ export default function CreateScreen() {
             </Text>
             <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
               <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
-                {'Un nouvel an, c\'est une page blanche et l\'occasion de dire à ceux qu\'on aime qu\'ils comptent. Un vœu sincère, un mot chaleureux : ton message ouvre l\'année du bon pied. 🎆'}
+                {t('create.newyearIntro')}
               </Text>
             </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>

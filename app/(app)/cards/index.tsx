@@ -120,7 +120,7 @@ export default function CardsOccasionScreen() {
               {isMorse ? t('cardsIndex.morseIntro') : t('cardsIndex.introText')}
             </Text>
           </View>
-          {i18n.language === 'fr' && !isMorse ? (
+          {!isMorse ? (
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22 }}>
               {t('cardsIndex.introTextMore')}
             </Text>

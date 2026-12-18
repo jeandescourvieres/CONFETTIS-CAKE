@@ -1196,7 +1196,10 @@ export default function PreviewScreen() {
   const handleSaveEdit = async () => {
     Keyboard.dismiss();
     const trimmed = localContent.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      Alert.alert(t('createPreview.emptyAlertTitle'), t('createPreview.emptyAlertMsg'));
+      return;
+    }
     // Le texte a changé : le vocal généré ne correspond plus, on le réinitialise pour forcer une regénération
     if (trimmed !== generatedContent && (tts.isReady || tts.isFailed)) {
       tts.reset();
@@ -1657,7 +1660,7 @@ export default function PreviewScreen() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20, color: '#FFFFFF', lineHeight: 26 }}>
-                {(() => { const _p = (contactName ?? '').trim().split(/\s+/); const _f = _p.filter((w) => !(w === w.toUpperCase() && /[A-Z]/.test(w))).join(' ') || _p[0] || ''; return _f ? `C'est toi qui écris à ${_f}` : "C'est toi qui écris"; })()}
+                {(() => { const _p = (contactName ?? '').trim().split(/\s+/); const _f = _p.filter((w) => !(w === w.toUpperCase() && /[A-Z]/.test(w))).join(' ') || _p[0] || ''; return _f ? t('createPreview.manualToName', { name: _f }) : t('create.manualHeroTitle'); })()}
               </Text>
               <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>
                 100 % à ta façon, 100 % toi
@@ -1714,7 +1717,7 @@ export default function PreviewScreen() {
         {isManualEntry && (
           <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18, marginHorizontal: Spacing[4] }}>
             <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.lg, color: Colors.onSurface, lineHeight: 24, textAlign: 'center' }}>
-              {'Parfois, les mots les plus touchants sont ceux qu\'on trouve soi-même. Ici, c\'est toi qui écris : pas de modèle imposé, juste ton style et ce que tu as envie de dire vraiment. 💛'}
+              {t('createPreview.manualIntroBody')}
             </Text>
           </View>
         )}
@@ -1722,8 +1725,8 @@ export default function PreviewScreen() {
         {isManualEntry && (
           <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 8, borderWidth: 1, borderColor: Colors.outlineVariant, marginHorizontal: Spacing[4] }}>
             {[
-              { emoji: '✨', text: 'Le bouton « Améliorer avec l\'IA » peut te donner un coup de pouce si besoin, pour mettre ton texte en forme.' },
-              { emoji: '💡', text: 'Pas d\'inspiration ? Utilise le bouton « Voir les modèles » ci-dessous' },
+              { emoji: '✨', text: t('createPreview.manualHintImprove') },
+              { emoji: '💡', text: t('createPreview.manualHintTemplates') },
             ].map((item) => (
               <View key={item.emoji} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
                 <Text style={{ fontSize: 16, marginTop: 1 }}>{item.emoji}</Text>
@@ -1738,7 +1741,7 @@ export default function PreviewScreen() {
         {/* ── Aperçu complet du message reçu ───────────── */}
         <View style={styles.previewEnvelope}>
           <Text style={styles.previewEnvelopeLabel}>{t('createPreview.previewLabel')}</Text>
-          <Text style={styles.previewEnvelopeSub}>{'Commence par saisir ton message dans la zone de saisie. Ici, tu verras le rendu final, tel que ton proche le recevra : il se complétera au fil de tes choix de personnalisation 👇'}</Text>
+          <Text style={styles.previewEnvelopeSub}>{t('createPreview.envelopeSub')}</Text>
 
           {/* ── Style d'écriture ────────────────────────── */}
           {!isNoEdit && (
@@ -1791,7 +1794,7 @@ export default function PreviewScreen() {
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: C.primary }}>{t('createPreview.senderPhoto')}</Text>
                     <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurface, marginTop: 3, lineHeight: 18 }}>
-                      Tu peux ajouter la photo de ton visage (ou une autre photo) en haut du message pour le personnaliser
+                      {t('createPreview.senderPhotoHint')}
                     </Text>
                   </View>
                   <Switch
@@ -3171,7 +3174,7 @@ export default function PreviewScreen() {
                     )}
                     <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
                       <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.sm, color: Colors.onSurface }}>Taille :</Text>
-                      {([['sm', 'Petite'], ['md', 'Moyenne'], ['lg', 'Grande']] as const).map(([k, label]) => (
+                      {([['sm', t('createPreview.photoSizeSmall')], ['md', t('createPreview.photoSizeMedium')], ['lg', t('createPreview.photoSizeLarge')]] as const).map(([k, label]) => (
                         <TouchableOpacity key={k} onPress={() => setPhotoSize(k)} activeOpacity={0.8} style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: Radii.lg, borderWidth: 1.5, borderColor: photoSize === k ? C.primary : Colors.outlineVariant, backgroundColor: photoSize === k ? C.primaryContainer : Colors.white }}>
                           <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: Typography.xs, color: photoSize === k ? C.primary : Colors.onSurfaceVariant }}>{label}</Text>
                         </TouchableOpacity>

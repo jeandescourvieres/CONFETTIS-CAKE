@@ -220,11 +220,11 @@ function UnbirthdayScreenContent() {
                 {t('unbirthday.inspirationIntro')}
               </Text>
             </View>
-            {i18n.language === 'fr' ? (
+            {(
               <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 21, marginBottom: Spacing[3] }}>
                 {t('unbirthday.inspirationHelp')}
               </Text>
-            ) : null}
+)}
     </>
   );
 

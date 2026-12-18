@@ -361,13 +361,13 @@ function ModeJeuneScreenContent() {
           </View>
         </View>
 
-        {i18n.language === 'fr' ? (
+        {(
           <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
               {t('modeJeune.presentation')}
             </Text>
           </View>
-        ) : null}
+)}
 
         {/* Intro : comment ça marche + présentation des thèmes */}
         <View style={[styles.introCard, { backgroundColor: C.surface }]}>
