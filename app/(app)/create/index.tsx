@@ -401,7 +401,7 @@ function ExtraFields({ color }: { color: string }) {
 const OCCASIONS_WITH_EXTRAS = new Set(['wedding', 'engagement', 'birth', 'baptism', 'promotion', 'thanks', 'support', 'custom']);
 
 // ── Contact chooser (étape initiale) ─────────────────────────────────────────
-type ModeHero = { image: any; emoji: string; noIcon?: boolean; topTitle?: string; title: string; sub?: string; boldSub?: string; body?: string };
+type ModeHero = { image: any; emoji: string; noIcon?: boolean; topTitle?: string; title: string; sub?: string; boldSub?: string; body?: string; intro?: string };
 
 function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; onNew: () => void; hero?: ModeHero | null }) {
   const C = useColors();
@@ -439,10 +439,10 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
                 {hero.boldSub ? <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{hero.boldSub}</Text> : null}
               </View>
             </View>
-            {startMode === 'manual' && i18n.language === 'fr' ? (
+            {hero.intro && i18n.language === 'fr' ? (
               <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
                 <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
-                  {t('create.manualIntro')}
+                  {hero.intro}
                 </Text>
               </View>
             ) : null}
@@ -1253,7 +1253,7 @@ export default function CreateScreen() {
   const modeHero: ModeHero | null = vocal === '1'
     ? { image: MODE_IMAGES.tileVoice, emoji: '🎙️', topTitle: t('home.tileVoice'), title: t('create.vocalModeActive'), body: t('create.vocalModeDesc') }
     : startMode === 'manual'
-    ? { image: MODE_IMAGES.tileManual, emoji: '✏️', topTitle: t('home.tileManual'), title: t('create.manualHeroTitle'), sub: t('create.manualHeroSub') }
+    ? { image: MODE_IMAGES.tileManual, emoji: '✏️', topTitle: t('home.tileManual'), title: t('create.manualHeroTitle'), sub: t('create.manualHeroSub'), intro: t('create.manualIntro') }
     : startMode === 'template'
     ? { image: MODE_IMAGES.tileTemplate, emoji: '📋', topTitle: t('home.tileTemplate'), title: t('create.thousandsOfTemplates'), boldSub: t('create.writtenWithCare'), body: t('create.templateIntroBody') }
     : startMode === 'youth'
