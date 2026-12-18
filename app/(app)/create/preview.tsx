@@ -2545,7 +2545,7 @@ export default function PreviewScreen() {
         {!isEditing && !isNoEdit && (
           <View onLayout={(e) => { optionsSectionY.current = e.nativeEvent.layout.y; }}>
             <Text style={styles.optionsHeading}>{t('createPreview.optionsHeading')}</Text>
-            {i18n.exists('createPreview.optionsSub') ? <Text style={[styles.optionsSub, { color: C.onBackgroundVariant }]}>{t('createPreview.optionsSub')}</Text> : null}
+            {i18n.exists('createPreview.optionsSub') ? <Text style={[styles.optionsSub, { color: Colors.onSurfaceVariant }]}>{t('createPreview.optionsSub')}</Text> : null}
           </View>
         )}
 
@@ -3967,7 +3967,7 @@ export default function PreviewScreen() {
 
 function makeStyles(C: ReturnType<typeof useColors>) {
   return StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.background },
+  container: { flex: 1, backgroundColor: Colors.background },
 
   topbar: {
     flexDirection: 'row',
@@ -4790,7 +4790,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   optionsHeading: {
     fontFamily: 'PlusJakartaSans_800ExtraBold',
     fontSize: Typography.xl,
-    color: C.onBackground,
+    color: Colors.onSurface,
     marginHorizontal: Spacing[4],
     marginTop: Spacing[5],
   },
