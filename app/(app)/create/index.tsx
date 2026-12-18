@@ -1393,7 +1393,7 @@ export default function CreateScreen() {
           <View>
             <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: Colors.onSurface, marginBottom: 10 }}>{firstNameInput ? t('create.forWhatOccasionNamed', { name: firstNameInput }) : t('create.forWhatOccasion')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {OCCASIONS.slice(0, 8).map((o) => (
+              {OCCASIONS.map((o) => (
                 <TouchableOpacity
                   key={o.value}
                   style={[styles.occasionBtn, occasion === o.value && { backgroundColor: o.color + '20', borderColor: o.color }]}
