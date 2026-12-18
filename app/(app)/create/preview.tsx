@@ -4296,17 +4296,17 @@ function makeStyles(C: ReturnType<typeof useColors>) {
   },
 
   editValidateBtn: {
-    backgroundColor: C.primary,
+    backgroundColor: '#16A34A',
     borderRadius: Radii.full,
-    paddingVertical: 12,
+    paddingVertical:  16,
     alignSelf: 'center',
     alignItems: 'center',
     ...Shadows.sm,
   },
   editValidateBtnText: {
-    fontFamily: 'PlusJakartaSans_700Bold',
-    fontSize: Typography.lg,
-    color: C.onPrimary,
+    fontFamily: 'PlusJakartaSans_800ExtraBold',
+    fontSize:  18,
+    color: '#FFFFFF',
     textAlign: 'center',
   },
 
