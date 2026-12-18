@@ -1711,27 +1711,26 @@ export default function PreviewScreen() {
 
         {/* ── Intro "À ma façon" ───────────────────────── */}
         {isManualEntry && (
-          <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant, marginHorizontal: Spacing[4] }}>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
-              {'Parfois, les mots les plus touchants sont ceux qu\'on trouve soi-même. Ici, c\'est toi qui écris : pas de modèle imposé, juste ton style et ce que tu as envie de dire vraiment. L\'IA reste disponible, en option, si tu veux un coup de pouce. 💛'}
+          <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18, marginHorizontal: Spacing[4] }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.lg, color: Colors.onSurface, lineHeight: 24, textAlign: 'center' }}>
+              {'Parfois, les mots les plus touchants sont ceux qu\'on trouve soi-même. Ici, c\'est toi qui écris : pas de modèle imposé, juste ton style et ce que tu as envie de dire vraiment. 💛'}
             </Text>
+          </View>
+        )}
 
-            <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
-
-            <View style={{ gap: 8 }}>
-              {[
-                { emoji: '💬', text: 'Saisis ton message dans la zone de texte ci-dessous' },
-                { emoji: '✨', text: 'Le bouton « Améliorer » peut te donner un coup de pouce si besoin' },
-                { emoji: '💡', text: 'Pas d\'inspiration ? Utilise le bouton « Voir les modèles » ci-dessous' },
-              ].map((item) => (
-                <View key={item.emoji} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
-                  <Text style={{ fontSize: 16, marginTop: 1 }}>{item.emoji}</Text>
-                  <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 20 }}>
-                    {item.text}
-                  </Text>
-                </View>
-              ))}
-            </View>
+        {isManualEntry && (
+          <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 8, borderWidth: 1, borderColor: Colors.outlineVariant, marginHorizontal: Spacing[4] }}>
+            {[
+              { emoji: '✨', text: 'Le bouton « Améliorer » (l\'IA) peut te donner un coup de pouce si besoin' },
+              { emoji: '💡', text: 'Pas d\'inspiration ? Utilise le bouton « Voir les modèles » ci-dessous' },
+            ].map((item) => (
+              <View key={item.emoji} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+                <Text style={{ fontSize: 16, marginTop: 1 }}>{item.emoji}</Text>
+                <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 20 }}>
+                  {item.text}
+                </Text>
+              </View>
+            ))}
           </View>
         )}
 
