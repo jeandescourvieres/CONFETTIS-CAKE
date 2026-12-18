@@ -3207,14 +3207,14 @@ export default function PreviewScreen() {
 
         {/* ── Valider les modifications ────────────────── */}
         {isEditing && (
-          <View style={{ alignItems: 'center', marginTop: Spacing[5], marginBottom: Spacing[4] }}>
+          <View style={{ alignItems: 'center', marginTop: Spacing[5], marginBottom: 36 }}>
             <TouchableOpacity
               style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
               onPress={handleSaveEdit}
             >
               <Text style={styles.editValidateBtnText}>{i18n.exists('createPreview.previewBtnFull') ? t('createPreview.previewBtnFull') : t('createPreview.validateMessage')}</Text>
             </TouchableOpacity>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: Colors.onSurfaceVariant, marginTop: 6, textAlign: 'center' }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 14, lineHeight: 20, color: '#92400E', marginTop: 12, paddingHorizontal: Spacing[4], textAlign: 'center' }}>
               {i18n.exists('createPreview.previewBtnFull') ? '⚠️ Passe d\'abord à l\'aperçu si tu veux générer le message vocal avec tes modifications' : '⚠️ Valide d\'abord ton message si tu veux générer le message vocal avec tes modifications'}
             </Text>
           </View>
