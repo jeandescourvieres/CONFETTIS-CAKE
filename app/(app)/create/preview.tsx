@@ -550,6 +550,8 @@ export default function PreviewScreen() {
       setIdeasStep('closed');
       // Validation du message précédent
       setMessageValidated(false);
+      // Nouveau message : le mode de départ (À ta façon, modèle…) doit pouvoir être réappliqué à l'arrivée
+      appliedPrefillRef.current = null;
     }
   }, [sessionKey]);
 
