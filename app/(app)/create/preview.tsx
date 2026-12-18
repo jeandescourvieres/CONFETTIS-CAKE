@@ -1791,7 +1791,7 @@ export default function PreviewScreen() {
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.md, color: C.primary }}>{t('createPreview.senderPhoto')}</Text>
                     <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: C.onSurface, marginTop: 3, lineHeight: 18 }}>
-                      Ajoute la photo de ton visage (ou une autre photo) en haut du message pour le personnaliser
+                      Tu peux ajouter la photo de ton visage (ou une autre photo) en haut du message pour le personnaliser
                     </Text>
                   </View>
                   <Switch
