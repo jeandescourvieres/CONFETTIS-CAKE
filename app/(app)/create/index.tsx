@@ -1263,7 +1263,7 @@ export default function CreateScreen() {
     : startMode === 'youth'
     ? { image: MODE_IMAGES.tileYouth, emoji: '😎', noIcon: true, topTitle: t('home.tileYouth'), title: t('modeJeune.title'), intro: t('modeJeune.presentation'), ...(i18n.exists('create.youthHeroSub') ? { sub: t('create.youthHeroSub') } : {}) }
     : startMode === 'ai'
-    ? { image: MODE_IMAGES.tileAi, emoji: '✨', topTitle: t('home.tileAi'), title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub') }
+    ? { image: MODE_IMAGES.tileAi, emoji: '✨', topTitle: t('home.tileAi'), title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub'), body: t('create.aiIntroText') }
     : null;
 
   // Évite d'afficher une seconde le formulaire « Générateur magique » quand un mode de départ est déjà choisi : il bascule tout seul
