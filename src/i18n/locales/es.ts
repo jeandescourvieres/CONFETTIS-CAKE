@@ -3811,7 +3811,7 @@ const es = {
     photoSizeLarge: "Grande",
     photoSizeMedium: "Mediana",
     photoSizeSmall: "Pequeña",
-    envelopeSub: "Empieza escribiendo tu mensaje en la zona de texto. Aquí verás el resultado final, tal como lo recibirá tu ser querido: se irá completando a medida que personalices 👇",
+    envelopeSub: "Empieza escribiendo tu mensaje. Después, arréglalo con las muchas opciones disponibles (estilo de escritura, firma, foto, posdata…): este bloque muestra en directo el mensaje final, tal como lo recibirá tu ser querido 👇",
     manualHintTemplates: "¿Sin inspiración? Usa el botón «Ver las plantillas» que hay abajo",
     manualHintImprove: "El botón «Mejorar con la IA» puede echarte una mano si lo necesitas, para dar forma a tu texto.",
     manualIntroBody: "A veces, las palabras más emotivas son las que uno encuentra por sí mismo. Aquí escribes tú: sin plantilla impuesta, solo tu estilo y lo que de verdad quieres decir. 💛",

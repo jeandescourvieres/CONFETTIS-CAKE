@@ -3813,7 +3813,7 @@ const de = {
     photoSizeLarge: "Groß",
     photoSizeMedium: "Mittel",
     photoSizeSmall: "Klein",
-    envelopeSub: "Schreib zuerst deine Nachricht ins Eingabefeld. Hier siehst du das fertige Ergebnis so, wie es dein Gegenüber bekommt: Es vervollständigt sich mit jeder Anpassung, die du machst 👇",
+    envelopeSub: "Schreibe zuerst deine Nachricht. Gestalte sie dann mit den vielen Optionen (Schriftstil, Signatur, Foto, Nachschrift …): Dieser Block zeigt dir live die fertige Nachricht, genau so, wie dein Liebling sie erhält 👇",
     manualHintTemplates: "Keine Inspiration? Nutze unten den Button „Vorlagen ansehen“",
     manualHintImprove: "Der Button „Mit KI verbessern“ kann dir bei Bedarf unter die Arme greifen und deinen Text in Form bringen.",
     manualIntroBody: "Manchmal sind die berührendsten Worte die, die man selbst findet. Hier schreibst du selbst: keine vorgegebene Vorlage, nur dein Stil und das, was du wirklich sagen möchtest. 💛",

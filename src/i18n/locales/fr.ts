@@ -3758,7 +3758,7 @@ Télécharge l'app et entre ce code à l'inscription !
     manualIntroBody: "Parfois, les mots les plus touchants sont ceux qu'on trouve soi-même. Ici, c'est toi qui écris : pas de modèle imposé, juste ton style et ce que tu as envie de dire vraiment. 💛",
     manualHintImprove: "Le bouton « Améliorer avec l'IA » peut te donner un coup de pouce si besoin, pour mettre ton texte en forme.",
     manualHintTemplates: "Pas d'inspiration ? Utilise le bouton « Voir les modèles » ci-dessous",
-    envelopeSub: "Commence par saisir ton message dans la zone de saisie. Ici, tu verras le rendu final, tel que ton proche le recevra : il se complétera au fil de tes choix de personnalisation 👇",
+    envelopeSub: "Commence par saisir ton message. Ensuite, habille-le avec les nombreuses options proposées (style d'écriture, signature, photo, post-scriptum…) : ce bloc affiche en direct le message final, tel que ton proche le recevra 👇",
     photoSizeSmall: "Petite",
     photoSizeMedium: "Moyenne",
     photoSizeLarge: "Grande",

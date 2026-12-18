@@ -3813,7 +3813,7 @@ const en = {
     photoSizeLarge: "Large",
     photoSizeMedium: "Medium",
     photoSizeSmall: "Small",
-    envelopeSub: "Start by typing your message in the input area. Here you'll see the final result, just as your loved one will receive it: it will fill in as you make your personalization choices 👇",
+    envelopeSub: "Start by typing your message. Then dress it up with the many options on offer (writing style, signature, photo, postscript…): this block shows the final message live, exactly as your loved one will receive it 👇",
     manualHintTemplates: "No inspiration? Use the “See templates” button below",
     manualHintImprove: "The “Improve with AI” button can give you a hand if you need it, to polish your text.",
     manualIntroBody: "Sometimes the most touching words are the ones we find ourselves. Here, you do the writing: no imposed template, just your style and what you truly want to say. 💛",

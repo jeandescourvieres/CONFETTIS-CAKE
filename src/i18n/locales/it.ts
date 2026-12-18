@@ -3813,7 +3813,7 @@ const it = {
     photoSizeLarge: "Grande",
     photoSizeMedium: "Media",
     photoSizeSmall: "Piccola",
-    envelopeSub: "Comincia scrivendo il tuo messaggio nell'area di testo. Qui vedrai il risultato finale, proprio come lo riceverà la persona a cui lo mandi: si completerà man mano che personalizzi 👇",
+    envelopeSub: "Inizia scrivendo il tuo messaggio. Poi vestilo con le tante opzioni disponibili (stile di scrittura, firma, foto, poscritto…): questo riquadro mostra in diretta il messaggio finale, esattamente come lo riceverà la tua persona cara 👇",
     manualHintTemplates: "Niente ispirazione? Usa il pulsante « Vedi i modelli » qui sotto",
     manualHintImprove: "Il pulsante « Migliora con l'IA » può darti una mano se serve, per mettere in forma il tuo testo.",
     manualIntroBody: "A volte le parole più toccanti sono quelle che troviamo da soli. Qui scrivi tu: nessun modello imposto, solo il tuo stile e ciò che hai davvero voglia di dire. 💛",

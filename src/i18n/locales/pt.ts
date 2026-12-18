@@ -3813,7 +3813,7 @@ const pt = {
     photoSizeLarge: "Grande",
     photoSizeMedium: "Média",
     photoSizeSmall: "Pequena",
-    envelopeSub: "Começa por escrever a tua mensagem na zona de texto. Aqui verás o resultado final, tal como a pessoa o vai receber: vai-se completando à medida que fazes as tuas escolhas de personalização 👇",
+    envelopeSub: "Começa por escrever a tua mensagem. Depois, veste-a com as muitas opções disponíveis (estilo de escrita, assinatura, foto, pós-escrito…): este bloco mostra em direto a mensagem final, tal como a tua pessoa querida a vai receber 👇",
     manualHintTemplates: "Sem inspiração? Usa o botão «Ver os modelos» abaixo",
     manualHintImprove: "O botão «Melhorar com a IA» pode dar-te uma ajuda se precisares, para pôr o teu texto em forma.",
     manualIntroBody: "Por vezes, as palavras mais tocantes são as que encontramos por nós. Aqui, és tu que escreves: sem modelo imposto, só o teu estilo e aquilo que realmente queres dizer. 💛",
