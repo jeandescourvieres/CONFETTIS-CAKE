@@ -2418,7 +2418,7 @@ export default function PreviewScreen() {
           {!isEditing && !isNoEdit && (
             isFromTemplate ? (
               <View style={styles.templateActionRow}>
-                <TouchableOpacity style={[styles.templateActionBtn, styles.templateActionBtnEdit]} onPress={() => setIsEditing(true)} activeOpacity={0.8}>
+                <TouchableOpacity style={[styles.templateActionBtn, styles.templateActionBtnEdit]} onPress={() => { if (!localContent.trim() && generatedContent.trim()) setLocalContent(generatedContent); setIsEditing(true); }} activeOpacity={0.8}>
                   <Text style={styles.templateActionBtnEditText}>{t('createPreview.editTextBtn')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -2435,7 +2435,7 @@ export default function PreviewScreen() {
                 </TouchableOpacity>
               </View>
             ) : (
-              <TouchableOpacity style={styles.editPromptBtn} onPress={() => setIsEditing(true)}>
+              <TouchableOpacity style={styles.editPromptBtn} onPress={() => { if (!localContent.trim() && generatedContent.trim()) setLocalContent(generatedContent); setIsEditing(true); }}>
                 <Text style={styles.editPromptText}>{t('createPreview.editMyself')}</Text>
               </TouchableOpacity>
             )
