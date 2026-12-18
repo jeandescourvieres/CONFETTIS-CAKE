@@ -3568,6 +3568,7 @@ Télécharge l'app et entre ce code à l'inscription !
     introTimide: "Le timide qui ose : des mots simples et un peu maladroits, comme dans la vraie vie",
     title: '😎 Mode Jeune',
     heroSub: '{{count}} messages dans le vrai style ado et jeune adulte',
+    presentation: "Des messages dans le vrai langage des 13-25 ans : cool, direct, sincère, jamais ringard. Pour un anniversaire, une fête, un grand moment ou un « je pense à toi » qui a du mal à sortir, trouve le message qui te ressemble. 😎",
     sectionDeteste: '🙄 Je déteste les messages',
     destesteDesc: "Pour ceux qui écrivent rarement — mais quand ils écrivent, ça compte. 20 messages par occasion, sincères et sans fioriture.",
     sectionTimide: '🫣 Le timide qui ose',

@@ -9,6 +9,7 @@ import { useContacts } from '../../src/hooks/useContacts';
 import { getAge } from '../../src/utils/dateHelpers';
 import { Colors, Typography, Spacing, Radii, Shadows } from '../../src/constants/theme';
 import { useColors } from '../../src/hooks/useColors';
+import i18n from '../../src/i18n';
 import { useTranslation } from 'react-i18next';
 import type { Contact } from '../../src/types/models';
 import { MODE_IMAGES } from '../../src/constants/modeImages';
@@ -359,6 +360,14 @@ function ModeJeuneScreenContent() {
             </Text>
           </View>
         </View>
+
+        {i18n.language === 'fr' ? (
+          <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+              {t('modeJeune.presentation')}
+            </Text>
+          </View>
+        ) : null}
 
         {/* Intro : comment ça marche + présentation des thèmes */}
         <View style={[styles.introCard, { backgroundColor: C.surface }]}>
