@@ -1738,7 +1738,7 @@ export default function PreviewScreen() {
         {/* ── Aperçu complet du message reçu ───────────── */}
         <View style={styles.previewEnvelope}>
           <Text style={styles.previewEnvelopeLabel}>{t('createPreview.previewLabel')}</Text>
-          <Text style={styles.previewEnvelopeSub}>{'Voici ton message complet, tel que ton proche le recevra : formule d\'ouverture, texte, signature, et chaque ajout que tu actives plus bas (photo, post-scriptum…). Il se complète au fur et à mesure que tu le personnalises 👇'}</Text>
+          <Text style={styles.previewEnvelopeSub}>{'Commence par saisir ton message dans la zone de saisie. Ici, tu verras le rendu final, tel que ton proche le recevra : il se complétera au fil de tes choix de personnalisation 👇'}</Text>
 
           {/* ── Style d'écriture ────────────────────────── */}
           {!isNoEdit && (
