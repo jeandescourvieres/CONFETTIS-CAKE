@@ -2483,9 +2483,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {t('create.intro_thanks_title')}
             </Text>
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {t('create.intro_thanks_body')}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {t('create.intro_thanks_body')}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {t('create.intro_thanks_tone')}
             </Text>
@@ -2499,9 +2501,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {t('create.intro_promotion_title')}
             </Text>
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {t('create.intro_promotion_body')}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {t('create.intro_promotion_body')}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {t('create.intro_promotion_tone')}
             </Text>
@@ -2548,9 +2552,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Parce que les efforts méritent d\'être célébrés'}
             </Text>
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Des années de travail, de doutes et de persévérance qui aboutissent à ce moment. Un diplôme, c\'est bien plus qu\'un bout de papier — c\'est une victoire personnelle qui mérite d\'être reconnue.'}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {'Des années de travail, de doutes et de persévérance qui aboutissent à ce moment. Un diplôme, c\'est bien plus qu\'un bout de papier — c\'est une victoire personnelle qui mérite d\'être reconnue.'}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour quelqu\'un de proche, "Vous" pour un message plus formel ou respectueux.'}
             </Text>
@@ -2830,6 +2836,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Une nouvelle année commence — à toi de choisir comment la commencer'}
             </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {'Un nouvel an, c\'est une page blanche et l\'occasion de dire à ceux qu\'on aime qu\'ils comptent. Un vœu sincère, un mot chaleureux : ton message ouvre l\'année du bon pied. 🎆'}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour tes proches, "Vous" pour les collègues ou les relations plus formelles.'}
             </Text>
