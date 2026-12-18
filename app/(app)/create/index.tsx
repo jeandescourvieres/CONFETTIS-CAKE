@@ -446,7 +446,11 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
                 </Text>
               </View>
             ) : null}
-            {hero.body ? <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, textAlign: 'center', fontStyle: 'italic' }}>{hero.body}</Text> : null}
+            {hero.body ? (
+              <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+                <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>{hero.body}</Text>
+              </View>
+            ) : null}
           </>
         ) : (
           <LinearGradient colors={['#9b6bb5', '#7C3AED', '#4A148C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.chooserHero}>
