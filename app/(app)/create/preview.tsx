@@ -1722,7 +1722,7 @@ export default function PreviewScreen() {
         {isManualEntry && (
           <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 8, borderWidth: 1, borderColor: Colors.outlineVariant, marginHorizontal: Spacing[4] }}>
             {[
-              { emoji: '✨', text: 'Le bouton « Améliorer » (l\'IA) peut te donner un coup de pouce si besoin' },
+              { emoji: '✨', text: 'Le bouton « Améliorer avec l\'IA » peut te donner un coup de pouce si besoin, pour mettre ton texte en forme.' },
               { emoji: '💡', text: 'Pas d\'inspiration ? Utilise le bouton « Voir les modèles » ci-dessous' },
             ].map((item) => (
               <View key={item.emoji} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
@@ -3790,7 +3790,8 @@ export default function PreviewScreen() {
 
       {/* Modal — Copier */}
       <Modal visible={copyHelpVisible} transparent animationType="fade" onRequestClose={() => setCopyHelpVisible(false)}>
-        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setCopyHelpVisible(false)}>
+        <View style={styles.helpModalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setCopyHelpVisible(false)} />
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
               <Text style={styles.helpModalTitle}>{t('createPreview.copyModalTitle')}</Text>
@@ -3808,12 +3809,13 @@ export default function PreviewScreen() {
               <Text style={styles.editValidateBtnText}>{t('createPreview.copyNowBtn')}</Text>
             </TouchableOpacity>
           </View>
-        </TouchableOpacity>
+        </View>
       </Modal>
 
       {/* Modal — QR code */}
       <Modal visible={qrHelpVisible} transparent animationType="fade" onRequestClose={() => setQrHelpVisible(false)}>
-        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setQrHelpVisible(false)}>
+        <View style={styles.helpModalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setQrHelpVisible(false)} />
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
               <Text style={styles.helpModalTitle}>⬛ QR code</Text>
@@ -3831,12 +3833,13 @@ export default function PreviewScreen() {
               <Text style={styles.editValidateBtnText}>Générer le QR code</Text>
             </TouchableOpacity>
           </View>
-        </TouchableOpacity>
+        </View>
       </Modal>
 
       {/* Modal — Image */}
       <Modal visible={imageHelpVisible} transparent animationType="fade" onRequestClose={() => setImageHelpVisible(false)}>
-        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setImageHelpVisible(false)}>
+        <View style={styles.helpModalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setImageHelpVisible(false)} />
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
               <Text style={styles.helpModalTitle}>{t('createPreview.imageModalTitle')}</Text>
@@ -3854,12 +3857,13 @@ export default function PreviewScreen() {
               <Text style={styles.editValidateBtnText}>{t('createPreview.imageCreateBtn')}</Text>
             </TouchableOpacity>
           </View>
-        </TouchableOpacity>
+        </View>
       </Modal>
 
       {/* Modal aide — Style d'écriture */}
       <Modal visible={writingHelpVisible} transparent animationType="fade" onRequestClose={() => setWritingHelpVisible(false)}>
-        <TouchableOpacity style={styles.helpModalOverlay} activeOpacity={1} onPress={() => setWritingHelpVisible(false)}>
+        <View style={styles.helpModalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setWritingHelpVisible(false)} />
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
               <Text style={styles.helpModalTitle}>{t('createPreview.writingHelpTitle')}</Text>
@@ -3867,7 +3871,7 @@ export default function PreviewScreen() {
                 <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
-            <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
+            <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false} nestedScrollEnabled>
               {[
                 { title: 'Choisir une police', body: "Appuie sur le bouton de police pour ouvrir le sélecteur — 18 polices disponibles, regroupées en Classique, Manuscrit, Déco et Système. L'aperçu se met à jour instantanément ✨" },
                 { title: 'Régler la taille', body: "S = petit, M = normal, L = grand. La taille s'adapte aussi bien au message texte qu'aux chansons et poèmes." },
@@ -3882,16 +3886,13 @@ export default function PreviewScreen() {
               ))}
             </ScrollView>
           </View>
-        </TouchableOpacity>
+        </View>
       </Modal>
 
       {/* Modal aide — Message vocal */}
       <Modal visible={ttsHelpVisible} transparent animationType="fade" onRequestClose={() => setTtsHelpVisible(false)}>
-        <TouchableOpacity
-          style={styles.helpModalOverlay}
-          activeOpacity={1}
-          onPress={() => setTtsHelpVisible(false)}
-        >
+        <View style={styles.helpModalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setTtsHelpVisible(false)} />
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
               <Text style={styles.helpModalTitle}>{t('createPreview.ttsHelpTitle')}</Text>
@@ -3899,7 +3900,7 @@ export default function PreviewScreen() {
                 <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
-            <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
+            <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false} nestedScrollEnabled>
               {[
                 { title: 'Transformer ton message en voix', body: "Appuie sur Transformer en vocal. Ton message est converti en audio en quelques secondes grâce à ElevenLabs — l'une des meilleures IA voix au monde !" },
                 { title: 'Les voix classiques 🎙️', body: "4 voix naturelles et chaleureuses pour un rendu élégant et émouvant :\n👨 Homme neutre · 👨 Homme chaleureux · 👩 Femme douce · 👩 Femme joyeuse" },
@@ -3917,16 +3918,13 @@ export default function PreviewScreen() {
               ))}
             </ScrollView>
           </View>
-        </TouchableOpacity>
+        </View>
       </Modal>
 
       {/* Modal aide — Signature personnalisée */}
       <Modal visible={sigHelpVisible} transparent animationType="fade" onRequestClose={() => setSigHelpVisible(false)}>
-        <TouchableOpacity
-          style={styles.helpModalOverlay}
-          activeOpacity={1}
-          onPress={() => setSigHelpVisible(false)}
-        >
+        <View style={styles.helpModalOverlay}>
+          <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setSigHelpVisible(false)} />
           <View style={styles.helpModalCard}>
             <View style={styles.helpModalHeader}>
               <Text style={styles.helpModalTitle}>{t('createPreview.sigHelpTitle')}</Text>
@@ -3934,7 +3932,7 @@ export default function PreviewScreen() {
                 <Text style={styles.helpModalClose}>{t('createPreview.modalCloseX')}</Text>
               </TouchableOpacity>
             </View>
-            <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
+            <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} showsVerticalScrollIndicator={false} nestedScrollEnabled>
               {[
                 { title: 'Pour les contacts famille', body: "Quand tu envoies un message à un contact de type Famille, 4 options de signature sont proposées :\nTon prénom seul → ex : Jean\nLe lien seul → ex : Ton cousin\nLe lien + ton prénom → ex : Ton cousin Jean\nSurnom libre → saisis ce que tu veux — Tata Marie, Pépère, Ta grande sœur qui t'aime..." },
                 { title: 'Pour les autres contacts', body: "Pour les contacts hors famille, 3 options sont proposées :\nTon prénom seul → ex : Jean\nTon prénom + nom → ex : Jean Dupont\nSurnom libre → saisis ce que tu veux" },
@@ -3948,7 +3946,7 @@ export default function PreviewScreen() {
               ))}
             </ScrollView>
           </View>
-        </TouchableOpacity>
+        </View>
       </Modal>
     </SafeAreaView>
   );

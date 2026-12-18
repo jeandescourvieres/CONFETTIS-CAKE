@@ -3763,7 +3763,7 @@ Télécharge l'app et entre ce code à l'inscription !
     completionAccept: '→ Compléter',
     improvedLabel: '✨ Version améliorée',
     improvedAccept: '→ Utiliser cette version',
-    improveBtn: '✨ Améliorer',
+    improveBtn: "✨ Améliorer avec l'IA",
     otherTemplate: '🔄 Autre modèle',
     ideasBtn: '💡 Idées',
     ideasClose: '✕ Fermer',
