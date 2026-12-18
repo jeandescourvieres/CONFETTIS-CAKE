@@ -2420,7 +2420,7 @@ export default function CreateScreen() {
         </View>
 
         <ScrollView contentContainerStyle={{ paddingBottom: 160 }} showsVerticalScrollIndicator={false}>
-          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginTop: 12, marginBottom: 4 }} resizeMode="cover" /> : null}
+          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <View style={{ marginTop: 12, marginBottom: 4 }}><FullImage source={OCCASION_IMAGES[templateOccasion]} /></View> : null}
 
         {/* ── Intro spécifique par sous-type soutien ── */}
         {templateOccasion === 'support' && !!templateSupportType && (() => {
