@@ -1262,7 +1262,7 @@ export default function PreviewScreen() {
   })();
 
   const reactionLink = savedMessageId
-    ? `\n\n💬 Réagis à ce message : https://confetticake.fr/reaction.html?id=${savedMessageId}`
+    ? `\n\n💬 Réagis à ce message :\nhttps://confetticake.fr/reaction.html?id=${savedMessageId}`
     : '';
 
   // ── Envoi vers un seul destinataire (texte + phone + email prédéfinis) ────────
@@ -1381,7 +1381,7 @@ export default function PreviewScreen() {
       } catch { /* non-bloquant */ }
     }
     const effectiveReactionLink = effectiveMsgId
-      ? `\n\n💬 Réagis à ce message : https://confetticake.fr/reaction.html?id=${effectiveMsgId}`
+      ? `\n\n💬 Réagis à ce message :\nhttps://confetticake.fr/reaction.html?id=${effectiveMsgId}`
       : '';
     const resolvedOpening = openingFormula
       ? resolveOpening(openingFormula).replace('{prénom}', contactFirstName)
@@ -1414,7 +1414,7 @@ export default function PreviewScreen() {
         if (!ok) { setSending(false); return; }
         // Après l'image WhatsApp → envoyer le lien de réaction en texte séparé
         if (channelId === 'whatsapp' && effectiveMsgId) {
-          const linkText = `💬 Réagis à ce message : https://confetticake.fr/reaction.html?id=${effectiveMsgId}`;
+          const linkText = `💬 Réagis à ce message :\nhttps://confetticake.fr/reaction.html?id=${effectiveMsgId}`;
           await sendToOne('whatsapp', linkText, contactPhone, contactEmail);
         }
       } else {
