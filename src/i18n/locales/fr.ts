@@ -3841,6 +3841,8 @@ Télécharge l'app et entre ce code à l'inscription !
     ttsVocalReadySub: "Tes proches peuvent l'écouter depuis n'importe où 🎧",
     ttsVocalCta: 'Transforme ton message en voix et partage le grâce à un lien',
     ttsVocalCtaSub: 'Une attention unique — fais entendre ce que tu ressens 💛',
+    ttsMergedTitle: '🎙️ Ton message… en version vocale',
+    ttsMergedSub: 'L\'IA lit ton message à voix haute, avec 4 voix classiques ou 6 voix fun (🎅 Père Noël, 🏴‍☠️ Pirate, 🤖 Robot…). Ton proche reçoit un lien audio 💛',
     ttsReduce: '▾ Réduire',
     ttsCreateVoice: '▸ Créer le vocal',
     ttsSeeVoice: '▸ Voir le vocal',

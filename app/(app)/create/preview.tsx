@@ -3224,19 +3224,6 @@ export default function PreviewScreen() {
         {!isNoEdit && (
           <View style={styles.ttsSection} onLayout={(e) => { ttsSectionY.current = e.nativeEvent.layout.y; }}>
 
-            {/* ── Intro TTS — toujours visible ─────────── */}
-            {!tts.isReady && (
-              <View style={styles.ttsPreIntro}>
-                <View style={{ alignSelf: 'flex-start', backgroundColor: '#9333EA', borderRadius: 99, paddingHorizontal: 14, paddingVertical: 5, marginBottom: 8 }}>
-                  <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 13, color: '#fff', letterSpacing: 0.8 }}>✨ NOUVEAU</Text>
-                </View>
-                <Text style={[styles.ttsPreIntroTitle, { marginBottom: 2 }]}>🎙️ Ton message… en version vocale</Text>
-                <Text style={styles.ttsPreIntroText}>
-                  {'L\'IA lit ton message à voix haute. 4 voix classiques + 6 voix fun : 🎅 Père Noël, 🏴‍☠️ Pirate, 🤖 Robot, 📻 Radio, 🧒 Enfant, 👑 Roi/Reine. Ton proche reçoit un lien audio — comme si tu lui avais laissé un message vocal, en mieux 💛'}
-                </Text>
-              </View>
-            )}
-
             {/* ── Bannière hero — toujours visible ──────── */}
             <TouchableOpacity
               onPress={() => setTtsOpen((o) => !o)}
@@ -3253,15 +3240,20 @@ export default function PreviewScreen() {
                   <Text style={styles.ttsBannerIconBig}>{tts.isReady ? '✅' : '🎙️'}</Text>
                 </View>
                 <View style={styles.ttsBannerTextBlock}>
+                  {!tts.isReady && i18n.exists('createPreview.ttsMergedTitle') && (
+                    <View style={{ alignSelf: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: 99, paddingHorizontal: 12, paddingVertical: 4, marginBottom: 8 }}>
+                      <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 12, color: '#7C3AED', letterSpacing: 0.8 }}>✨ NOUVEAU</Text>
+                    </View>
+                  )}
                   <Text style={styles.ttsBannerTitle}>
                     {tts.isReady
                       ? t('createPreview.ttsVocalReady')
-                      : t('createPreview.ttsVocalCta')}
+                      : i18n.exists('createPreview.ttsMergedTitle') ? t('createPreview.ttsMergedTitle') : t('createPreview.ttsVocalCta')}
                   </Text>
                   <Text style={styles.ttsBannerSub}>
                     {tts.isReady
                       ? t('createPreview.ttsVocalReadySub')
-                      : t('createPreview.ttsVocalCtaSub')}
+                      : i18n.exists('createPreview.ttsMergedSub') ? t('createPreview.ttsMergedSub') : t('createPreview.ttsVocalCtaSub')}
                   </Text>
                   <View style={styles.ttsBannerPill}>
                     <Text style={styles.ttsBannerPillText}>
