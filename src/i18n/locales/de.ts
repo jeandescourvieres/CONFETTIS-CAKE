@@ -1742,6 +1742,10 @@ const de = {
     noName: 'Bitte einen Vornamen eingeben.',
   },
 
+  welcomeScreen: {
+    cta: "Los geht's! 🎉",
+    ctaNamed: "Los geht's, {{name}}! 🎉",
+  },
   landing: {
     navFonctionnalites: 'Funktionen',
     navExemples: 'Beispiele',

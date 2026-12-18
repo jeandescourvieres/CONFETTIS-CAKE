@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { Audio } from 'expo-av';
 import * as SecureStore from '../src/utils/storage';
 import { Radii, Typography } from '../src/constants/theme';
@@ -21,19 +22,81 @@ const { width: W, height: H } = Dimensions.get('window');
 const IMG_W = Math.round(W * 0.70);
 const IMG_H = IMG_W; // format carré
 
-// ── Photos de fond (rotation aléatoire à chaque lancement) ──────────────────
-const HERO_IMAGES = [
-  require('../assets/heroes/hero1.png'),
-  require('../assets/heroes/hero2.png'),
-  require('../assets/heroes/hero3.png'),
-  require('../assets/heroes/hero4.png'),
-  require('../assets/heroes/hero5.png'),
-  require('../assets/heroes/hero6.png'),
-  require('../assets/heroes/hero7.png'),
-  require('../assets/heroes/hero8.png'),
-  require('../assets/heroes/hero9.png'),
-  require('../assets/heroes/hero10.png'),
-];
+// ── Photos de fond, une série de 10 par langue (tirage aléatoire à chaque lancement) ──
+const HERO_IMAGES: Record<string, number[]> = {
+  fr: [
+    require('../assets/heroes-i18n/fr/hero1.jpg'),
+    require('../assets/heroes-i18n/fr/hero2.jpg'),
+    require('../assets/heroes-i18n/fr/hero3.jpg'),
+    require('../assets/heroes-i18n/fr/hero4.jpg'),
+    require('../assets/heroes-i18n/fr/hero5.jpg'),
+    require('../assets/heroes-i18n/fr/hero6.jpg'),
+    require('../assets/heroes-i18n/fr/hero7.jpg'),
+    require('../assets/heroes-i18n/fr/hero8.jpg'),
+    require('../assets/heroes-i18n/fr/hero9.jpg'),
+    require('../assets/heroes-i18n/fr/hero10.jpg'),
+  ],
+  en: [
+    require('../assets/heroes-i18n/en/hero1.jpg'),
+    require('../assets/heroes-i18n/en/hero2.jpg'),
+    require('../assets/heroes-i18n/en/hero3.jpg'),
+    require('../assets/heroes-i18n/en/hero4.jpg'),
+    require('../assets/heroes-i18n/en/hero5.jpg'),
+    require('../assets/heroes-i18n/en/hero6.jpg'),
+    require('../assets/heroes-i18n/en/hero7.jpg'),
+    require('../assets/heroes-i18n/en/hero8.jpg'),
+    require('../assets/heroes-i18n/en/hero9.jpg'),
+    require('../assets/heroes-i18n/en/hero10.jpg'),
+  ],
+  de: [
+    require('../assets/heroes-i18n/de/hero1.jpg'),
+    require('../assets/heroes-i18n/de/hero2.jpg'),
+    require('../assets/heroes-i18n/de/hero3.jpg'),
+    require('../assets/heroes-i18n/de/hero4.jpg'),
+    require('../assets/heroes-i18n/de/hero5.jpg'),
+    require('../assets/heroes-i18n/de/hero6.jpg'),
+    require('../assets/heroes-i18n/de/hero7.jpg'),
+    require('../assets/heroes-i18n/de/hero8.jpg'),
+    require('../assets/heroes-i18n/de/hero9.jpg'),
+    require('../assets/heroes-i18n/de/hero10.jpg'),
+  ],
+  es: [
+    require('../assets/heroes-i18n/es/hero1.jpg'),
+    require('../assets/heroes-i18n/es/hero2.jpg'),
+    require('../assets/heroes-i18n/es/hero3.jpg'),
+    require('../assets/heroes-i18n/es/hero4.jpg'),
+    require('../assets/heroes-i18n/es/hero5.jpg'),
+    require('../assets/heroes-i18n/es/hero6.jpg'),
+    require('../assets/heroes-i18n/es/hero7.jpg'),
+    require('../assets/heroes-i18n/es/hero8.jpg'),
+    require('../assets/heroes-i18n/es/hero9.jpg'),
+    require('../assets/heroes-i18n/es/hero10.jpg'),
+  ],
+  it: [
+    require('../assets/heroes-i18n/it/hero1.jpg'),
+    require('../assets/heroes-i18n/it/hero2.jpg'),
+    require('../assets/heroes-i18n/it/hero3.jpg'),
+    require('../assets/heroes-i18n/it/hero4.jpg'),
+    require('../assets/heroes-i18n/it/hero5.jpg'),
+    require('../assets/heroes-i18n/it/hero6.jpg'),
+    require('../assets/heroes-i18n/it/hero7.jpg'),
+    require('../assets/heroes-i18n/it/hero8.jpg'),
+    require('../assets/heroes-i18n/it/hero9.jpg'),
+    require('../assets/heroes-i18n/it/hero10.jpg'),
+  ],
+  pt: [
+    require('../assets/heroes-i18n/pt/hero1.jpg'),
+    require('../assets/heroes-i18n/pt/hero2.jpg'),
+    require('../assets/heroes-i18n/pt/hero3.jpg'),
+    require('../assets/heroes-i18n/pt/hero4.jpg'),
+    require('../assets/heroes-i18n/pt/hero5.jpg'),
+    require('../assets/heroes-i18n/pt/hero6.jpg'),
+    require('../assets/heroes-i18n/pt/hero7.jpg'),
+    require('../assets/heroes-i18n/pt/hero8.jpg'),
+    require('../assets/heroes-i18n/pt/hero9.jpg'),
+    require('../assets/heroes-i18n/pt/hero10.jpg'),
+  ],
+};
 
 // ── Playlist locale — libres de droits ───────────────────────────────────────
 const WELCOME_PLAYLIST = [
@@ -92,13 +155,16 @@ function FloatingParticle({ emoji, xRatio, delay }: { emoji: string; xRatio: num
 // ── Écran de bienvenue ────────────────────────────────────────────────────────
 export default function WelcomeScreen() {
   const router     = useRouter();
+  const { t, i18n } = useTranslation();
   const { isTablet } = useTablet();
   const soundRef   = useRef<Audio.Sound | null>(null);
   const mountedRef = useRef(true);
-  const [heroImage] = useState(() => HERO_IMAGES[Math.floor(Math.random() * HERO_IMAGES.length)]);
+  const [heroIndex] = useState(() => Math.floor(Math.random() * 10));
+  const heroSet = HERO_IMAGES[(i18n.language ?? 'fr').slice(0, 2)] ?? HERO_IMAGES.fr;
+  const heroImage = heroSet[heroIndex];
   const profile = useAuthStore((s) => s.profile);
   const firstName = profile?.full_name?.trim().split(' ')[0] ?? '';
-  const ctaLabel = firstName ? `C'est parti ${firstName} ! 🎉` : "C'est parti ! 🎉";
+  const ctaLabel = firstName ? t('welcomeScreen.ctaNamed', { name: firstName }) : t('welcomeScreen.cta');
 
   // Musique aléatoire locale à chaque lancement
   useEffect(() => {

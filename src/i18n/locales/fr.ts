@@ -1675,6 +1675,10 @@ Télécharge l'app et entre ce code à l'inscription !
     noName: 'Entre un prénom.',
   },
 
+  welcomeScreen: {
+    cta: "C'est parti ! 🎉",
+    ctaNamed: "C'est parti {{name}} ! 🎉",
+  },
   landing: {
     navFonctionnalites: 'Fonctionnalités',
     navExemples: 'Exemples',

@@ -1742,6 +1742,10 @@ const en = {
     noName: 'Please enter a first name.',
   },
 
+  welcomeScreen: {
+    cta: "Let's go! 🎉",
+    ctaNamed: "Let's go, {{name}}! 🎉",
+  },
   landing: {
     navFonctionnalites: 'Features',
     navExemples: 'Examples',

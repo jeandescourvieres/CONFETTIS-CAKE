@@ -1742,6 +1742,10 @@ const pt = {
     noName: 'Por favor, insira um nome.',
   },
 
+  welcomeScreen: {
+    cta: "Vamos lá! 🎉",
+    ctaNamed: "Vamos lá, {{name}}! 🎉",
+  },
   landing: {
     navFonctionnalites: 'Funcionalidades',
     navExemples: 'Exemplos',
