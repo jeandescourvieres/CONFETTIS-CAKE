@@ -1344,6 +1344,13 @@ export default function CreateScreen() {
             </View>
           )}
 
+          {/* ── Intro IA mise en valeur ── */}
+          <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+              {t('create.aiIntroText')}
+            </Text>
+          </View>
+
           {/* ── Intro IA ── */}
           <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant }}>
             {/* En-tête : en mode vocal seulement (sinon il est remonté dans le pavé rose) */}
@@ -1367,11 +1374,6 @@ export default function CreateScreen() {
               </>
             )}
 
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21, fontStyle: 'italic' }}>
-              {t('create.aiIntroText')}
-            </Text>
-
-            <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
 
             <View style={{ gap: 8 }}>
               {[
@@ -1687,13 +1689,15 @@ export default function CreateScreen() {
             {t('create.writtenWithCare')}
           </Text>
 
-          {/* ── Intro ── */}
-          <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant }}>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21, fontStyle: 'italic' }}>
+          {/* ── Intro mise en valeur ── */}
+          <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
               {t('create.templateIntroBody')}
             </Text>
+          </View>
 
-            <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
+          {/* ── Intro ── */}
+          <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant }}>
 
             <View style={{ gap: 8 }}>
               {[
