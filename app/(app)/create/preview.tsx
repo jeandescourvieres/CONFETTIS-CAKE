@@ -1206,6 +1206,8 @@ export default function PreviewScreen() {
       try { await updateMessageContent(savedMessageId, trimmed); } catch { /* non-bloquant */ }
     }
     setIsEditing(false);
+    // Passage à l'aperçu : on amène l'utilisateur sur la personnalisation (facultative)
+    if (!isNoEdit) setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(0, optionsSectionY.current - 12), animated: true }), 450);
   };
 
   const showSig = profile?.show_signature !== false;
@@ -1493,8 +1495,6 @@ export default function PreviewScreen() {
   const isWritingManually = isManualEntry && (isEditing || !generatedContent.trim());
   const handleValidateMessage = () => {
     setMessageValidated(true);
-    // On amène tout de suite l'utilisateur sur la personnalisation (facultative), qu'il ne penserait pas à chercher plus haut
-    if (!isNoEdit) setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(0, optionsSectionY.current - 12), animated: true }), 450);
   };
 
   const handleOpenAccordion = async (section: 'bg' | 'sig') => {
@@ -1636,7 +1636,7 @@ export default function PreviewScreen() {
               onPress={handleSaveEdit}
               disabled={!localContent.trim()}
             >
-              <Text style={styles.topbarValidateBtnText}>{t('createPreview.validateBtn')}</Text>
+              <Text style={styles.topbarValidateBtnText}>{i18n.exists('createPreview.previewBtn') ? t('createPreview.previewBtn') : t('createPreview.validateBtn')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -3212,10 +3212,10 @@ export default function PreviewScreen() {
               style={[styles.editValidateBtn, { paddingHorizontal: Spacing[6] }]}
               onPress={handleSaveEdit}
             >
-              <Text style={styles.editValidateBtnText}>{t('createPreview.validateMessage')}</Text>
+              <Text style={styles.editValidateBtnText}>{i18n.exists('createPreview.previewBtnFull') ? t('createPreview.previewBtnFull') : t('createPreview.validateMessage')}</Text>
             </TouchableOpacity>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 11, color: Colors.onSurfaceVariant, marginTop: 6, textAlign: 'center' }}>
-              {'⚠️ Valide d\'abord ton message si tu veux générer le message vocal avec tes modifications'}
+              {i18n.exists('createPreview.previewBtnFull') ? '⚠️ Passe d\'abord à l\'aperçu si tu veux générer le message vocal avec tes modifications' : '⚠️ Valide d\'abord ton message si tu veux générer le message vocal avec tes modifications'}
             </Text>
           </View>
         )}
@@ -3721,11 +3721,6 @@ export default function PreviewScreen() {
           ) : (
             <>
               <Text style={[styles.stickyCaption, { color: '#15803D' }]}>{t('createPreview.messageValidatedBadge')}</Text>
-              {!isNoEdit && i18n.exists('createPreview.stickyPersonalizeBtn') && (
-                <TouchableOpacity style={[styles.editValidateBtn, { alignSelf: 'stretch', backgroundColor: '#EDE9FE', borderWidth: 2, borderColor: '#7C3AED' }]} onPress={scrollToPersonalize} activeOpacity={0.85}>
-                  <Text style={[styles.editValidateBtnText, { color: '#5B21B6' }]}>{t('createPreview.stickyPersonalizeBtn')}</Text>
-                </TouchableOpacity>
-              )}
               <TouchableOpacity style={[styles.editValidateBtn, { alignSelf: 'stretch', backgroundColor: '#E53935' }]} onPress={scrollToSend} activeOpacity={0.85}>
                 <Text style={[styles.editValidateBtnText, { color: '#fff' }]}>{t('createPreview.stickySendBtn')}</Text>
               </TouchableOpacity>
