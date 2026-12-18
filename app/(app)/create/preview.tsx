@@ -1713,7 +1713,7 @@ export default function PreviewScreen() {
         {isManualEntry && (
           <View style={{ backgroundColor: Colors.white, borderRadius: 16, padding: 18, gap: 12, borderWidth: 1, borderColor: Colors.outlineVariant, marginHorizontal: Spacing[4] }}>
             <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>
-              {'Parfois, les mots les plus touchants sont ceux qu\'on trouve soi-même. Ici, pas d\'IA, pas de modèle — juste toi, ton style, et ce que tu as envie de dire vraiment. 💛'}
+              {'Parfois, les mots les plus touchants sont ceux qu\'on trouve soi-même. Ici, c\'est toi qui écris : pas de modèle imposé, juste ton style et ce que tu as envie de dire vraiment. L\'IA reste disponible, en option, si tu veux un coup de pouce. 💛'}
             </Text>
 
             <View style={{ height: 1, backgroundColor: Colors.outlineVariant + '60' }} />
