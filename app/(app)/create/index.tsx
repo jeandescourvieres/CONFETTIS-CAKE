@@ -1257,7 +1257,7 @@ export default function CreateScreen() {
     : startMode === 'template'
     ? { image: MODE_IMAGES.tileTemplate, emoji: '📋', topTitle: t('home.tileTemplate'), title: t('create.thousandsOfTemplates'), boldSub: t('create.writtenWithCare'), body: t('create.templateIntroBody') }
     : startMode === 'youth'
-    ? { image: MODE_IMAGES.tileYouth, emoji: '😎', noIcon: true, topTitle: t('home.tileYouth'), title: t('modeJeune.title'), ...(i18n.exists('create.youthHeroSub') ? { sub: t('create.youthHeroSub') } : {}) }
+    ? { image: MODE_IMAGES.tileYouth, emoji: '😎', noIcon: true, topTitle: t('home.tileYouth'), title: t('modeJeune.title'), intro: t('modeJeune.presentation'), ...(i18n.exists('create.youthHeroSub') ? { sub: t('create.youthHeroSub') } : {}) }
     : startMode === 'ai'
     ? { image: MODE_IMAGES.tileAi, emoji: '✨', topTitle: t('home.tileAi'), title: t('create.aiIntroTitle'), sub: t('create.aiIntroSub') }
     : null;
