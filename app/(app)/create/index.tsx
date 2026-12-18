@@ -1805,9 +1805,22 @@ export default function CreateScreen() {
           <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.bdIntroTitle')}
           </Text>
-          <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
-            {t('create.bdIntroBody')}
-          </Text>
+          {i18n.language === 'fr' ? (
+            <>
+              <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+                <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                  {t('create.bdIntroBody')}
+                </Text>
+              </View>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 21, marginTop: 14, marginBottom: 8 }}>
+                {t('create.bdIntroHelp')}
+              </Text>
+            </>
+          ) : (
+            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19, marginBottom: 4 }}>
+              {t('create.bdIntroBody')}
+            </Text>
+          )}
           <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, textAlign: 'center', marginBottom: 4 }}>
             {t('create.whatMessageType')}
           </Text>
@@ -2156,9 +2169,11 @@ export default function CreateScreen() {
           <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.feteIntroTitle')}
           </Text>
-          <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-            {t('create.feteIntroBody1')}
-          </Text>
+          <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {t('create.feteIntroBody1')}
+              </Text>
+            </View>
           <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
             {t('create.feteIntroTuVous')}
           </Text>
@@ -2598,9 +2613,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Un prénom, une lumière, un jour béni'}
             </Text>
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Le baptême, c\'est l\'un des premiers grands moments de la vie d\'un enfant. Ton message accompagne cette célébration avec toute la tendresse qu\'elle mérite.'}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {'Le baptême, c\'est l\'un des premiers grands moments de la vie d\'un enfant. Ton message accompagne cette célébration avec toute la tendresse qu\'elle mérite.'}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour la famille proche ou les parents que tu connais bien, "Vous" pour un message plus solennel ou respectueux.'}
             </Text>
@@ -2614,9 +2631,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Bienvenue au monde, petit·e nouveau·elle !'}
             </Text>
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Un bébé qui arrive, c\'est une émotion à part entière. Ton message va accueillir cette nouvelle vie et entourer les parents dans ce moment inoubliable.'}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {'Un bébé qui arrive, c\'est une émotion à part entière. Ton message va accueillir cette nouvelle vie et entourer les parents dans ce moment inoubliable.'}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" pour des parents proches de toi, "Vous" pour un message plus formel ou si vous ne vous connaissez pas très bien.'}
             </Text>
@@ -2630,9 +2649,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Le début de la plus belle des aventures'}
             </Text>
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Les fiançailles, c\'est le moment où tout commence officiellement. Ton message peut être le premier à célébrer ce "oui" qui précède tous les autres.'}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {'Les fiançailles, c\'est le moment où tout commence officiellement. Ton message peut être le premier à célébrer ce "oui" qui précède tous les autres.'}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" si tu les connais intimement, "Vous" pour un message plus élégant ou si vous n\'êtes pas si proches.'}
             </Text>
@@ -2646,9 +2667,11 @@ export default function CreateScreen() {
             <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
               {'Pour les mots qui durent toute une vie'}
             </Text>
-            <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
-              {'Un mariage, c\'est bien plus qu\'une fête — c\'est deux personnes qui choisissent de construire quelque chose ensemble. Ton message mérite d\'être à la hauteur de ce moment.'}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {'Un mariage, c\'est bien plus qu\'une fête — c\'est deux personnes qui choisissent de construire quelque chose ensemble. Ton message mérite d\'être à la hauteur de ce moment.'}
+              </Text>
+            </View>
             <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 13, color: Colors.onSurfaceVariant, lineHeight: 19 }}>
               {'Le ton — "Tu" si tu les connais bien, "Vous" pour un message plus solennel ou si tu ne les connais que d\'un côté.'}
             </Text>

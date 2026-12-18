@@ -215,9 +215,16 @@ function UnbirthdayScreenContent() {
                 <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{t('unbirthday.heroSub')}</Text>
               </View>
             </View>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, marginBottom: Spacing[3], fontStyle: 'italic' }}>
-              {t('unbirthday.inspirationIntro')}
-            </Text>
+            <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18, marginBottom: 12 }}>
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                {t('unbirthday.inspirationIntro')}
+              </Text>
+            </View>
+            {i18n.language === 'fr' ? (
+              <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 21, marginBottom: Spacing[3] }}>
+                {t('unbirthday.inspirationHelp')}
+              </Text>
+            ) : null}
     </>
   );
 
