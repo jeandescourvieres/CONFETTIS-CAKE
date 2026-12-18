@@ -425,7 +425,7 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
       <Body {...bodyProps}>
         {hero ? (
           <>
-            <Image source={hero.image} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18 }} resizeMode="cover" />
+            <FullImage source={hero.image} />
             <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
               {hero.noIcon ? null : (
                 <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
@@ -632,6 +632,13 @@ function CardPickerForChild({ occasion, contactId, contactName, senderName }: {
 }
 
 // ── Main Screen ───────────────────────────────────────────────────────────────
+// Image d'illustration affichée en entier (ratio réel de l'image, jamais rognée)
+function FullImage({ source }: { source: any }) {
+  const r = Image.resolveAssetSource(source);
+  const ratio = r && r.width && r.height ? r.width / r.height : 3 / 2;
+  return <Image source={source} style={{ width: '100%', aspectRatio: ratio, borderRadius: 18 }} resizeMode="contain" />;
+}
+
 export default function CreateScreen() {
   const router = useRouter();
   const { isTablet } = useTablet();
@@ -1191,7 +1198,7 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }}>
-          <Image source={MODE_IMAGES.tileChild} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
+          <FullImage source={MODE_IMAGES.tileChild} />
           <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
             <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ fontSize: 34 }}>🧒</Text>
@@ -1287,7 +1294,7 @@ export default function CreateScreen() {
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }} keyboardShouldPersistTaps="handled">
 
           {ttsMode && (
-            <Image source={MODE_IMAGES.tileVoice} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
+            <FullImage source={MODE_IMAGES.tileVoice} />
           )}
 
           {/* ── Bandeau mode vocal ── */}
@@ -1306,7 +1313,7 @@ export default function CreateScreen() {
           )}
 
           {!ttsMode && (
-            <Image source={MODE_IMAGES.tileAi} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
+            <FullImage source={MODE_IMAGES.tileAi} />
           )}
 
           {/* ── Pavé titre (écriture avec l'IA) ── */}
@@ -1650,7 +1657,7 @@ export default function CreateScreen() {
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }}>
 
-          <Image source={MODE_IMAGES.tileTemplate} style={{ width: '100%', height: 150, borderRadius: 18 }} resizeMode="cover" />
+          <FullImage source={MODE_IMAGES.tileTemplate} />
 
           {/* ── Pavé titre ── */}
           <View style={{ backgroundColor: '#BE185D', borderRadius: 18, borderWidth: 3, borderColor: '#F9A8D4', paddingVertical: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#BE185D', shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8 }}>
@@ -1794,7 +1801,7 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[3], paddingBottom: 120, gap: 10 }}>
-          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
+          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <View style={{ marginBottom: 4 }}><FullImage source={OCCASION_IMAGES[templateOccasion]} /></View> : null}
           <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.bdIntroTitle')}
           </Text>
@@ -2145,7 +2152,7 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 12 }}>
-          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
+          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <View style={{ marginBottom: 4 }}><FullImage source={OCCASION_IMAGES[templateOccasion]} /></View> : null}
           <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface }}>
             {t('create.feteIntroTitle')}
           </Text>
@@ -2371,7 +2378,7 @@ export default function CreateScreen() {
           <View style={{ width: 36 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 10 }} showsVerticalScrollIndicator={false}>
-          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <Image source={OCCASION_IMAGES[templateOccasion]} style={{ height: 225, aspectRatio: 3 / 2, maxWidth: '100%', alignSelf: 'center', borderRadius: 18, marginBottom: 4 }} resizeMode="cover" /> : null}
+          {templateOccasion && OCCASION_IMAGES[templateOccasion] ? <View style={{ marginBottom: 4 }}><FullImage source={OCCASION_IMAGES[templateOccasion]} /></View> : null}
           <Text style={{ textAlign: 'center', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: Colors.onSurface, marginBottom: 4 }}>
             {t('create.supportPageTitle')}
           </Text>
