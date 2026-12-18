@@ -439,6 +439,13 @@ function ContactChooser({ onExisting, onNew, hero }: { onExisting: () => void; o
                 {hero.boldSub ? <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22, marginTop: 4 }}>{hero.boldSub}</Text> : null}
               </View>
             </View>
+            {startMode === 'manual' && i18n.language === 'fr' ? (
+              <View style={{ backgroundColor: '#EDE9FE', borderRadius: 16, padding: 18 }}>
+                <Text style={{ textAlign: 'center', fontFamily: 'BeVietnamPro_500Medium', fontSize: 16, color: Colors.onSurface, lineHeight: 25 }}>
+                  {t('create.manualIntro')}
+                </Text>
+              </View>
+            ) : null}
             {hero.body ? <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurfaceVariant, lineHeight: 22, textAlign: 'center', fontStyle: 'italic' }}>{hero.body}</Text> : null}
           </>
         ) : (

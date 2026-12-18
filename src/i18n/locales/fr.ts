@@ -671,6 +671,7 @@ const fr = {
     youthHeroSub: "Des messages pour les 13 à 25 ans, écrits avec leurs mots, leur humour et leurs références. Au-delà de cet âge, le ton ne conviendrait plus : on te prévient si ton contact n'est pas dans cette tranche.",
     manualHeroTitle: "C'est toi qui écris",
     manualHeroSub: "100 % à ta façon, 100 % toi",
+    manualIntro: "Ici, tu écris ton message avec tes mots, ton style et ton humeur du jour. C'est le mode le plus personnel, et souvent celui qui touche le plus. Si l'inspiration se fait attendre, l'IA ou les modèles sont là pour te donner un coup de pouce. 💛",
     writtenWithCare: 'Écrits avec soin, pour chaque occasion',
     templateIntroBody: "Un mariage, une naissance, une promotion, une fête… chaque moment compte. On a créé une bibliothèque pour chacun, parce que le bon message au bon moment fait la différence. 💛",
     chooseOccasionBelow: 'Choisis une occasion ci-dessous',
