@@ -3734,6 +3734,8 @@ Télécharge l'app et entre ce code à l'inscription !
   },
 
   createPreview: {
+    closingOther: "Autre",
+    closingOtherPlaceholder: "Ta formule de fin…",
     emptyAlertTitle: "Ton message est vide",
     emptyAlertMsg: "Saisis d'abord ton message dans la zone de texte, puis touche « Voir l'aperçu et personnaliser ».",
     back: '‹ Retour',

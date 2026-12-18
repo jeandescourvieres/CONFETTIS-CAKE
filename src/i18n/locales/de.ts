@@ -3802,6 +3802,8 @@ const de = {
   },
 
   createPreview: {
+    closingOther: "Andere",
+    closingOtherPlaceholder: "Deine eigene Schlussformel …",
     emptyAlertTitle: "Deine Nachricht ist leer",
     emptyAlertMsg: "Schreibe zuerst deine Nachricht in das Textfeld und tippe dann auf „Vorschau ansehen und anpassen“.",
     previewBtnFull: "👀 Vorschau ansehen und anpassen",

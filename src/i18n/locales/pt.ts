@@ -3802,6 +3802,8 @@ const pt = {
   },
 
   createPreview: {
+    closingOther: "Outra",
+    closingOtherPlaceholder: "A tua fórmula de despedida…",
     emptyAlertTitle: "A tua mensagem está vazia",
     emptyAlertMsg: "Escreve primeiro a tua mensagem na caixa de texto e depois toca em «Ver a pré-visualização e personalizar».",
     previewBtnFull: "👀 Ver a pré-visualização e personalizar",

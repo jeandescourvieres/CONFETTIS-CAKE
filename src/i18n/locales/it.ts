@@ -3802,6 +3802,8 @@ const it = {
   },
 
   createPreview: {
+    closingOther: "Altra",
+    closingOtherPlaceholder: "La tua formula di chiusura…",
     emptyAlertTitle: "Il tuo messaggio è vuoto",
     emptyAlertMsg: "Scrivi prima il tuo messaggio nella casella di testo, poi tocca «Vedi l'anteprima e personalizza».",
     previewBtnFull: "👀 Vedi l'anteprima e personalizza",

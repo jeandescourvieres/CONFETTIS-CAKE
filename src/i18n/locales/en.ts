@@ -3802,6 +3802,8 @@ const en = {
   },
 
   createPreview: {
+    closingOther: "Other",
+    closingOtherPlaceholder: "Your own closing…",
     emptyAlertTitle: "Your message is empty",
     emptyAlertMsg: "First type your message in the text box, then tap “See the preview and personalize”.",
     previewBtnFull: "👀 See preview and personalize",

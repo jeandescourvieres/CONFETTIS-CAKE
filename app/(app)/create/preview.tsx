@@ -528,6 +528,7 @@ export default function PreviewScreen() {
       // Décorations message
       setOpeningFormula(null);
       setClosingFormula(null);
+      setCustomClosingGroup(null);
       setBgTheme('none');
       setShowLatePS(false);
       setSelectedPSIdx(0);
@@ -826,6 +827,7 @@ export default function PreviewScreen() {
   const [closingOpen,     setClosingOpen]     = useState(false);
   const [textGroupOpen,   setTextGroupOpen]   = useState(false); // regroupe début / fin / signature
   const [closingFormula,  setClosingFormula]  = useState<string | null>(null);
+  const [customClosingGroup, setCustomClosingGroup] = useState<string | null>(null);
   const [bgOpen,          setBgOpen]          = useState(false);
   const [photoOpen,   setPhotoOpen]   = useState(false);
   const [multiOpen,   setMultiOpen]   = useState(false);
@@ -2747,9 +2749,9 @@ export default function PreviewScreen() {
                   </Text>
                 </View>
                 <TouchableOpacity
-                  onPress={() => handleClosingFormulaChange(null)}
+                  onPress={() => { setCustomClosingGroup(null); handleClosingFormulaChange(null); }}
                   activeOpacity={0.8}
-                  style={[styles.sigChip, !closingFormula && styles.sigChipActive, { marginBottom: 10 }]}
+                  style={[styles.sigChip, !closingFormula && !customClosingGroup && styles.sigChipActive, { marginBottom: 10 }]}
                 >
                   <Text style={[styles.sigChipLabel, !closingFormula && styles.sigChipLabelActive]}>{t('createPreview.closingNoneLabel')}</Text>
                 </TouchableOpacity>
@@ -2760,7 +2762,7 @@ export default function PreviewScreen() {
                       {CLOSING_FORMULAS.filter((f) => f.group === group).map((f) => (
                         <TouchableOpacity
                           key={f.value}
-                          onPress={() => handleClosingFormulaChange(f.value)}
+                          onPress={() => { setCustomClosingGroup(null); handleClosingFormulaChange(f.value); }}
                           activeOpacity={0.8}
                           style={[
                             styles.sigChip,
@@ -2777,7 +2779,31 @@ export default function PreviewScreen() {
                           </Text>
                         </TouchableOpacity>
                       ))}
+                      <TouchableOpacity
+                        onPress={() => { setCustomClosingGroup(group); if (CLOSING_FORMULAS.some((x) => x.value === closingFormula)) handleClosingFormulaChange(null); }}
+                        activeOpacity={0.8}
+                        style={[
+                          styles.sigChip,
+                          customClosingGroup === group && styles.sigChipActive,
+                          customClosingGroup === group && { borderColor: CLOSING_GROUP_COLOR[group], backgroundColor: CLOSING_GROUP_COLOR[group] + '15' },
+                        ]}
+                      >
+                        <Text style={[styles.sigChipLabel, customClosingGroup === group && styles.sigChipLabelActive, customClosingGroup === group && { color: CLOSING_GROUP_COLOR[group] }]}>
+                          {t('createPreview.closingOther')}
+                        </Text>
+                      </TouchableOpacity>
                     </View>
+                    {customClosingGroup === group && (
+                      <TextInput
+                        value={closingFormula && !CLOSING_FORMULAS.some((x) => x.value === closingFormula) ? closingFormula : ''}
+                        onChangeText={(v) => handleClosingFormulaChange(v.trim() ? v : null)}
+                        placeholder={t('createPreview.closingOtherPlaceholder')}
+                        placeholderTextColor={Colors.onSurfaceVariant}
+                        maxLength={60}
+                        autoFocus
+                        style={{ marginTop: 8, borderWidth: 1.5, borderColor: CLOSING_GROUP_COLOR[group], borderRadius: Radii.lg, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'BeVietnamPro_400Regular', fontSize: 14, color: Colors.onSurface, backgroundColor: Colors.white }}
+                      />
+                    )}
                   </View>
                 ))}
                 {closingFormula && (
