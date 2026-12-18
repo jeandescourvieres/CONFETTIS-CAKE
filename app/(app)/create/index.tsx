@@ -13,6 +13,7 @@ import {
   ActivityIndicator,
   Modal,
   Image,
+  useWindowDimensions,
 } from 'react-native';
 import { MODE_IMAGES } from '../../../src/constants/modeImages';
 import { OCCASION_IMAGES } from '../../../src/constants/occasionImages';
@@ -632,11 +633,10 @@ function CardPickerForChild({ occasion, contactId, contactName, senderName }: {
 }
 
 // ── Main Screen ───────────────────────────────────────────────────────────────
-// Image d'illustration affichée en entier (ratio réel de l'image, jamais rognée)
+// Image d'illustration : même taille que celle de la page Message festif animé
 function FullImage({ source }: { source: any }) {
-  const r = Image.resolveAssetSource(source);
-  const ratio = r && r.width && r.height ? r.width / r.height : 3 / 2;
-  return <Image source={source} style={{ width: '100%', aspectRatio: ratio, borderRadius: 18 }} resizeMode="contain" />;
+  const { width: winW } = useWindowDimensions();
+  return <Image source={source} style={{ width: '100%', height: Math.round((Math.min(winW, 700) - 32) * 2 / 3), borderRadius: 18 }} resizeMode="contain" />;
 }
 
 export default function CreateScreen() {
