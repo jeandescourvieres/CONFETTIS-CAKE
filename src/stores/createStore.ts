@@ -155,6 +155,8 @@ export interface CreateState {
   bumpSessionKey: () => void;
   jumpToTemplates: boolean;
   setJumpToTemplates: (v: boolean) => void;
+  keepFlow: boolean;
+  setKeepFlow: (v: boolean) => void;
 }
 
 type ActionKeys =
@@ -241,4 +243,6 @@ export const useCreateStore = create<CreateState>((set) => ({
   bumpSessionKey: () => set({ sessionKey: Date.now() }),
   jumpToTemplates: false,
   setJumpToTemplates: (v) => set({ jumpToTemplates: v }),
+  keepFlow: false,
+  setKeepFlow: (v) => set({ keepFlow: v }),
 }));

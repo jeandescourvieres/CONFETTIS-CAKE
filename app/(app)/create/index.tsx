@@ -801,6 +801,11 @@ export default function CreateScreen() {
       setStep('template-occasion');
       return;
     }
+    // Retour depuis l'aperçu avec « ‹ Retour » : on garde l'étape et le contact choisis
+    if (useCreateStore.getState().keepFlow) {
+      useCreateStore.getState().setKeepFlow(false);
+      return;
+    }
     // Toujours remettre les styles à zéro (fontStyle, fontSize, isItalic)
     setFontStyle('standard');
     setFontSize('md');

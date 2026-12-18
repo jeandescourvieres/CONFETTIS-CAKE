@@ -1612,6 +1612,7 @@ export default function PreviewScreen() {
                 },
               } as never);
             } else {
+              useCreateStore.getState().setKeepFlow(true);
               router.back();
             }
           }}
