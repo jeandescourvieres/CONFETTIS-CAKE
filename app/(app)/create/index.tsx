@@ -675,7 +675,7 @@ export default function CreateScreen() {
     generationError, generatedContent, reset, bumpSessionKey,
   } = useCreateStore();
 
-  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, vocal, startMode, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates, childMode, childParentName: childParentNameParam, childGender: childGenderParam } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; vocal?: string; startMode?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string; childMode?: string; childParentName?: string; childGender?: string }>();
+  const { contactId: contactIdParam, prefillMessage, occasion: occasionParam, fromGuide, vocal, startMode, childName: childNameParam, childAge: childAgeParam, childFromName: childFromNameParam, childFromAge: childFromAgeParam, childToOther: childToOtherParam, toTemplates, childMode, petMode, childParentName: childParentNameParam, childGender: childGenderParam } = useLocalSearchParams<{ contactId?: string; prefillMessage?: string; occasion?: string; fromGuide?: string; vocal?: string; startMode?: string; childName?: string; childAge?: string; childFromName?: string; childFromAge?: string; childToOther?: string; toTemplates?: string; childMode?: string; petMode?: string; childParentName?: string; childGender?: string }>();
 
   const effectiveContactId = contactId ?? contactIdParam ?? null;
   const contactPets = useMemo(() => {
@@ -785,9 +785,10 @@ export default function CreateScreen() {
   // Mode choisi sur l'accueil (« Avec l'IA », « Avec un modèle »…) : appliqué une fois le contact choisi, pour ne pas le redemander
   const pendingStartMode = useRef<'ai' | 'template' | 'manual' | null>(null);
   const [childPicked, setChildPicked] = useState<any | null>(null);
+  const [petPicked, setPetPicked] = useState<any | null>(null);
   ttsModeRef.current = ttsMode;
   // Si on arrive depuis une fiche contact, on va directement au formulaire
-  const [step, setStep] = useState<'choose' | 'pick' | 'form' | 'ai-guide' | 'template-occasion' | 'template-birthday-category' | 'template-birthday-subgroup' | 'template-birthday-messages' | 'template-fete-subgroup' | 'template-fete-messages' | 'template-support-subtype' | 'template-list' | 'template-from-child' | 'child-start'>(
+  const [step, setStep] = useState<'choose' | 'pick' | 'form' | 'ai-guide' | 'template-occasion' | 'template-birthday-category' | 'template-birthday-subgroup' | 'template-birthday-messages' | 'template-fete-subgroup' | 'template-fete-messages' | 'template-support-subtype' | 'template-list' | 'template-from-child' | 'child-start' | 'pet-start'>(
     () => toTemplates ? 'template-occasion' : contactIdParam ? 'form' : 'choose'
   );
   const [birthdayCategory, setBirthdayCategory] = useState<BirthdayCategory | null>(null);
@@ -842,8 +843,8 @@ export default function CreateScreen() {
     setHasPet(false);
     setTemplates([]);
     setTemplateSupportType(null);
-    setStep(childMode === '1' ? 'child-start' : 'choose');
-  }, [reset, setFontStyle, setFontSize, setIsItalic, contactIdParam, vocal, childMode]));
+    setStep(childMode === '1' ? 'child-start' : petMode === '1' ? 'pet-start' : 'choose');
+  }, [reset, setFontStyle, setFontSize, setIsItalic, contactIdParam, vocal, childMode, petMode]));
 
   // Pré-remplir le formulaire dès que le contact est disponible (cache ou réseau)
   useEffect(() => {
@@ -1245,6 +1246,72 @@ export default function CreateScreen() {
                 onPress={() => router.push('/(app)/contacts' as never)}
               >
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FFFFFF' }}>{t('create.childStartEmptyBtn')}</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (step === 'pet-start') {
+    // Mes animaux : un seul → on passe directement au choix du destinataire (même parcours que « Ton enfant écrit »)
+    const activePet: any = myPets.length === 1 ? myPets[0] : petPicked;
+    if (activePet) {
+      return (
+        <ContactListPicker
+          heading={t('create.petStartToWho', { name: activePet.name })}
+          onBack={() => (myPets.length === 1 ? router.back() : setPetPicked(null))}
+          onSelect={(targetId) => {
+            const target = contacts.find((x) => x.id === targetId);
+            router.push({ pathname: '/(app)/animal-message', params: { petId: activePet.id, petName: activePet.name, petType: activePet.pet_type ?? 'autre', breed: activePet.breed ?? '', petGender: activePet.pet_gender ?? '', direction: 'from_to_third', ownerName: useAuthStore.getState().profile?.full_name ?? '', ownerId: '', thirdName: target?.name ?? '', thirdId: targetId, personalityTags: JSON.stringify(activePet.personality_tags ?? []) } } as never);
+          }}
+        />
+      );
+    }
+    const PET_START_EMOJIS: Record<string, string> = { chien: '🐶', chat: '🐱', lapin: '🐰', oiseau: '🐦', cheval: '🐴', hamster: '🐹', perroquet: '🦜', souris: '🐭', poisson: '🐠', tortue: '🐢' };
+    return (
+      <SafeAreaView key={`step-${step}`} style={styles.container} edges={['top']}>
+        <View style={styles.topbar}>
+          <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+            <Text style={styles.backBtnText}>‹ {t('common.back')}</Text>
+          </TouchableOpacity>
+          <Text style={styles.topbarTitle} numberOfLines={1}>{t('home.tileAnimal')}</Text>
+          <View style={{ width: 36 }} />
+        </View>
+        <ScrollView contentContainerStyle={{ padding: Spacing[4], paddingBottom: 120, gap: 16 }}>
+          <FullImage source={MODE_IMAGES.tileAnimal} />
+          <View style={{ backgroundColor: '#064E3B', borderRadius: 18, borderWidth: 3, borderColor: '#FDE047', paddingVertical: 18, paddingHorizontal: 16, gap: 6 }}>
+            <Text style={{ fontFamily: 'BeVietnamPro_500Medium', fontSize: Typography.base, color: '#FFFFFF', lineHeight: 22 }}>{t('home.animalCardIntro')}</Text>
+          </View>
+          {myPets.length > 1 ? (
+            <>
+              <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: Typography.md, color: Colors.onSurface }}>{t('create.petStartWhich')}</Text>
+              {myPets.map((p: any) => (
+                <TouchableOpacity
+                  key={p.id}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FFFFFF', borderRadius: Radii.lg, borderWidth: 2, borderColor: '#059669', padding: 14 }}
+                  activeOpacity={0.85}
+                  onPress={() => setPetPicked(p)}
+                >
+                  {p.avatar_url
+                    ? <Image source={{ uri: p.avatar_url }} style={{ width: 36, height: 36, borderRadius: 18 }} />
+                    : <Text style={{ fontSize: 28 }}>{PET_START_EMOJIS[p.pet_type ?? ''] ?? '🐾'}</Text>}
+                  <Text style={{ flex: 1, fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: Colors.onSurface }}>{p.name}</Text>
+                  <Text style={{ fontSize: 20, color: '#059669' }}>›</Text>
+                </TouchableOpacity>
+              ))}
+            </>
+          ) : (
+            <View style={{ backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#059669', padding: Spacing[4], gap: 10 }}>
+              <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: Typography.lg, color: '#059669' }}>{t('create.petStartEmptyTitle')}</Text>
+              <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: Typography.sm, color: Colors.onSurfaceVariant, lineHeight: 21 }}>{t('create.petStartEmptyBody')}</Text>
+              <TouchableOpacity
+                style={{ alignSelf: 'flex-start', backgroundColor: '#059669', borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: 18 }}
+                activeOpacity={0.85}
+                onPress={() => router.push('/(app)/animaux/new' as never)}
+              >
+                <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.sm, color: '#FFFFFF' }}>{t('create.petStartEmptyBtn')}</Text>
               </TouchableOpacity>
             </View>
           )}

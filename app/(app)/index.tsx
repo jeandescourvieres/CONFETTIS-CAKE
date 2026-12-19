@@ -712,7 +712,7 @@ export default function HomeScreen() {
                 { emoji: '🎨', label: t('home.tileAiCard'), image: MODE_IMAGES.tileAiCard, go: () => router.push('/(app)/cards/ai-create' as never) },
                 { emoji: '📸', label: t('home.tilePhotoHome'),      image: MODE_IMAGES.tilePhoto, go: () => router.push('/(app)/photo-card' as never) },
                 { emoji: '🧒', label: t('home.tileChild'),      image: MODE_IMAGES.tileChild, go: () => router.push({ pathname: '/(app)/create', params: { childMode: '1' } } as never) },
-                { emoji: '🐾', label: t('home.tileAnimal'),     image: MODE_IMAGES.tileAnimal, go: () => setAnimalInfoVisible(true) },
+                { emoji: '🐾', label: t('home.tileAnimal'),     image: MODE_IMAGES.tileAnimal, go: () => router.push({ pathname: '/(app)/create', params: { petMode: '1' } } as never) },
               ] },
   ];
   // Grille de pavés de modes : lignes de 2 explicites (espace fixe entre colonnes), dernier pavé impair centré
