@@ -3375,17 +3375,17 @@ export default function CreateScreen() {
         {/* ── Hint animaux ─────────────────────────────── */}
         {relation === 'pet' && (
           <View style={styles.petHintBanner}>
-            <Text style={styles.petHintTitle}>🐾 Mode animal activé !</Text>
+            <Text style={styles.petHintTitle}>{t('create.petModeTitle')}</Text>
             <Text style={styles.petHintText}>
-              {'L\'IA va créer un message célébrant ton animal.\n💌 Tu veux que ce soit lui qui "écrive" à son humain ? Précise-le dans le champ mémoires ci-dessous.'}
+              {t('create.petModeText')}
             </Text>
           </View>
         )}
         {!relation && !contactId && (
           <View style={styles.petHintBanner}>
-            <Text style={styles.petHintTitle}>🐾 Pour ton animal ?</Text>
+            <Text style={styles.petHintTitle}>{t('create.petForYourPetTitle')}</Text>
             <Text style={styles.petHintText}>
-              {'Sélectionne-le via 👥 ou va dans l\'onglet Animaux — l\'IA s\'adapte à sa personnalité et peut même écrire de sa part !'}
+              {t('create.petForYourPetText')}
             </Text>
           </View>
         )}
@@ -3409,10 +3409,10 @@ export default function CreateScreen() {
               <Text style={{ fontSize: 34 }}>💌</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: '#5B21B6', lineHeight: 24 }}>
-                  De la part de {childFromName}{childFromAge !== null ? ` (${childFromAge} an${childFromAge > 1 ? 's' : ''})` : ''}
+                  {t('create.childFromOccasionTitle', { child: childFromName, age: childFromAge !== null ? t(childFromAge > 1 ? 'create.childAgeMany' : 'create.childAgeOne', { count: childFromAge }) : '' })}
                 </Text>
                 <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 14, color: '#6D28D9', marginTop: 3, lineHeight: 20 }}>
-                  {childFromName} écrit à {firstNameInput || 'ce contact'} — pour quelle occasion ?
+                  {t('create.childFromAskOccasion', { child: childFromName, name: firstNameInput || t('create.thisContact') })}
                 </Text>
               </View>
             </View>
@@ -3438,7 +3438,7 @@ export default function CreateScreen() {
         )}
 
         {/* ── Sélection du mode ──────────────────────────────────────────── */}
-        <SectionLabel text={firstNameInput ? `Comment veux-tu écrire à ${firstNameInput} ?` : 'Comment veux-tu envoyer ton message ?'} large />
+        <SectionLabel text={firstNameInput ? t('create.howToWriteTo', { name: firstNameInput }) : t('create.howToSend')} large />
 
         {/* Tous les modes d'écriture dans un seul ensemble (les modes complets portent un badge) */}
         <View style={{ marginTop: 12, backgroundColor: '#FFFFFF', borderRadius: Radii.xl, borderWidth: 3, borderColor: '#7C3AED', padding: Spacing[3] }}>
@@ -3566,7 +3566,7 @@ export default function CreateScreen() {
                 }}
               >
                 <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: Typography.base, color: '#064E3B' }}>
-                  {contactPets.length === 1 ? `🐾 ${contactPets[0].name} écrit à ${firstNameInput || 'ce contact'}` : `🐾 Un animal de ${firstNameInput || 'ce contact'} lui écrit`}
+                  {contactPets.length === 1 ? t('create.petBtnOne', { pet: contactPets[0].name, name: firstNameInput || t('create.thisContact') }) : t('create.petBtnMany', { name: firstNameInput || t('create.thisContact') })}
                 </Text>
               </TouchableOpacity>
             </View>
