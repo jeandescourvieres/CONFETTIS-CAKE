@@ -3335,6 +3335,41 @@ export default function CreateScreen() {
           </View>
         )}
 
+        {/* ── Bannière enfant → parent ─────────────────── */}
+        {childFromName && (
+          <View style={{ marginTop: Spacing[5], backgroundColor: '#F3E8FF', borderRadius: 18, borderWidth: 3, borderColor: '#7C3AED', padding: 16, gap: 12, shadowColor: '#7C3AED', shadowOpacity: 0.35, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Text style={{ fontSize: 34 }}>💌</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: '#5B21B6', lineHeight: 24 }}>
+                  De la part de {childFromName}{childFromAge !== null ? ` (${childFromAge} an${childFromAge > 1 ? 's' : ''})` : ''}
+                </Text>
+                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 14, color: '#6D28D9', marginTop: 3, lineHeight: 20 }}>
+                  {childFromName} écrit à {firstNameInput || 'ce contact'} — pour quelle occasion ?
+                </Text>
+              </View>
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {([
+                { value: 'birthday', emoji: '🎂', label: 'Anniversaire' },
+                { value: 'nameday',  emoji: '🎉', label: 'Fête' },
+                ...(!childToOther && contacts.find((c) => c.id === effectiveContactId)?.civilite !== 'M.' ? [{ value: 'mothersday', emoji: '👩', label: 'Fête des Mères' }] : []),
+                ...(!childToOther && contacts.find((c) => c.id === effectiveContactId)?.civilite !== 'Mme' ? [{ value: 'fathersday', emoji: '👨', label: 'Fête des Pères' }] : []),
+              ] as { value: Occasion; emoji: string; label: string }[]).map((o) => (
+                <TouchableOpacity
+                  key={o.value}
+                  style={{ flexGrow: 1, flexBasis: '45%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 10, borderRadius: 10, borderWidth: 1.5, borderColor: occasion === o.value ? '#7C3AED' : '#9333EA30', backgroundColor: occasion === o.value ? '#7C3AED' : '#F5F3FF' }}
+                  onPress={() => { setOccasion(o.value); setExtras({ childFromName: childFromName ?? undefined, childFromAge: childFromAge ?? undefined, childParentName: childParentNameParam || undefined, childGender: childGenderParam || undefined }); }}
+                  activeOpacity={0.8}
+                >
+                  <Text style={{ fontSize: 16 }}>{o.emoji}</Text>
+                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: occasion === o.value ? '#fff' : '#7C3AED' }}>{t(`create.occasions.${o.value}`, o.label)}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        )}
+
         {/* ── Sélection du mode ──────────────────────────────────────────── */}
         <SectionLabel text={firstNameInput ? `Comment veux-tu écrire à ${firstNameInput} ?` : 'Comment veux-tu envoyer ton message ?'} large />
 
@@ -3498,41 +3533,6 @@ export default function CreateScreen() {
                     : t('create.childTileBtn', { name: firstNameInput || '…' })}
                 </Text>
               </TouchableOpacity>
-            </View>
-          </View>
-        )}
-
-        {/* ── Bannière enfant → parent ─────────────────── */}
-        {childFromName && (
-          <View style={{ marginTop: Spacing[5], backgroundColor: '#F3E8FF', borderRadius: 18, borderWidth: 3, borderColor: '#7C3AED', padding: 16, gap: 12, shadowColor: '#7C3AED', shadowOpacity: 0.35, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 6 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <Text style={{ fontSize: 34 }}>💌</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 19, color: '#5B21B6', lineHeight: 24 }}>
-                  De la part de {childFromName}{childFromAge !== null ? ` (${childFromAge} an${childFromAge > 1 ? 's' : ''})` : ''}
-                </Text>
-                <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 14, color: '#6D28D9', marginTop: 3, lineHeight: 20 }}>
-                  {childFromName} écrit à {firstNameInput || 'ce contact'} — pour quelle occasion ?
-                </Text>
-              </View>
-            </View>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {([
-                { value: 'birthday', emoji: '🎂', label: 'Anniversaire' },
-                { value: 'nameday',  emoji: '🎉', label: 'Fête' },
-                ...(!childToOther && contacts.find((c) => c.id === effectiveContactId)?.civilite !== 'M.' ? [{ value: 'mothersday', emoji: '👩', label: 'Fête des Mères' }] : []),
-                ...(!childToOther && contacts.find((c) => c.id === effectiveContactId)?.civilite !== 'Mme' ? [{ value: 'fathersday', emoji: '👨', label: 'Fête des Pères' }] : []),
-              ] as { value: Occasion; emoji: string; label: string }[]).map((o) => (
-                <TouchableOpacity
-                  key={o.value}
-                  style={{ flexGrow: 1, flexBasis: '45%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 10, borderRadius: 10, borderWidth: 1.5, borderColor: occasion === o.value ? '#7C3AED' : '#9333EA30', backgroundColor: occasion === o.value ? '#7C3AED' : '#F5F3FF' }}
-                  onPress={() => { setOccasion(o.value); setExtras({ childFromName: childFromName ?? undefined, childFromAge: childFromAge ?? undefined, childParentName: childParentNameParam || undefined, childGender: childGenderParam || undefined }); }}
-                  activeOpacity={0.8}
-                >
-                  <Text style={{ fontSize: 16 }}>{o.emoji}</Text>
-                  <Text style={{ fontFamily: 'BeVietnamPro_700Bold', fontSize: 13, color: occasion === o.value ? '#fff' : '#7C3AED' }}>{t(`create.occasions.${o.value}`, o.label)}</Text>
-                </TouchableOpacity>
-              ))}
             </View>
           </View>
         )}
