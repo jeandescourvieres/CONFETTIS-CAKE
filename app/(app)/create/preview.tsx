@@ -952,6 +952,8 @@ export default function PreviewScreen() {
   const [ttsBgMusic,     setTtsBgMusic]     = useState<string>('piano');
   const [ttsHelpVisible, setTtsHelpVisible] = useState(false);
   const tts = useTTSGeneration();
+  // Texte et message d'origine du dernier vocal généré : sert à invalider le vocal si l'un des deux change ensuite
+  const ttsSourceRef = useRef<{ messageId: string; content: string } | null>(null);
 
   // Changer la formule de clôture invalide le vocal déjà généré (le texte lu changerait)
   const handleClosingFormulaChange = (value: string | null) => {
@@ -1159,6 +1161,17 @@ export default function PreviewScreen() {
       setTtsBgMusic('piano');
     }
   }, [savedMessageId]);
+
+  // Invalide le vocal dès que le texte du message ou son identifiant en base change
+  // (traduction, poème, « texte original », autre modèle, nouvelle version IA…) : on ne doit jamais
+  // envoyer un ancien audio, ni un lien vocal qui pointe vers un message sans audio.
+  useEffect(() => {
+    const src = ttsSourceRef.current;
+    if (!src || !tts.isReady) return;
+    if (src.content !== generatedContent || src.messageId !== savedMessageId) {
+      tts.reset();
+    }
+  }, [generatedContent, savedMessageId, tts.isReady]);
 
   // Auto-génération si lancé depuis l'accueil (quick-send)
   useEffect(() => {
@@ -3455,6 +3468,7 @@ export default function PreviewScreen() {
                       }
                       if (!msgId) return;
                       await saveTTSBgMusic(msgId, ttsBgMusic);
+                      ttsSourceRef.current = { messageId: msgId, content: generatedContent };
                       tts.generate(msgId, ttsText, ttsVoiceKey);
                     }}
                     disabled={tts.isLoading || !generatedContent.trim()}

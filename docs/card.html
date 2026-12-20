@@ -185,7 +185,8 @@
   var p = new URLSearchParams(window.location.search);
   var cardId  = p.get('id')    || '';
   var name    = p.get('name')  || '';
-  var age     = p.get('age')   || '';
+  // Âge : uniquement un entier valide (jamais « ans » seul ni une valeur vide ou 0)
+  var age     = (function () { var a = (p.get('age') || '').trim(); return /^\d{1,3}$/.test(a) && parseInt(a, 10) > 0 ? String(parseInt(a, 10)) : ''; })();
   var message = p.get('msg')   || '';
   var sender  = p.get('from')  || '';
   var bgKey      = p.get('bg')          || '';
@@ -699,11 +700,14 @@
       var anim  = cfg.animation || 'fade_in';
 
       var displayName = card.mode === 'age'      ? (age || '')
-                      : card.mode === 'age_name' ? ((age ? age + ' ans' : '') + (name ? ' • ' + name : ''))
+                      : card.mode === 'age_name' ? [age ? age + ' ans' : '', name].filter(Boolean).join(' • ')
                       : (name || '');
 
       var prefix = customTitle || cfg.prefix || '';
       var suffix = cfg.suffix || '';
+      // Le suffixe « ans » du modèle ne s'applique qu'au mode « âge seul » avec un âge valide :
+      // en « âge + prénom » il est déjà dans le texte, en « prénom seul » il n'a pas de sens.
+      if (/^\s*ans?\s*$/i.test(suffix)) suffix = (card.mode === 'age' && age) ? suffix : '';
 
       prefixEl.style.color      = color;
       prefixEl.style.fontSize   = Math.round((cfg.prefix_size || 18) * sz('ts')) + 'px';

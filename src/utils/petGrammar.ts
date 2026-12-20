@@ -27,10 +27,22 @@ const FEMALE_NOUN: Record<string, string> = {
 };
 
 export function petSpeciesPhrase(petType: string | null | undefined, breed: string | null | undefined, sex: PetSex): string {
+  const known = SPECIES[petType ?? ''];
+  const s = known ?? SPECIES.autre;
+  const female = sex === 'female';
+  const species = female ? s.female : s.male;
+  const article = female ? s.femaleArticle : s.maleArticle;
   // « Autre » n'est pas une vraie race : on retombe sur l'espèce (le chat, la chienne…)
-  if (breed && !/^(autres?|other|inconnue?|unknown)$/i.test(breed.trim())) return `${sex === 'female' ? 'la' : 'le'} ${breed}`;
-  const s = SPECIES[petType ?? ''] ?? SPECIES.autre;
-  return sex === 'female' ? `${s.femaleArticle}${s.female}` : `${s.maleArticle}${s.male}`;
+  if (breed && !/^(autres?|other|inconnue?|unknown)$/i.test(breed.trim())) {
+    // Nom de race en minuscules (« angora », « golden retriever »)
+    const b = breed.trim().toLowerCase();
+    // Espèce non reconnue (« autre ») : on garde « le/la + race » (« le furet »)
+    if (!known || known === SPECIES.autre) return `${female ? 'la' : 'le'} ${b}`;
+    // La race contient déjà l'espèce (« chat de gouttière ») : pas de doublon
+    const hasSpecies = [s.male, s.female].some((w) => new RegExp(`(^|\\s)${w}(\\s|$)`, 'i').test(b));
+    return hasSpecies ? `${article}${b}` : `${article}${species} ${b}`;
+  }
+  return `${article}${species}`;
 }
 
 export function petSexLabels(petType: string | null | undefined, fallback: { male: string; female: string }): { male: string; female: string } {

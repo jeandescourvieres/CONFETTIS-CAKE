@@ -512,11 +512,16 @@ function CardEditor() {
         <View style={styles.nameRow}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
             <Text style={styles.nameLabel}>{t('festif.messageLabel')}</Text>
-            <Text style={{ fontFamily: 'BeVietnamPro_400Regular', fontSize: 10, color: Colors.onSurfaceVariant }}>
+            <Text style={{ fontFamily: personalMessage.length > PERSONAL_MSG_MAX ? 'BeVietnamPro_700Bold' : 'BeVietnamPro_400Regular', fontSize: personalMessage.length > PERSONAL_MSG_MAX ? 12 : 10, color: personalMessage.length > PERSONAL_MSG_MAX ? '#DC2626' : Colors.onSurfaceVariant }}>
               {personalMessage.length}/{PERSONAL_MSG_MAX}
             </Text>
           </View>
           <Text style={styles.nameSub} numberOfLines={0}>{t('festif.messageSub')}</Text>
+          {personalMessage.length > PERSONAL_MSG_MAX && (
+            <Text style={{ fontFamily: 'BeVietnamPro_600SemiBold', fontSize: 12, color: '#DC2626', marginBottom: 6, lineHeight: 17 }}>
+              {t('festif.messageTooLong', { count: personalMessage.length, max: PERSONAL_MSG_MAX })}
+            </Text>
+          )}
           <TextInput
             style={[styles.nameInput, { height: 100, textAlignVertical: 'top', paddingTop: 10, paddingBottom: 10 }]}
             value={personalMessage}
