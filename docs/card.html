@@ -830,6 +830,19 @@
         msgBox.style.display = 'block';
       }
 
+      // Image festive du message, en haut de la carte (uniquement depuis notre stockage)
+      var banniere = p.get('banner') || '';
+      if (banniere.indexOf(SUPABASE_URL + '/storage/v1/object/public/festive-images/') === 0 && !document.getElementById('banner-img')) {
+        var haut = document.getElementById('text-overlay');
+        var img = document.createElement('img');
+        img.id = 'banner-img';
+        img.alt = '';
+        img.style.cssText = 'width:100%;max-height:200px;object-fit:contain;border-radius:14px;flex-shrink:0;';
+        img.addEventListener('load', ajusterTexte);
+        img.src = banniere;
+        haut.insertBefore(img, haut.firstChild);
+        if (!photoUrl) document.getElementById('occasion-emoji').style.display = 'none';
+      }
       document.getElementById('loading').style.display = 'none';
       lancerAjustement();
       document.title = displayName
