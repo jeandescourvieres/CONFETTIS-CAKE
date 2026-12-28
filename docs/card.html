@@ -766,7 +766,7 @@
                       : card.mode === 'age_name' ? [age ? age + ' ' + L.years : '', name].filter(Boolean).join(' • ')
                       : (name || '');
 
-      var prefix = customTitle || cfg.prefix || '';
+      var prefix = p.get('notitle') === '1' ? '' : (customTitle || cfg.prefix || '');
       var suffix = cfg.suffix || '';
       // Le suffixe « ans » du modèle ne s'applique qu'au mode « âge seul » avec un âge valide :
       // en « âge + prénom » il est déjà dans le texte, en « prénom seul » il n'a pas de sens.
