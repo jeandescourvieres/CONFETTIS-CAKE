@@ -197,6 +197,35 @@
   var morseMode   = p.get('morse') === '1';
   var msgBgKey    = p.get('msg_bg')  || '';
   var customTitle = p.get('title')   || '';
+  // Langue des textes fixes de la page (absente = français)
+  var TEXTES = {
+    fr: { loading:'Chargement…', errTitle:'Carte introuvable', errSub:'Ce lien n\'est plus valide.', tx:'TRANSMISSION EN COURS', play:'▶ ÉCOUTER', reveal:'🔓 Révéler le message', again:'📡 Revoir le Morse', dl:'Télécharger l\'audio', close:'Fermer', music:'🎵 Appuie sur la carte pour la musique', sound:'🔊 Son', muted:'🔇 Muet', by:'Créé par ', forName:'Une carte pour {n}', card:'Carte animée', morseFor:'Message secret pour {n}', morse:'Message secret en Morse', years:'ans' },
+    en: { loading:'Loading…', errTitle:'Card not found', errSub:'This link is no longer valid.', tx:'TRANSMITTING', play:'▶ LISTEN', reveal:'🔓 Reveal the message', again:'📡 Back to Morse', dl:'Download audio', close:'Close', music:'🎵 Tap the card for music', sound:'🔊 Sound', muted:'🔇 Muted', by:'Created by ', forName:'A card for {n}', card:'Animated card', morseFor:'Secret message for {n}', morse:'Secret Morse message', years:'years' },
+    de: { loading:'Wird geladen…', errTitle:'Karte nicht gefunden', errSub:'Dieser Link ist nicht mehr gültig.', tx:'ÜBERTRAGUNG LÄUFT', play:'▶ ANHÖREN', reveal:'🔓 Nachricht anzeigen', again:'📡 Zurück zum Morsecode', dl:'Audio herunterladen', close:'Schließen', music:'🎵 Tippe auf die Karte für Musik', sound:'🔊 Ton', muted:'🔇 Stumm', by:'Erstellt von ', forName:'Eine Karte für {n}', card:'Animierte Karte', morseFor:'Geheimbotschaft für {n}', morse:'Geheimbotschaft in Morse', years:'Jahre' },
+    es: { loading:'Cargando…', errTitle:'Tarjeta no encontrada', errSub:'Este enlace ya no es válido.', tx:'TRANSMITIENDO', play:'▶ ESCUCHAR', reveal:'🔓 Mostrar el mensaje', again:'📡 Volver al Morse', dl:'Descargar el audio', close:'Cerrar', music:'🎵 Toca la tarjeta para oír la música', sound:'🔊 Sonido', muted:'🔇 Silencio', by:'Creado por ', forName:'Una tarjeta para {n}', card:'Tarjeta animada', morseFor:'Mensaje secreto para {n}', morse:'Mensaje secreto en Morse', years:'años' },
+    it: { loading:'Caricamento…', errTitle:'Biglietto non trovato', errSub:'Questo link non è più valido.', tx:'TRASMISSIONE IN CORSO', play:'▶ ASCOLTA', reveal:'🔓 Mostra il messaggio', again:'📡 Torna al Morse', dl:'Scarica l\'audio', close:'Chiudi', music:'🎵 Tocca il biglietto per la musica', sound:'🔊 Audio', muted:'🔇 Muto', by:'Creato da ', forName:'Un biglietto per {n}', card:'Biglietto animato', morseFor:'Messaggio segreto per {n}', morse:'Messaggio segreto in Morse', years:'anni' },
+    pt: { loading:'A carregar…', errTitle:'Cartão não encontrado', errSub:'Esta ligação já não é válida.', tx:'A TRANSMITIR', play:'▶ OUVIR', reveal:'🔓 Revelar a mensagem', again:'📡 Voltar ao Morse', dl:'Descarregar o áudio', close:'Fechar', music:'🎵 Toca no cartão para ouvir a música', sound:'🔊 Som', muted:'🔇 Sem som', by:'Criado por ', forName:'Um cartão para {n}', card:'Cartão animado', morseFor:'Mensagem secreta para {n}', morse:'Mensagem secreta em Morse', years:'anos' },
+  };
+  var lang = p.get('lang') || '';
+  if (!Object.prototype.hasOwnProperty.call(TEXTES, lang)) lang = 'fr';
+  var L = TEXTES[lang];
+  (function () {
+    if (lang === 'fr') return;
+    document.documentElement.lang = lang;
+    var q = function (s) { return document.querySelector(s); };
+    q('.spin-lbl').textContent = L.loading;
+    q('.err-title').textContent = L.errTitle;
+    q('.err-sub').textContent = L.errSub;
+    q('#morse-antenna').nextElementSibling.textContent = L.tx;
+    q('#morse-play-btn').textContent = L.play;
+    q('#reveal-btn').textContent = L.reveal;
+    q('#morse-again').textContent = L.again;
+    q('#morse-dl-btn').title = L.dl;
+    q('[onclick="closeMorse()"]').title = L.close;
+    q('#music-hint').textContent = L.music;
+    q('#mute-btn').textContent = L.sound;
+    q('#branding').firstChild.textContent = L.by;
+  })();
   // Tailles réglables des textes : s (petit) / m (normal) / l (grand)
   var SZ = { s: 0.8, m: 1, l: 1.3 };
   function sz(k) { return SZ[p.get(k)] || 1; }
@@ -617,7 +646,7 @@
       var ant = document.getElementById('morse-antenna');
       setInterval(function(){ ant.style.opacity = ant.style.opacity === '0.3' ? '1' : '0.3'; }, 500);
       document.getElementById('loading').style.display = 'none';
-      document.title = name ? 'Message secret pour ' + name + ' 📡' : 'Message secret en Morse 📡';
+      document.title = (name ? L.morseFor.replace('{n}', name) : L.morse) + ' 📡';
       return;
     }
 
@@ -700,14 +729,14 @@
       var anim  = cfg.animation || 'fade_in';
 
       var displayName = card.mode === 'age'      ? (age || '')
-                      : card.mode === 'age_name' ? [age ? age + ' ans' : '', name].filter(Boolean).join(' • ')
+                      : card.mode === 'age_name' ? [age ? age + ' ' + L.years : '', name].filter(Boolean).join(' • ')
                       : (name || '');
 
       var prefix = customTitle || cfg.prefix || '';
       var suffix = cfg.suffix || '';
       // Le suffixe « ans » du modèle ne s'applique qu'au mode « âge seul » avec un âge valide :
       // en « âge + prénom » il est déjà dans le texte, en « prénom seul » il n'a pas de sens.
-      if (/^\s*ans?\s*$/i.test(suffix)) suffix = (card.mode === 'age' && age) ? suffix : '';
+      if (/^\s*ans?\s*$/i.test(suffix)) suffix = (card.mode === 'age' && age) ? (lang === 'fr' ? suffix : ' ' + L.years) : '';
 
       prefixEl.style.color      = color;
       prefixEl.style.fontSize   = Math.round((cfg.prefix_size || 18) * sz('ts')) + 'px';
@@ -769,8 +798,8 @@
 
       document.getElementById('loading').style.display = 'none';
       document.title = displayName
-        ? 'Une carte pour ' + displayName + ' 🎉'
-        : 'Carte animée 🎉 — Confettis & Cake';
+        ? L.forName.replace('{n}', displayName) + ' 🎉'
+        : L.card + ' 🎉 — Confettis & Cake';
 
     } catch(err) { showError(); }
   }
@@ -779,7 +808,7 @@
   function toggleMute() {
     muted = !muted;
     if (bgAudio) bgAudio.volume = muted ? 0 : 0.4;
-    document.getElementById('mute-btn').textContent = muted ? '🔇 Muet' : '🔊 Son';
+    document.getElementById('mute-btn').textContent = muted ? L.muted : L.sound;
   }
 
   // Démarrer la musique au premier tap (contourne l'autoplay mobile)
