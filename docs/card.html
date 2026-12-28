@@ -532,6 +532,39 @@
     stopBtn.style.display = 'none';
   }
 
+  // Message long : le titre et le prénom restent visibles au-dessus du bloc du message
+  function ajusterTexte() {
+    var box = document.getElementById('message-box');
+    var haut = document.getElementById('text-overlay');
+    var carte = document.getElementById('card-wrap');
+    if (!box || !haut || box.style.display === 'none') return;
+    var H = carte.clientHeight;
+    box.style.maxHeight = Math.round(H * 0.56) + 'px';
+    box.style.overflowY = 'auto';
+    var bas = box.offsetHeight + 60;
+    haut.style.bottom = bas + 'px';
+    haut.style.paddingTop = '20px';
+    haut.style.paddingBottom = '8px';
+    var enfants = Array.prototype.filter.call(haut.children, function (e) { return getComputedStyle(e).display !== 'none'; });
+    var place = H - bas - 28;
+    var k = 1;
+    do {
+      enfants.forEach(function (e) { e.style.zoom = k; });
+      var total = enfants.reduce(function (s, e) { return s + e.getBoundingClientRect().height; }, 0) + 10 * (enfants.length - 1);
+      if (total <= place) break;
+      k -= 0.05;
+    } while (k > 0.35);
+  }
+  window.addEventListener('resize', ajusterTexte);
+  window.addEventListener('load', ajusterTexte);
+  function lancerAjustement() {
+    ajusterTexte();
+    setTimeout(ajusterTexte, 400);
+    setTimeout(ajusterTexte, 1500);
+    var img = document.getElementById('contact-photo');
+    if (img) img.addEventListener('load', ajusterTexte);
+  }
+
   function closeMorse() {
     stopMorse();
     document.getElementById('morse-box').style.display = 'none';
@@ -546,6 +579,7 @@
     msgBox.style.background = resolvedBg;
     msgBox.style.display = 'block';
     document.getElementById('morse-again').style.display = 'inline-block';
+    lancerAjustement();
     document.getElementById('text-overlay').style.bottom = '200px';
   }
 
@@ -797,6 +831,7 @@
       }
 
       document.getElementById('loading').style.display = 'none';
+      lancerAjustement();
       document.title = displayName
         ? L.forName.replace('{n}', displayName) + ' 🎉'
         : L.card + ' 🎉 — ConfettiCake';
