@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Confettis &amp; Cake — Carte animée</title>
+  <title>ConfettiCake — Carte animée</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -171,7 +171,7 @@
     <div id="music-hint" style="display:none;position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(0,0,0,0.55);border-radius:99px;padding:8px 18px;font-size:13px;color:#fff;font-weight:600;white-space:nowrap;">🎵 Appuie sur la carte pour la musique</div>
     <div id="mute-btn" onclick="toggleMute()" style="display:none;position:absolute;top:16px;right:16px;z-index:5;background:rgba(0,0,0,0.4);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px;color:#fff;font-weight:600;">🔊 Son</div>
     <div id="branding">
-      Créé par <strong style="color:rgba(255,255,255,0.75)">ConfettiCake</strong> by <a href="https://confetticake.fr" target="_blank">Confettis &amp; Cake</a>
+      Créé par <strong style="color:rgba(255,255,255,0.75)">ConfettiCake</strong>
       &nbsp;·&nbsp;
       <a href="https://confetticake.fr" target="_blank">confetticake.fr</a>
     </div>
@@ -799,7 +799,7 @@
       document.getElementById('loading').style.display = 'none';
       document.title = displayName
         ? L.forName.replace('{n}', displayName) + ' 🎉'
-        : L.card + ' 🎉 — Confettis & Cake';
+        : L.card + ' 🎉 — ConfettiCake';
 
     } catch(err) { showError(); }
   }

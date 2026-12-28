@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Confettis &amp; Cake — Message vocal</title>
+  <title>ConfettiCake — Message vocal</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -73,7 +73,7 @@
 </head>
 <body>
   <div class="card">
-    <div class="logo">🎂 Confettis &amp; Cake</div>
+    <div class="logo">🎂 ConfettiCake</div>
     <span class="emoji-big">🎙️</span>
     <div class="title" id="titleEl">Un message pour toi 💛</div>
     <div class="subtitle">Appuie sur lecture pour entendre le message</div>
@@ -100,7 +100,7 @@
     </div>
 
     <div class="footer">
-      Envoyé avec <a href="https://confetticake.fr" target="_blank">Confettis &amp; Cake</a>
+      Envoyé avec <a href="https://confetticake.fr" target="_blank">ConfettiCake</a>
     </div>
   </div>
 
@@ -112,7 +112,7 @@
 
     if (recipient) {
       document.getElementById('titleEl').textContent = 'Un message pour ' + recipient + ' 💛';
-      document.title = 'Un message pour ' + recipient + ' 💛 — Confettis & Cake';
+      document.title = 'Un message pour ' + recipient + ' 💛 — ConfettiCake';
     }
 
     var musicOnly  = !ttsUrl && !!bgUrl;
