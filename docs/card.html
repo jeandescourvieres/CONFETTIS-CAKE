@@ -176,7 +176,6 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
   <script>
   var SUPABASE_URL = 'https://rlwxcbnsqokpirhzzurj.supabase.co';
   var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJsd3hjYm5zcW9rcGlyaHp6dXJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5NjM0NjgsImV4cCI6MjA5MDUzOTQ2OH0.D7SBfjjnEqlJHplNyjVoqVzG-olLL6LFrHABzmieUC0';
@@ -654,15 +653,8 @@
       }
       startParticles(canvas, theme);
 
-      // ── Lottie (si disponible) ─────────────────────────
-      if (eff.lottie_url && animKey !== 'none') {
-        try {
-          var lottieDiv = document.createElement('div');
-          lottieDiv.style.cssText = 'position:absolute;inset:0;z-index:1;pointer-events:none;';
-          wrap.appendChild(lottieDiv);
-          lottie.loadAnimation({ container: lottieDiv, path: eff.lottie_url, renderer: 'svg', loop: true, autoplay: true });
-        } catch(e) {}
-      }
+      // Les animations Lottie de démonstration des modèles (site extérieur) ne sont plus chargées : illustrations sans
+      // rapport avec la carte (CA-10). Les particules (confettis, cœurs, étoiles…) restent dessinées par la page.
 
       // ── Photo du contact ─────────────────────────────
       if (photoUrl) {
