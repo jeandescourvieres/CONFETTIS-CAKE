@@ -543,6 +543,43 @@
     document.getElementById('message-from').style.color = 'rgba(255,255,255,0.95)';
   }
 
+  // Sans fond : texte foncé sur une zone claire, blanc sur une zone sombre
+  var fondImage = null;
+  function chargerFond(url) {
+    var i = new Image();
+    i.crossOrigin = 'anonymous';
+    i.onload = function () { fondImage = i; couleurTexte(); };
+    i.src = url;
+  }
+  function couleurTexte() {
+    var box = document.getElementById('message-box');
+    var carte = document.getElementById('card-wrap');
+    if (msgBgKey !== 'aucun' || !box || !carte || box.style.display === 'none') return;
+    var clarte = (cardBgKey === 'jaune' || cardBgKey === 'or') ? 200 : 0;
+    if (window.__cardBgImage) {
+      if (!fondImage) return;
+      try {
+        var L = carte.clientWidth, H = carte.clientHeight;
+        var k = Math.max(L / fondImage.naturalWidth, H / fondImage.naturalHeight);
+        var dx = (L - fondImage.naturalWidth * k) / 2, dy = (H - fondImage.naturalHeight * k) / 2;
+        var c = document.createElement('canvas'); c.width = 24; c.height = 24;
+        var x = c.getContext('2d');
+        x.drawImage(fondImage, (box.offsetLeft - dx) / k, (box.offsetTop - dy) / k, box.offsetWidth / k, box.offsetHeight / k, 0, 0, 24, 24);
+        var d = x.getImageData(0, 0, 24, 24).data, somme = 0;
+        for (var n = 0; n < d.length; n += 4) somme += 0.299 * d[n] + 0.587 * d[n + 1] + 0.114 * d[n + 2];
+        clarte = somme / (d.length / 4) * 0.88; // voile de la carte
+      } catch (e) { return; }
+    }
+    var clair = clarte > 135;
+    var texte = document.getElementById('message-text'), de = document.getElementById('message-from');
+    texte.style.color = clair ? '#22103a' : '#ffffff';
+    de.style.color = texte.style.color;
+    texte.style.fontWeight = clair ? '600' : '400';
+    box.style.textShadow = clair
+      ? '0 0 4px rgba(255,255,255,0.95), 0 0 10px rgba(255,255,255,0.9), 0 0 18px rgba(255,255,255,0.8)'
+      : '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.8)';
+  }
+
   function ajusterTexte() {
     var box = document.getElementById('message-box');
     var haut = document.getElementById('text-overlay');
@@ -576,6 +613,7 @@
     haut.style.bottom = Math.max(0, H - debut - tete) + 'px';
     box.style.top = (debut + tete + ecart) + 'px';
     box.style.bottom = 'auto';
+    couleurTexte();
   }
   window.addEventListener('resize', ajusterTexte);
   window.addEventListener('load', ajusterTexte);
@@ -742,8 +780,9 @@
         bgImageUrl = SUPABASE_URL + '/storage/v1/object/public/card-backgrounds/' + cardBgImg + '.jpg';
       }
       window.__cardBgImage = !!bgImageUrl;
+      if (bgImageUrl && msgBgKey === 'aucun') chargerFond(bgImageUrl);
       if (bgImageUrl) {
-        wrap.style.background = 'linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.38)), url(' + bgImageUrl + ') center / cover no-repeat';
+        wrap.style.background = 'linear-gradient(rgba(0,0,0,0.10), rgba(0,0,0,0.14)), url(' + bgImageUrl + ') center / cover no-repeat';
       }
       startParticles(canvas, theme);
 
