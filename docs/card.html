@@ -533,6 +533,16 @@
   }
 
   // Message long : le titre et le prénom restent visibles au-dessus du bloc du message
+  function sansFond(box) {
+    box.style.background = 'none';
+    box.style.border = 'none';
+    box.style.boxShadow = 'none';
+    box.style.backdropFilter = 'none';
+    box.style.webkitBackdropFilter = 'none';
+    box.style.textShadow = '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.8)';
+    document.getElementById('message-from').style.color = 'rgba(255,255,255,0.95)';
+  }
+
   function ajusterTexte() {
     var box = document.getElementById('message-box');
     var haut = document.getElementById('text-overlay');
@@ -589,6 +599,7 @@
     msgFrom.style.fontSize = Math.round(13 * sz('fs')) + 'px';
     var resolvedBg = (msgBgKey && MSG_BG[msgBgKey]) ? MSG_BG[msgBgKey] : MSG_BG.violet;
     msgBox.style.background = resolvedBg;
+    if (msgBgKey === 'aucun') sansFond(msgBox);
     msgBox.style.display = 'block';
     document.getElementById('morse-again').style.display = 'inline-block';
     lancerAjustement();
@@ -839,6 +850,7 @@
           ? MSG_BG[msgBgKey]
           : (THEME_MSG_BG[animKey] || THEME_MSG_BG[eff.effect_type || ''] || MSG_BG.violet);
         msgBox.style.background = resolvedBg;
+        if (msgBgKey === 'aucun') sansFond(msgBox);
         msgBox.style.display = 'block';
       }
 
