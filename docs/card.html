@@ -542,6 +542,7 @@
     box.style.maxHeight = Math.round(H * 0.56) + 'px';
     box.style.overflowY = 'auto';
     var bas = box.offsetHeight + 60;
+    haut.style.top = '0px';
     haut.style.bottom = bas + 'px';
     haut.style.paddingTop = '20px';
     haut.style.paddingBottom = '8px';
@@ -554,6 +555,17 @@
       if (total <= place) break;
       k -= 0.05;
     } while (k > 0.35);
+
+    // Étoile, titre, prénom et message forment un seul ensemble, centré dans la hauteur de la carte (hors signature du bas)
+    var tete = Math.ceil(total) + 16;
+    var ecart = 10;
+    var debut = Math.max(0, Math.round((H - 52 - (tete + ecart + box.offsetHeight)) / 2));
+    haut.style.justifyContent = 'flex-start';
+    haut.style.paddingTop = '8px';
+    haut.style.top = debut + 'px';
+    haut.style.bottom = Math.max(0, H - debut - tete) + 'px';
+    box.style.top = (debut + tete + ecart) + 'px';
+    box.style.bottom = 'auto';
   }
   window.addEventListener('resize', ajusterTexte);
   window.addEventListener('load', ajusterTexte);
