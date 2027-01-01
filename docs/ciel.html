@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Le ciel de ta naissance — ConfettiCake</title>
+<style>
+  body{margin:0;background:#0B0820;color:#fff;font-family:Georgia,serif;text-align:center}
+  #carte{position:relative;margin:0 auto;overflow:hidden}
+  .a{position:absolute;text-shadow:0 1px 6px rgba(0,0,15,.9)}
+  .bande{left:0;right:0}
+  #disque{position:absolute;border-radius:50%;overflow:hidden}
+  #disque svg{display:block;width:100%;height:100%}
+  .astre{position:absolute;white-space:nowrap;transform:translateX(-50%);text-shadow:0 1px 4px #000}
+  .bouton{display:inline-block;margin:14px 6px 4px;padding:11px 22px;border:0;border-radius:30px;background:#7C3AED;color:#fff;font:700 15px sans-serif;text-decoration:none;cursor:pointer}
+  #erreur{padding:40px 20px;font:16px sans-serif}
+</style>
+</head>
+<body>
+<div id="carte"></div>
+<div id="bas"></div>
+<script src="ciel/astronomy.min.js"></script>
+<script src="ciel/moteur.js"></script>
+<script>
+(function () {
+  var REPERES = { cosmic_glow: [266.6, 403.7, 207, '#ffe2a0'], pink_dream: [267.7, 398, 202, '#ffe0ea'], black_and_gold: [268.8, 398, 203, '#f4cd74'],
+    neon_galaxy: [266.6, 402.6, 206, '#9ff0ff'], moon_garden: [267.7, 401.5, 207, '#ffd98a'], sunset_pop: [266.6, 402.6, 203, '#fff0b0'] };
+  var carte = document.getElementById('carte'), bas = document.getElementById('bas');
+  function ajouter(parent, balise, classe, texte, style) {
+    var e = document.createElement(balise); if (classe) e.className = classe; if (texte) e.textContent = texte; if (style) e.style.cssText = style; parent.appendChild(e); return e;
+  }
+  function dessiner() {
+    // Tout est après le « # » du lien : ces informations ne sont pas envoyées au serveur
+    var q = new URLSearchParams(location.hash.slice(1));
+    var date = q.get('d') || '', heure = q.get('h') || '', lat = Number(q.get('la')), lon = Number(q.get('lo')), fuseau = q.get('tz') || '';
+    var decor = REPERES.hasOwnProperty(q.get('f')) ? q.get('f') : 'pink_dream';
+    var prenom = (q.get('p') || '').slice(0, 30), ville = (q.get('v') || '').slice(0, 60), message = (q.get('m') || '').slice(0, 160), signature = (q.get('s') || '').slice(0, 40);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !q.get('la') || !q.get('lo') || !isFinite(lat) || !isFinite(lon)) throw new Error('lien');
+    var ciel = Ciel.computeSky({ date: date, time: /^\d{2}:\d{2}$/.test(heure) ? heure : '22:00', place: { name: ville, latitude: lat, longitude: lon, timeZone: fuseau } });
+    var svg = Ciel.renderSvg(ciel, { format: 'disque', transparent: true,
+      palette: { background: 'none', sky: 'none', text: '#ffffff', accent: '#f4d58d', skyText: '#ffffff', lines: '#6fa8ff', constellationNames: 'none' },
+      show: { constellationNames: false, bodyNames: false, starNames: false, cardinals: false },
+      text: { name: false, title: false, place: false, date: false, note: false } })
+      .replace(/<text[\s\S]*?<\/text>/g, '')
+      .replace(/stroke="#6fa8ff" stroke-width="[\d.]+"/g, 'stroke="#6fa8ff" stroke-width="2.8"')
+      .replace(/M(-?[\d.]+) (-?[\d.]+)a([\d.]+) [\d.]+ 0 1 0 [\d.]+ 0a[\d.]+ [\d.]+ 0 1 0 -[\d.]+ 0/g, function (_m, x, y, r) {
+        var R = Number(r) * 1.9, x0 = Number(x) + Number(r) - R;
+        return 'M' + x0.toFixed(1) + ' ' + y + 'a' + R.toFixed(1) + ' ' + R.toFixed(1) + ' 0 1 0 ' + (2 * R).toFixed(1) + ' 0a' + R.toFixed(1) + ' ' + R.toFixed(1) + ' 0 1 0 -' + (2 * R).toFixed(1) + ' 0';
+      });
+    var scene = Ciel.createScene(ciel);
+    var candidats = (scene.moon ? [{ nom: scene.moon.name, x: scene.moon.x, y: scene.moon.y, astre: true }] : [])
+      .concat(scene.bodies.filter(function (b) { return ['sun', 'moon', 'uranus', 'neptune'].indexOf(b.id) < 0; }).map(function (b) { return { nom: b.name, x: b.x, y: b.y, astre: true }; }))
+      .concat(scene.constellations.filter(function (c) { return c.rank === 1 && c.label; }).map(function (c) { return { nom: c.name, x: c.label.x, y: c.label.y, astre: false }; }));
+    var noms = [];
+    candidats.forEach(function (n) {
+      if (Math.sqrt(n.x * n.x + n.y * n.y) > 0.86) return;
+      if (noms.some(function (p) { return Math.abs(p.x - n.x) < 0.3 && Math.abs(p.y - n.y) < 0.11; })) return;
+      noms.push(n);
+    });
+
+    var largeur = Math.min(window.innerWidth, (window.innerHeight - 70) * 9 / 16, 540), k = largeur / 540;
+    var R = REPERES[decor], cx = R[0], cy = R[1], r = R[2], couleur = R[3];
+    var px = function (v) { return (v * k).toFixed(1) + 'px'; };
+    carte.textContent = ''; bas.textContent = '';
+    carte.style.width = px(540); carte.style.height = px(960);
+    carte.style.background = 'url(ciel/' + decor + '.jpg) center/cover';
+    var d = ajouter(carte, 'div', '', '', 'left:' + px(cx - r + 19) + ';top:' + px(cy - r + 19) + ';width:' + px(2 * r - 38) + ';height:' + px(2 * r - 38)); d.id = 'disque';
+    d.innerHTML = svg;
+    var couche = ajouter(d, 'div', '', '', 'position:absolute;inset:0');
+    noms.forEach(function (n) {
+      ajouter(couche, 'span', 'astre', n.nom, 'left:' + px((r - 19) * (1 + n.x * 0.99)) + ';top:' + px((r - 19) * (1 + n.y * 0.99) + (n.astre ? 5 : -7)) + ';font-size:' + px(n.astre ? 13 : 11.5) + ';color:' + (n.astre ? '#FFD98A;font-weight:700' : '#CFE0FF'));
+    });
+    [['N', 0, -1], ['S', 0, 1], ['E', -1, 0], ['O', 1, 0]].forEach(function (c) {
+      ajouter(carte, 'div', 'a', c[0], 'width:20px;left:' + ((cx + c[1] * (r - 10)) * k - 10) + 'px;top:' + ((cy + c[2] * (r - 10)) * k - 9) + 'px;color:' + couleur + ';font-size:' + px(14));
+    });
+    ajouter(carte, 'div', 'a bande', prenom, 'top:' + px(52) + ';font-family:\'Segoe Script\',cursive;font-size:' + px(prenom.length > 12 ? 38 : 56) + ';color:' + couleur);
+    ajouter(carte, 'div', 'a bande', 'LE CIEL DE TA NAISSANCE', 'top:' + px(132) + ';font-size:' + px(17) + ';letter-spacing:' + px(4));
+    var quand = new Date(date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    ajouter(carte, 'div', 'a bande', ville + ', le ' + quand + (heure ? ' à ' + heure.replace(':', ' h ') : ''), 'top:' + px(672) + ';font-size:' + px(15));
+    if (message || signature) {
+      var boite = ajouter(carte, 'div', 'a', '', 'left:' + px(62) + ';right:' + px(62) + ';top:' + px(700) + ';padding:' + px(8) + ';border-radius:' + px(18) + ';background:rgba(8,8,40,.55)');
+      ajouter(boite, 'div', '', message, 'font-style:italic;font-size:' + px(message.length > 110 ? 17 : 19) + ';line-height:1.36');
+      ajouter(boite, 'div', '', signature, 'font-weight:700;font-size:' + px(22) + ';margin-top:' + px(5) + ';color:' + couleur);
+    }
+    var bouton = ajouter(bas, 'button', 'bouton', 'Masquer les noms');
+    bouton.onclick = function () { var cache = couche.style.display === 'none'; couche.style.display = cache ? '' : 'none'; bouton.textContent = cache ? 'Masquer les noms' : 'Afficher les noms'; };
+    var lien = ajouter(bas, 'a', 'bouton', 'Créé avec ConfettiCake'); lien.href = 'https://confetticake.fr';
+    ajouter(bas, 'div', '', 'Villes : GeoNames (CC BY 4.0) · Étoiles : d3-celestial · Calculs : Astronomy Engine', 'font:11px sans-serif;opacity:.55;margin:8px');
+  }
+  function afficher() {
+    try { dessiner(); } catch (e) { carte.style.cssText = ''; carte.textContent = ''; bas.textContent = ''; ajouter(carte, 'div', '', 'Cette carte ne peut pas s’afficher. Le lien est peut-être incomplet.').id = 'erreur'; }
+  }
+  window.addEventListener('hashchange', afficher);
+  window.addEventListener('resize', afficher);
+  afficher();
+})();
+</script>
+</body>
+</html>

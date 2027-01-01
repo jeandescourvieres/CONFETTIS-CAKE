@@ -1,0 +1,3 @@
+Villes : GeoNames (https://www.geonames.org), licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/deed.fr). Données filtrées et abrégées.
+Fuseaux horaires : IANA Time Zone Database 2026f, domaine public. Données converties dans un format compact.
+Étoiles et constellations : d3-celestial, Olaf Frohn, BSD 3 clauses, d'après le catalogue Hipparcos.
