@@ -143,11 +143,14 @@
   }
   // Musique des cartes, démarrée par un toucher (les téléphones l'exigent)
   var MUSIQUES = ['festif', 'piano', 'guitare', 'romantique', 'tendre', 'jazz', 'classique'], son = null;
+  var AIRS_DECOR = ['pink_dream', 'black_and_gold', 'moon_garden', 'cosmic_glow', 'sunset_pop'];
   function jouerMusique() {
-    var cle = lireLien()('mu') || 'piano';
-    if (MUSIQUES.indexOf(cle) < 0) return;
+    var lire = lireLien(), cle = lire('mu') || 'fond', adresse = '';
+    // Un morceau par décor : pour en changer un, il suffit de remplacer son fichier
+    if (cle === 'fond') { if (AIRS_DECOR.indexOf(lire('f')) >= 0) adresse = 'ciel/musiques/' + lire('f') + '.mp3'; else cle = 'piano'; }
+    if (!adresse && MUSIQUES.indexOf(cle) < 0) return;
     if (son) son.pause();
-    son = new Audio('https://rlwxcbnsqokpirhzzurj.supabase.co/storage/v1/object/public/generated-audio/bg-music/' + cle + '.mp3');
+    son = new Audio(adresse || 'https://rlwxcbnsqokpirhzzurj.supabase.co/storage/v1/object/public/generated-audio/bg-music/' + cle + '.mp3');
     son.loop = true; son.volume = 0.4;
     son.play().then(boutonSon, boutonSon);
     boutonSon(); // visible tout de suite, même si l'air se charge encore
