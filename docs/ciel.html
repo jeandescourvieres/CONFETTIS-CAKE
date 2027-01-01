@@ -18,6 +18,13 @@
   #fond{position:absolute;inset:0}
   #ouverture{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;background:radial-gradient(ellipse at 50% 35%,#2a1d63,#0B0820 70%)}
   #ouverture p{margin:0;font-size:24px;line-height:1.4}
+  #explorer{position:fixed;inset:0;z-index:10;background:#0B0820;display:flex;flex-direction:column}
+  #vue{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+  #plan{position:relative;margin:8px auto;cursor:crosshair;background:#0b1140;border-radius:50%}
+  #plan svg{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
+  #repere{position:absolute;width:26px;height:26px;margin:-15px 0 0 -15px;border:2px solid #FFD98A;border-radius:50%;box-shadow:0 0 10px #FFD98A;display:none;pointer-events:none}
+  #fiche{min-height:92px;padding:10px 16px 0;font:15px/1.45 sans-serif}
+  #fiche b{display:block;font:700 20px Georgia,serif;color:#FFD98A}
   #erreur{padding:40px 20px;font:16px sans-serif}
 </style>
 </head>
@@ -80,6 +87,8 @@
       noms.push(n);
     });
 
+    courant = { scene: scene, svg: svg, phase: ciel.moonPhase && ciel.moonPhase.name };
+
     var largeur = Math.min(window.innerWidth, (window.innerHeight - 70) * 9 / 16, 540), k = largeur / 540;
     var R = REPERES[decor], cx = R[0], cy = R[1], r = R[2], couleur = R[3];
     var px = function (v) { return (v * k).toFixed(1) + 'px'; };
@@ -89,6 +98,7 @@
     var d = ajouter(carte, 'div', '', '', 'left:' + px(cx - r + 19) + ';top:' + px(cy - r + 19) + ';width:' + px(2 * r - 38) + ';height:' + px(2 * r - 38)); d.id = 'disque';
     d.innerHTML = svg;
     var couche = ajouter(d, 'div', '', '', 'position:absolute;inset:0');
+    d.style.cursor = 'pointer'; d.onclick = function () { if (!enCours) explorer(); };
     noms.forEach(function (n) {
       ajouter(couche, 'span', 'astre', n.nom, 'left:' + px((r - 19) * (1 + n.x * 0.99)) + ';top:' + px((r - 19) * (1 + n.y * 0.99) + (n.astre ? 5 : -7)) + ';font-size:' + px(n.astre ? 13 : 11.5) + ';color:' + (n.astre ? '#FFD98A;font-weight:700' : '#CFE0FF'));
     });
@@ -108,6 +118,7 @@
     if (son) boutonSon();
     var revoir = ajouter(bas, 'button', 'bouton', 'Revoir l’ouverture');
     revoir.onclick = function () { ouverte = false; dessiner(); };
+    ajouter(bas, 'button', 'bouton', '🔭 Explorer le ciel').onclick = explorer;
     var bouton = ajouter(bas, 'button', 'bouton', 'Masquer les noms des astres');
     bouton.onclick = function () { var cache = couche.style.display === 'none'; couche.style.display = cache ? '' : 'none'; bouton.textContent = cache ? 'Masquer les noms des astres' : 'Afficher les noms des astres'; };
     var lien = ajouter(bas, 'a', 'bouton', 'Créé avec ConfettiCake'); lien.href = 'https://confetticake.fr';
@@ -162,10 +173,58 @@
     Promise.all(toutes.map(function (a) { return a.finished; })).then(finir, finir);
   }
 
+  // Exploration du ciel : la carte du ciel en grand, on touche un astre pour lire sa fiche
+  var courant = null;
+  function direction(a) { return ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'][Math.round(a / 45) % 8]; }
+  function hauteur(h) { return h > 60 ? 'très haut dans le ciel' : h > 30 ? 'à mi-hauteur' : 'près de l’horizon'; }
+  function decrire(o) {
+    var ou = ' ' + hauteur(o.altitude) + ', ' + direction(o.azimuth) + '.';
+    if (o.genre === 'lune') return ['La Lune', (courant.phase ? courant.phase + ', éclairée à ' + Math.round(o.illumination * 100) + ' %. ' : '') + 'Elle se trouvait' + ou];
+    if (o.genre === 'planete') return [o.name, 'Une planète : elle ne scintille pas comme les étoiles. Elle se trouvait' + ou];
+    var eclat = o.magnitude < 1 ? 'Parmi les étoiles les plus brillantes du ciel' : o.magnitude < 3 ? 'Une étoile bien visible à l’œil nu' : 'Une étoile discrète, qu’on voit loin des lumières';
+    var teinte = o.color < 0 ? ', d’un blanc bleuté' : o.color > 1.2 ? ', à la lueur orangée' : '';
+    return [o.name || 'Une étoile', eclat + teinte + '.' + (o.figure ? ' Constellation : ' + o.figure + '.' : '') + ' Elle se trouvait' + ou];
+  }
+  function explorer() {
+    var scene = courant.scene, e = ajouter(document.body, 'div'); e.id = 'explorer';
+    var vue = ajouter(e, 'div'); vue.id = 'vue';
+    var plan = ajouter(vue, 'div'); plan.id = 'plan'; plan.innerHTML = courant.svg;
+    var repere = ajouter(plan, 'div'); repere.id = 'repere';
+    var fiche = ajouter(e, 'div', '', 'Touchez une étoile, une planète ou la Lune.'); fiche.id = 'fiche';
+    var barre = ajouter(e, 'div', '', '', 'padding-bottom:10px');
+    var grand = false, cote = Math.min(window.innerWidth - 16, window.innerHeight - 200);
+    function taille() { plan.style.width = plan.style.height = (cote * (grand ? 2.6 : 1)) + 'px'; repere.style.display = 'none'; }
+    var zoom = ajouter(barre, 'button', 'bouton', 'Agrandir');
+    zoom.onclick = function () { grand = !grand; zoom.textContent = grand ? 'Réduire' : 'Agrandir'; taille(); vue.scrollLeft = (plan.offsetWidth - vue.clientWidth) / 2; vue.scrollTop = (plan.offsetHeight - vue.clientHeight) / 2; };
+    ajouter(barre, 'button', 'bouton', 'Retour à la carte').onclick = function () { e.remove(); };
+    var points = [];
+    // Nom de la constellation à laquelle une étoile est reliée
+    function figure(s) {
+      var c = scene.constellations.filter(function (c) { return c.lines.some(function (l) { return l.some(function (p) { return Math.abs(p.x - s.x) < 0.006 && Math.abs(p.y - s.y) < 0.006; }); }); })[0];
+      return c ? c.name : '';
+    }
+    if (scene.moon) points.push({ genre: 'lune', o: scene.moon, poids: 0.35 });
+    scene.bodies.forEach(function (b) { if (['sun', 'moon', 'uranus', 'neptune'].indexOf(b.id) < 0) points.push({ genre: 'planete', o: b, poids: 0.5 }); });
+    scene.stars.forEach(function (s) { points.push({ genre: 'etoile', o: s, poids: s.magnitude < 2 ? 0.7 : s.magnitude < 4 ? 1 : 1.6 }); });
+    plan.onclick = function (ev) {
+      var r = plan.getBoundingClientRect(), R = r.width / 2;
+      var x = (ev.clientX - r.left - R) / (R * 0.99), y = (ev.clientY - r.top - R) / (R * 0.99);
+      var portee = 22 / R, choisi = null, meilleur = Infinity;
+      points.forEach(function (p) { var d = Math.hypot(p.o.x - x, p.o.y - y); if (d < portee && d * p.poids < meilleur) { meilleur = d * p.poids; choisi = p; } });
+      fiche.textContent = '';
+      if (!choisi) { repere.style.display = 'none'; fiche.textContent = 'Touchez un point plus précisément, ou agrandissez le ciel.'; return; }
+      var o = {}; for (var k in choisi.o) o[k] = choisi.o[k]; o.genre = choisi.genre; if (o.genre === 'etoile') o.figure = figure(o);
+      var d = decrire(o);
+      ajouter(fiche, 'b', '', d[0]); ajouter(fiche, 'span', '', d[1]);
+      repere.style.display = 'block'; repere.style.left = (R + o.x * R * 0.99) + 'px'; repere.style.top = (R + o.y * R * 0.99) + 'px';
+    };
+    taille();
+  }
+
   function afficher() {
     try { dessiner(); } catch (e) { carte.style.cssText = ''; carte.textContent = ''; bas.textContent = ''; ajouter(carte, 'div', '', 'Cette carte ne peut pas s’afficher. Le lien est peut-être incomplet.').id = 'erreur'; }
   }
-  window.addEventListener('hashchange', function () { if (son) { son.pause(); son = null; } ouverte = false; afficher(); });
+  window.addEventListener('hashchange', function () { var x = document.getElementById('explorer'); if (x) x.remove(); if (son) { son.pause(); son = null; } ouverte = false; afficher(); });
   // Sur téléphone, la barre d'adresse change la hauteur : on ne redessine que si la largeur change
   var largeurEcran = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth !== largeurEcran && !enCours) { largeurEcran = window.innerWidth; afficher(); } });
