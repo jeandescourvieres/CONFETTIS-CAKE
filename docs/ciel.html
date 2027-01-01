@@ -23,6 +23,7 @@
 <div id="bas"></div>
 <script src="ciel/astronomy.min.js"></script>
 <script src="ciel/moteur.js"></script>
+<script src="ciel/messages.js"></script>
 <script>
 (function () {
   var REPERES = { cosmic_glow: [266.6, 403.7, 207, '#ffe2a0'], pink_dream: [267.7, 398, 202, '#ffe0ea'], black_and_gold: [268.8, 398, 203, '#f4cd74'],
@@ -31,13 +32,29 @@
   function ajouter(parent, balise, classe, texte, style) {
     var e = document.createElement(balise); if (classe) e.className = classe; if (texte) e.textContent = texte; if (style) e.style.cssText = style; parent.appendChild(e); return e;
   }
+  var DECORS = ['pink_dream', 'black_and_gold', 'moon_garden', 'cosmic_glow', 'neon_galaxy', 'sunset_pop'];
+  // Lien court « 1~date~heure~… » ; les premiers liens (d=…&la=…) restent lisibles
+  function lireLien() {
+    var brut = location.hash.slice(1);
+    if (brut.slice(0, 2) !== '1~') { var q = new URLSearchParams(brut); return function (cle) { return q.get(cle) || ''; }; }
+    var c = brut.split('~').map(function (x) { return decodeURIComponent(x.replace(/_/g, ' ')); });
+    var h = c[2] ? c[2].slice(0, 2) + ':' + c[2].slice(2, 4) : '', code = c[10] || '', message = '';
+    if (code.charAt(0) === '!') message = code.slice(1);
+    else if (/^[pd]\d+$/.test(code)) message = window.CielMessages[code.charAt(0)][Number(code.slice(1))] || '';
+    // Naissance en journée : même ajustement que dans l'application
+    var heure = Number(h.slice(0, 2));
+    if (h && heure >= 7 && heure < 19 && code.charAt(0) !== '!') message = message.replace('Le soir de ta naissance', 'Le jour de ta naissance').replace('ce soir-là', 'ce jour-là').replace('ta toute première nuit', 'ton tout premier jour').replace('ta première nuit', 'ton premier jour');
+    var v = { d: String(c[1]).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), h: h, la: c[3] ? String(Number(c[3]) / 100) : '', lo: c[4] ? String(Number(c[4]) / 100) : '',
+      tz: c[5] || 'Europe/Paris', v: c[6], p: c[7], s: c[8], f: DECORS[Number(c[9])], m: message };
+    return function (cle) { return v[cle] || ''; };
+  }
   function dessiner() {
     // Tout est après le « # » du lien : ces informations ne sont pas envoyées au serveur
-    var q = new URLSearchParams(location.hash.slice(1));
-    var date = q.get('d') || '', heure = q.get('h') || '', lat = Number(q.get('la')), lon = Number(q.get('lo')), fuseau = q.get('tz') || '';
-    var decor = REPERES.hasOwnProperty(q.get('f')) ? q.get('f') : 'pink_dream';
-    var prenom = (q.get('p') || '').slice(0, 30), ville = (q.get('v') || '').slice(0, 60), message = (q.get('m') || '').slice(0, 160), signature = (q.get('s') || '').slice(0, 40);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !q.get('la') || !q.get('lo') || !isFinite(lat) || !isFinite(lon)) throw new Error('lien');
+    var lire = lireLien();
+    var date = lire('d') || '', heure = lire('h') || '', lat = Number(lire('la')), lon = Number(lire('lo')), fuseau = lire('tz') || '';
+    var decor = REPERES.hasOwnProperty(lire('f')) ? lire('f') : 'pink_dream';
+    var prenom = (lire('p') || '').slice(0, 30), ville = (lire('v') || '').slice(0, 60), message = (lire('m') || '').slice(0, 160), signature = (lire('s') || '').slice(0, 40);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !lire('la') || !lire('lo') || !isFinite(lat) || !isFinite(lon)) throw new Error('lien');
     var ciel = Ciel.computeSky({ date: date, time: /^\d{2}:\d{2}$/.test(heure) ? heure : '22:00', place: { name: ville, latitude: lat, longitude: lon, timeZone: fuseau } });
     var svg = Ciel.renderSvg(ciel, { format: 'disque', transparent: true,
       palette: { background: 'none', sky: 'none', text: '#ffffff', accent: '#f4d58d', skyText: '#ffffff', lines: '#6fa8ff', constellationNames: 'none' },
