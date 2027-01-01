@@ -15,6 +15,9 @@
   #disque svg{display:block;width:100%;height:100%}
   .astre{position:absolute;white-space:nowrap;transform:translateX(-50%);text-shadow:0 1px 4px #000}
   .bouton{display:inline-block;margin:14px 6px 4px;padding:11px 22px;border:0;border-radius:30px;background:#7C3AED;color:#fff;font:700 15px sans-serif;text-decoration:none;cursor:pointer}
+  #fond{position:absolute;inset:0}
+  #ouverture{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;background:radial-gradient(ellipse at 50% 35%,#2a1d63,#0B0820 70%)}
+  #ouverture p{margin:0;font-size:24px;line-height:1.4}
   #erreur{padding:40px 20px;font:16px sans-serif}
 </style>
 </head>
@@ -45,7 +48,7 @@
     var heure = Number(h.slice(0, 2));
     if (h && heure >= 7 && heure < 19 && code.charAt(0) !== '!') message = message.replace('Le soir de ta naissance', 'Le jour de ta naissance').replace('ce soir-là', 'ce jour-là').replace('Ce soir-là', 'Ce jour-là').replace('ta toute première nuit', 'ton tout premier jour').replace('ta première nuit', 'ton premier jour');
     var v = { d: String(c[1]).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), h: h, la: c[3] ? String(Number(c[3]) / 100) : '', lo: c[4] ? String(Number(c[4]) / 100) : '',
-      tz: c[5] || 'Europe/Paris', v: c[6], p: c[7], s: c[8], f: DECORS[Number(c[9])], m: message, o: c[11] || '0' };
+      mu: c[12] || '', tz: c[5] || 'Europe/Paris', v: c[6], p: c[7], s: c[8], f: DECORS[Number(c[9])], m: message, o: c[11] || '0' };
     return function (cle) { return v[cle] || ''; };
   }
   function dessiner() {
@@ -82,7 +85,7 @@
     var px = function (v) { return (v * k).toFixed(1) + 'px'; };
     carte.textContent = ''; bas.textContent = '';
     carte.style.width = px(540); carte.style.height = px(960);
-    carte.style.background = 'url(ciel/' + decor + '.jpg) center/cover';
+    ajouter(carte, 'div', '', '', 'background:url(ciel/' + decor + '.jpg) center/cover').id = 'fond';
     var d = ajouter(carte, 'div', '', '', 'left:' + px(cx - r + 19) + ';top:' + px(cy - r + 19) + ';width:' + px(2 * r - 38) + ';height:' + px(2 * r - 38)); d.id = 'disque';
     d.innerHTML = svg;
     var couche = ajouter(d, 'div', '', '', 'position:absolute;inset:0');
@@ -101,16 +104,71 @@
       ajouter(boite, 'div', '', message, 'font-style:italic;font-size:' + px(message.length > 110 ? 17 : 19) + ';line-height:1.36');
       ajouter(boite, 'div', '', signature, 'font-weight:700;font-size:' + px(22) + ';margin-top:' + px(5) + ';color:' + couleur);
     }
+    if (!ouverte) preparerOuverture(prenom);
+    if (son) boutonSon();
+    var revoir = ajouter(bas, 'button', 'bouton', 'Revoir l’ouverture');
+    revoir.onclick = function () { ouverte = false; dessiner(); };
     var bouton = ajouter(bas, 'button', 'bouton', 'Masquer les noms des astres');
     bouton.onclick = function () { var cache = couche.style.display === 'none'; couche.style.display = cache ? '' : 'none'; bouton.textContent = cache ? 'Masquer les noms des astres' : 'Afficher les noms des astres'; };
     var lien = ajouter(bas, 'a', 'bouton', 'Créé avec ConfettiCake'); lien.href = 'https://confetticake.fr';
     ajouter(bas, 'div', '', 'Villes : GeoNames (CC BY 4.0) · Étoiles : d3-celestial · Calculs : Astronomy Engine', 'font:11px sans-serif;opacity:.55;margin:8px');
   }
+  // Musique des cartes, démarrée par un toucher (les téléphones l'exigent)
+  var MUSIQUES = ['festif', 'piano', 'guitare', 'romantique', 'tendre', 'jazz', 'classique'], son = null;
+  function jouerMusique() {
+    var cle = lireLien()('mu') || 'piano';
+    if (MUSIQUES.indexOf(cle) < 0) return;
+    if (son) son.pause();
+    son = new Audio('https://rlwxcbnsqokpirhzzurj.supabase.co/storage/v1/object/public/generated-audio/bg-music/' + cle + '.mp3');
+    son.loop = true; son.volume = 0.4;
+    son.play().then(boutonSon, boutonSon);
+    boutonSon(); // visible tout de suite, même si l'air se charge encore
+  }
+  function boutonSon() {
+    var b = document.getElementById('son');
+    if (!b) { b = ajouter(bas, 'button', 'bouton'); b.id = 'son'; b.onclick = function () { if (son.paused) son.play().then(boutonSon); else son.pause(); boutonSon(); }; }
+    b.textContent = son.paused ? '🎵 Musique' : '🔇 Couper la musique';
+  }
+
+  // Ouverture animée : un écran de nuit, puis les étoiles, les constellations, enfin la carte
+  var ouverte = false, enCours = false;
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function preparerOuverture(prenom) {
+    if (calme || !carte.animate) { ouverte = true; return; }
+    enCours = true;
+    var o = ajouter(carte, 'div'); o.id = 'ouverture'; bas.style.visibility = 'hidden';
+    ajouter(o, 'p', '', '✨', 'font-size:44px');
+    ajouter(o, 'p', '', prenom ? 'Un ciel pour ' + prenom : 'Un ciel pour toi');
+    ajouter(o, 'button', 'bouton', 'Découvrir').onclick = function () { jouerMusique(); jouer(); };
+  }
+  function jouer() {
+    var o = document.getElementById('ouverture'), disque = document.getElementById('disque'), toutes = [];
+    var anime = function (el, images, debut, duree) { toutes.push(el.animate(images, { delay: debut, duration: duree, easing: 'ease-in-out', fill: 'both' })); };
+    // 1. les étoiles s'allument du centre vers le bord
+    anime(disque.querySelector('svg'), [{ clipPath: 'circle(0% at 50% 50%)', filter: 'brightness(2)' }, { clipPath: 'circle(75% at 50% 50%)', filter: 'brightness(1)' }], 300, 2300);
+    // 2. les constellations se dessinent
+    disque.querySelectorAll('path[stroke="#6fa8ff"]').forEach(function (p) {
+      p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1';
+      anime(p, [{ strokeDashoffset: 1, opacity: 0 }, { opacity: 1, offset: 0.05 }, { strokeDashoffset: 0, opacity: 1 }], 2200, 2200);
+    });
+    // 3. les noms, le décor et les textes
+    anime(disque.lastChild, [{ opacity: 0 }, { opacity: 1 }], 3900, 900);
+    anime(document.getElementById('fond'), [{ opacity: 0 }, { opacity: 1 }], 4200, 1400);
+    carte.querySelectorAll('.a').forEach(function (el, i) { anime(el, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 4600 + i * 90, 900); });
+    if (o) o.remove();
+    var finir = function () { if (!enCours) return; enCours = false; ouverte = true; bas.style.visibility = ''; carte.onclick = null; };
+    // Un toucher passe l'animation
+    setTimeout(function () { carte.onclick = function () { toutes.forEach(function (a) { a.finish(); }); finir(); }; }, 50);
+    Promise.all(toutes.map(function (a) { return a.finished; })).then(finir, finir);
+  }
+
   function afficher() {
     try { dessiner(); } catch (e) { carte.style.cssText = ''; carte.textContent = ''; bas.textContent = ''; ajouter(carte, 'div', '', 'Cette carte ne peut pas s’afficher. Le lien est peut-être incomplet.').id = 'erreur'; }
   }
-  window.addEventListener('hashchange', afficher);
-  window.addEventListener('resize', afficher);
+  window.addEventListener('hashchange', function () { if (son) { son.pause(); son = null; } ouverte = false; afficher(); });
+  // Sur téléphone, la barre d'adresse change la hauteur : on ne redessine que si la largeur change
+  var largeurEcran = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== largeurEcran && !enCours) { largeurEcran = window.innerWidth; afficher(); } });
   afficher();
 })();
 </script>
