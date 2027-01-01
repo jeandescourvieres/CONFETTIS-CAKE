@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Le ciel de ta naissance — ConfettiCake</title>
+<title>Sous les étoiles — ConfettiCake</title>
 <style>
   body{margin:0;background:#0B0820;color:#fff;font-family:Georgia,serif;text-align:center}
   #carte{position:relative;margin:0 auto;overflow:hidden}
@@ -40,12 +40,12 @@
     var c = brut.split('~').map(function (x) { return decodeURIComponent(x.replace(/_/g, ' ')); });
     var h = c[2] ? c[2].slice(0, 2) + ':' + c[2].slice(2, 4) : '', code = c[10] || '', message = '';
     if (code.charAt(0) === '!') message = code.slice(1);
-    else if (/^[pd]\d+$/.test(code)) message = window.CielMessages[code.charAt(0)][Number(code.slice(1))] || '';
+    else if (/^[pd]\d+$/.test(code)) message = (window.CielOccasions[Number(c[11]) || 0] || window.CielOccasions[0])[code.charAt(0)][Number(code.slice(1))] || '';
     // Naissance en journée : même ajustement que dans l'application
     var heure = Number(h.slice(0, 2));
-    if (h && heure >= 7 && heure < 19 && code.charAt(0) !== '!') message = message.replace('Le soir de ta naissance', 'Le jour de ta naissance').replace('ce soir-là', 'ce jour-là').replace('ta toute première nuit', 'ton tout premier jour').replace('ta première nuit', 'ton premier jour');
+    if (h && heure >= 7 && heure < 19 && code.charAt(0) !== '!') message = message.replace('Le soir de ta naissance', 'Le jour de ta naissance').replace('ce soir-là', 'ce jour-là').replace('Ce soir-là', 'Ce jour-là').replace('ta toute première nuit', 'ton tout premier jour').replace('ta première nuit', 'ton premier jour');
     var v = { d: String(c[1]).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), h: h, la: c[3] ? String(Number(c[3]) / 100) : '', lo: c[4] ? String(Number(c[4]) / 100) : '',
-      tz: c[5] || 'Europe/Paris', v: c[6], p: c[7], s: c[8], f: DECORS[Number(c[9])], m: message };
+      tz: c[5] || 'Europe/Paris', v: c[6], p: c[7], s: c[8], f: DECORS[Number(c[9])], m: message, o: c[11] || '0' };
     return function (cle) { return v[cle] || ''; };
   }
   function dessiner() {
@@ -53,7 +53,7 @@
     var lire = lireLien();
     var date = lire('d') || '', heure = lire('h') || '', lat = Number(lire('la')), lon = Number(lire('lo')), fuseau = lire('tz') || '';
     var decor = REPERES.hasOwnProperty(lire('f')) ? lire('f') : 'pink_dream';
-    var prenom = (lire('p') || '').slice(0, 30), ville = (lire('v') || '').slice(0, 60), message = (lire('m') || '').slice(0, 160), signature = (lire('s') || '').slice(0, 40);
+    var prenom = (lire('p') || '').slice(0, 40), ville = (lire('v') || '').slice(0, 60), message = (lire('m') || '').slice(0, 160), signature = (lire('s') || '').slice(0, 40);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !lire('la') || !lire('lo') || !isFinite(lat) || !isFinite(lon)) throw new Error('lien');
     var ciel = Ciel.computeSky({ date: date, time: /^\d{2}:\d{2}$/.test(heure) ? heure : '22:00', place: { name: ville, latitude: lat, longitude: lon, timeZone: fuseau } });
     var svg = Ciel.renderSvg(ciel, { format: 'disque', transparent: true,
@@ -92,8 +92,8 @@
     [['N', 0, -1], ['S', 0, 1], ['E', -1, 0], ['O', 1, 0]].forEach(function (c) {
       ajouter(carte, 'div', 'a', c[0], 'width:20px;left:' + ((cx + c[1] * (r - 10)) * k - 10) + 'px;top:' + ((cy + c[2] * (r - 10)) * k - 9) + 'px;color:' + couleur + ';font-size:' + px(14));
     });
-    ajouter(carte, 'div', 'a bande', prenom, 'top:' + px(52) + ';font-family:\'Segoe Script\',cursive;font-size:' + px(prenom.length > 12 ? 38 : 56) + ';color:' + couleur);
-    ajouter(carte, 'div', 'a bande', 'LE CIEL DE TA NAISSANCE', 'top:' + px(132) + ';font-size:' + px(17) + ';letter-spacing:' + px(4));
+    ajouter(carte, 'div', 'a bande', prenom, 'top:' + px(52) + ';font-family:\'Segoe Script\',cursive;font-size:' + px(prenom.length > 22 ? 28 : prenom.length > 12 ? 38 : 56) + ';color:' + couleur);
+    ajouter(carte, 'div', 'a bande', (window.CielOccasions[Number(lire('o')) || 0] || window.CielOccasions[0]).titre.toUpperCase(), 'top:' + px(132) + ';font-size:' + px(17) + ';letter-spacing:' + px(4));
     var quand = new Date(date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
     ajouter(carte, 'div', 'a bande', ville + ', le ' + quand + (heure ? ' à ' + heure.replace(':', ' h ') : ''), 'top:' + px(672) + ';font-size:' + px(15));
     if (message || signature) {
