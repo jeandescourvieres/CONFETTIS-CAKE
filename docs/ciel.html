@@ -84,8 +84,8 @@
       ajouter(boite, 'div', '', message, 'font-style:italic;font-size:' + px(message.length > 110 ? 17 : 19) + ';line-height:1.36');
       ajouter(boite, 'div', '', signature, 'font-weight:700;font-size:' + px(22) + ';margin-top:' + px(5) + ';color:' + couleur);
     }
-    var bouton = ajouter(bas, 'button', 'bouton', 'Masquer les noms');
-    bouton.onclick = function () { var cache = couche.style.display === 'none'; couche.style.display = cache ? '' : 'none'; bouton.textContent = cache ? 'Masquer les noms' : 'Afficher les noms'; };
+    var bouton = ajouter(bas, 'button', 'bouton', 'Masquer les noms des astres');
+    bouton.onclick = function () { var cache = couche.style.display === 'none'; couche.style.display = cache ? '' : 'none'; bouton.textContent = cache ? 'Masquer les noms des astres' : 'Afficher les noms des astres'; };
     var lien = ajouter(bas, 'a', 'bouton', 'Créé avec ConfettiCake'); lien.href = 'https://confetticake.fr';
     ajouter(bas, 'div', '', 'Villes : GeoNames (CC BY 4.0) · Étoiles : d3-celestial · Calculs : Astronomy Engine', 'font:11px sans-serif;opacity:.55;margin:8px');
   }
