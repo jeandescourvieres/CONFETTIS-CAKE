@@ -121,7 +121,7 @@
     ajouter(carte, 'div', 'a bande', (ville ? ville + ', le ' : 'Le ') + quand + (heure ? ' à ' + heure.replace(':', ' h ') : ''), 'top:' + px(672) + ';font-size:' + px(15));
     if (message || signature) {
       var boite = ajouter(carte, 'div', 'a', '', 'left:' + px(62) + ';right:' + px(62) + ';top:' + px(700) + ';padding:' + px(8) + ';border-radius:' + px(18) + ';background:rgba(8,8,40,.55)');
-      ajouter(boite, 'div', '', message, 'font-style:italic;font-size:' + px(message.length > 110 ? 17 : 19) + ';line-height:1.36');
+      ajouter(boite, 'div', '', enLignes(message), 'white-space:pre-line;font-style:italic;font-size:' + px(message.length > 110 ? 17 : 19) + ';line-height:1.36');
       ajouter(boite, 'div', '', signature, 'font-weight:700;font-size:' + px(22) + ';margin-top:' + px(5) + ';color:' + couleur);
     }
     if (!ouverte) preparerOuverture(prenom);
@@ -198,6 +198,8 @@
   var courant = null;
   // « Gibbeuse » : personne ne connaît ce mot
   function enClair(nom) { return nom === 'Gibbeuse croissante' ? 'Presque pleine, elle grossissait' : nom === 'Gibbeuse décroissante' ? 'Presque pleine, elle diminuait' : nom; }
+  // « Joyeux anniversaire » et les phrases de vœux ont leur propre ligne
+  function enLignes(t) { return t.replace(/(^|[.!?…])\s*((?:Joyeux|Joyeuses?|Bon anniversaire|Bonne (?:fête|année)|Félicitations|Bienvenue)(?![a-zà-ÿ])[^.!?…\n]*(?:[.!?…]+|$))\s*/g, '$1\n$2\n').replace(/\n{2,}/g, '\n').trim(); }
   function direction(a) { return ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'][Math.round(a / 45) % 8]; }
   function hauteur(h) { return h > 60 ? 'très haut dans le ciel' : h > 30 ? 'à mi-hauteur' : 'près de l’horizon'; }
   function decrire(o) {
@@ -319,7 +321,7 @@
       if (m.message || m.signature) {
         var t = m.message.length > 110 ? 17 : 19, pas = t * 1.36;
         x.font = 'italic ' + t + 'px Georgia, serif';
-        var l = m.message ? lignes(x, m.message, 396) : [], haut = 16 + l.length * pas + (m.signature ? 31 : 0);
+        var l = m.message ? [].concat.apply([], enLignes(m.message).split('\n').map(function (p) { return lignes(x, p, 396); })) : [], haut = 16 + l.length * pas + (m.signature ? 31 : 0);
         x.shadowBlur = 0; x.fillStyle = 'rgba(8,8,40,.55)'; x.beginPath();
         if (x.roundRect) x.roundRect(62, 700, 416, haut, 18); else x.rect(62, 700, 416, haut);
         x.fill(); x.shadowBlur = 8;
