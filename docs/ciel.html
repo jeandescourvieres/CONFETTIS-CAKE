@@ -16,7 +16,7 @@
   .astre{position:absolute;white-space:nowrap;transform:translateX(-50%);text-shadow:0 1px 4px #000}
   .bouton{display:inline-block;margin:14px 6px 4px;padding:11px 22px;border:0;border-radius:30px;background:#7C3AED;color:#fff;font:700 15px sans-serif;text-decoration:none;cursor:pointer}
   #fond{position:absolute;inset:0}
-  #ouverture{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;background:radial-gradient(ellipse at 50% 35%,#2a1d63,#0B0820 70%)}
+  #ouverture{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;background:radial-gradient(ellipse at 50% 35%,#2a1d63,#0B0820 70%)}
   #ouverture p{margin:0;font-size:24px;line-height:1.4}
   #explorer{position:fixed;inset:0;z-index:10;background:#0B0820;display:flex;flex-direction:column}
   #vue{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
@@ -74,7 +74,7 @@
     var decor = REPERES.hasOwnProperty(lire('f')) ? lire('f') : 'pink_dream';
     var prenom = (lire('p') || '').slice(0, 40), ville = (lire('v') || '').slice(0, 60), message = (lire('m') || '').slice(0, 160), signature = (lire('s') || '').slice(0, 40);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !lire('la') || !lire('lo') || !isFinite(lat) || !isFinite(lon)) throw new Error('lien');
-    var ciel = Ciel.computeSky({ date: date, time: /^\d{2}:\d{2}$/.test(heure) ? heure : '22:00', place: { name: ville, latitude: lat, longitude: lon, timeZone: fuseau } });
+    var ciel = Ciel.computeSky({ date: date, time: /^\d{2}:\d{2}$/.test(heure) ? heure : '22:00', place: { name: ville || 'Paris', latitude: lat, longitude: lon, timeZone: fuseau } });
     var svg = Ciel.renderSvg(ciel, { format: 'disque', transparent: true,
       palette: { background: 'none', sky: 'none', text: '#ffffff', accent: '#f4d58d', skyText: '#ffffff', lines: '#6fa8ff', constellationNames: 'none' },
       show: { constellationNames: false, bodyNames: false, starNames: false, cardinals: false },
@@ -96,7 +96,7 @@
       noms.push(n);
     });
 
-    courant = { scene: scene, svg: svg, phase: ciel.moonPhase && ciel.moonPhase.name };
+    courant = { scene: scene, svg: svg, phase: ciel.moonPhase && enClair(ciel.moonPhase.name) };
     var occasion = Number(lire('o')) || 0, lune = ciel.moonPhase;
 
     var largeur = Math.min(window.innerWidth, (window.innerHeight - 70) * 9 / 16, 540), k = largeur / 540;
@@ -118,7 +118,7 @@
     ajouter(carte, 'div', 'a bande', prenom, 'top:' + px(52) + ';font-family:\'Segoe Script\',cursive;font-size:' + px(prenom.length > 22 ? 28 : prenom.length > 12 ? 38 : 56) + ';color:' + couleur);
     ajouter(carte, 'div', 'a bande', (window.CielOccasions[Number(lire('o')) || 0] || window.CielOccasions[0]).titre.toUpperCase(), 'top:' + px(132) + ';font-size:' + px(17) + ';letter-spacing:' + px(4));
     var quand = new Date(date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-    ajouter(carte, 'div', 'a bande', ville + ', le ' + quand + (heure ? ' à ' + heure.replace(':', ' h ') : ''), 'top:' + px(672) + ';font-size:' + px(15));
+    ajouter(carte, 'div', 'a bande', (ville ? ville + ', le ' : 'Le ') + quand + (heure ? ' à ' + heure.replace(':', ' h ') : ''), 'top:' + px(672) + ';font-size:' + px(15));
     if (message || signature) {
       var boite = ajouter(carte, 'div', 'a', '', 'left:' + px(62) + ';right:' + px(62) + ';top:' + px(700) + ';padding:' + px(8) + ';border-radius:' + px(18) + ';background:rgba(8,8,40,.55)');
       ajouter(boite, 'div', '', message, 'font-style:italic;font-size:' + px(message.length > 110 ? 17 : 19) + ';line-height:1.36');
@@ -132,13 +132,13 @@
     ajouter(bas, 'button', 'bouton', '🔭 Explorer le ciel').onclick = explorer;
     ajouter(bas, 'button', 'bouton', '🖼️ Garder la carte').onclick = function () { garder(couche.style.display === 'none'); };
     var revoir = ajouter(bas, 'button', 'bouton', 'Revoir l’ouverture');
-    revoir.onclick = function () { ouverte = false; dessiner(); };
+    revoir.onclick = function () { ouverte = false; window.scrollTo(0, 0); dessiner(); };
     var bouton = ajouter(bas, 'button', 'bouton', 'Masquer les noms des astres');
     bouton.onclick = function () { var cache = couche.style.display === 'none'; couche.style.display = cache ? '' : 'none'; bouton.textContent = cache ? 'Masquer les noms des astres' : 'Afficher les noms des astres'; };
     var lien = ajouter(bas, 'a', 'bouton', 'Créé avec ConfettiCake'); lien.href = 'https://confetticake.fr';
     ajouter(bas, 'div', '', 'Villes : GeoNames (CC BY 4.0) · Étoiles : d3-celestial · Calculs : Astronomy Engine', 'font:11px sans-serif;opacity:.55;margin:8px');
     modele = { decor: decor, svg: svg, R: R, noms: noms, prenom: prenom, message: message, signature: signature,
-      titre: (window.CielOccasions[occasion] || window.CielOccasions[0]).titre.toUpperCase(), lieu: ville + ', le ' + quand + (heure ? ' à ' + heure.replace(':', ' h ') : '') };
+      titre: (window.CielOccasions[occasion] || window.CielOccasions[0]).titre.toUpperCase(), lieu: (ville ? ville + ', le ' : 'Le ') + quand + (heure ? ' à ' + heure.replace(':', ' h ') : '') };
     if (ouverte) etoileFilante();
   }
   // Musique des cartes, démarrée par un toucher (les téléphones l'exigent)
@@ -172,9 +172,10 @@
     ajouter(o, 'p', '', prenom ? 'Un ciel pour ' + prenom : 'Un ciel pour toi');
     ajouter(o, 'button', 'bouton', 'Découvrir').onclick = function () { jouerMusique(); jouer(); };
   }
+  var LENTEUR = 1.8; // plus grand = ouverture plus lente
   function jouer() {
     var o = document.getElementById('ouverture'), disque = document.getElementById('disque'), toutes = [];
-    var anime = function (el, images, debut, duree) { toutes.push(el.animate(images, { delay: debut, duration: duree, easing: 'ease-in-out', fill: 'both' })); };
+    var anime = function (el, images, debut, duree) { toutes.push(el.animate(images, { delay: debut * LENTEUR, duration: duree * LENTEUR, easing: 'ease-in-out', fill: 'both' })); };
     // 1. les étoiles s'allument du centre vers le bord
     anime(disque.querySelector('svg'), [{ clipPath: 'circle(0% at 50% 50%)', filter: 'brightness(2)' }, { clipPath: 'circle(75% at 50% 50%)', filter: 'brightness(1)' }], 300, 2300);
     // 2. les constellations se dessinent
@@ -195,6 +196,8 @@
 
   // Exploration du ciel : la carte du ciel en grand, on touche un astre pour lire sa fiche
   var courant = null;
+  // « Gibbeuse » : personne ne connaît ce mot
+  function enClair(nom) { return nom === 'Gibbeuse croissante' ? 'Presque pleine, elle grossissait' : nom === 'Gibbeuse décroissante' ? 'Presque pleine, elle diminuait' : nom; }
   function direction(a) { return ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'][Math.round(a / 45) % 8]; }
   function hauteur(h) { return h > 60 ? 'très haut dans le ciel' : h > 30 ? 'à mi-hauteur' : 'près de l’horizon'; }
   function decrire(o) {
@@ -279,7 +282,7 @@
     var dessin = ajouter(v, 'div', '', '', 'width:min(78vw,46vh);height:min(78vw,46vh);margin:14px');
     dessin.innerHTML = '<svg viewBox="-125 -125 250 250" width="100%" height="100%"><defs><radialGradient id="halo"><stop offset="0.7" stop-color="#fff3c4" stop-opacity=".28"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient><clipPath id="jour"><path d="' + eclaire + '"' + miroir + '/></clipPath></defs>' +
       '<circle r="125" fill="url(#halo)"/><circle r="100" fill="#262148"/><path d="' + eclaire + '"' + miroir + ' fill="#f7edc6"/><g clip-path="url(#jour)">' + taches + '</g></svg>';
-    ajouter(v, 'p', '', lune.name, 'color:#FFD98A;font-weight:700');
+    ajouter(v, 'p', '', enClair(lune.name), 'color:#FFD98A;font-weight:700');
     ajouter(v, 'p', '', 'Éclairée à ' + Math.round(k * 100) + ' %', 'font-size:17px');
     ajouter(v, 'button', 'bouton', 'Retour à la carte').onclick = fermer;
   }
